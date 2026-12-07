@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Delivery Management for Data &amp; AI · Cody J. Boillot</title>
+<meta name="description" content="A 14-session course on delivery management for data and AI projects: consulting delivery, the modern data stack, and AI implementation, with a quiz in every session." />
+<meta name="author" content="Cody J. Boillot" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
+<style>
+  .dc { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(3rem, 7vw, 5rem); }
+  .dc h1 { font-size: clamp(1.8rem, 4.4vw, 2.7rem); font-weight: 800; margin-top: .6rem; overflow-wrap: anywhere; }
+  .dc-lede { color: var(--muted); margin-top: .9rem; max-width: 62ch; }
+  .dc-note { color: var(--muted-2); font-size: .86rem; margin-top: .7rem; }
+
+  /* progress */
+  .dc-prog { margin-top: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; }
+  .dc-prog-top { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; font-size: .9rem; color: var(--muted); }
+  .dc-prog-top strong { color: var(--text); }
+  .dc-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: .7rem; overflow: hidden; }
+  .dc-bar i { display: block; height: 100%; background: var(--grad); border-radius: 99px; transition: width .3s; }
+
+  /* parts */
+  .dc-part { margin-top: clamp(2rem, 5vw, 3rem); }
+  .dc-part h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 800; margin-top: .35rem; }
+  .dc-part > p { color: var(--muted); margin-top: .5rem; max-width: 62ch; }
+  .dc-list { display: grid; gap: .7rem; margin-top: 1.1rem; }
+  .dc-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .9rem; align-items: center;
+             background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .95rem 1.1rem;
+             transition: border-color .2s, transform .2s; }
+  .dc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .dc-num { width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+            border: 1px solid var(--line-2); color: var(--muted); flex: none; }
+  .dc-card.done .dc-num { background: var(--grad); color: #1a1206; border-color: transparent; }
+  .dc-t { display: block; font-size: 1rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .dc-meta { display: block; color: var(--muted-2); font-size: .82rem; margin-top: .15rem; }
+  .dc-pill { font-size: .74rem; font-weight: 600; padding: .22rem .6rem; border-radius: 99px; border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; }
+  .dc-pill.ready { color: var(--accent-2); border-color: rgba(255,194,75,.4); }
+  .dc-pill.pass { color: #7ddc9a; border-color: rgba(125,220,154,.4); }
+  @media (max-width: 520px) {
+    .dc-card { grid-template-columns: auto minmax(0, 1fr); }
+    .dc-pill { grid-column: 2; justify-self: start; }
+  }
+
+  /* session */
+  .dc-back { display: inline-block; color: var(--muted); font-size: .9rem; margin-bottom: 1rem; }
+  .dc-back:hover { color: var(--text); }
+  .dc-goal { margin-top: 1.1rem; border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; color: var(--text); max-width: 68ch; }
+  .dc-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; }
+  .dc-jump a { font-size: .84rem; font-weight: 600; padding: .4rem .8rem; border-radius: 99px; border: 1px solid var(--line-2); color: var(--muted); }
+  .dc-jump a:hover { color: var(--text); border-color: var(--accent); }
+  .dc-zone { margin-top: clamp(1.6rem, 4vw, 2.4rem); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.1rem, 3vw, 1.8rem); scroll-margin-top: 5rem; }
+  .dc-zone > .sec-tag span { color: var(--muted-2); font-weight: 600; letter-spacing: .04em; text-transform: none; margin-left: .5rem; }
+  .dc-zone h2 { font-size: clamp(1.2rem, 2.8vw, 1.5rem); font-weight: 800; margin-top: .4rem; }
+  .dc-zone h3 { font-family: "Inter", sans-serif; font-size: 1.02rem; font-weight: 700; letter-spacing: 0; margin-top: 1.5rem; color: var(--accent-2); }
+  .dc-zone p { color: #cdd5e4; margin-top: .7rem; max-width: 70ch; }
+  .dc-zone ol, .dc-zone ul.dots { margin: .8rem 0 0; padding-left: 1.2rem; color: #cdd5e4; display: grid; gap: .45rem; max-width: 70ch; }
+  .dc-zone ol { list-style: decimal; } .dc-zone ul.dots { list-style: disc; }
+  .dc-zone li::marker { color: var(--accent); }
+  .dc-say { font-family: "Sora", sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.25rem); font-weight: 600; color: var(--text) !important; line-height: 1.4; }
+  details.dc-more { margin-top: 1.1rem; border: 1px solid var(--line-2); border-radius: 12px; padding: .75rem 1rem; }
+  details.dc-more summary { cursor: pointer; font-weight: 600; color: var(--text); }
+  .dc-soon { margin-top: 1.4rem; padding: 1rem 1.1rem; border: 1px dashed var(--line-2); border-radius: 14px; color: var(--muted); }
+
+  /* quiz */
+  .qz-q { margin-top: 1.5rem; }
+  .qz-q legend { font-weight: 600; color: var(--text); padding: 0; max-width: 70ch; }
+  .qz-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .qz-opts { display: grid; gap: .5rem; margin-top: .7rem; }
+  .qz-opt { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem .9rem; border: 1px solid var(--line-2); border-radius: 12px; cursor: pointer; color: #cdd5e4; min-width: 0; }
+  .qz-opt:hover { border-color: var(--accent); }
+  .qz-opt input { margin-top: .3rem; accent-color: #ff8a3d; flex: none; }
+  .qz-opt span { min-width: 0; overflow-wrap: anywhere; }
+  .qz-opt.right { border-color: rgba(125,220,154,.6); background: rgba(125,220,154,.08); }
+  .qz-opt.wrong { border-color: rgba(255,94,98,.6); background: rgba(255,94,98,.08); }
+  .qz-why { display: none; margin-top: .6rem; font-size: .92rem; color: var(--muted) !important; }
+  .graded .qz-why { display: block; }
+  .graded .qz-opt { cursor: default; }
+  .graded button[type=submit] { display: none; }
+  .qz-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; align-items: center; }
+  .qz-result { margin-top: 1.3rem; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--line-2); background: var(--card-2); }
+  .qz-result strong { font-family: "Sora", sans-serif; font-size: 1.3rem; }
+  .qz-private { font-size: .84rem; color: var(--muted-2) !important; }
+  .dc-nav { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: space-between; margin-top: 2rem; }
+  .dc-reset { background: none; border: 0; color: var(--muted-2); font: inherit; font-size: .84rem; text-decoration: underline; cursor: pointer; padding: 0; margin-top: 2.5rem; }
+  .dc-reset:hover { color: var(--text); }
+  button.btn { font-family: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="../" class="brand">Cody&nbsp;Boillot<span class="dot">.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../DCC/" class="nav-hl"><span class="nl-1">Delivery </span>Command Center</a>
+      <a href="../#experience">My Resume</a>
+      <a href="../leadership/">Leadership</a>
+      <a href="../projects/">Projects</a>
+      <a href="../games/">Games</a>
+      <a href="../" class="nav-cta">About me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="sub-page">
+  <div class="wrap dc" id="app" aria-live="polite"></div>
+</main>
+
+<noscript><p style="padding:2rem;text-align:center">This course needs JavaScript turned on.</p></noscript>
+
+<script src="course-data.js"></script>
+<script>
+(function () {
+  var C = window.COURSE, app = document.getElementById("app");
+  var KEY = "delivery-course-v1";
+  var all = [];
+  C.parts.forEach(function (p) { p.sessions.forEach(function (s) { s.part = p; all.push(s); }); });
+
+  /* Progress lives in this browser only. Nothing is sent to a server. */
+  var mem = { s: {} };
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY)); if (v && v.s) mem = v; } catch (e) {}
+    return mem;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+  function rec(n) { return mem.s[n] || (mem.s[n] = {}); }
+  load();
+
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function playable(s) { return !!(s.read && s.quiz); }
+  function pct(x) { return Math.round(x * 100) + "%"; }
+
+  function home() {
+    var done = all.filter(function (s) { return rec(s.n).done; }).length;
+    var h = '<div class="sec-tag">Course</div>' +
+      '<h1>Delivery management for <span class="gradient-text">data and AI</span></h1>' +
+      '<p class="dc-lede">Fourteen one-hour sessions in three parts. Each session has a reading, an exercise, an interview question to answer out loud and a short quiz.</p>' +
+      '<div class="dc-prog"><div class="dc-prog-top"><span><strong>' + done + ' of ' + all.length + '</strong> sessions complete</span>' +
+      '<span>Progress and quiz scores stay in this browser only.</span></div>' +
+      '<div class="dc-bar"><i style="width:' + (done / all.length * 100) + '%"></i></div></div>';
+    C.parts.forEach(function (p) {
+      h += '<section class="dc-part" id="' + p.id + '"><div class="sec-tag">' + esc(p.tag) + '</div><h2>' + esc(p.title) + '</h2><p>' + esc(p.blurb) + '</p><div class="dc-list">';
+      p.sessions.forEach(function (s) {
+        var r = rec(s.n), pill;
+        if (r.done) pill = '<span class="dc-pill pass">Done' + (r.best != null ? ' · best ' + pct(r.best) : '') + '</span>';
+        else if (playable(s)) pill = '<span class="dc-pill ready">Ready</span>';
+        else pill = '<span class="dc-pill">Outline</span>';
+        h += '<a class="dc-card' + (r.done ? ' done' : '') + '" href="#/s/' + s.n + '"><span class="dc-num">' + s.n + '</span>' +
+          '<span><strong class="dc-t">' + esc(s.title) + '</strong><span class="dc-meta">Day ' + s.n + ' · ' + esc(s.date) + '</span></span>' + pill + '</a>';
+      });
+      h += '</div></section>';
+    });
+    h += '<button class="dc-reset" type="button" id="reset">Reset my progress on this device</button>';
+    app.innerHTML = h;
+    document.getElementById("reset").onclick = function () {
+      if (this.dataset.sure) { mem = { s: {} }; save(); home(); }
+      else { this.dataset.sure = "1"; this.textContent = "Tap again to erase progress and scores on this device"; }
+    };
+    document.title = C.title + " · Cody J. Boillot";
+  }
+
+  function session(n) {
+    var s = all.filter(function (x) { return x.n === n; })[0];
+    if (!s) return home();
+    var i = all.indexOf(s), prev = all[i - 1], next = all[i + 1];
+    var h = '<a class="dc-back" href="#/">← All sessions</a>' +
+      '<div class="sec-tag">' + esc(s.part.tag) + ' · Day ' + s.n + ' · ' + esc(s.date) + '</div>' +
+      '<h1>' + esc(s.title) + '</h1><p class="dc-goal">' + esc(s.goal) + '</p>';
+
+    if (!playable(s)) {
+      h += '<section class="dc-zone"><div class="sec-tag">What this session covers</div><ul class="dots">' +
+        s.topics.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
+        '<div class="dc-soon">The reading, exercise and quiz for this session are being written.</div></section>';
+    } else {
+      h += '<nav class="dc-jump" aria-label="In this session"><a href="#read" data-j>1 · Read</a><a href="#apply" data-j>2 · Apply</a><a href="#say" data-j>3 · Say it</a><a href="#quiz" data-j>4 · Quiz</a></nav>';
+
+      h += '<section class="dc-zone" id="read"><div class="sec-tag">1 · Read<span>about 20 minutes</span></div>';
+      s.read.forEach(function (b) {
+        h += '<h3>' + esc(b.h) + '</h3>' + b.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join("");
+      });
+      h += '</section>';
+
+      h += '<section class="dc-zone" id="apply"><div class="sec-tag">2 · Apply<span>about 25 minutes</span></div><p>' + esc(s.apply.prompt) + '</p><ol>' +
+        s.apply.steps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' +
+        '<details class="dc-more"><summary>Show a worked answer</summary><ul class="dots">' +
+        s.apply.answer.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></details></section>';
+
+      h += '<section class="dc-zone" id="say"><div class="sec-tag">3 · Say it out loud<span>about 10 minutes</span></div>' +
+        '<p class="dc-say">' + esc(s.say.q) + '</p><p>Answer out loud in under two minutes. Record it if you can, then check it against the points below.</p>' +
+        '<details class="dc-more"><summary>Points a strong answer hits</summary><ul class="dots">' +
+        s.say.hints.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></details></section>';
+
+      h += '<section class="dc-zone" id="quiz"><div class="sec-tag">4 · Quiz<span>' + s.quiz.length + ' questions · ' + pct(C.passMark) + ' to pass</span></div>' +
+        '<p class="qz-private">Your score is saved in this browser only. It is never uploaded or shown to anyone else.</p><form id="qz">';
+      s.quiz.forEach(function (q, qi) {
+        h += '<div class="qz-q"><fieldset><legend>' + (qi + 1) + '. ' + esc(q.q) + '</legend><div class="qz-opts">' +
+          q.options.map(function (o, oi) {
+            return '<label class="qz-opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(o) + '</span></label>';
+          }).join("") + '</div><p class="qz-why">' + esc(q.why) + '</p></fieldset></div>';
+      });
+      h += '<div class="qz-actions"><button class="btn btn-primary" type="submit">Check my answers</button>' +
+        '<button class="btn btn-ghost" type="button" id="retry" hidden>Try again</button></div><div id="qzOut"></div></form></section>';
+    }
+
+    h += '<div class="dc-nav">' +
+      (prev ? '<a class="btn btn-ghost" href="#/s/' + prev.n + '">← Day ' + prev.n + '</a>' : '<span></span>') +
+      (next ? '<a class="btn btn-ghost" href="#/s/' + next.n + '">Day ' + next.n + ' →</a>' : '<a class="btn btn-ghost" href="#/">All sessions</a>') + '</div>';
+    app.innerHTML = h;
+    document.title = "Day " + s.n + ": " + s.title + " · Cody J. Boillot";
+
+    /* in-page jumps must not change the hash, which is the route */
+    app.querySelectorAll("a[data-j]").forEach(function (a) {
+      a.onclick = function (e) { e.preventDefault(); document.getElementById(a.getAttribute("href").slice(1)).scrollIntoView(); };
+    });
+
+    var form = document.getElementById("qz");
+    if (!form) return;
+    var out = document.getElementById("qzOut"), retry = document.getElementById("retry");
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      if (form.classList.contains("graded")) return;
+      var missing = -1, right = 0;
+      s.quiz.forEach(function (q, qi) { if (missing < 0 && !form.querySelector('input[name="q' + qi + '"]:checked')) missing = qi; });
+      if (missing >= 0) {
+        out.innerHTML = '<div class="qz-result">Answer question ' + (missing + 1) + ' to see your score.</div>';
+        form.querySelectorAll(".qz-q")[missing].scrollIntoView({ block: "center" });
+        return;
+      }
+      s.quiz.forEach(function (q, qi) {
+        var pick = +form.querySelector('input[name="q' + qi + '"]:checked').value;
+        var labels = form.querySelectorAll('input[name="q' + qi + '"]');
+        labels[q.a].parentNode.classList.add("right");
+        if (pick === q.a) right++; else labels[pick].parentNode.classList.add("wrong");
+        labels.forEach(function (x) { x.disabled = true; });
+      });
+      var score = right / s.quiz.length, passed = score >= C.passMark, r = rec(s.n);
+      r.last = score; r.best = Math.max(r.best || 0, score); r.tries = (r.tries || 0) + 1;
+      if (passed) r.done = true;
+      save();
+      form.classList.add("graded");
+      retry.hidden = false;
+      out.innerHTML = '<div class="qz-result"><strong>' + right + ' of ' + s.quiz.length + '</strong> · ' +
+        (passed ? 'Passed. This session is marked complete.' : 'Not yet. Review the explanations above and try again.') +
+        '<p class="qz-private">Best so far: ' + pct(r.best) + ' over ' + r.tries + (r.tries === 1 ? ' attempt' : ' attempts') + ', stored on this device only.</p></div>';
+    };
+    retry.onclick = function () { session(n); document.getElementById("quiz").scrollIntoView(); };
+  }
+
+  function route() {
+    var m = /^#\/s\/(\d+)/.exec(location.hash);
+    if (m) session(+m[1]); else home();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
