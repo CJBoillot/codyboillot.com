@@ -1018,6 +1018,15 @@ a.btnl{text-decoration:none;display:inline-flex;align-items:center;color:var(--i
 #wdrw .ivpgb{flex:none}#wdrw .ivpgb .sm{white-space:nowrap}#wdrw .ivh{gap:10px;align-items:flex-start}
 #wdrw a.pri.btnl{padding:6px 12px;border-radius:10px;color:#04121c;font-weight:600;background:linear-gradient(90deg,var(--teal),#8b5cf6);border:0}
 
+.org,.org *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.org .oc{cursor:pointer}.org.pan,.org.pan .oc{cursor:grabbing}
+.orgw .hd .tools{flex-wrap:wrap;gap:10px}
+.apph{display:flex;gap:14px;align-items:center;padding:10px;border:1px dashed var(--line);border-radius:12px;margin-bottom:6px}.apph>div{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.apav{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 20px Outfit,sans-serif;background:linear-gradient(135deg,var(--teal),#8b5cf6);color:#04121c;flex:none}
+.pphw{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.pphoto{font-size:11px;padding:3px 8px;white-space:nowrap}
+@media(min-width:901px){.app{min-height:calc(100vh - var(--demoh,43px))}}
+@media(min-width:901px){.pgrid>.pedit{overflow:auto;scrollbar-width:thin;align-self:start}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2428,8 +2437,8 @@ const pbar=(a,b)=>`<span class="ivpb"><i style="width:${b?a/b*100:0}%"></i></spa
 let ivCur=null;
 /* ---- roles: who may mark what done ---- */
 const ME=()=>pers(PREF.me||'u0')||pers('u0');
-const rank=u=>{if(!u||u.team_id==='t7')return 0;const r=u.role.toLowerCase();if(/\bvp\b|vice president|director|chief|head of/.test(r))return 5;if(/delivery manager/.test(r))return 4;if(/manager/.test(r))return 3;if(/lead|architect/.test(r))return 2;return 1};
-const isSM=u=>/scrum master/i.test(u?.role||''),isPO=(u,x)=>!!u&&(/product owner/i.test(u.role)||(!!x&&x.owner_id===u.id));
+const rank=u=>{if(!u||u.team_id==='t7')return 0;const r=(u.role+' '+(u.drole||'')).toLowerCase();if(/\bvp\b|vice president|director|chief|head of/.test(r))return 5;if(/delivery manager/.test(r))return 4;if(/manager/.test(r))return 3;if(/lead|architect/.test(r))return 2;return 1};
+const isSM=u=>/scrum master/i.test((u?.role||'')+' '+(u?.drole||'')),isPO=(u,x)=>!!u&&(/product owner/i.test(u.role+' '+(u.drole||''))||(!!x&&x.owner_id===u.id));
 const RULE={task:['Anyone on the team',()=>true],story:['the PO, the SM, or a lead and above',(u,x)=>isPO(u,x)||isSM(u)||rank(u)>=2],epic:['the SM, the PO, or a manager and above',(u,x)=>isPO(u,x)||isSM(u)||rank(u)>=3],project:['a delivery manager and above',u=>rank(u)>=4]};
 RULE.initiative=RULE.epic;
 const canDone=(t,x)=>RULE[t][1](ME(),x);
@@ -3238,6 +3247,40 @@ document.addEventListener('click',async e=>{if(view!=='item')return;const T=e.ta
  if(T.closest('#ivpage [data-close]')){e.preventDefault();e.stopImmediatePropagation();location.hash='work';return}
  if(T.closest('[data-ivcopy]')){e.preventDefault();e.stopImmediatePropagation();const u=location.href;try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(err){toast(u)}}},true);
 const taskModal1=taskModal;taskModal=function(id){if(id&&S.tasks.some(x=>x.id===id))return issueView('task',id);return taskModal1(id)};
+
+/* ===== r4m: Reporting lines fits the screen, Add person, photo placeholder, drag without text selection ===== */
+const DROLES=[['Delivery manager','t5'],['Project manager','t5'],['Scrum master','t5'],['Product owner','t5'],['Business analyst','t5'],['Engagement manager','t6'],['Director or VP','t6'],['Solution architect','t1'],['Tech lead','t1'],['Data engineer','t1'],['BI developer','t2'],['Data scientist','t3'],['Data governance analyst','t4'],['QA analyst','t5'],['UX designer','t2'],['Client stakeholder','t7']];
+const bindOrg0=bindOrg;bindOrg=function(){const o=$('#org');if(o&&innerWidth>900){const top=o.getBoundingClientRect().top+scrollY,cl=$('.ocl'),clh=cl?cl.getBoundingClientRect().height+10:0,h=Math.max(360,Math.floor(innerHeight-top-clh-22));const pe=$('.pedit');if(pe)pe.style.maxHeight=Math.max(360,Math.floor(innerHeight-pe.getBoundingClientRect().top-scrollY-30))+'px';if(o.dataset.h!==String(h)){o.style.height=h+'px';o.dataset.h=h;orgV=null}const over=document.documentElement.scrollHeight-innerHeight;if(over>0&&h-over>=360){o.style.height=(h-over)+'px';o.dataset.h=h-over;orgV=null}}
+ bindOrg0();if(!o)return;const i=$('#orgi');let pd=null,moved=false;
+ const ap=()=>{i.style.transform=`translate(${orgV.x}px,${orgV.y}px) scale(${orgV.s})`};
+ o.onpointerdown=e=>{if(e.button!==0||e.target.closest('button,a,input,select'))return;e.preventDefault();pd={x:e.clientX,y:e.clientY,ox:orgV.x,oy:orgV.y,id:e.pointerId};moved=false};
+ o.onpointermove=e=>{if(!pd)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;if(!moved&&Math.hypot(dx,dy)<5)return;if(!moved){moved=true;try{o.setPointerCapture(pd.id)}catch(err){}o.classList.add('pan')}orgV.x=pd.ox+dx;orgV.y=pd.oy+dy;ap()};
+ o.onpointerup=o.onpointercancel=()=>{if(moved)orgJustPanned=Date.now();pd=null;o.classList.remove('pan')}};
+let orgJustPanned=0;
+document.addEventListener('click',e=>{if(Date.now()-orgJustPanned<250&&e.target.closest('#org')){e.preventDefault();e.stopImmediatePropagation()}},true);
+addEventListener('resize',()=>{if(view==='people')bindOrg()});
+afterR.push(()=>{if(view!=='people')return;const t=document.querySelector('.orgw .hd .tools');if(t&&!t.querySelector('[data-padd]'))t.insertAdjacentHTML('afterbegin','<button class="pri sm" data-padd>+ Add person</button>')});
+function addPersonModal(){const mg=S.people.filter(p=>p.team_id!=='t7').sort((a,b)=>a.name.localeCompare(b.name));
+ modal(`<div class="hd"><h2>Add person</h2><button class="sm" data-close>Close</button></div>
+ <p class="sub">They join the platform right away: they show on the chart and can be assigned work, tickets and project roles.</p>
+ <form class="f apf" id="apf" autocomplete="off"><div class="apph"><span class="apav" id="apav">?</span><div><b>Profile photo</b><span class="sub">Photo upload is in the full version, not in this demo. Initials are used instead.</span><button type="button" class="sm" disabled>Upload photo · Not in demo</button></div></div>
+ <div class="r"><label>First name *<input name="first" required maxlength="40"></label><label>Last name *<input name="last" required maxlength="40"></label></div>
+ <div class="r"><label>Title *<input name="title" required maxlength="60" placeholder="e.g. Senior data engineer"></label><label>Role *<select name="drole" required><option value="">Choose a role…</option>${DROLES.map(([r])=>`<option>${r}</option>`).join('')}</select></label></div>
+ <div class="r"><label>Reports to *<select name="mgr" required><option value="">Choose a manager…</option>${mg.map(p=>`<option value="${esc(p.id)}" ${p.id===ME().id?'selected':''}>${esc(p.name)}, ${esc(p.role)}</option>`).join('')}</select></label><label>Team<select name="team">${S.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></label></div>
+ <div class="r"><label><span>Location <span class="sub">(optional)</span></span><input name="loc" placeholder="e.g. Atlanta, GA"></label><label><span>Email <span class="sub">(optional)</span></span><input name="email" type="email" placeholder="name@company.com"></label></div>
+ <p class="sub" id="aperr" style="color:#f87171"></p><div class="tools"><button class="pri">Add person</button><button type="button" class="sm" data-close>Cancel</button></div></form>`);
+ const f=$('#apf'),upd=()=>{const v=Object.fromEntries(new FormData(f));$('#apav').textContent=((v.first||'?')[0]+(v.last||'')[0]||'').toUpperCase()};
+ f.oninput=upd;f.querySelector('[name=drole]').onchange=e=>{const m=DROLES.find(x=>x[0]===e.target.value);if(m)f.querySelector('[name=team]').value=m[1];const c=e.target.value==='Client stakeholder',mg=f.querySelector('[name=mgr]');mg.required=!c;mg.disabled=c;if(c)mg.value=''};
+ f.querySelector('[name=first]').focus();
+ f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),c=v.drole==='Client stakeholder';
+  const miss=[['first','First name'],['last','Last name'],['title','Title'],['drole','Role']].filter(([k])=>!(v[k]||'').trim()).map(x=>x[1]);if(!c&&!v.mgr)miss.push('Reports to');if(miss.length){$('#aperr').textContent='Still needed: '+miss.join(', ');return}
+  const id=uid('u'),row={id,name:v.first.trim()+' '+v.last.trim(),first:v.first.trim(),last:v.last.trim(),role:v.title.trim(),drole:v.drole,team_id:c?'t7':(v.team||'t5'),location:(v.loc||'').trim(),email:(v.email||'').trim(),skills:'',bio:'',manager_id:c?null:v.mgr,kind:c?'Client':'Internal',dotted:[],added:iso(today())};
+  put('people',row,true);osel=c?null:id;orgV=null;closeAll();render();toast(`${row.name} added${c?' as a client contact':`, reporting to ${person(v.mgr)}`}. You can assign them work now.`)}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-padd]')){e.preventDefault();e.stopImmediatePropagation();addPersonModal()}
+ if(e.target.closest('[data-pphoto]')){e.preventDefault();e.stopImmediatePropagation();toast('Profile photos are in the full version, not in this demo')}},true);
+afterR.push(()=>{const add=(el)=>{if(el&&!el.parentElement.querySelector('.pphoto'))el.insertAdjacentHTML('afterend','<button class="sm pphoto" data-pphoto title="Profile photos: full version only">Add photo · Not in demo</button>')};
+ if(view==='person'){const a=document.querySelector('.phd .av.xl');if(a&&!document.querySelector('.phd .pphoto')){const w=document.createElement('span');w.className='pphw';a.replaceWith(w);w.appendChild(a);add(a)}}});
+(()=>{const f=()=>{const d=$('.demo');document.documentElement.style.setProperty('--demoh',(d?d.offsetHeight:0)+'px')};f();addEventListener('resize',f)})();
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
