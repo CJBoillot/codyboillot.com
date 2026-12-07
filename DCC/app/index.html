@@ -1033,6 +1033,37 @@ html.light{filter:invert(1) hue-rotate(180deg);background:#0a1124}
 html.light img,html.light video,html.light canvas,html.light .apav{filter:invert(1) hue-rotate(180deg)}
 html.light img.lgl{filter:none}
 
+.mspace{display:none}
+@media(max-width:900px){
+ .side .sidebtns{display:none!important}
+ .mspace{display:flex;margin-left:auto;min-width:0}
+ .mspb{display:flex;align-items:center;gap:7px;max-width:62vw;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 14px Outfit,Inter,sans-serif;min-height:0;cursor:pointer}
+ .mspb i{width:9px;height:9px;border-radius:50%;flex:none}.mspb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ .mspb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;flex:none}.mspb img{flex:none}
+ body.onsp #chips.spbar:not(:has([data-unarch])){display:none}
+ .mme,.mmea{grid-column:1/-1}
+ .mme{display:flex;gap:10px;align-items:center;padding:6px 4px 10px}.mmn{display:flex;flex-direction:column;line-height:1.25}
+ .mmea{display:flex;gap:8px;margin-bottom:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+ .mmea a,.mmea button{flex:1;text-align:center;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none;font:inherit;font-size:14px;cursor:pointer;min-height:0}
+}
+@media(max-width:900px){#more .ms{max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}}
+
+@media(max-width:900px){
+ .ptitle{margin:6px 0 8px}.ptitle h1{font-size:24px}.ptitle p{display:none}
+ .mcol:not(.mopen)>*:not(.mkeep):not(.mfbtn){display:none!important}
+ .mcol2:not(.mopen){display:none!important}
+ .mcol{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}
+ .mfbtn{display:inline-flex;align-items:center;gap:6px;margin-left:auto}.mfbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+ .mcol .mkeep input[type=search],.mcol .mkeep#blq{flex:1;min-width:0}
+ .mcol:not(.mopen)>.wsearch,.mcol:not(.mopen)>.ssrch,.mcol:not(.mopen)>#blq{flex:1 1 140px}
+ .ctb .crng{font-size:15px}
+ .cside,[data-ccards]{display:none!important}
+ .cgrid.one{--hh:88px}
+ .cgrid .cev{min-height:44px;font-size:14px;z-index:1}.cgrid .cev b{font-size:14.5px;white-space:normal;line-height:1.25}.cgrid .cev span{font-size:12.5px}
+ .cgrid .cev.tiny{min-height:44px}
+}
+@media(max-width:900px){.wtbar.mcol .wsearch{flex:1 1 120px}.wtbar.mcol{gap:6px}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3296,6 +3327,29 @@ document.addEventListener('click',e=>{const u=e.target.closest('[data-sfu]'),p=$
 const applyTheme=()=>{document.documentElement.classList.toggle('light',PREF.theme==='light');document.querySelector('meta[name=theme-color]')?.setAttribute('content',PREF.theme==='light'?'#f4f6fb':'#0a1124')};applyTheme();
 const settingsModal0=settingsModal;settingsModal=function(){settingsModal0();const g=document.querySelector('#modal .stg');if(g)g.insertAdjacentHTML('afterbegin',`<div class="stgr"><div><b>Appearance</b><span class="sub">Light or dark mode. Saved in this browser.</span></div><div class="seg"><button class="sm ${PREF.theme!=='light'?'on':''}" data-sftheme="dark">Dark</button><button class="sm ${PREF.theme==='light'?'on':''}" data-sftheme="light">Light</button></div></div>`)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sftheme]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();PREF.theme=b.dataset.sftheme;savePref();applyTheme();settingsModal()},true);
+
+/* ===== r4o: phone top bar shows the current space; profile lives in More ===== */
+(()=>{const lg=$('.side .logo');if(lg&&!$('.mspace'))lg.insertAdjacentHTML('afterend','<div class="mspace"></div>')})();
+afterR.push(()=>{const m=$('.mspace');if(!m)return;const onSp=(SPV.has(view)||view==='item')&&!(view==='project'&&isArch(proj(curId)));const p=onSp&&proj(space);
+ m.innerHTML=p?`<button class="mspb" data-spsw aria-haspopup="true" title="Switch space"><i style="background:${esc(p.color)}"></i><b>${esc(sname(p))}</b>${badge(p.rag,18)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:'';
+ document.body.classList.toggle('onsp',!!p);
+ const g=$('#moreg');if(g&&!g.querySelector('.mme')){const me=ME();g.insertAdjacentHTML('afterbegin',`<div class="mme">${av(me.id)}<span class="mmn"><b>${esc(me.name)}</b><span class="sub">${esc(me.role)}</span></span></div><div class="mmea"><a href="#person-${esc(me.id)}" data-more-close>My profile</a><button data-sfset data-more-close>Settings</button></div>`)}});
+
+/* ===== r4p: phones give the screen to content; secondary controls fold behind a Filters button ===== */
+const MCOL={
+ meetings:{box:['main .ctb:not(.ctf)'],box2:['main .ctb.ctf','main .ekey'],keep:['[data-cnav]','.seg:has(>[data-cnav])','.crng','[data-cadd]']},
+ board:{box:['main .btools'],box2:['main .ekey'],keep:['input[type=search]','.pri']},
+ work:{box:['main .wtbar'],keep:['.wsearch','[data-wnew]','[data-xtb="filter"]']},
+ backlog:{box:['main .blg .wtb'],keep:['#blq','[data-wnew]']},
+ support:{box:['main .sbar'],keep:['.ssrch','.sbtn']},
+ reports:{box:['main section .tools'],keep:[]}};
+const mOpen=new Set();
+afterR.push(()=>{const c=MCOL[view];document.body.classList.toggle('mph',innerWidth<=900);if(!c||innerWidth>900)return;const open=mOpen.has(view);
+ const boxes=c.box.map(s=>document.querySelector(s)).filter(Boolean);if(!boxes.length)return;
+ boxes.forEach((b,i)=>{b.classList.add('mcol');b.classList.toggle('mopen',open);[...b.children].forEach(ch=>{if(c.keep.some(k=>ch.matches(k)))ch.classList.add('mkeep')})});
+ (c.box2||[]).forEach(s=>document.querySelectorAll(s).forEach(b=>{b.classList.add('mcol2');b.classList.toggle('mopen',open)}));
+ const b0=boxes[0];if(!b0.querySelector('.mfbtn'))b0.insertAdjacentHTML('beforeend',`<button class="sm mfbtn ${open?'on':''}" data-mfilt aria-expanded="${open}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg>${open?'Hide options':['reports','work'].includes(view)?'Options':'Filters'}</button>`)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mfilt]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();mOpen.has(view)?mOpen.delete(view):mOpen.add(view);render()},true);
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
