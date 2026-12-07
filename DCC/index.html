@@ -17,7 +17,7 @@
 --line:light-dark(#dde6ef,#1f3450);--card:light-dark(#ffffff,#0f1f35);--soft:light-dark(#f2f7fb,#132840);
 --sky:light-dark(#4fb3e8,#1b5f8c);--skyink:light-dark(#0b2236,#eaf6ff);--acc:#ff7a1a;
 --g:light-dark(#23874d,#4cc07f);--a:light-dark(#b97a00,#f2b84b);--r:light-dark(#d23b30,#ff6a5e);
---d:light-dark(#2f80ed,#5aa3ff);--gb:light-dark(#e3f4ea,#173a29);--ab:light-dark(#fff3d6,#3e3014);--rb:light-dark(#fde4e1,#4a1f1d)}
+--d:light-dark(#2f80ed,#5aa3ff);--pl:light-dark(#6d4fc2,#b59bff);--p:light-dark(#6d4fc2,#b59bff);--gb:light-dark(#e3f4ea,#173a29);--ab:light-dark(#fff3d6,#3e3014);--rb:light-dark(#fde4e1,#4a1f1d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -113,7 +113,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;margin-top:2px;accent-c
 .f{display:grid;gap:8px;margin-top:10px}.f .r{display:flex;gap:8px;flex-wrap:wrap}.f .r>*{flex:1 1 120px}
 label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 .li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px}.li .x{flex:1}.done{text-decoration:line-through;color:var(--mut)}
-.ragpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}.cl .row .bl{grid-row:span 2;grid-column:2}.bl{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap}.Gt{color:var(--g)}.At{color:var(--a)}.Rt{color:var(--r)}.Dt{color:var(--d)}.ragpick button{flex:1}.ragpick button.sel{outline:2px solid var(--ink)}
+.ragpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}.cl .row>.bdg{grid-row:span 2;grid-column:2}.bl{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap}.Gt{color:var(--g)}.At{color:var(--a)}.Rt{color:var(--r)}.Dt{color:var(--d)}.Pt{color:var(--pl)}.ragpick button{flex:1}.ragpick button.sel{outline:2px solid var(--ink)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:9;display:none;font-size:15px}
 .demo{background:var(--ink);color:var(--bg);font-size:14px;padding:6px max(5vw,16px);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.demo button{min-height:30px;background:transparent;color:var(--bg);border-color:currentColor}
 .cl .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}.cl .row:hover{background:var(--soft)}
@@ -179,10 +179,10 @@ const fmtD=s=>parse(s).toLocaleDateString(undefined,{weekday:'short',month:'shor
 const rel=s=>{const n=diff(s);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n<0?`${-n} days late`:`in ${n} days`};
 const money=n=>'$'+(n>=1000?Math.round(n/1000)+'k':Math.round(n));
 const uid=p=>p+Math.random().toString(36).slice(2,8);
-const RAGN={G:'On track',A:'At risk',R:'Off track',D:'Delivered'};
-const BADGE={R:'off-track',A:'at-risk',G:'on-track',D:'delivered'};
+const RAGN={G:'On track',A:'At risk',R:'Off track',D:'Delivered',P:'Planning'};
+const BADGE={R:'off-track.png',A:'at-risk.png',G:'on-track.png',D:'delivered.png',P:'planning.svg'};
 const badgeL=(r,h)=>`<span class="bl">${badge(r,h)}<span class="${r}t">${RAGN[r]||''}</span></span>`;
-const badge=(r,h=44)=>BADGE[r]?`<img class="bdg" src="status/${BADGE[r]}.png" alt="${RAGN[r]}" title="${RAGN[r]}" height="${h}" width="${Math.round(h*.84)}">`:'';
+const badge=(r,h=44)=>BADGE[r]?`<img class="bdg" src="status/${BADGE[r]}" alt="${RAGN[r]}" title="${RAGN[r]}" height="${h}" width="${Math.round(h*.84)}">`:'';
 const PAL=['#2f80ed','#9b51e0','#e0483e','#16a085','#f2994a','#c2549d','#5b6ee1','#7a8b1f'];
 const TEAMC={t1:'#2f80ed',t2:'#9b51e0',t3:'#16a085',t4:'#c2549d',t5:'#34495e',t6:'#8a6d00',t7:'#6b7280'};
 
@@ -210,18 +210,18 @@ function seed(){
  const NOTDOER=['u0','u11','u14','u15','u17','u13'];
  const pr=(id,color,name,client,owner_id,method,phase,rag,s,e,budget,spent,progress,lu,summary,sp)=>({id,color,name,client,owner_id,method,phase,rag,start_date:add(s),end_date:add(e),budget,spent,progress,last_update:add(lu),summary,sprint_len:14,sprint_start:add(MON+(sp?sp[0]:0)),sprint_base:sp?sp[1]:1,standup:sp?sp[2]:'10:00',sprint_goal:sp?sp[3]:''});
  const projects=[
-  pr('p1',PAL[0],'Claims warehouse migration','Harbor Mutual Insurance','u1','Scrum','Build','A',-70,48,180000,112000,55,-2,'Move 12 years of claims history from on-prem SQL Server to Snowflake, with reconciled reporting.',[-7,5,'09:15','Finish 2014–2018 history load and decode legacy claim codes']),
-  pr('p2',PAL[1],'Executive sales dashboards','Northwind Outfitters','u2','Scrum','UAT','G',-60,12,64000,49000,82,-1,'Power BI suite for the exec team: bookings, pipeline, margin by region.',[0,5,'09:30','Close UAT defects and get exec sign-off']),
-  pr('p3',PAL[2],'Demand forecasting','Cobalt Freight','u3','Scrum','Build','R',-50,30,140000,92000,38,-1,'Weekly SKU-level forecast feeding the planners’ replenishment tool.',[-7,3,'09:45','Unblock the ERP extract and run the first backtest']),
-  pr('p4',PAL[3],'Patient flow analytics','St. Brennan Health','u4','Hybrid','Discovery','G',-10,90,95000,12000,15,-4,'Discovery and roadmap for ED and bed-management analytics.'),
-  pr('p5',PAL[4],'Finance close automation','Larkspur Capital','u6','Kanban','Hypercare','D',-120,6,72000,70000,95,-3,'Automated month-end reconciliations; now in hypercare.',[0,1,'10:00','']),
-  pr('p6',PAL[5],'Data governance and catalog','Meridian Utilities','u5','Scrum','Build','A',-45,60,110000,50000,47,-10,'Business glossary, data catalog and steward operating model.',[0,4,'10:15','Connect the catalog to two more sources']),
+  pr('p1',PAL[0],'Claims data platform on Snowflake','Harbor Mutual Insurance','u1','Scrum','Build','A',-70,48,180000,112000,55,-2,'Migrate 12 years of claims history from on-prem SQL Server to Snowflake with dbt, then rebuild claims reporting on governed, reconciled data.',[-7,5,'09:15','Finish 2014–2018 history load and decode legacy claim codes']),
+  pr('p2',PAL[1],'Governed executive KPI dashboards','Northwind Outfitters','u2','Scrum','UAT','G',-60,12,64000,49000,82,-1,'Replace manual executive reporting with a governed Power BI suite on Snowflake: sales, margin and inventory KPIs by region, with row-level security.',[0,5,'09:30','Close UAT defects and get exec sign-off']),
+  pr('p3',PAL[2],'AI demand forecasting','Cobalt Freight','u3','Scrum','Build','R',-50,30,140000,92000,38,-1,'Weekly lane- and SKU-level demand forecast built on Databricks, feeding the planners’ replenishment tool.',[-7,3,'09:45','Unblock the ERP extract and run the first backtest']),
+  pr('p4',PAL[3],'Data strategy and maturity roadmap','Lakeview County Health Department','u4','Hybrid','Planning','P',-10,90,95000,6000,5,-4,'Assess data maturity across 13 program domains and deliver a phased Snowflake, dbt and Purview roadmap with budget for the next two fiscal years.'),
+  pr('p5',PAL[4],'Finance close automation','Larkspur Capital','u6','Kanban','Hypercare','D',-120,6,72000,70000,95,-3,'Standardized and automated month-end reconciliations with Alteryx and Power BI; delivered and in hypercare.',[0,1,'10:00','']),
+  pr('p6',PAL[5],'Data governance and catalog','Meridian Utilities','u5','Scrum','Build','G',-45,60,110000,50000,47,-3,'Collibra catalog, business glossary, data quality rules and a steward operating model, plus data literacy training for the business.',[0,4,'10:15','Connect the catalog to two more sources']),
   pr('p7',PAL[6],'Customer 360 pilot','Fernway Retail','u2','Hybrid','Discovery','G',-5,75,48000,3000,8,-2,'Pilot a unified customer profile across POS, e-commerce and loyalty.')];
  const m=(project_id,title,d,done,owner_id)=>({id:uid('m'),project_id,title,due:add(d),done,owner_id});
  const milestones=[m('p1','Source mapping signed off',-20,true,'u1'),m('p1','History load complete',4,false,'u1'),m('p1','Reconciliation pass',18,false,'u5'),m('p1','Cutover',48,false,'u1'),
   m('p2','UAT round 1',-6,true,'u2'),m('p2','UAT sign-off',3,false,'u6'),m('p2','Go-live',12,false,'u2'),
   m('p3','Feature pipeline ready',-3,false,'u1'),m('p3','Model v1 backtest',9,false,'u7'),m('p3','Planner pilot',30,false,'u4'),
-  m('p4','Stakeholder interviews done',5,false,'u4'),m('p4','Current-state map',21,false,'u4'),m('p4','Roadmap readout',40,false,'u6'),
+  m('p4','Stakeholder interviews done',5,false,'u4'),m('p4','Maturity assessment complete',21,false,'u4'),m('p4','Roadmap and budget readout',40,false,'u6'),
   m('p5','Hypercare exit review',6,false,'u6'),
   m('p6','Glossary v1 published',-12,true,'u5'),m('p6','Catalog connected to 3 sources',2,false,'u3'),m('p6','Steward training',26,false,'u5'),
   m('p7','Kickoff workshop',-1,true,'u6'),m('p7','Data source inventory',16,false,'u2')];
@@ -229,19 +229,19 @@ function seed(){
  const tasks=[t('p1','Load 2014–2018 claims history','u8','In progress',5,3),t('p1','Decode legacy claim status codes','u1','In progress',3,2),t('p1','Reconciliation queries for paid amounts','u5','To do',3,8),t('p1','Snowflake cost dashboard','u9','To do',2,9),t('p1','Load 2019–2023 claims history','u8','Backlog',8,18,false),t('p1','Cutover runbook draft','u3','Backlog',3,30,false),t('p1','Set up dbt project structure','u8','Done',3,-6),t('p1','Source-to-target mapping','u1','Done',5,-8),
   t('p2','Fix margin rounding defect','u9','Review',1,1),t('p2','Row-level security by region','u2','In progress',3,2),t('p2','UAT sign-off pack','u6','To do',2,3),t('p2','Exec training session','u2','To do',2,10),t('p2','Bookings page performance tune','u9','Done',3,-3),t('p2','Pipeline page drill-through','u9','Done',5,-5),
   t('p3','ERP extract spec v2','u1','In progress',2,2),t('p3','Feature pipeline: weather and promo','u8','In progress',8,-3),t('p3','Backtest model v1','u7','To do',5,9),t('p3','Agree accuracy baseline with client','u4','To do',1,4),t('p3','Planner tool integration design','u3','Backlog',5,20,false),t('p3','Promo calendar ingest','u7','Done',3,-4),
-  t('p4','Interview ED nursing leads','u4','In progress',2,3,false),t('p4','Interview bed management team','u4','To do',2,5,false),t('p4','Current-state data flow map','u4','Backlog',3,21,false),t('p4','De-identified extract request','u5','Review',1,1,false),
+  t('p4','Interview epidemiology and surveillance','u4','In progress',2,3,false),t('p4','Interview clinic operations','u4','To do',2,5,false),t('p4','Score data maturity across 13 domains','u4','Backlog',3,21,false),t('p4','Request sample program data extracts','u5','Review',1,1,false),
   t('p5','Month-end recon monitoring','u8','In progress',2,4,false),t('p5','Hypercare exit checklist','u6','To do',1,6,false),t('p5','Handover runbook to client ops','u3','Review',2,5,false),
   t('p6','Connect catalog to Snowflake','u3','In progress',3,2),t('p6','Connect catalog to SAP BW','u8','To do',5,9),t('p6','Glossary terms batch 2','u5','In progress',3,6),t('p6','Data quality rules for meter reads','u5','To do',3,11),t('p6','Steward training deck','u5','Backlog',2,24,false),
   t('p7','Kickoff workshop agenda','u6','Done',1,-1,false),t('p7','Source inventory: POS and loyalty','u2','To do',3,14,false),t('p7','Identity matching approach','u7','Backlog',5,25,false)];
  const R=(project_id,type,title,owner_id,o,d,notes,status='open')=>({id:uid('x'),project_id,type,title,owner_id,likelihood:o.l||0,impact:o.i||0,severity:o.s||0,due:add(d),notes,status});
  const raid=[R('p1','R','Legacy claims tables carry undocumented codes','u1',{l:3,i:2},-2,'Weekly decode session with client SMEs'),R('p1','R','Snowflake credit use above estimate','u3',{l:2,i:2},10,'Auto-suspend warehouses after 60s; weekly cost review'),
   R('p3','R','Client ERP extract delayed by IT change freeze','u3',{l:3,i:3},1,''),R('p3','R','Forecast accuracy below 85% target','u4',{l:2,i:3},5,'Agree baseline accuracy with client this week'),
-  R('p2','R','Exec sponsor on leave during sign-off','u6',{l:2,i:2},3,'Named delegate approver in writing'),R('p6','R','Client has not assigned data stewards','u5',{l:3,i:2},-1,''),
-  R('p4','R','PHI access approvals take 3+ weeks','u4',{l:2,i:3},7,'Start with a de-identified extract'),R('p5','R','Month-end volume spike','u6',{l:1,i:2},-20,'Load-tested at 3x volume','closed'),
+  R('p2','R','Exec sponsor on leave during sign-off','u6',{l:2,i:2},3,'Named delegate approver in writing'),R('p6','R','One data domain still has no steward','u5',{l:2,i:2},4,'Sponsor to name the billing steward this week'),
+  R('p4','R','Health data access approvals take 3+ weeks','u4',{l:2,i:3},7,'Start with de-identified sample extracts'),R('p5','R','Month-end volume spike','u6',{l:1,i:2},-20,'Load-tested at 3x volume','closed'),
   R('p1','A','Client SMEs give 4 hours a week to decode sessions','u1',{},14,'Confirmed by client PM in kickoff'),R('p3','A','Promo calendar from client is complete','u7',{},5,'Validate against last year’s promo spend'),
-  R('p4','A','ED data is available in Epic Clarity extracts','u4',{},10,'Check during interviews'),R('p7','A','Loyalty IDs are on 70%+ of POS transactions','u2',{},16,'Profile one month of data'),
+  R('p4','A','Program data sits in no more than 4 source systems','u4',{},10,'Confirm during interviews'),R('p7','A','Loyalty IDs are on 70%+ of POS transactions','u2',{},16,'Profile one month of data'),
   R('p3','I','No ERP extract for 3 weeks (change freeze)','u3',{s:3},1,'Escalated to sponsor; on Thursday’s steering agenda'),R('p1','I','Test environment refresh failed twice','u8',{s:2},3,'Ticket open with client infra'),R('p2','I','Two UAT testers unavailable this week','u6',{s:1},4,'Rebalanced scripts to remaining testers'),
-  R('p3','D','Client opens firewall rule for SFTP server','u8',{},-1,'Change request submitted by client IT'),R('p6','D','Client names data stewards per domain','u5',{},3,'Needed before steward training'),
+  R('p3','D','Client opens firewall rule for SFTP server','u8',{},-1,'Change request submitted by client IT'),R('p6','D','Client names the billing data steward','u5',{},3,'Needed before steward training'),
   R('p1','D','Snowflake account upgrade to Business Critical','u3',{},10,'Required for PHI-adjacent claims data'),R('p7','D','Loyalty vendor grants API access','u2',{},12,'Requested via client procurement')];
  const ACT=['Sprint planning and backlog','Data pipeline build','Reports and dashboards','Data quality testing','UAT and acceptance','Client status reporting','Change requests','Release and cutover'];
  const raci=[];
@@ -258,12 +258,12 @@ function seed(){
  const updates=[u('p1',-9,'G','History load 40% done. Mapping signed off.'),u('p1',-2,'A','Found ~300 undocumented claim codes; decode sessions booked. Load date holds for now.'),
   u('p2',-8,'G','UAT round 1 passed with 6 minor defects.'),u('p2',-1,'G','All defects fixed. Sign-off meeting booked.'),
   u('p3',-8,'A','ERP extract slipping; client IT in change freeze.'),u('p3',-1,'R','Feature pipeline late: still no ERP extract. Escalated to client sponsor.'),
-  u('p4',-4,'G','Kickoff done. 9 of 14 interviews scheduled.'),u('p5',-3,'D','Delivered: second close cycle ran clean. In hypercare until the exit review.'),
-  u('p6',-10,'A','Glossary live; steward assignments still open on client side.'),u('p7',-2,'G','SOW signed. Kickoff workshop held.')];
+  u('p4',-4,'P','Planning: SOW signed, kickoff done, 9 of 14 stakeholder interviews scheduled.'),u('p5',-3,'D','Delivered: second close cycle ran clean. In hypercare until the exit review.'),
+  u('p6',-10,'A','Glossary live; steward assignments still open on client side.'),u('p6',-3,'G','Back on track: client named stewards for 3 of 4 domains; catalog connected to Snowflake.'),u('p7',-2,'G','SOW signed. Kickoff workshop held.')];
  const TREE={p1:[['Modernize the claims data platform',[['Historical claims load',18,[['Load claims history 2014–2018',['Load 2014–2018 claims history','Set up dbt project structure']],['Load claims history 2019–2023',['Load 2019–2023 claims history']]]],['Legacy code decoding',10,[['Map legacy codes to the new model',['Decode legacy claim status codes','Source-to-target mapping']]]]]],['Trusted claims reporting',[['Reconciliation and cutover',48,[['Reconcile paid amounts',['Reconciliation queries for paid amounts']],['Plan the cutover',['Cutover runbook draft']]]],['Platform cost control',20,[['Track Snowflake spend',['Snowflake cost dashboard']]]]]]],
  p2:[['Executive insight suite',[['UAT and sign-off',3,[['Resolve UAT defects',['Fix margin rounding defect','Bookings page performance tune']],['Get executive sign-off',['UAT sign-off pack']]]],['Secure rollout',12,[['Regional row-level security',['Row-level security by region']],['Executive enablement',['Exec training session']],['Pipeline insights',['Pipeline page drill-through']]]]]]],
  p3:[['Forecast-driven replenishment',[['Data foundation',-3,[['ERP data feed',['ERP extract spec v2']],['Feature engineering',['Feature pipeline: weather and promo','Promo calendar ingest']]]],['Forecast model v1',9,[['Backtest and accuracy',['Backtest model v1','Agree accuracy baseline with client']]]]]],['Planner adoption',[['Planner integration',30,[['Integration design',['Planner tool integration design']]]]]]],
- p4:[['ED and bed analytics roadmap',[['Discovery interviews',5,[['Clinical interviews',['Interview ED nursing leads','Interview bed management team']]]],['Current-state assessment',21,[['Data flows and access',['Current-state data flow map','De-identified extract request']]]]]]],
+ p4:[['Data strategy and roadmap',[['Discovery interviews',5,[['Program stakeholder interviews',['Interview epidemiology and surveillance','Interview clinic operations']]]],['Current-state assessment',21,[['Maturity scoring and data access',['Score data maturity across 13 domains','Request sample program data extracts']]]]]]],
  p5:[['Close automation run state',[['Hypercare',6,[['Stabilize month-end',['Month-end recon monitoring']],['Hand over to client operations',['Handover runbook to client ops','Hypercare exit checklist']]]]]]],
  p6:[['Governed data catalog',[['Catalog connections',2,[['Connect core sources',['Connect catalog to Snowflake','Connect catalog to SAP BW']]]],['Glossary and quality',11,[['Business glossary',['Glossary terms batch 2']],['Meter read quality rules',['Data quality rules for meter reads']]]]]],['Steward operating model',[['Steward enablement',26,[['Steward training',['Steward training deck']]]]]]]};
  const initiatives=[],epics=[],stories=[];
@@ -271,7 +271,7 @@ function seed(){
   eps.forEach(([et,tg,sts])=>{const eid=uid('e');let owner=null;
    sts.forEach(([st,tl])=>{const sid=uid('s');stories.push({id:sid,project_id:pid,epic_id:eid,title:st});tl.forEach(t=>{const k=tasks.find(x=>x.title===t&&x.project_id===pid);if(k){k.story_id=sid;owner=owner||k.assignee_id}})});
    epics.push({id:eid,project_id:pid,initiative_id:iid,title:et,target:add(tg),owner_id:owner||projects.find(p=>p.id===pid).owner_id})})});
- const systems=[['snow','Snowflake','Data platform'],['adf','Azure Data Factory','Pipelines'],['git','GitHub','Source control'],['pbi','Power BI','Reporting'],['jira','Jira','Work tracking'],['coll','Collibra','Data catalog'],['vpn','Client VPN','Network'],['erp','Client ERP extract','Client system'],['epic','Epic Clarity','Client system'],['sap','SAP BW','Client system']].map(([id,name,kind])=>({id,name,kind}));
+ const systems=[['snow','Snowflake','Data platform'],['adf','Azure Data Factory','Pipelines'],['git','GitHub','Source control'],['pbi','Power BI','Reporting'],['jira','Jira','Work tracking'],['coll','Collibra','Data catalog'],['vpn','Client VPN','Network'],['erp','Client ERP extract','Client system'],['epic','County data warehouse','Client system'],['sap','SAP BW','Client system']].map(([id,name,kind])=>({id,name,kind}));
  const NEED={t1:[['snow','Write'],['adf','Write'],['git','Write']],t2:[['pbi','Write'],['snow','Read']],t3:[['snow','Read'],['git','Write']],t4:[['snow','Read'],['coll','Write']],t5:[['jira','Admin']],t6:[['jira','Read']]};
  const PSYS={p1:[['vpn','Read']],p3:[['erp','Read']],p4:[['epic','Read']],p6:[['sap','Read']]};
  const access=[];
@@ -279,14 +279,14 @@ function seed(){
   for(const[sys,level]of list)access.push({id:uid('g'),person_id:a.person_id,project_id:a.project_id,system_id:sys,level,status:'Granted',since:add(-30),note:''})}
  const setA=(u,p,sys,status,d,note,level)=>{let r=access.find(x=>x.person_id===u&&x.project_id===p&&x.system_id===sys);if(!r){r={id:uid('g'),person_id:u,project_id:p,system_id:sys,level:level||'Read'};access.push(r)}Object.assign(r,{status,since:add(d),note})};
  setA('u8','p3','erp','Requested',-9,'Waiting on client IT; tied to the firewall dependency');setA('u7','p3','erp','Requested',-2,'Needed for the second backtest');
- setA('u4','p4','epic','Requested',-12,'PHI approval in progress with the hospital');setA('u12','p6','sap','Needed',-1,'Not requested yet; needed for glossary batch 2');
+ setA('u4','p4','epic','Requested',-12,'Data use agreement in review with the county');setA('u12','p6','sap','Needed',-1,'Not requested yet; needed for glossary batch 2');
  setA('u16','p1','vpn','Requested',-6,'Needed to test reconciliation queries');setA('u13','p3','snow','Remove',-14,'Rolled off in October; access is still active','Write');
  const six=x=>x.filter(r=>(r.project_id||r.id)!=='p7');
  return {teams,people,assignments:six(assignments),projects:six(projects),initiatives,epics,stories,milestones:six(milestones),tasks:six(tasks),raid:six(raid),raci:six(raci),meetings:six(meetings),updates:six(updates),reports:[],systems,access:six(access)};
 }
 
 /* Storage: localStorage for the standalone demo; a Supabase adapter switches on only if config.js provides keys. */
-const KEY='dcc-v5';let S,store;
+const KEY='dcc-v6';let S,store;
 const Local={name:'Sample data, saved in this browser only',
  async load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!saved||!saved.data||!TABLES.every(t=>Array.isArray(saved.data[t])))return seed();
@@ -363,11 +363,11 @@ function attention(ids){const out=[],ok=id=>ids.has(id);
  for(const m of S.milestones)if(ok(m.project_id)&&!m.done){const n=diff(m.due);
   if(n<0)out.push({sev:3,pid:m.project_id,t:`Overdue milestone: ${m.title}`,w:`Owner ${person(m.owner_id)}. Agree a new date or unblock it.`,d:m.due,late:true});
   else if(n<=7)out.push({sev:1,pid:m.project_id,t:`Milestone ${rel(m.due)}: ${m.title}`,w:`Owner ${person(m.owner_id)}. Confirm it is on track.`,d:m.due})}
- for(const p of S.projects)if(ok(p.id)){const e=evm(p);
+ for(const p of S.projects)if(ok(p.id)){const e=evm(p),live=!['P','D'].includes(p.rag);
   if(p.rag==='R')out.push({sev:3,pid:p.id,t:'Project is off track',w:'Needs a recovery plan and a sponsor conversation.',d:p.last_update});
   const st=-diff(p.last_update);if(st>7)out.push({sev:2,pid:p.id,t:`No status update for ${st} days`,w:`Ask ${person(p.owner_id)} for an update.`,d:p.last_update,late:true});
-  if(e.cpi<.9)out.push({sev:2,pid:p.id,t:`Over budget: CPI ${e.cpi.toFixed(2)}`,w:`Forecast at completion ${money(e.eac)} against ${money(e.bac)}.`,d:p.end_date});
-  if(e.spi<.9)out.push({sev:2,pid:p.id,t:`Behind schedule: SPI ${e.spi.toFixed(2)}`,w:'Earned value is behind plan. Re-baseline or add capacity.',d:p.end_date})}
+  if(live&&e.cpi<.9)out.push({sev:2,pid:p.id,t:`Over budget: CPI ${e.cpi.toFixed(2)}`,w:`Forecast at completion ${money(e.eac)} against ${money(e.bac)}.`,d:p.end_date});
+  if(live&&e.spi<.9)out.push({sev:2,pid:p.id,t:`Behind schedule: SPI ${e.spi.toFixed(2)}`,w:'Earned value is behind plan. Re-baseline or add capacity.',d:p.end_date})}
  for(const r of S.raid)if(ok(r.project_id)&&r.status==='open'){
   if(r.type==='R'&&score(r)>=6&&!r.notes)out.push({sev:3,pid:r.project_id,t:`High risk with no response: ${r.title}`,w:`Score ${score(r)} of 9. Owner ${person(r.owner_id)}.`,d:r.due});
   else if(r.type==='I'&&r.severity>=3)out.push({sev:3,pid:r.project_id,t:`Critical issue: ${r.title}`,w:`Owner ${person(r.owner_id)}. ${r.notes}`,d:r.due});
@@ -404,17 +404,17 @@ function render(){
 
 /* Home: calm. Four numbers, what needs you, and today's ceremonies. Everything else is one tab away. */
 function vHome(vp,ids,att){
- const c={G:0,A:0,R:0,D:0};vp.forEach(p=>c[p.rag]++);
+ const c={G:0,A:0,R:0,D:0,P:0};vp.forEach(p=>c[p.rag]++);
  const note=pid=>S.updates.filter(x=>x.project_id===pid).sort((a,b)=>b.date.localeCompare(a.date))[0]?.note||'no update yet';
  const accN=S.access.filter(a=>ids.has(a.project_id)&&a.status!=='Granted').length,msW=S.milestones.filter(m=>ids.has(m.project_id)&&!m.done&&diff(m.due)>=0&&diff(m.due)<=7).length,keyW=weekMeetings(0,ids).flatMap(d=>d.list).filter(m=>m.type!=='standup').length;
  const worst=[...vp].filter(p=>p.rag!=='D').sort((a,b)=>evm(a).cpi-evm(b).cpi)[0],we=worst&&evm(worst);
- const brief=[`<b>${c.G} on track, ${c.A} at risk, ${c.R} off track${c.D?`, ${c.D} delivered`:''}.</b>`,...vp.filter(p=>p.rag==='R').map(p=>`<a href="#project-${esc(p.id)}">${esc(p.name)}</a> is off track: ${esc(note(p.id))}`),
+ const brief=[`<b>${c.G+c.A+c.R} active (${c.G} on track, ${c.A} at risk, ${c.R} off track)${c.P?`, ${c.P} in planning`:''}${c.D?`, ${c.D} delivered`:''}.</b>`,...vp.filter(p=>p.rag==='R').map(p=>`<a href="#project-${esc(p.id)}">${esc(p.name)}</a> is off track: ${esc(note(p.id))}`),
   we&&we.cpi<.95?`<a href="#project-${esc(worst.id)}">${esc(worst.name)}</a> is furthest over budget: CPI ${we.cpi.toFixed(2)}, forecast ${money(we.eac)} against ${money(we.bac)}.`:'Every project is within budget.',
   `This week: ${msW} milestones due, ${keyW} key ceremonies, ${accN} access items open.`];
  const now=new Date(),hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
  let up=[];for(let i=0;i<14&&up.length<3;i++)up=up.concat(meetingsOn(add(i)).filter(m=>m.type!=='standup'&&(!m.project_id||ids.has(m.project_id))&&(i>0||m.time>=hm)));up=up.slice(0,3);
  const shown=attAll?att:att.slice(0,5);
- const list=[...vp].sort((a,b)=>'RAGD'.indexOf(a.rag)-'RAGD'.indexOf(b.rag)).map(p=>{const nm=nextM(p.id);return `<div class="row" data-p="${esc(p.id)}" tabindex="0"><div><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b> <span class="sub">${esc(p.client)}</span></div>${badgeL(p.rag,40)}<div class="sub">${nm?`Next: ${esc(nm.title)}, <span class="${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}</span>`:'No open milestones'}</div></div>`}).join('');
+ const list=[...vp].sort((a,b)=>'RAGPD'.indexOf(a.rag)-'RAGPD'.indexOf(b.rag)).map(p=>{const nm=nextM(p.id);return `<div class="row" data-p="${esc(p.id)}" tabindex="0"><div><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b> <span class="sub">${esc(p.client)}</span></div>${badge(p.rag,112)}<div class="sub">${nm?`Next: ${esc(nm.title)}, <span class="${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}</span>`:'No open milestones'}</div></div>`}).join('');
  return `<section class="band"><div class="wrap"><div class="brief"><h2>Briefing</h2><ul>${brief.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="grid2"><div><div class="hd"><h2>Needs you</h2><p>${att.filter(a=>a.sev>=2).length} need action · ${att.filter(a=>a.sev<2).length} more to keep an eye on</p></div>
  <ul class="att">${shown.length?shown.map(a=>`<li ${a.go?`data-go="${a.go}" data-gp="${esc(a.pid||'')}"`:`data-p="${esc(a.pid)}"`} tabindex="0"><span class="dot" style="background:${SEVC[a.sev]}"></span><div><div class="t">${esc(a.t)}</div><div class="w">${a.pid&&!a.go?esc(proj(a.pid)?.name)+' · ':''}${esc(a.w)}</div></div><span class="d ${a.late?'late':''}">${esc(fmt(a.d))}</span></li>`).join(''):'<li class="empty">Nothing needs you this week.</li>'}</ul>
  ${att.length>5?`<div style="margin-top:12px"><button class="sm" id="attMore">${attAll?'Show the top 5':'Show all '+att.length}</button></div>`:''}</div>
@@ -425,10 +425,10 @@ function vHome(vp,ids,att){
 
 /* Portfolio */
 function vPortfolio(vp,ids){
- const rows=[...vp].sort((a,b)=>'RAGD'.indexOf(a.rag)-'RAGD'.indexOf(b.rag)||a.end_date.localeCompare(b.end_date)).map(p=>{const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.round(p.spent/p.budget*100)):0,st=-diff(p.last_update),sp=sprint(p);
-  return `<tr data-p="${esc(p.id)}" tabindex="0"><td><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b><div class="sub">${esc(p.client)}</div></td><td>${av(p.owner_id)} <span class="sub">${esc(first(p.owner_id))}</span></td><td>${esc(p.method)}<div class="sub">${esc(p.phase)}</div></td><td>${badgeL(p.rag,44)}</td>
+ const rows=[...vp].sort((a,b)=>'RAGPD'.indexOf(a.rag)-'RAGPD'.indexOf(b.rag)||a.end_date.localeCompare(b.end_date)).map(p=>{const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.round(p.spent/p.budget*100)):0,st=-diff(p.last_update),sp=sprint(p);
+  return `<tr data-p="${esc(p.id)}" tabindex="0"><td><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b><div class="sub">${esc(p.client)}</div></td><td>${av(p.owner_id)} <span class="sub">${esc(first(p.owner_id))}</span></td><td>${esc(p.method)}<div class="sub">${esc(p.phase)}</div></td><td>${badge(p.rag,104)}</td>
   <td><span class="sub">${p.progress}% done · ${burn}% spent</span><div class="meter"><i style="width:${p.progress}%"></i><u style="left:${burn}%"></u></div></td>
-  <td class="n"><span class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</span> / <span class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</span></td>
+  <td class="n">${p.rag==='P'?'<span class="sub">Not started</span>':`<span class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</span> / <span class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</span>`}</td>
   <td>${sp?`Sprint ${sp.no} · day ${sp.day}/${sp.len}<div class="sub">${sp.dn}/${sp.tot} pts done</div>`:'<span class="sub">'+(p.method==='Kanban'?'Continuous flow':'Phase based')+'</span>'}</td>
   <td>${nm?`${esc(nm.title)}<div class="sub ${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}, ${esc(rel(nm.due))}</div>`:'<span class="sub">None open</span>'}</td>
   <td class="n ${st>7?'late':''}">${st<=0?'Today':st+'d ago'}</td></tr>`}).join('')||'<tr><td colspan="9" class="empty">No projects selected.</td></tr>';
@@ -664,11 +664,11 @@ function vProject(pid){const p=proj(pid);if(!p)return'<section class="band"><div
  const tot=cur.reduce((a,s)=>a+ptsOf(s.id),0),dn=cur.reduce((a,s)=>a+donePts(s.id),0);
  const tm=a=>`<div class="li">${plink(a.person_id)}<span class="x sub">${esc(pers(a.person_id)?.role)}</span>${a.alloc?`<span class="sub">${a.alloc}%</span>`:''}</div>`;
  return `<section class="band"><div class="wrap"><p class="sub" style="margin:0 0 10px"><a href="#portfolio">All projects</a></p>
- <div class="phd"><div><div class="sub">${esc(p.client)} · ${esc(p.method)} · ${esc(p.phase)} phase</div><h1 style="font-size:clamp(28px,3.6vw,40px);margin:4px 0 8px">${esc(p.name)}</h1><p style="margin:0;max-width:62ch">${esc(p.summary)}</p></div>${badgeL(p.rag,84)}</div>
+ <div class="phd"><div><div class="sub">${esc(p.client)} · ${esc(p.method)} · ${esc(p.phase)} phase</div><h1 style="font-size:clamp(28px,3.6vw,40px);margin:4px 0 8px">${esc(p.name)}</h1><p style="margin:0;max-width:62ch">${esc(p.summary)}</p></div>${badge(p.rag,150)}</div>
  <div class="tools" style="margin-top:16px"><button class="pri" data-drawer="${esc(pid)}">Post status update</button><button data-jp="${esc(pid)}" data-jump="board">Board</button><button data-jp="${esc(pid)}" data-jump="raid">RAID log</button><button data-jp="${esc(pid)}" data-jump="raci">RACI</button><button data-jp="${esc(pid)}" data-jump="meetings">Ceremonies</button><button data-jp="${esc(pid)}" data-jump="access">Access</button></div>
  <div class="kv" style="margin-top:20px"><div><b>${p.progress}%</b>Complete</div><div><b class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</b>CPI (cost)</div><div><b class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</b>SPI (schedule)</div><div><b>${money(e.eac)}</b>Forecast vs ${money(e.bac)}</div><div><b>${esc(fmt(p.end_date))}</b>Ends ${esc(rel(p.end_date))}</div><div><b>${sp?'Sprint '+sp.no:esc(p.method)}</b>${sp?`Day ${sp.day} of ${sp.len}`:'No sprints'}</div></div></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap grid2"><div><div class="hd"><h2>Status</h2><p>${u?'Updated '+esc(fmt(u.date)):''}</p></div>
-  ${u?`<div class="li">${badge(u.rag,36)}<div class="x">${esc(u.note)}<div class="sub">${esc(fmt(u.date))}</div></div></div>`:'<p class="empty">No update yet.</p>'}
+  ${u?`<div class="li">${badge(u.rag,84)}<div class="x">${esc(u.note)}<div class="sub">${esc(fmt(u.date))}</div></div></div>`:'<p class="empty">No update yet.</p>'}
   <h3 style="margin:18px 0 6px">Coming up</h3>${ms.map(m=>`<div class="li"><div class="x">${esc(m.title)}<div class="sub ${diff(m.due)<0?'late':''}">${esc(fmt(m.due))}, ${esc(rel(m.due))} · ${esc(person(m.owner_id))}</div></div></div>`).join('')||'<p class="sub">No open milestones.</p>'}
   <h3 style="margin:18px 0 6px">Top RAID items</h3>${raid.slice(0,4).map(r=>`<div class="li"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span><div class="x">${esc(r.title)}<div class="sub">${plink(r.owner_id)} · ${r.notes?esc(r.notes):'<span class="late">No response yet</span>'}</div></div></div>`).join('')||'<p class="sub">Nothing open.</p>'}</div>
  <div><div class="hd"><h2>Team</h2><p>${own.length} on the delivery team · ${cli.length} client contacts</p></div>${own.map(tm).join('')}
@@ -683,7 +683,7 @@ function vProject(pid){const p=proj(pid);if(!p)return'<section class="band"><div
 /* Work breakdown across projects */
 function vWork(vp){return `<section class="band"><div class="wrap"><div class="hd"><h2>Work breakdown</h2><p>Project › Initiative › Epic › Story › Task. Click to open each level.</p></div>
  ${vp.map(p=>{const ins=S.initiatives.filter(i=>i.project_id===p.id),loose=S.tasks.filter(t=>t.project_id===p.id&&!t.story_id);
-  return `<details class="tree" open><summary>${lvl('Project')} <a href="#project-${esc(p.id)}"><b>${esc(p.name)}</b></a> ${badge(p.rag,26)}<span class="sub">${pl(ins.length,'initiative')} · ${pl(S.epics.filter(x=>x.project_id===p.id).length,'epic')} · ${pl(S.stories.filter(x=>x.project_id===p.id).length,'story','stories')} · ${pl(S.tasks.filter(x=>x.project_id===p.id).length,'task')}</span></summary>
+  return `<details class="tree" open><summary>${lvl('Project')} <a href="#project-${esc(p.id)}"><b>${esc(p.name)}</b></a> ${badge(p.rag,72)}<span class="sub">${pl(ins.length,'initiative')} · ${pl(S.epics.filter(x=>x.project_id===p.id).length,'epic')} · ${pl(S.stories.filter(x=>x.project_id===p.id).length,'story','stories')} · ${pl(S.tasks.filter(x=>x.project_id===p.id).length,'task')}</span></summary>
   ${ins.map(i=>`<details open><summary>${lvl('Initiative')} <b>${esc(i.title)}</b></summary>${S.epics.filter(x=>x.initiative_id===i.id).map(x=>{const st=epicStats(x.id);return `<details><summary>${lvl('Epic')} <b>${esc(x.title)}</b><span class="sub">${st.pct}% · ${pl(st.ss.length,'story','stories')} · target ${esc(fmt(x.target))}</span></summary>${st.ss.map(s=>`<details><summary>${lvl('Story')} ${esc(s.title)} ${stPill(stOf(s.id))}<span class="sub">${ptsOf(s.id)} pts</span></summary>${tasksOf(s.id).map(t=>`<div class="li tk">${lvl('Task')}<div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)} · ${+t.points||0} pt · due ${esc(fmt(t.due))}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}</details>`).join('')}</details>`}).join('')}</details>`).join('')}
   ${loose.length?`<details><summary>${lvl('Unplanned')} ${loose.length} tasks not linked to a story</summary>${loose.map(t=>`<div class="li tk"><div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}</details>`:''}</details>`}).join('')}</div></section>`}
 
@@ -697,7 +697,7 @@ function vPerson(id){const p=pers(id);if(!p)return'<section class="band"><div cl
  ${p.bio?`<p style="max-width:62ch">${esc(p.bio)}</p>`:''}${p.skills?`<div class="tools">${p.skills.split(',').map(x=>`<span class="pill N">${esc(x.trim())}</span>`).join('')}</div>`:''}
  <div class="kv" style="margin-top:20px">${p.kind==='Client'?'':`<div><b class="${tot>100?'late':''}">${tot}%</b>Allocated</div>`}<div><b>${ts.length}</b>Open tasks</div><div><b>${rd.length}</b>RAID items owned</div><div><b>${wk.length}</b>Meetings this week (${hrs.toFixed(1)}h)</div>${p.kind==='Client'?'':`<div><b class="${ac.some(a=>a.status!=='Granted')?'late':''}">${ac.filter(a=>a.status!=='Granted').length}</b>Access items open</div>`}</div></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap grid2"><div><div class="hd"><h2>Projects and responsibilities</h2></div>
-  ${as.map(a=>{const pr=proj(a.project_id),rr=raciOf(a.project_id);return pr?`<div class="li" style="display:block;border-bottom:1px solid var(--line);padding:10px 0"><div style="display:flex;justify-content:space-between;gap:10px"><a href="#project-${esc(pr.id)}">${ptag(pr.id)}</a>${badgeL(pr.rag,26)}</div><div class="sub">${a.alloc?a.alloc+'% allocated':'Stakeholder'}${rr.length?' · '+rr.map(r=>`<b>${r.roles[id]}</b> ${esc(r.activity)}`).join(', '):''}</div></div>`:''}).join('')||'<p class="empty">Not on any project.</p>'}
+  ${as.map(a=>{const pr=proj(a.project_id),rr=raciOf(a.project_id);return pr?`<div class="li" style="display:block;border-bottom:1px solid var(--line);padding:10px 0"><div style="display:flex;justify-content:space-between;gap:10px"><a href="#project-${esc(pr.id)}">${ptag(pr.id)}</a>${badge(pr.rag,88)}</div><div class="sub">${a.alloc?a.alloc+'% allocated':'Stakeholder'}${rr.length?' · '+rr.map(r=>`<b>${r.roles[id]}</b> ${esc(r.activity)}`).join(', '):''}</div></div>`:''}).join('')||'<p class="empty">Not on any project.</p>'}
   ${reports.length?`<h3 style="margin:18px 0 6px">Direct reports</h3><div class="tools">${reports.map(r=>plink(r.id)).join('')}</div>`:''}</div>
  <div><div class="hd"><h2>Current work</h2></div>${ts.map(t=>`<div class="li"><div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub ${diff(t.due)<0?'late':''}">${esc(t.status)} · due ${esc(fmt(t.due))} · ${esc(proj(t.project_id)?.name)}</div></div></div>`).join('')||'<p class="empty">No open tasks.</p>'}
   ${rd.length?`<h3 style="margin:18px 0 6px">RAID items owned</h3>${rd.map(r=>`<div class="li"><span class="pill N">${RT[r.type]}</span><div class="x">${esc(r.title)}<div class="sub">${esc(proj(r.project_id)?.name)}</div></div></div>`).join('')}`:''}</div></div></section>
@@ -727,17 +727,17 @@ function drawer(pid){const p=proj(pid);if(!p)return closeAll();openPid=pid;const
  const ms=S.milestones.filter(m=>m.project_id===pid).sort((a,b)=>a.due.localeCompare(b.due)),us=S.updates.filter(u=>u.project_id===pid).sort((a,b)=>b.date.localeCompare(a.date)),rd=S.raid.filter(r=>r.project_id===pid&&r.status==='open');
  const team=S.assignments.filter(a=>a.project_id===pid);
  $('#drawer').innerHTML=`<div class="dh"><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="sub">${esc(p.client)} · ${esc(p.method)} · ${esc(p.phase)}</div><h2>${esc(p.name)}</h2></div><button class="sm" data-close aria-label="Close">Close</button></div>
- <div class="kv"><div>${badge(p.rag,64)}</div><div><b>${p.progress}%</b>Complete</div><div><b class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</b>CPI</div><div><b class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</b>SPI</div><div><b>${money(e.eac)}</b>Forecast vs ${money(e.bac)}</div><div><b>${esc(fmt(p.end_date))}</b>Ends ${esc(rel(p.end_date))}</div></div></div>
+ <div class="kv"><div>${badge(p.rag,120)}</div><div><b>${p.progress}%</b>Complete</div><div><b class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</b>CPI</div><div><b class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</b>SPI</div><div><b>${money(e.eac)}</b>Forecast vs ${money(e.bac)}</div><div><b>${esc(fmt(p.end_date))}</b>Ends ${esc(rel(p.end_date))}</div></div></div>
  <div class="db"><section><p style="margin:0">${esc(p.summary)}</p>${sp?`<p class="sub" style="margin:8px 0 0">Sprint ${sp.no}, day ${sp.day} of ${sp.len}: ${esc(p.sprint_goal)} (${sp.dn}/${sp.tot} points done)</p>`:''}
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">${team.map(a=>`<span style="display:flex;gap:6px;align-items:center;font-size:14px">${av(a.person_id)}${esc(first(a.person_id))} <span class="sub">${a.alloc}%</span></span>`).join('')}</div>
   <div class="tools" style="margin-top:12px"><a class="sm btnl" href="#project-${esc(pid)}">Open project dashboard</a><span class="sub">${rd.length} open RAID items</span></div></section>
- <section><h3>Post a status update</h3><form class="f" id="fu"><div class="ragpick" role="group" aria-label="Status">${['G','A','R','D'].map(g=>`<button type="button" class="sm ${p.rag===g?'sel':''}" data-rag="${g}" style="display:flex;gap:6px;align-items:center;justify-content:center;min-height:52px">${badge(g,36)}<span>${RAGN[g]}</span></button>`).join('')}</div>
+ <section><h3>Post a status update</h3><form class="f" id="fu"><div class="ragpick" role="group" aria-label="Status">${['P','G','A','R','D'].map(g=>`<button type="button" class="sm ${p.rag===g?'sel':''}" data-rag="${g}" aria-label="${RAGN[g]}" style="display:flex;align-items:center;justify-content:center;min-height:96px;padding:4px">${badge(g,84)}</button>`).join('')}</div>
   <textarea name="note" required placeholder="What changed, what is blocked, what you need" aria-label="Update note"></textarea>
   <div class="r"><label>Progress %<input name="progress" type="number" min="0" max="100" value="${p.progress}"></label><label>Spent to date ($)<input name="spent" type="number" min="0" value="${+p.spent}"></label></div>
   <button class="pri">Post update</button></form></section>
  <section><h3>Milestones</h3>${ms.map(m=>`<div class="li"><input type="checkbox" data-ms="${esc(m.id)}" ${m.done?'checked':''} aria-label="Done"><div class="x ${m.done?'done':''}">${esc(m.title)}<div class="sub ${!m.done&&diff(m.due)<0?'late':''}">${esc(fmt(m.due))} · ${m.done?'done':esc(rel(m.due))} · ${esc(person(m.owner_id))}</div></div></div>`).join('')||'<div class="empty">No milestones yet.</div>'}
   <form class="f" id="fm"><div class="r"><input name="title" required placeholder="New milestone" aria-label="Milestone title"><input name="due" type="date" required aria-label="Due date" value="${add(14)}"><select name="owner_id" aria-label="Owner">${S.people.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></div><button>Add milestone</button></form></section>
- <section style="border:0"><h3>Status history</h3>${us.map(u=>`<div class="li">${badge(u.rag,32)}<div class="x">${esc(u.note)}<div class="sub">${esc(fmt(u.date))}</div></div></div>`).join('')||'<div class="empty">No updates yet.</div>'}</section></div>`;
+ <section style="border:0"><h3>Status history</h3>${us.map(u=>`<div class="li">${badge(u.rag,72)}<div class="x">${esc(u.note)}<div class="sub">${esc(fmt(u.date))}</div></div></div>`).join('')||'<div class="empty">No updates yet.</div>'}</section></div>`;
  $('#drawer').classList.add('on');$('#scrim').classList.add('on');
  let rag=p.rag;
  $('#drawer').querySelectorAll('[data-rag]').forEach(b=>b.onclick=()=>{rag=b.dataset.rag;$('#drawer').querySelectorAll('[data-rag]').forEach(x=>x.classList.toggle('sel',x===b))});
@@ -752,8 +752,8 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='bl
 async function copy(text,ta){try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){if(ta){ta.focus();ta.select()}toast('Select the text and copy it')}}
 
 /* Weekly report */
-function report(){const vp=act(),ids=new Set(vp.map(p=>p.id)),att=attention(ids),c={G:0,A:0,R:0,D:0};vp.forEach(p=>c[p.rag]++);
- const L=[`Portfolio status, week of ${fmt(add(MON))}`,`${vp.length} active projects: ${c.G} on track, ${c.A} at risk, ${c.R} off track${c.D?', '+c.D+' delivered':''}.`,'','NEEDS ATTENTION'];
+function report(){const vp=act(),ids=new Set(vp.map(p=>p.id)),att=attention(ids),c={G:0,A:0,R:0,D:0,P:0};vp.forEach(p=>c[p.rag]++);
+ const L=[`Portfolio status, week of ${fmt(add(MON))}`,`${vp.length} active projects: ${c.G} on track, ${c.A} at risk, ${c.R} off track${c.P?', '+c.P+' in planning':''}${c.D?', '+c.D+' delivered':''}.`,'','NEEDS ATTENTION'];
  att.filter(a=>a.sev>=2).forEach(a=>L.push(`- ${a.pid?proj(a.pid).name+': ':''}${a.t}. ${a.w}`));
  L.push('','MILESTONES IN THE NEXT 7 DAYS');S.milestones.filter(m=>ids.has(m.project_id)&&!m.done&&diff(m.due)>=0&&diff(m.due)<=7).sort((a,b)=>a.due.localeCompare(b.due)).forEach(m=>L.push(`- ${fmt(m.due)}: ${proj(m.project_id).name}, ${m.title} (${person(m.owner_id)})`));
  L.push('','KEY CEREMONIES THIS WEEK');weekMeetings(0,ids).flatMap(d=>d.list).filter(m=>!['standup','status'].includes(m.type)).forEach(m=>L.push(`- ${fmtD(m.date)} ${m.time}: ${mtitle(m)}${m.project_id?' ('+proj(m.project_id).name+')':''}`));
