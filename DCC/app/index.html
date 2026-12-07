@@ -839,6 +839,171 @@ body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11p
 .wdrw .ivdone .pri{font-size:14px;padding:7px 14px;min-height:0}
 .wdrw .ivt .wkey.big{font-size:12px;padding:3px 7px}
 
+/* spaces */
+.nsps{gap:1px}
+#tabs a.nsp{display:flex;align-items:center;gap:9px;padding:5px 8px;font-size:13.5px}
+#tabs a.nsp>i{width:9px;height:9px;border-radius:3px;flex:none}
+#tabs a.nsp>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabs a.nsp .bdg{width:15px;height:auto;opacity:.9}
+#tabs a.nsp.cur{background:rgba(255,255,255,.05);opacity:1;font-weight:600}
+.nspk{display:flex;flex-direction:column;gap:1px;margin:1px 0 4px 12px;padding-left:8px;border-left:1px solid var(--line)}
+#tabs .nspk a{padding:4px 10px;font-size:13px;gap:9px;border-radius:8px}#tabs .nspk svg{width:15px;height:15px}
+#tabs .nspk a.on{box-shadow:0 4px 14px rgba(139,92,246,.3)}
+.app.sc .nspk{margin-left:0;padding-left:0;border-left:0}.app.sc #tabs a.nsp .bdg{display:none}
+.chips.spbar{display:flex;align-items:center;gap:12px;overflow:visible}
+.spsw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.spsw:hover,.spsw:focus-visible{background:rgba(255,255,255,.07)}.spsw>i{width:10px;height:10px;border-radius:3px}.spsw b{font:600 15px Outfit,Inter,sans-serif}.spsw .bdg{width:20px;height:auto}
+.spsw svg{width:14px;height:14px;fill:none;stroke:var(--mut);stroke-width:2.4}.spk{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.sph{font-size:12.5px}
+.spdot{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+#wpop.spm .bdg{width:16px;height:auto}
+@media(max-width:900px){.sph{display:none}.spsw{height:34px;max-width:100%}.spsw b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+#tabs a.narch{color:var(--mut);margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:7px}#tabs a.narch svg{width:15px;height:15px}.narn{font-size:11px;color:var(--mut);margin-left:auto;flex:none!important}
+#tabs a.narch.on{color:var(--ink);background:var(--soft)}
+.arch{display:flex;flex-direction:column;gap:8px}.archh{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}
+.archr{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto auto;gap:14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--pc);border-radius:12px;background:var(--card)}
+.archm{display:flex;flex-direction:column;gap:2px;min-width:0}.archm b{font:600 15px Outfit,Inter,sans-serif}.archs{font-size:13px;color:#c5d0e6}.archd{white-space:nowrap}
+.archr a.sm{text-decoration:none}
+.archq{display:flex;flex-direction:column;gap:4px;padding:8px;border-top:1px solid var(--line);margin-top:4px}
+@media(max-width:900px){.archr{grid-template-columns:34px minmax(0,1fr)}.archr>.archd,.archr>a,.archr>button{grid-column:2}}
+@media(max-width:900px){.chips.spbar{flex-wrap:wrap;row-gap:6px}.chips.spbar .spsw{max-width:100%;min-width:0}.chips.spbar .spsw b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}
+
+.ptitle .ptl{margin-left:auto;align-self:center;font-size:13px;padding:2px 4px}
+.blg .wtb{flex-wrap:nowrap}.blg .wtb #blq{flex:0 1 320px;min-width:160px}
+#tabs{scrollbar-width:thin;scrollbar-color:transparent transparent;mask-image:linear-gradient(#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:14px}
+#tabs:hover{scrollbar-color:rgba(160,180,220,.28) transparent}
+#tabs::-webkit-scrollbar{width:4px}#tabs::-webkit-scrollbar-track{background:transparent}#tabs::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}#tabs:hover::-webkit-scrollbar-thumb{background:rgba(160,180,220,.28)}
+.side{overflow:hidden}
+.sidebtns #btnTx,.sidebtns #btnReport{display:none}
+.sidebtns{margin-top:auto;flex:none}
+.sfoot{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.sfu{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:6px 8px;border-radius:10px;color:var(--ink);text-align:left;cursor:pointer}
+.sfu:hover,.sfg:hover{background:var(--soft)}
+.sfn{display:flex;flex-direction:column;min-width:0;line-height:1.2}.sfn b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sfn .sub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfg{flex:none;width:36px;height:36px;display:grid;place-items:center;background:transparent;border:0;border-radius:10px;color:var(--mut);cursor:pointer}
+.sfg svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app.sc .sidebtns{display:grid!important}.app.sc .sfoot{flex-direction:column}.app.sc .sfn{display:none}.app.sc .sfu{justify-content:center;padding:4px}
+.sfm{display:flex;flex-direction:column;gap:8px;min-width:240px}.sfmh{display:flex;gap:10px;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sfm a{color:var(--ink);text-decoration:none;padding:4px 0}.sfm label{display:flex;flex-direction:column;gap:4px}.sfm .lnk{text-align:left;padding:4px 0}
+.stg{display:flex;flex-direction:column;gap:2px}.stgr{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.stgr>div:first-child{display:flex;flex-direction:column;gap:2px;max-width:420px}.stgr select{max-width:260px}
+img.bsm{object-fit:contain;vertical-align:middle}
+@media(max-width:900px){.sidebtns{margin-top:0;margin-left:auto}.sfoot{border:0;padding:0}.sfn{display:none}.sfg{display:none}.ptitle .ptl{margin-left:0}.blg .wtb{flex-wrap:wrap}}
+#modal .stg,#modal .stgr{width:100%;box-sizing:border-box}.stgr>:last-child{flex:none}
+.wlv .c-item{container-type:inline-size}
+.wlv .wnm{flex:0 1 auto;min-width:min(150px,50%)}
+@container (max-width:560px){.wlv .wmini{display:none}}
+@container (max-width:400px){.wlv .wid{display:none}}
+
+/* r4k Support */
+.sup2{display:flex;flex-direction:column;gap:14px}
+.stabs{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--line)}
+.stab{display:flex;align-items:center;gap:8px;padding:10px 14px;color:var(--mut);text-decoration:none;font:600 15px Outfit,Inter,sans-serif;border-bottom:2px solid transparent;margin-bottom:-1px}
+.stab:hover{color:var(--ink)}.stab.on{color:#a5b4ff;border-color:#7c8cff}
+.sic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scnt{font:600 11px Inter,sans-serif;background:var(--soft);color:var(--mut);border-radius:999px;padding:1px 7px}
+.stabk{margin-left:auto;padding-bottom:10px}
+/* submit */
+.ssub{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.skind{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.sk{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mut);font:600 16px Outfit,Inter,sans-serif;cursor:pointer;margin-bottom:-1px}
+.sk .sic{width:22px;height:22px}.sk:hover{color:var(--ink)}
+.sk.bug.on{color:#f87171;border-color:#f87171}.sk.idea.on{color:#fbbf24;border-color:#fbbf24}
+.sform{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:28px;padding:18px 22px}
+.sintro p{margin:0 0 8px;font-size:15px;line-height:1.5}.sintro ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px;line-height:1.7}
+.sroute{display:flex;gap:8px;margin-top:14px;padding:10px;border-radius:10px;background:var(--soft);font-size:13px;color:var(--mut);line-height:1.45}
+.sfields{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sfl{display:flex;flex-direction:column;gap:6px;font:600 14px Inter,sans-serif}
+.sfl>input{font-weight:400}
+.sed{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.03)}
+.sedt{display:flex;align-items:center;gap:2px;padding:4px 6px;border-bottom:1px solid var(--line)}
+.sedt button{background:transparent;border:0;width:30px;height:28px;border-radius:6px;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;min-height:0}
+.sedt button:hover{background:var(--soft);color:var(--ink)}.sedt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sedsep{width:1px;height:18px;background:var(--line);margin:0 6px}.sedc{margin-left:auto;font:400 12px Inter,sans-serif;color:var(--mut)}
+.sed textarea{border:0;border-radius:0;width:100%;resize:vertical;background:transparent;font-weight:400;min-height:96px;box-sizing:border-box}
+.stags{display:flex;flex-wrap:wrap;gap:6px}
+.stag{font:600 11.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:0}
+.stag:hover{color:var(--ink)}.stag.on{background:rgba(124,140,255,.18);border-color:#7c8cff;color:#c7cfff}
+.stag button{background:transparent;border:0;padding:0;color:inherit;cursor:pointer;min-height:0;display:grid}.stag .sic{width:12px;height:12px}
+.sbug{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.sevn{font:700 15px Outfit,sans-serif}.sv1,.sv2{color:#4ade80}.sv3{color:#fbbf24}.sv4{color:#fb923c}.sv5{color:#f87171}
+.ssev{width:100%;accent-color:#7c8cff}.ssl{display:flex;justify-content:space-between;font:400 12px Inter,sans-serif;color:var(--mut)}
+.sfreq{display:flex;gap:6px}.sfreq button{padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;min-height:0}
+.sfreq button.on{background:#5b5bf0;border-color:#5b5bf0;color:#fff}
+.sdrop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:52px;padding:8px;border:1.5px dashed var(--line);border-radius:10px;cursor:pointer;font-weight:400}
+.sdrop.ov,.sdrop:hover{border-color:#7c8cff;background:rgba(124,140,255,.06)}
+.sdz{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;margin:auto}
+.sth{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;font-size:11px;color:var(--mut)}
+.sth img,.sth .sfile{width:64px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:11px}
+.sth>span:last-of-type{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sthx{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:#dc2626;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;min-height:0}.sthx .sic{width:11px;height:11px;stroke-width:2.6}
+.sadd{display:flex;align-items:center;gap:4px;color:var(--mut);font-size:12px;padding:0 6px}
+.ssend{display:flex;gap:8px;align-items:center}.ssend .pri.bugb{background:linear-gradient(90deg,#ef4444,#f97316)}
+/* browse */
+.sbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ssrch{display:flex;align-items:center;gap:6px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);color:var(--mut);flex:0 1 300px}
+.ssrch input{border:0;background:transparent;padding:8px 0;flex:1;min-width:0}
+.sbtn{text-decoration:none;display:inline-flex;align-items:center}
+.slist{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 300px);overflow:auto;padding-right:4px;scrollbar-width:thin}
+.sgrp{display:flex;flex-direction:column;gap:6px}
+.sgh{display:flex;align-items:center;gap:8px;background:transparent;border:0;color:var(--ink);font:600 15px Outfit,Inter,sans-serif;padding:4px 2px;cursor:pointer;min-height:0;text-align:left}
+.sgh .sgc{transition:transform .15s}.sgrp.shut .sgc{transform:rotate(-90deg)}
+.sem{margin:0 0 0 28px}
+.trow{border:1px solid var(--line);border-radius:12px;background:var(--card)}.trow.open{border-color:#5b7cfa;box-shadow:0 0 0 1px #5b7cfa inset}.trow.cl{opacity:.8}
+.trh{display:grid;grid-template-columns:56px 104px minmax(0,1fr) 150px 150px 140px 64px 34px 22px;gap:12px;align-items:center;padding:10px 14px;cursor:pointer}
+.trh:hover{background:rgba(255,255,255,.02)}
+.tvote{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer;min-height:0}
+.tvote .sic{width:14px;height:14px;stroke-width:2.4}.tvote.on{border-color:#7c8cff;color:#a5b4ff;background:rgba(124,140,255,.15)}
+.tpl{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;justify-self:start}
+.tpl.bug{color:#fca5a5;background:rgba(239,68,68,.16)}.tpl.idea{color:#fbbf24;background:rgba(251,191,36,.14)}
+.ttl{display:flex;align-items:center;gap:8px;min-width:0}.tkey{font-size:11px;color:var(--mut);letter-spacing:.02em;flex:none}
+.tnm{font:600 15px Outfit,Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsev{font:600 11px Inter,sans-serif;flex:none}
+.tkc{display:flex;flex-direction:column;gap:2px;font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlb{font:600 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tdots{display:flex;align-items:center;gap:0;font-size:13px}.tdots i{width:8px;height:8px;border-radius:50%;background:#3b4766;position:relative;margin-right:8px}
+.tdots i+i::before{content:'';position:absolute;right:8px;top:3.5px;width:8px;height:1px;background:#3b4766}
+.tdots span{margin-left:2px}
+.tdots.s0 i.on{background:#ef4444}.tdots.s1 i.on{background:#f59e0b}.tdots.s2 i.on{background:#3b82f6}.tdots.s3 i.on{background:#22c55e}
+.tage{text-align:right;white-space:nowrap}
+.ticn{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:transparent;border:0;color:var(--mut);cursor:pointer;padding:0;min-height:0}
+.ticn:hover{background:var(--soft);color:var(--ink)}.trow.open .tchev{transform:rotate(180deg)}
+.tbd{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:6px 18px 18px;border-top:1px solid var(--line)}
+.tks{margin-top:12px}.tks h5{margin:0 0 6px;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:10px;align-items:center}
+.tks h5 .lnk{font-size:12px;text-transform:none;letter-spacing:0}
+.tti{width:100%;font:700 20px Outfit,Inter,sans-serif;box-sizing:border-box}
+.stadd{padding:3px 8px;font-size:12px;border-radius:999px;width:auto}
+.tmd{font-size:14.5px;line-height:1.55}.tmd p{margin:0 0 6px}.tmd ul,.tmd ol{margin:0 0 6px;padding-left:20px}.tmd code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13px}
+.tmd pre{background:rgba(0,0,0,.3);padding:8px 10px;border-radius:8px;overflow:auto;font-size:13px}.tmd a{color:#7cc4ff}
+#sdesced{width:100%;box-sizing:border-box}
+.tatt{display:flex;flex-wrap:wrap;gap:12px}.sth.big{width:96px}.sth.big img,.sth.big .sfile{width:96px;height:72px}.sth.big>span:last-of-type{max-width:96px}
+.sadd2 .sic{width:96px;height:72px;padding:24px;box-sizing:border-box;border:1.5px dashed var(--line);border-radius:8px;cursor:pointer}
+.tcm{border-top:1px solid var(--line);padding-top:12px}.tcadd{display:flex;gap:10px;align-items:center;margin-bottom:10px}.tcadd input{flex:1}
+.tmeta{align-self:start;margin-top:12px;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 14px;display:flex;flex-direction:column}
+.tmeta>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:13.5px}.tmeta>div>span{color:var(--mut)}
+.tmeta select{width:auto;max-width:200px;padding:4px 8px;font-size:13px}.tmeta a{color:var(--ink)}.tsug{justify-content:flex-end!important}.tmeta>button{margin-top:6px}
+/* notes */
+.snotes{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 250px);overflow:auto;scrollbar-width:thin}
+.sdraft{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border:1px dashed #7c8cff;border-radius:12px}
+.srel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 18px}
+.srel header{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}.srel header b{font:600 17px Outfit,Inter,sans-serif}
+.sver{font:700 12px Inter,sans-serif;color:#a5b4ff;background:rgba(124,140,255,.15);padding:3px 8px;border-radius:6px}
+.srs{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:start;padding:4px 0}.srs ul{margin:0;padding-left:16px;line-height:1.6;font-size:14px}
+.srt{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;justify-self:start}
+.srt.new{color:#5eead4;background:rgba(45,212,191,.14)}.srt.improved{color:#a5b4ff;background:rgba(124,140,255,.15)}.srt.fixed{color:#86efac;background:rgba(34,197,94,.14)}
+@media(max-width:1200px){.trh{grid-template-columns:52px 96px minmax(0,1fr) 120px 140px 30px 22px}.trh>.tkc:nth-of-type(5),.trh .tage{display:none}}
+@media(max-width:900px){.sform{grid-template-columns:1fr;gap:14px;padding:14px}.sbug{grid-template-columns:1fr}.slist,.snotes{max-height:none}
+ .trh{grid-template-columns:46px minmax(0,1fr) 22px;gap:8px}.trh .tpl{display:none}.trh>.tkc,.trh .tage,.trh [data-sshare]{display:none}
+ .tbd{grid-template-columns:1fr;padding:4px 12px 14px}.stab{padding:10px 8px;font-size:14px}.stabk{display:none}.srs{grid-template-columns:1fr}}
+.sevh{display:flex;justify-content:space-between;gap:10px}
+.ssev{height:18px;margin:2px 0 0;padding:0;border:0;background:transparent}
+.sbug .sfl{gap:4px}
+.sed textarea{min-height:80px}
+.sfields{gap:10px}.sform{padding:16px 22px}
+.tmeta select,.stadd{height:30px;min-height:0;padding:2px 26px 2px 8px;font-size:13px}
+.tmeta>div{padding:5px 0}
+a.pri.sbtn{padding:7px 14px;border-radius:10px;color:#04121c;font-weight:600;background:linear-gradient(90deg,var(--teal),#8b5cf6)}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -889,7 +1054,7 @@ const BADGE={R:'off-track.png',A:'at-risk.png',G:'on-track.png',D:'delivered.png
 const SCOL={R:'var(--r)',A:'var(--a)',G:'var(--g)',D:'var(--d)',P:'var(--pl)',X:'#4da3ff'};
 const wm=r=>BADGE[r]?`<img class="wm" src="status/bg/${BADGE[r].replace('.png','.webp')}" alt="" aria-hidden="true"><span class="wmt">${RAGN[r]}</span>`:'';
 const badgeL=(r,h)=>`<span class="bl">${badge(r,h)}<span class="${r}t">${RAGN[r]||''}</span></span>`;
-const badge=(r,h=44)=>BADGE[r]?`<img class="bdg" src="status/${BADGE[r]}" alt="${RAGN[r]}" title="${RAGN[r]}" height="${h}" width="${Math.round(h*.84)}">`:'';
+const badge=(r,h=44)=>BADGE[r]&&h<=30?`<img class="bdg bsm" src="status/sm/${BADGE[r]}" alt="${RAGN[r]}" title="${RAGN[r]}" height="${h}" width="${h}">`:BADGE[r]?`<img class="bdg" src="status/${BADGE[r]}" alt="${RAGN[r]}" title="${RAGN[r]}" height="${h}" width="${Math.round(h*.84)}">`:'';
 const PAL=['#2f80ed','#9b51e0','#e0483e','#16a085','#f2994a','#c2549d','#5b6ee1','#7a8b1f'];
 const TEAMC={t1:'#2f80ed',t2:'#9b51e0',t3:'#16a085',t4:'#c2549d',t5:'#34495e',t6:'#8a6d00',t7:'#6b7280'};
 
@@ -1112,7 +1277,7 @@ function render(){
  const BN=['home','portfolio','board','meetings'],ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`,inMore=!BN.includes(tv);
  $('#bnav').innerHTML=BN.map(k=>`<a href="#${k}" class="${tv===k?'on':''}">${ic(k)}<span>${k==='portfolio'?'Projects':k==='meetings'?'Meetings':VIEWS[k]}</span></a>`).join('')+`<button type="button" class="${inMore?'on':''}" data-more aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${inMore?esc(tv==='notes'?'Notes':VIEWS[tv]||'More'):'More'}</span></button>`;
  $('#moreg').innerHTML=Object.keys(VIEWS).filter(k=>!BN.includes(k)).map(k=>`<a href="#${k}" class="${tv===k?'on':''}" data-more-close>${ic(k)}${VIEWS[k]}</a>`).join('');
- $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
+ $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,archive:vArchive,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
  if(view==='portfolio')drawTL(vp);if(view==='board')bindBoard();if(view==='people')bindOrg();if(view==='work'){const w=$('#wq');if(w)w.oninput=e=>{wq=e.target.value;const p=e.target.selectionStart;render();const n=$('#wq');n.focus();n.setSelectionRange(p,p)}}if(view==='staff')bindStaff();if(view==='notes')bindNotes();if(view==='reports')bindReports(vp,ids);
  $('#src').textContent='Data source: '+store.name+'. All names, clients and figures are fictional sample data.';
  if(openPid)drawer(openPid);
@@ -1566,7 +1731,7 @@ function vProject0(pid){const p=proj(pid);if(!p)return'<section class="band"><di
  const tm=a=>`<div class="li">${plink(a.person_id)}<span class="x sub">${esc(pers(a.person_id)?.role)}</span>${a.alloc?`<span class="sub">${a.alloc}%</span>`:''}</div>`;
  return `<section class="band"><div class="wrap phx hasw" style="--sc:${SCOL[p.rag]}">${wm(p.rag)}<div class="phl"><div class="sub"><a href="#portfolio">Projects</a> › ${esc(p.client)} · ${esc(p.method)} · ${esc(p.phase)} phase</div><h1>${esc(p.name)}</h1><p class="sm2">${esc(p.summary)}</p>
  <div class="tools"><button class="pri sm" data-drawer="${esc(pid)}">Post status update</button><button class="sm" data-jp="${esc(pid)}" data-jump="board">Board</button><button class="sm" data-jp="${esc(pid)}" data-jump="raid">RAID</button><button class="sm" data-jp="${esc(pid)}" data-jump="raci">RACI</button><button class="sm" data-jp="${esc(pid)}" data-jump="meetings">Ceremonies</button><button class="sm" data-jp="${esc(pid)}" data-jump="access">Access</button></div></div>
- <div class="kv phk"><div><b>${p.progress}%</b>Complete</div><div><b class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</b>CPI</div><div><b class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</b>SPI</div><div><b>${money(e.eac)}</b>Forecast / ${money(e.bac)}</div><div><b>${esc(fmt(p.end_date))}</b>Ends ${esc(rel(p.end_date))}</div><div><b>${sp?'Sprint '+sp.no:esc(p.method)}</b>${sp?`Day ${sp.day} of ${sp.len}`:'No sprints'}</div></div>${badge(p.rag,120)}</div></section>
+ <div class="kv phk"><div><b>${p.progress}%</b>Complete</div><div><b class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</b>CPI</div><div><b class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</b>SPI</div><div><b>${money(e.eac)}</b>Forecast / ${money(e.bac)}</div><div><b>${esc(fmt(p.end_date))}</b>${p.phase==='Closed'?'Ended':'Ends '+esc(rel(p.end_date))}</div><div><b>${p.phase==='Closed'?'Archived':sp?'Sprint '+sp.no:esc(p.method)}</b>${p.phase==='Closed'?esc(fmt(p.archived_at||p.end_date)):sp?`Day ${sp.day} of ${sp.len}`:'No sprints'}</div></div>${badge(p.rag,120)}</div></section>
  <section class="band"><div class="pdg">
  <div class="wrap pd-road"><div class="hd"><h2>Roadmap</h2><p>Bars run to each epic’s target; the fill is points done; the line is today</p></div><div class="gantt">${road}</div></div>
  <div class="wrap pd-risk"><div class="hd"><h2>Risks and issues</h2><p><a href="#raid" data-jp="${esc(pid)}" data-jump="raid">${raid.length} open</a></p></div>${raid.slice(0,5).map(r=>`<div class="li"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span><div class="x">${esc(r.title)}<div class="sub">${esc(first(r.owner_id))} · ${r.notes?esc(r.notes):'<span class="late">No response yet</span>'}</div></div></div>`).join('')||'<p class="sub">Nothing open.</p>'}
@@ -2415,16 +2580,16 @@ function blRow(s,i,inSp){const ep=S.epics.find(e=>e.id===s.epic_id),dr=tally(s.d
  <span class="bla">${inSp?`<button class="sm" data-blout="${esc(s.id)}">Remove</button>`:`<button class="sm ic" data-blmv="${esc(s.id)}|-1" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="sm ic" data-blmv="${esc(s.id)}|1" aria-label="Move down">↓</button><button class="sm pri" data-blin="${esc(s.id)}">To sprint</button>`}</span></div>`}
 function vBacklog(vp){if(rankInit()&&store===Local)Local.save();const q=blq.toLowerCase(),f=s=>(!q||s.title.toLowerCase().includes(q)||(s.key||'').toLowerCase().includes(q))&&(!blRd||(blRd==='r'?isReady(s):!isReady(s)));
  const tot=vp.reduce((a,p)=>a+blStories(p.id).length,0),rdy=vp.reduce((a,p)=>a+blStories(p.id).filter(isReady).length,0),pts=vp.reduce((a,p)=>a+blStories(p.id).reduce((x,s)=>x+ptsOf(s.id),0),0);
- const sec=p=>{const bl=blStories(p.id).filter(f),sp=spStories(p.id).filter(f),sr=sprint(p),vel=p.velocity||Math.max(12,Math.round((sr?.tot||20)*1.0)),plan=sr?.tot||0,o=blOpen.has(p.id);
-  return `<div class="blp-sec" style="--pc:${esc(p.color)}"><div class="blh"><b>${esc(p.name)}</b>${badge(p.rag,30)}<span class="sub">${pl(blStories(p.id).length,'story','stories')} waiting · ${blStories(p.id).filter(isReady).length} ready</span>
+ const one=vp.length===1,sec=p=>{const bl=blStories(p.id).filter(f),sp=spStories(p.id).filter(f),sr=sprint(p),vel=p.velocity||Math.max(12,Math.round((sr?.tot||20)*1.0)),plan=sr?.tot||0,o=blOpen.has(p.id);
+  return `<div class="blp-sec" style="--pc:${esc(p.color)}"><div class="blh">${one?'':`<b>${esc(p.name)}</b>${badge(p.rag,22)}`}<span class="sub">${pl(blStories(p.id).length,'story','stories')} waiting · ${blStories(p.id).filter(isReady).length} ready</span>
    ${sr?`<span class="blcap"><span class="sub">Sprint ${sr.no} · ${plan} pts planned</span><span class="wbar"><i style="width:${Math.min(100,Math.round(plan/vel*100))}%"></i></span></span>`:`<span class="sub blcap">${esc(p.method||'Kanban')}: pull when ready</span>`}
    </div>
    <div class="blcol"><span>#</span><span>Story</span><span>Epic</span><span>Priority</span><span>Size</span><span>Ready</span><span>Owner</span><span></span></div>
    ${sr?`<details class="blsp" ${o?'open':''} data-blsp="${esc(p.id)}"><summary>Sprint ${sr.no} (current) · ${pl(sp.length,'story','stories')}</summary>${sp.map((s,i)=>blRow(s,i,1)).join('')||'<p class="sub">Nothing planned yet.</p>'}</details>`:''}
    ${bl.map((s,i)=>blRow(s,i)).join('')||'<p class="sub blem">Backlog is empty.</p>'}</div>`};
- return `<section class="band blg"><div class="wtb"><input type="search" id="blq" placeholder="Search the backlog" value="${esc(blq)}" aria-label="Search backlog">
+ return `<section class="band blg"><div class="wtb"><input type="search" id="blq" placeholder="Search the backlog" value="${esc(blq)}" aria-label="Search backlog"><button class="pri" data-wnew="">+ New item</button>
   <label class="csl"><span class="sub">Ready</span><select data-blrd><option value="">All</option><option value="r" ${blRd==='r'?'selected':''}>Ready only</option><option value="n" ${blRd==='n'?'selected':''}>Not ready</option></select></label>
-  <span class="sub">${tot} stories · ${pts} pts · ${rdy} ready</span><span style="flex:1"></span><button class="lnk" data-stdopen>Definition of Ready</button><button class="pri" data-wnew="">+ New item</button></div>
+  <span class="sub">${tot} stories · ${pts} pts · ${rdy} ready</span></div>
   <div class="blwrap">${[...vp].sort(byOrd).filter(p=>p.rag!=='D').map(sec).join('')||'<p class="empty">No active projects selected.</p>'}</div></section>`}
 afterR.push(()=>{if(view!=='backlog')return;const w=$('#blq');if(w)w.oninput=e=>{blq=e.target.value;const p=e.target.selectionStart;render();const n=$('#blq');n.focus();n.setSelectionRange(p,p)}});
 
@@ -2504,10 +2669,10 @@ document.addEventListener('click',e=>{const T=e.target,stop=()=>{e.preventDefaul
  const bo=T.closest('[data-blout]');if(bo){stop();tasksOf(bo.dataset.blout).filter(t=>t.status!=='Done').forEach(t=>put('tasks',{...t,in_sprint:false},true));render();return toast('Back in the backlog')}
  const sp=T.closest('details[data-blsp]>summary');if(sp){const id=sp.parentElement.dataset.blsp;setTimeout(()=>{sp.parentElement.open?blOpen.add(id):blOpen.delete(id)},0);return}
  const blo=T.closest('[data-blo]');if(blo){stop();return issueView('story',blo.dataset.blo)}
- const tn=T.closest('[data-tknew]');if(tn){stop();return tkNew(tn.dataset.tknew)}
+ const tn=T.closest('[data-tknew]');if(tn){stop();supKind=tn.dataset.tknew;return location.hash='support/submit'}
  const skb=T.closest('[data-sk]');if(skb){stop();sk=skb.dataset.sk;return render()}
  const so=T.closest('[data-sown2]');if(so){stop();sown=sown===so.dataset.sown2?'':so.dataset.sown2;return render()}
- const tk=T.closest('[data-tk]');if(tk){stop();return tkView(tk.dataset.tk)}
+ const tk=T.closest('[data-tk]');if(tk){stop();const k=S.tickets.find(x=>x.id===tk.dataset.tk);supOpen=k?k.key:'';return location.hash='support/browse/'+(k?k.key:'')}
  if(!tkCur||!T.closest('.tkv'))return;const k=S.tickets.find(x=>x.id===tkCur);if(!k)return;
  if(T.closest('[data-tvote]')){stop();const me=ME().id;return tkPut({votes:k.votes.includes(me)?k.votes.filter(u=>u!==me):[...k.votes,me]})}
  if(T.closest('[data-tme]')){stop();return tkPut({assignee_id:ME().id,status:k.status==='New'?'Triaged':k.status})}
@@ -2542,7 +2707,7 @@ function seedBacklog(){if(S.blseed)return;S.blseed=1;for(const pid in BLS){const
 const render0g=render;render=function(){if(S&&!S.blseed)seedBacklog();render0g()};
 
 /* ===== Round 4h: Work breakdown as a ClickUp-style hierarchical list ===== */
-const WCOLS={item:{lab:'Work item',w:0,min:260},status:{lab:'Status',w:124,sort:1},progress:{lab:'Progress',w:116,sort:1},assignee:{lab:'Assignee',w:118,sort:1},priority:{lab:'Priority',w:92,sort:1},start:{lab:'Start',w:78,sort:1},due:{lab:'Due',w:78,sort:1},points:{lab:'Points',w:62,sort:1},children:{lab:'Children',w:70},actions:{lab:'',w:56}};
+const WCOLS={item:{lab:'Work item',w:0,min:330},status:{lab:'Status',w:124,sort:1},progress:{lab:'Progress',w:116,sort:1},assignee:{lab:'Assignee',w:118,sort:1},priority:{lab:'Priority',w:92,sort:1},start:{lab:'Start',w:78,sort:1},due:{lab:'Due',w:78,sort:1},points:{lab:'Points',w:62,sort:1},children:{lab:'Children',w:70},actions:{lab:'',w:56}};
 const WDEF={q:'',f:{types:[],owner:'',health:[],wstat:[],prio:[],blocked:false,overdue:false,due:'',hier:''},group:'project',sort:'manual',dir:1,depth:5,dens:'compact',cols:['item','status','progress','assignee','priority','due','points','children','actions'].map(k=>({k,on:true,w:WCOLS[k].w})).concat([{k:'start',on:false,w:78}]),view:'all'};
 let WS=(()=>{const v=PREF.wv?JSON.parse(JSON.stringify(PREF.wv)):JSON.parse(JSON.stringify(WDEF));v.f={...WDEF.f,...(v.f||{})};for(const c of WDEF.cols)if(!v.cols.some(x=>x.k===c.k))v.cols.push({...c});return v})();
 let WO=new Set(PREF.wopen||[]),wSelSet=new Set(),wFocus=null,wAdd=null,wEdit=null,wRows=[],wDr=null,UNDO=[],wHidden=[];
@@ -2607,7 +2772,8 @@ function buildRows(vp){MM=null;rankInit2();const rows=[],fo=fOn(),keep=new Set()
   const ks=sortSib(kt,kidsRaw(t,x.id));for(const k of ks)walk(kt,k,lv+1);
   if(t==='project'){const loose=S.tasks.filter(z=>z.project_id===x.id&&!z.story_id);if(loose.length&&WS.depth>=5&&loose.some(z=>vis('task',z)))for(const z of sortSib('task',loose))walk('task',z,1)}
   if(wAdd&&wAdd.key===key)rows.push({add:1,t:kt,lv:lv+1,key:'add|'+key,parent:[t,x.id]})};
- for(const p of sortSib('project',vp))walk('project',p,0);
+ if(vp.length===1&&WS.depth>1){const p=vp[0];for(const k of sortSib('initiative',kidsRaw('project',p.id)))walk('initiative',k,0);const loose=S.tasks.filter(z=>z.project_id===p.id&&!z.story_id);if(loose.length&&WS.depth>=5&&loose.some(z=>vis('task',z)))for(const z of sortSib('task',loose))walk('task',z,0);if(wAdd&&wAdd.key==='project|'+p.id)rows.push({add:1,t:'initiative',lv:0,key:'add|project|'+p.id,parent:['project',p.id]})}
+ else for(const p of sortSib('project',vp))walk('project',p,0);
  if(wAdd&&wAdd.key==='root')rows.unshift({add:1,t:'project',lv:0,key:'add|root'});
  return rows}
 /* ---- columns ---- */
@@ -2648,7 +2814,7 @@ function vWork(vp){if(!PREF.wopen){S.projects.forEach(p=>WO.add('project|'+p.id)
  const tb=(id,lab,ic,extra='')=>`<button class="wtb2 ${extra}" data-xtb="${id}" title="${lab}">${ic?`<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`:''}<span>${lab}</span></button>`;
  const DEP=['','Projects only','To initiatives','To epics','To stories','To tasks'];
  return `<section class="wlv" style="--rh:${wRH()}px">
- <div class="wsum"><button data-xview="all"><b>${vp.filter(p=>p.rag!=='D').length}</b> active projects</button><button data-xview="ini" class="${risk?'a':''}"><b>${risk}</b> initiatives at risk</button><button data-xview="epics"><b>${ipe}</b> epics in progress</button><button data-xview="blocked" class="${blk?'r':''}"><b>${blk}</b> blocked</button><button data-xview="overdue" class="${od?'r':''}"><b>${od}</b> overdue</button><span title="Points on tasks not yet done"><b>${rem}</b> points remaining</span></div>
+ <div class="wsum">${vp.length>1?`<button data-xview="all"><b>${vp.filter(p=>p.rag!=='D').length}</b> active projects</button>`:''}<button data-xview="ini" class="${risk?'a':''}"><b>${risk}</b> initiatives at risk</button><button data-xview="epics"><b>${ipe}</b> epics in progress</button><button data-xview="blocked" class="${blk?'r':''}"><b>${blk}</b> blocked</button><button data-xview="overdue" class="${od?'r':''}"><b>${od}</b> overdue</button><span title="Points on tasks not yet done"><b>${rem}</b> points remaining</span></div>
  <div class="wtbar"><label class="wsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input type="search" id="wq2" placeholder="Search" value="${esc(WS.q)}" aria-label="Search work"></label>
   ${tb('views',vname,'<path d="M4 6h16M4 12h16M4 18h10"/>','wv')}${tb('filter','Filter'+(nF?' · '+nF:''),'<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',nF?'on':'')}${tb('group',({project:'Hierarchy',owner:'Assignee',status:'Status',priority:'Priority'}[WS.group]),'<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/>')}${tb('sort',({manual:'Manual',title:'Name',due:'Due',priority:'Priority',progress:'Progress',points:'Points',assignee:'Assignee',start:'Start',status:'Status'}[WS.sort]||'Manual'),'<path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/>')}
   ${tb('depth',DEP[WS.depth],'<path d="M5 5h14M8 10h11M11 15h8M14 20h5"/>')}${tb('cols','Columns','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>','sq')}${tb('dens',WS.dens[0].toUpperCase()+WS.dens.slice(1),'<path d="M4 6h16M4 12h16M4 18h16"/>','sq')}
@@ -2811,6 +2977,231 @@ document.addEventListener('mousedown',e=>{const h=e.target.closest?.('[data-xrz]
 function ivShow(h){const d=view==='work'&&wDr&&$('#wdrw');if(d){d.innerHTML=h;const iv=ivCur&&ivCur.t+'|'+ivCur.id;if(iv&&wFocus!==iv){wFocus=iv}paintWork()}else modal(h,'xl')}
 /* demo: one project per phase. Data governance is finished work (Done), awaiting handover */
 const render0p=render;render=function(){if(S&&!S.phaseFix){S.phaseFix=1;const p=S.projects.find(x=>x.id==='p6');if(p&&p.rag!=='D'){p.prev_rag=p.rag;p.rag='X';p.progress=100;S.tasks.filter(t=>t.project_id==='p6').forEach(t=>{t.status='Done';t.in_sprint=false});S.milestones.filter(m=>m.project_id==='p6').forEach(m=>m.done=true);S.stories.filter(s=>s.project_id==='p6').forEach(s=>{if(Array.isArray(s.dod))s.dod=s.dod.map(()=>true);(s.ac||[]).forEach(a=>a.d=true)})}if(store===Local)Local.save()}render0p()};
+
+/* ===== Round 4i: one space per project ===== */
+const SPV=new Set(['work','backlog','board','meetings','raci','raid','notes','reports','project','portfolio']);
+let space=PREF.space||null,allSel=null,scoped=false;
+const spaces=()=>[...S.projects].filter(p=>p.phase!=='Closed').sort(byOrd);
+const SPAGES=[['project','Overview','portfolio'],['work','Work','work'],['backlog','Backlogs','backlog'],['board','Boards','board'],['meetings','Ceremonies','meetings'],['raci','RACI','raci'],['raid','RAID','raid']];
+const render0i=render;render=function(){if(S&&view==='portfolio'){view='project';curId=space||(spaces().find(p=>!['D','X'].includes(p.rag))||S.projects[0]).id}if(S){if(!space||!proj(space)||proj(space).phase==='Closed'){space=(spaces().find(p=>['A','R','G'].includes(p.rag))||S.projects[0]).id}
+  if(view==='project'&&curId&&proj(curId)&&curId!==space&&proj(curId).phase!=='Closed'){space=curId}
+  if(SPV.has(view)){if(!scoped){allSel=new Set(sel);scoped=true}sel=new Set([space])}else if(scoped){sel=new Set(allSel||[]);scoped=false}
+  if(PREF.space!==space){PREF.space=space;savePref()}}render0i()};
+function spaceNav(tv){if(!PREF.navi){PREF.navi=1;PREF.navc={...(PREF.navc||{}),people:true,rep:true};savePref()}const cl=PREF.navc||{},a=(k,lab,ic,c='')=>`<a href="#${k}" class="${c} ${tv===k?'on':''}" title="${esc(lab)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg><span>${esc(lab)}</span></a>`;
+ const grp=(id,lab,ic,kids)=>{const on=kids.some(k=>k[0]===tv),c=!!cl[id]&&!on;return `<div class="ng ${c?'c':''}"><button class="ngl ${on?'has':''}" data-navg="${id}" aria-expanded="${!c}" title="${lab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg><span>${lab}</span>${CHEV}</button><div class="ngk">${kids.map(([k,l])=>a(k,l,k,'nk')).join('')}</div></div>`};
+ const inSp=SPV.has(view),c=!!cl.spaces&&!inSp;
+ const sp=spaces().map(p=>{const cur=p.id===space,open=cur&&inSp;return `<a href="#project-${esc(p.id)}" class="nsp ${cur?'cur':''} ${open&&view==='project'?'on':''}" data-space="${esc(p.id)}" title="${esc(p.name)}"><i style="background:${esc(p.color)}"></i><span>${esc(sname(p))}</span>${badge(p.rag,18)}</a>${cur?`<div class="nspk">${SPAGES.slice(1).map(([k,l,ic])=>`<a href="#${k}" class="${inSp&&tv===k?'on':''}" data-space="${esc(p.id)}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg><span>${l}</span></a>`).join('')}</div>`:''}`}).join('');
+ return a('home','Home','home')+`<div class="ng ${c?'c':''}"><button class="ngl ${inSp?'has':''}" data-navg="spaces" aria-expanded="${!c}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Spaces</span>${CHEV}</button><div class="ngk nsps">${sp}</div></div>`
+  +grp('people','People','people',[['people','Reporting lines'],['staff','Project teams'],['access','Access']])+grp('rep','Reports','reports',[['notes','Meeting notes'],['reports','Reports']])+a('support','Support','support')}
+function spaceBar(){const p=proj(space);if(!p)return '';return `<button class="spsw" data-spsw aria-haspopup="true" title="Switch space"><i style="background:${esc(p.color)}"></i><span class="spk">Space</span><b>${esc(p.name)}</b>${badge(p.rag,22)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="sub sph">Only this project is shown here. People are shared across spaces.</span>`}
+afterR.push(()=>{const tv=view==='person'?'people':view;const t=$('#tabs');if(t)t.innerHTML=spaceNav(tv);
+ const c=$('#chips');if(c&&SPV.has(view)){c.className='chips spbar';c.innerHTML=spaceBar()}
+ const m=$('#moreg');if(m&&!m.querySelector('.mgsp'))m.insertAdjacentHTML('afterbegin',`<div class="mgh mgsp">Spaces</div>${spaces().map(p=>`<a href="#project-${esc(p.id)}" class="${p.id===space?'on':''}" data-space="${esc(p.id)}" data-more-close><i class="spdot" style="background:${esc(p.color)}"></i>${esc(sname(p))}</a>`).join('')}`)});
+document.addEventListener('click',e=>{const T=e.target;const s=T.closest('[data-space]');if(s){space=s.dataset.space;PREF.space=space;savePref();if(location.hash===s.getAttribute('href')){e.preventDefault();render()}return}
+ const sw=T.closest('[data-spsw]');if(sw){e.preventDefault();e.stopImmediatePropagation();return pop(sw,'<div class="wph">Switch space</div>'+spaces().map(p=>`<button data-spgo="${esc(p.id)}" class="${p.id===space?'on':''}"><i class="spdot" style="background:${esc(p.color)}"></i>${esc(p.name)}<span style="margin-left:auto">${badge(p.rag,18)}</span></button>`).join('')+'<button data-spgo="">Home: all projects at a glance</button><button data-arch="'+esc(space)+'" class="dang">Archive this project…</button>','spm')}
+ const g=T.closest('[data-spgo]');if(g){e.preventDefault();e.stopImmediatePropagation();unpop();if(!g.dataset.spgo){location.hash='#home';return}space=g.dataset.spgo;PREF.space=space;savePref();if(view==='project')location.hash='#project-'+space;else render();return}
+ if(!T.closest('#wpop')&&$('#wpop.on.spm'))unpop()},true);
+const fitChips0=fitChips;fitChips=function(){if(S&&SPV.has(view)){const c=$('#chips');if(c){c.className='chips spbar';c.innerHTML=spaceBar()}return}fitChips0()};
+/* ---- archived projects: kept, but off the sidebar, Home and reports ---- */
+VIEWS.archive='Archived projects';PT.archive=['Archived projects','Finished or shelved projects. Kept for reference, hidden from the sidebar, Home and reports'];
+ICO.archive='<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>';
+const isArch=p=>p&&p.phase==='Closed';
+const ARCH0=[{id:'p7',color:'#5aa9e6',name:'Legacy BI migration to Power BI',client:'Harbor Mutual Insurance',owner_id:'u0',method:'Scrum',phase:'Closed',rag:'D',start_date:add(-300),end_date:add(-120),budget:96000,spent:91000,progress:100,last_update:add(-118),summary:'Moved 140 legacy Cognos reports to Power BI and retired the old server.',sprint_len:14,sprint_start:add(-300),sprint_base:1,standup:'09:30',sprint_goal:'',archived_at:add(-110),archived_by:'u0'},
+ {id:'p8',color:'#9b8afb',name:'Customer 360 proof of concept',client:'Northwind Outfitters',owner_id:'u6',method:'Kanban',phase:'Closed',rag:'D',start_date:add(-200),end_date:add(-150),budget:30000,spent:27500,progress:100,last_update:add(-148),summary:'Six-week proof of concept for a unified customer view in Databricks. Client chose to fund it next fiscal year.',sprint_len:14,sprint_start:add(-200),sprint_base:1,standup:'10:00',sprint_goal:'',archived_at:add(-140),archived_by:'u0'}];
+const render0a=render;render=function(){if(S&&!S.archSeed){S.archSeed=1;ARCH0.forEach(p=>{if(!proj(p.id))S.projects.push({...p,prev_phase:'Hypercare'})});if(store===Local)Local.save()}
+ if(S&&view==='project'&&isArch(proj(curId))){const keep=space;render0a();space=keep;return}render0a()};
+const liveSpaces=()=>spaces().filter(p=>!isArch(p));
+function vArchive(){const L=S.projects.filter(isArch).sort((a,b)=>String(b.archived_at||b.end_date).localeCompare(String(a.archived_at||a.end_date))),me=ME(),can=rank(me)>=4;
+ return `<section class="band"><div class="wrap arch"><div class="archh"><span class="sub">${pl(L.length,'archived project')}. Restoring a project puts it back in Spaces, Home and reports.</span>${can?'':`<span class="sub">Only a delivery manager and above can archive or restore. You are acting as ${esc(me.name)}.</span>`}</div>
+ ${L.map(p=>`<div class="archr" style="--pc:${esc(p.color)}">${badge(p.rag,34)}<div class="archm"><b>${esc(p.name)}</b><span class="sub">${esc(p.client||'')} · ${esc(fmt(p.start_date))} to ${esc(fmt(p.end_date))} · owner ${esc(person(p.owner_id))}</span>${p.summary?`<span class="archs">${esc(p.summary)}</span>`:''}</div><span class="sub archd">Archived ${esc(fmt(p.archived_at||p.end_date))}${p.archived_by?' by '+esc(first(p.archived_by)):''}</span><a class="sm" href="#project-${esc(p.id)}">Open</a><button class="sm pri" data-unarch="${esc(p.id)}" ${can?'':'disabled'}>Restore</button></div>`).join('')||'<p class="empty">Nothing archived yet. Archive a project from the space switcher at the top of its pages.</p>'}</div></section>`}
+afterR.push(()=>{const t=$('#tabs');if(t){const n=S.projects.filter(isArch).length;const sps=t.querySelector('.nsps');if(sps){sps.querySelectorAll('a.nsp').forEach(a=>{if(isArch(proj(a.dataset.space))){const nx=a.nextElementSibling;if(nx&&nx.classList.contains('nspk'))nx.remove();a.remove()}});sps.insertAdjacentHTML('beforeend',`<a href="#archive" class="nsp narch ${view==='archive'?'on':''}" title="Archived projects"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO.archive}</svg><span>Archived</span><span class="narn">${n}</span></a>`)}}
+ const m=$('#moreg');if(m){m.querySelectorAll('[data-space]').forEach(a=>{if(isArch(proj(a.dataset.space)))a.remove()});if(!m.querySelector('.march')){const lastSp=[...m.querySelectorAll('[data-space]')].pop();lastSp&&lastSp.insertAdjacentHTML('afterend',`<a href="#archive" class="march" data-more-close><svg viewBox="0 0 24 24" aria-hidden="true">${ICO.archive}</svg>Archived</a>`)}}
+ const c=$('#chips');if(c&&view==='project'&&isArch(proj(curId))){const p=proj(curId);c.className='chips spbar';c.innerHTML=`<a class="spsw" href="#archive"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(90deg)"><path d="M6 9l6 6 6-6"/></svg><span class="spk">Archived</span><b>${esc(p.name)}</b>${badge(p.rag,22)}</a><span class="sub sph">Read-only reference. Not shown in Spaces, Home or reports.</span>${rank(ME())>=4?`<button class="sm pri" data-unarch="${esc(p.id)}">Restore</button>`:''}`}
+ if(c&&view==='archive'){c.className='chips spbar';c.innerHTML=`<span class="spsw" style="cursor:default"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8">${ICO.archive}</svg><b>Archived projects</b></span>`}});
+const fitChips1=fitChips;fitChips=function(){if(S&&(view==='archive'||(view==='project'&&isArch(proj(curId)))))return;fitChips1()};
+let archAsk=null;
+document.addEventListener('click',async e=>{const T=e.target;let b;
+ if(b=T.closest('[data-unarch]')){e.preventDefault();e.stopImmediatePropagation();const p=proj(b.dataset.unarch);if(!p||rank(ME())<4)return;await put('projects',{...p,phase:p.prev_phase||'Hypercare',archived_at:'',archived_by:''},true);space=p.id;PREF.space=space;savePref();toast(`${p.name} restored to Spaces`);location.hash='#project-'+p.id;render();return}
+ if(b=T.closest('[data-arch]')){e.preventDefault();e.stopImmediatePropagation();const p=proj(b.dataset.arch);if(!p)return;if(rank(ME())<4){unpop();return toast('Only a delivery manager and above can archive a project')}
+  if(archAsk!==p.id){archAsk=p.id;b.outerHTML=`<div class="archq"><b>Archive ${esc(sname(p))}?</b><span class="wmut">It leaves Spaces, Home and reports. You can restore it anytime.</span><span><button class="sm pri" data-arch="${esc(p.id)}">Archive</button> <button class="sm" data-archno>Cancel</button></span></div>`;return}
+  archAsk=null;unpop();await put('projects',{...p,prev_phase:p.phase,phase:'Closed',archived_at:iso(today()),archived_by:ME().id},true);space=(liveSpaces().find(x=>['A','R','G'].includes(x.rag))||liveSpaces()[0]||{}).id;PREF.space=space;savePref();toast(`${p.name} archived`);location.hash='#archive';render();return}
+ if(T.closest('[data-archno]')){e.preventDefault();e.stopImmediatePropagation();archAsk=null;unpop();return}},true);
+
+/* ---------- r4j: title-line links, sidebar user + settings ---------- */
+afterR.push(()=>{const t=document.querySelector('.ptitle');if(t&&view==='backlog'&&!t.querySelector('.ptl')){t.insertAdjacentHTML('beforeend','<button class="lnk ptl" data-stdopen>Definition of Ready</button>')}});
+(()=>{const sb=$('.sidebtns');if(sb)sb.insertAdjacentHTML('beforeend','<div class="sfoot"></div>')})();
+afterR.push(()=>{const f=$('.sfoot');if(!f)return;const me=ME();
+ f.innerHTML=`<button class="sfu" data-sfu title="${esc(me.name)} · ${esc(me.role)}">${av(me.id)}<span class="sfn"><b>${esc(me.name)}</b><span class="sub">${esc(me.role)}</span></span></button><button class="sfg" data-sfset title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`});
+function meSel(){const me=ME();return `<select data-sfme>${S.people.map(u=>`<option value="${esc(u.id)}" ${u.id===me.id?'selected':''}>${esc(u.name)} · ${esc(u.role)}</option>`).join('')}</select>`}
+function settingsModal(){const me=ME();modal(`<div class="hd"><h2>Settings</h2><button class="sm" data-close>Close</button></div>
+ <div class="stg">
+ <div class="stgr"><div><b>Signed in as</b><span class="sub">Demo only: switch person to see what each role can do (who can mark work done, archive projects).</span></div>${meSel()}</div>
+ <div class="stgr"><div><b>Estimates</b><span class="sub">How sizes show on Boards and Backlogs.</span></div><div class="seg"><button class="sm ${estMode==='pts'?'on':''}" data-sfest="pts">Story points</button><button class="sm ${estMode!=='pts'?'on':''}" data-sfest="tee">T-shirt sizes</button></div></div>
+ <div class="stgr"><div><b>Team standards</b><span class="sub">Definition of Ready and Definition of Done for each level.</span></div><button class="sm" data-stdopen>Edit standards</button></div>
+ <div class="stgr"><div><b>Calendar</b><span class="sub">Outlook and Google sync come in v2. The demo shows a sample calendar.</span></div><button class="sm" disabled>Connect</button></div>
+ <div class="stgr"><div><b>Demo data</b><span class="sub">Saved only in this browser. Reset brings back the sample projects.</span></div><button class="sm" data-sfreset>Reset sample data</button></div>
+ </div>`)}
+document.addEventListener('click',e=>{const T=e.target;
+ if(T.closest('[data-sfset]')){e.stopImmediatePropagation();unpop&&unpop();return settingsModal()}
+ const u=T.closest('[data-sfu]');if(u){e.stopImmediatePropagation();const me=ME();pop(u,`<div class="sfm"><div class="sfmh">${av(me.id,1)}<div><b>${esc(me.name)}</b><div class="sub">${esc(me.role)}</div></div></div><a href="#person-${esc(me.id)}" data-sfx>My profile</a><label class="sub">Acting as (demo)${meSel()}</label><button class="lnk" data-sfset>Settings</button></div>`,'sfpop');return}
+ if(T.closest('[data-sfx]')){unpop()}
+ const es=T.closest('[data-sfest]');if(es){e.stopImmediatePropagation();estMode=PREF.est=es.dataset.sfest;savePref();render();return settingsModal()}
+ if(T.closest('[data-sfreset]')){e.stopImmediatePropagation();closeAll();$('#btnReset').click()}
+},true);
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sfme]');if(!s)return;PREF.me=s.value;savePref();unpop&&unpop();render();const m=$('#modal');if(m&&m.classList.contains('on')&&m.querySelector('.stg'))settingsModal();toast('Now acting as '+ME().name)});
+(()=>{const fit=()=>{const s=$('.side'),d=$('.demo');if(!s)return;if(innerWidth<=900){s.style.height='';return}const top=d?Math.max(0,d.getBoundingClientRect().bottom):0;s.style.height=(innerHeight-top)+'px'};addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});afterR.push(fit);fit()})();
+PT.work=['Work','Initiative › Epic › Story › Task'];
+
+/* ===== r4k: Support hub rebuilt (Submit / Browse / Patch notes) ===== */
+let supKind='bug',supOpen='',supQ='',supT='all',supSort='votes',supAsg='',supShut={done:1,closed:1},supDraft={bug:{},idea:{}},supEditDesc='';
+const SUP_TAGS=['Home','Work','Backlogs','Boards','Ceremonies','People','RACI','RAID','Reports','Access','Mobile','Performance','UX'];
+const SEV5=['','Minor','Low','Medium','High','Critical'],SEVS2N={Low:2,Medium:3,High:4,Critical:5};
+const FREQ=['Once','Sometimes','Always'];
+const STEP=[['New','Open'],['Triaged','Triaged'],['In progress','In progress'],['Resolved','Resolved']];
+const SICO={submit:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 8v6M9 11h6M8 18l-3 3v-3"/>',browse:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+ bug:'<path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/>',idea:'<path d="M9 17h6M10 20h4"/><path d="M12 4a5.5 5.5 0 0 0-3.2 10c.5.4.7.9.7 1.5V17h5v-1.5c0-.6.2-1.1.7-1.5A5.5 5.5 0 0 0 12 4z"/><path d="M12 1v1M4 5l.8.8M20 5l-.8.8M2 11h1M21 11h1"/>',
+ share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',up:'<path d="M6 15l6-6 6 6"/>',chev:'<path d="M6 9l6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const sic=(k,c='')=>`<svg class="sic ${c}" viewBox="0 0 24 24" aria-hidden="true">${SICO[k]}</svg>`;
+const TBI={b:'<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',i:'<path d="M10 5h8M6 19h8M14 5l-4 14"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',block:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l-3 3 3 3M14 9l3 3-3 3"/>',ul:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',ol:'<path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M4 9h3M4 14.5c.5-.7 2.8-.9 2.8.6 0 1.2-2.8 1.7-2.8 3.4h3"/>'};
+function md(s){let h=esc(s||'');h=h.replace(/```([\s\S]*?)```/g,(m,c)=>`<pre>${c.replace(/^\n/,'')}</pre>`);
+ h=h.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>')
+  .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+ const out=[];let list=null;for(const ln of h.split('\n')){const u=ln.match(/^\s*[-*]\s+(.*)/),o=ln.match(/^\s*\d+[.)]\s+(.*)/);const t=u?'ul':o?'ol':null;
+  if(t){if(list!==t){if(list)out.push(`</${list}>`);out.push(`<${t}>`);list=t}out.push(`<li>${(u||o)[1]}</li>`)}else{if(list){out.push(`</${list}>`);list=null}out.push(ln?`<p>${ln}</p>`:'')}}
+ if(list)out.push(`</${list}>`);return out.join('')}
+function supMig(){let ch=false;for(const k of S.tickets||[]){if(!k.tags){k.tags=[k.area&&SUP_TAGS.includes(k.area)?k.area:(k.area==='Meeting notes'?'Reports':k.area==='Projects'?'Work':'UX')];ch=true}
+ if(k.kind==='bug'&&!k.sev5){k.sev5=SEVS2N[k.sev]||3;k.freq=k.freq||'Sometimes';ch=true}if(!k.updated){k.updated=k.resolved||k.created;ch=true}
+ if(k.steps&&!k.mdm){k.desc=[k.desc,k.steps?'**Steps to reproduce**\n'+k.steps:'',k.expected?'**Expected:** '+k.expected:'',k.actual?'**Actual:** '+k.actual:''].filter(Boolean).join('\n\n');k.mdm=1;ch=true}}
+ if(!S.releases){S.releases=[{id:'r14',ver:'1.4',date:add(0),title:'Spaces and archive',items:[['new','Each project now lives in its own space, with its own Work, Backlogs, Boards and more'],['new','Archived projects space: finished projects stay searchable but leave Home and reports'],['improved','Support rebuilt with Submit, Browse and Patch notes']]},
+  {id:'r13',ver:'1.3',date:add(-3),title:'Work list',items:[['new','Work is a fast list with columns, filters, saved views and a detail drawer'],['new','Cards show parent, children, checklist, links and activity'],['fixed','Access request stuck on Pending','SUP-105']]},
+  {id:'r12',ver:'1.2',date:add(-10),title:'Boards and ceremonies',items:[['new','Drag-and-drop boards with person lanes and WIP limits'],['improved','Ceremonies calendar with conflicts and focus windows'],['fixed','Weekly sponsor digest covered by Reports exec summary','SUP-108']]}];ch=true}
+ if(ch&&store===Local)Local.save()}
+const supPath=()=>{const[,b,c]=decodeURIComponent(location.hash.slice(1)).split('/');return[['submit','browse','notes'].includes(b)?b:'submit',c||'']};
+const tkStep=k=>k.status==='Closed'?-1:STEP.findIndex(s=>s[0]===k.status);
+const tkDots=k=>{const i=tkStep(k),lab=k.status==='New'?'Open':k.status;return `<span class="tdots s${i}" title="${esc(lab)}">${STEP.map((s,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}<span>${esc(lab)}</span></span>`};
+const tkPill=k=>`<span class="tpl ${k.kind}">${k.kind==='bug'?'Bug':'Suggestion'}</span>`;
+const ago=d=>{const n=-diff(d);return n<=0?'today':n===1?'1d ago':n+'d ago'};
+const SUPN=()=>{const op=(S.tickets||[]).filter(tkOpen);return{op:op.length,un:op.filter(k=>!k.assignee_id).length}};
+function vSupport(){if(seedTickets()&&store===Local)Local.save();supMig();const[tab,key]=supPath();if(key&&tab==='browse')supOpen=key;const n=SUPN();
+ const tabs=[['submit','Submit'],['browse','Browse'],['notes','Patch notes']].map(([k,l])=>`<a href="#support/${k}" class="stab ${tab===k?'on':''}">${sic(k)}<span>${l}</span>${k==='browse'?`<span class="scnt">${n.op}</span>`:''}</a>`).join('');
+ return `<section class="band sup2"><nav class="stabs">${tabs}<span class="sub stabk">${n.op} open · ${n.un} unassigned</span></nav>${tab==='submit'?supSubmit():tab==='notes'?supNotes():supBrowse()}</section>`}
+/* ---- Submit ---- */
+function supSubmit(){const b=supKind==='bug',d=supDraft[supKind],me=ME();
+ const intro=b?['If you have run into a bug, we need as much detail as possible to find and fix it.',['List the steps that lead to the problem','Name the page and what you clicked','Use clear, short language','Say when you started seeing it']]
+  :['Have an idea that would make DCC better? We would love to hear it.',['Explain how it works and who it helps','Add examples or screenshots if useful','Keep it focused: one idea per submission']];
+ const tags=d.tags||[],files=d.files||[],sev=d.sev||1,freq=d.freq||'Sometimes';
+ return `<div class="ssub"><div class="skind">${['bug','idea'].map(k=>`<button class="sk ${k} ${supKind===k?'on':''}" data-supk="${k}">${sic(k)}<span>${k==='bug'?'Report a bug':'Share a suggestion'}</span></button>`).join('')}</div>
+ <form class="sform" id="supf" autocomplete="off"><div class="sintro"><p>${intro[0]}</p><ul>${intro[1].map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="sroute">${sic('browse')}<span>Tickets go to the owner of the first tag's area, and ${b?'high or critical bugs go to the top of the queue':'teammates can upvote ideas'}. Submitting as <b>${esc(me.name)}</b>.</span></div></div>
+ <div class="sfields"><label class="sfl">Title<input name="title" maxlength="140" placeholder="Brief summary of the ${b?'issue':'idea'}…" value="${esc(d.title||'')}" required></label>
+  <div class="sfl">Description<div class="sed"><div class="sedt">${[['b','Bold'],['i','Italic'],['link','Link'],['code','Inline code'],['block','Code block'],'|',['ul','Bulleted list'],['ol','Numbered list']].map(x=>x==='|'?'<span class="sedsep"></span>':`<button type="button" data-md="${x[0]}" title="${x[1]}" aria-label="${x[1]}"><svg viewBox="0 0 24 24">${TBI[x[0]]}</svg></button>`).join('')}<span class="sedc" id="supcnt">${(d.desc||'').length}/5000</span></div>
+  <textarea name="desc" id="supdesc" maxlength="5000" rows="4" placeholder="${b?'Describe what happened, steps to reproduce, expected behavior…':'Describe your suggestion in detail…'}">${esc(d.desc||'')}</textarea></div></div>
+  <div class="sfl">Tags<div class="stags">${SUP_TAGS.map(t=>`<button type="button" class="stag ${tags.includes(t)?'on':''}" data-stag="${t}">${t}</button>`).join('')}</div></div>
+  ${b?`<div class="sbug"><div class="sfl"><span class="sevh">Severity: how badly does this affect you? <b class="sevn sv${sev}" id="sevn">${sev}/5 · ${SEV5[sev]}</b></span><input type="range" min="1" max="5" step="1" value="${sev}" id="supsev" class="ssev"><span class="ssl"><span>Minor</span><span>Critical</span></span></div>
+   <div class="sfl">Frequency<div class="sfreq">${FREQ.map(f=>`<button type="button" class="${f===freq?'on':''}" data-sfq="${f}">${f}</button>`).join('')}</div></div></div>`:''}
+  <div class="sfl"><span>Attachments <span class="sub">(optional)</span></span><label class="sdrop" id="supdrop"><input type="file" id="supfile" multiple accept="image/*,.pdf,.txt,.csv,.xlsx,.docx" hidden>${files.length?files.map((f,i)=>`<span class="sth">${f.thumb?`<img src="${f.thumb}" alt="">`:`<span class="sfile">${esc((f.name.split('.').pop()||'').toUpperCase())}</span>`}<span>${esc(f.name)}</span><button type="button" class="sthx" data-sfrm="${i}" aria-label="Remove">${sic('x')}</button></span>`).join('')+'<span class="sadd">'+sic('plus')+'Add</span>':`<span class="sdz">${sic('plus')}Drop images or files here, or click to browse</span>`}</label></div>
+  <div class="ssend"><button class="pri ${b?'bugb':''}">${b?'Submit bug report':'Submit suggestion'}</button><button type="button" class="sm" data-supclr>Clear</button></div></div></form></div>`}
+function thumbOf(file){return new Promise(r=>{if(!file.type.startsWith('image/'))return r(null);const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,180/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.72))};im.onerror=()=>r(null);im.src=fr.result};fr.readAsDataURL(file)})}
+async function addFiles(list,target){for(const f of [...list].slice(0,6)){target.push({name:f.name,size:f.size,thumb:await thumbOf(f)})}}
+function supSubmitGo(){const d=supDraft[supKind],me=ME(),b=supKind==='bug',title=(d.title||'').trim();if(!title){toast('Add a title first');$('#supf [name=title]')?.focus();return}
+ const n=Math.max(100,...S.tickets.map(k=>+k.key.split('-')[1]))+1,tags=d.tags||[],area=tags[0]||'UX',asg=AREA_OWN[area]||'u0',sev=d.sev||1;
+ const row={id:uid('k'),key:'SUP-'+n,kind:supKind,title,area,tags,status:'New',sev:b?(['Low','Low','Low','Medium','High','Critical'][sev]):'',sev5:b?sev:0,freq:b?(d.freq||'Sometimes'):'',reporter_id:me.id,assignee_id:asg,created:iso(today()),updated:iso(today()),desc:d.desc||'',steps:'',expected:'',actual:'',mdm:1,votes:b?[]:[me.id],comments:[],files:d.files||[]};
+ put('tickets',row,true);supDraft[supKind]={};supOpen=row.key;location.hash='support/browse/'+row.key;toast(`${row.key} submitted and assigned to ${first(asg)}`)}
+/* ---- Browse ---- */
+function supBrowse(){const me=ME(),q=supQ.toLowerCase();
+ const L=S.tickets.filter(k=>(supT==='all'||k.kind===supT)&&(!supAsg||(supAsg==='me'?k.assignee_id===me.id:supAsg==='none'?!k.assignee_id:k.assignee_id===supAsg))&&(!q||(k.title+' '+k.key+' '+(k.tags||[]).join(' ')+' '+k.desc).toLowerCase().includes(q)));
+ const so=(a,b)=>supSort==='new'?b.created.localeCompare(a.created):supSort==='sev'?((b.sev5||0)-(a.sev5||0))||(b.votes.length-a.votes.length):(b.votes.length-a.votes.length)||((b.sev5||0)-(a.sev5||0))||b.created.localeCompare(a.created);
+ const grp=[['open','Open & in progress',L.filter(tkOpen)],['done','Resolved',L.filter(k=>k.status==='Resolved')],['closed','Closed',L.filter(k=>k.status==='Closed')]];
+ const o=(arr,v)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join('');
+ return `<div class="sbar"><label class="ssrch">${sic('browse')}<input type="search" id="supq" placeholder="Search tickets, tags, keys" value="${esc(supQ)}" aria-label="Search tickets"></label>
+  <div class="seg">${[['all','All'],['bug','Bugs'],['idea','Suggestions']].map(([k,l])=>`<button class="${supT===k?'on':''}" data-supt="${k}">${l}</button>`).join('')}</div>
+  <label class="csl"><span class="sub">Assignee</span><select data-supa>${o([['','Anyone'],['me','Assigned to me'],['none','Unassigned'],...supTeam().map(u=>[u.id,u.name])],supAsg)}</select></label>
+  <label class="csl"><span class="sub">Sort</span><select data-supsort>${o([['votes','Top voted'],['new','Newest'],['sev','Severity']],supSort)}</select></label>
+  <span style="flex:1"></span><a class="pri sm sbtn" href="#support/submit">+ Submit</a></div>
+ <div class="slist">${grp.map(([id,lab,arr])=>`<div class="sgrp ${supShut[id]?'shut':''}"><button class="sgh" data-supg="${id}">${sic('chev','sgc')}<b>${lab}</b><span class="scnt">${arr.length}</span></button>
+  ${supShut[id]?'':arr.sort(so).map(tkRow).join('')||'<p class="sub sem">Nothing here.</p>'}</div>`).join('')}</div>`}
+function tkRow(k){const me=ME(),open=supOpen===k.key,v=k.votes.includes(me.id);
+ return `<div class="trow ${open?'open':''} ${tkOpen(k)?'':'cl'}" id="tk-${esc(k.key)}"><div class="trh" data-sopen="${esc(k.key)}" tabindex="0" role="button" aria-expanded="${open}">
+  <button class="tvote ${v?'on':''}" data-svote="${esc(k.id)}" title="${v?'Remove your upvote':'Upvote'}" aria-label="Upvote, ${k.votes.length} votes">${sic('up')}<span>${k.votes.length}</span></button>
+  ${tkPill(k)}<span class="ttl"><span class="tkey">${esc(k.key)}</span><span class="tnm">${esc(k.title)}</span>${k.kind==='bug'&&k.sev5>=4?`<span class="tsev sv${k.sev5}">${SEV5[k.sev5]}</span>`:''}</span>
+  <span class="tkc"><span class="tlb">Assignee</span>${k.assignee_id?esc(person(k.assignee_id)):'<span class="wmut">Unassigned</span>'}</span>
+  <span class="tkc">${tkDots(k)}</span>
+  <span class="tkc"><span class="tlb">Reported by</span>${esc(person(k.reporter_id))}</span>
+  <span class="sub tage">${ago(k.created)}</span>
+  <button class="ticn" data-sshare="${esc(k.key)}" title="Copy link" aria-label="Copy link to ${esc(k.key)}">${sic('share')}</button>
+  <span class="ticn tchev">${sic('chev')}</span></div>${open?tkBody(k):''}</div>`}
+function tkBody(k){const me=ME(),b=k.kind==='bug',ed=supEditDesc===k.key,sug=AREA_OWN[k.area];
+ return `<div class="tbd"><div class="tmain">
+  <div class="tks"><h5>Title</h5><input class="tti" data-sf="title" value="${esc(k.title)}" aria-label="Title"></div>
+  <div class="tks"><h5>Tags</h5><div class="stags sm">${(k.tags||[]).map(t=>`<span class="stag on">${esc(t)}<button data-stagx="${esc(t)}" aria-label="Remove ${esc(t)}">${sic('x')}</button></span>`).join('')||'<i class="sub">No tags</i>'}
+   <select class="stadd" data-stadd><option value="">+ Tag</option>${SUP_TAGS.filter(t=>!(k.tags||[]).includes(t)).map(t=>`<option>${t}</option>`).join('')}</select></div></div>
+  <div class="tks"><h5>Description ${ed?'':`<button class="lnk" data-sdesc="${esc(k.key)}">Edit</button>`}</h5>${ed?`<textarea id="sdesced" rows="6">${esc(k.desc)}</textarea><div class="tools"><button class="pri sm" data-sdsave>Save</button><button class="sm" data-sdcancel>Cancel</button></div>`:`<div class="tmd">${md(k.desc)||'<i class="sub">No description</i>'}</div>`}</div>
+  <div class="tks"><h5>Attachments (${(k.files||[]).length})</h5><div class="tatt">${(k.files||[]).map((f,i)=>`<span class="sth big">${f.thumb?`<img src="${f.thumb}" alt="">`:`<span class="sfile">${esc((f.name.split('.').pop()||'').toUpperCase())}</span>`}<span>${esc(f.name)}</span><button class="sthx" data-sfdel="${i}" aria-label="Remove attachment">${sic('x')}</button></span>`).join('')}
+   <label class="sth big sadd2"><input type="file" data-sfadd multiple hidden accept="image/*,.pdf,.txt,.csv,.xlsx,.docx">${sic('plus')}<span>Add file</span></label></div></div>
+  <div class="tks tcm"><h5>Comments (${k.comments.length})</h5><div class="tcadd">${av(me.id)}<input id="scm" placeholder="Add a comment…  Enter to post" aria-label="Add a comment"></div>
+   ${k.comments.slice().reverse().map(c=>`<div class="ivcm">${av(c.by)}<div><div><b>${esc(person(c.by))}</b> <span class="sub">${esc(fmt(c.at))}</span></div><div class="tmd">${md(c.text)}</div></div></div>`).join('')||'<i class="sub">No comments yet.</i>'}</div></div>
+ <aside class="tmeta"><div><span>Type</span><select data-sf="kind"><option value="bug" ${b?'selected':''}>Bug</option><option value="idea" ${b?'':'selected'}>Suggestion</option></select></div>
+  <div><span>Status</span><select data-sf="status">${TST.map(s=>`<option value="${s}" ${s===k.status?'selected':''}>${s==='New'?'Open':s}</option>`).join('')}</select></div>
+  <div><span>Assignee</span><select data-sf="assignee_id">${pOpts(k.assignee_id,'Choose assignee…')}</select></div>
+  ${sug&&sug!==k.assignee_id?`<div class="tsug"><button class="lnk" data-ssug="${sug}">Suggested: ${esc(person(sug))} (owns ${esc(k.area)})</button></div>`:''}
+  ${b?`<div><span>Severity</span><select data-sf="sev5">${[1,2,3,4,5].map(i=>`<option value="${i}" ${i===k.sev5?'selected':''}>${i} · ${SEV5[i]}</option>`).join('')}</select></div><div><span>Frequency</span><select data-sf="freq">${FREQ.map(f=>`<option ${f===k.freq?'selected':''}>${f}</option>`).join('')}</select></div>`:''}
+  <div><span>Reported by</span><a href="#person-${esc(k.reporter_id)}">${esc(person(k.reporter_id))}</a></div><div><span>Reported</span><b>${ago(k.created)}</b></div><div><span>Updated</span><b>${esc(fmt(k.updated||k.created))}</b></div>
+  <div><span>Attachments</span><b>${(k.files||[]).length}</b></div><div><span>Upvotes</span><b>${k.votes.length}</b></div>
+  ${k.assignee_id!==me.id?`<button class="sm" data-sme>Assign to me</button>`:''}</aside></div>`}
+const supTk=key=>S.tickets.find(x=>x.key===key);
+function supPut(key,patch,quiet){const k=supTk(key);if(!k)return;const n={...k,...patch,updated:iso(today())};if(patch.status&&['Resolved','Closed'].includes(patch.status)&&!k.resolved)n.resolved=iso(today());if(patch.sev5)n.sev=['Low','Low','Low','Medium','High','Critical'][+patch.sev5];put('tickets',n,true);if(!quiet)render()}
+/* ---- Patch notes ---- */
+function supNotes(){const can=rank(ME())>=4,inNotes=new Set(S.releases.flatMap(r=>r.items.map(i=>i[2]).filter(Boolean))),pend=S.tickets.filter(k=>k.status==='Resolved'&&!inNotes.has(k.key));
+ const lab={new:'New',improved:'Improved',fixed:'Fixed'};
+ return `<div class="snotes">${can&&pend.length?`<div class="sdraft"><span>${pl(pend.length,'resolved ticket')} not in any release yet.</span><button class="pri sm" data-srel>Draft release ${esc(nextVer())}</button></div>`:''}
+ ${S.releases.map(r=>`<article class="srel"><header><span class="sver">v${esc(r.ver)}</span><b>${esc(r.title)}</b><span class="sub">${esc(fmt(r.date))}</span></header>
+  ${['new','improved','fixed'].map(t=>{const it=r.items.filter(i=>i[0]===t);return it.length?`<div class="srs"><span class="srt ${t}">${lab[t]}</span><ul>${it.map(i=>`<li>${esc(i[1])}${i[2]?` <a href="#support/browse/${esc(i[2])}" class="tkey">${esc(i[2])}</a>`:''}</li>`).join('')}</ul></div>`:''}).join('')}</article>`).join('')}</div>`}
+const nextVer=()=>{const v=S.releases[0]?.ver||'1.0',[a,b]=v.split('.').map(Number);return a+'.'+(b+1)};
+/* ---- events ---- */
+afterR.push(()=>{if(view!=='support')return;const q=$('#supq');if(q)q.oninput=e=>{supQ=e.target.value;const p=e.target.selectionStart;render();const n=$('#supq');n.focus();n.setSelectionRange(p,p)};
+ const f=$('#supf');if(f){const d=supDraft[supKind];f.oninput=e=>{const t=e.target;if(t.name==='title')d.title=t.value;if(t.id==='supdesc'){d.desc=t.value;$('#supcnt').textContent=t.value.length+'/5000'}if(t.id==='supsev'){d.sev=+t.value;const s=$('#sevn');s.className='sevn sv'+d.sev;s.textContent=d.sev+'/5 · '+SEV5[d.sev]}};
+  f.onsubmit=e=>{e.preventDefault();supSubmitGo()};const fi=$('#supfile');fi.onchange=async()=>{d.files=d.files||[];await addFiles(fi.files,d.files);render()};
+  const dz=$('#supdrop');dz.ondragover=e=>{e.preventDefault();dz.classList.add('ov')};dz.ondragleave=()=>dz.classList.remove('ov');dz.ondrop=async e=>{e.preventDefault();d.files=d.files||[];await addFiles(e.dataTransfer.files,d.files);render()}}
+ if(supOpen){const r=document.getElementById('tk-'+supOpen);if(r&&!r.dataset.sc){r.dataset.sc=1;const L=$('.slist');if(L&&L.dataset.last!==supOpen){L.dataset.last=supOpen;r.scrollIntoView({block:'nearest'})}}}
+ const cm=$('#scm');if(cm)cm.onkeydown=e=>{if(e.key==='Enter'&&cm.value.trim()){e.preventDefault();const k=supTk(supOpen);supPut(supOpen,{comments:[...k.comments,{by:ME().id,at:iso(today()),text:cm.value.trim()}]});$('#scm')?.focus()}};
+ const fa=document.querySelector('[data-sfadd]');if(fa)fa.onchange=async()=>{const k=supTk(supOpen),fs=[...(k.files||[])];await addFiles(fa.files,fs);supPut(supOpen,{files:fs})}});
+function mdWrap(ta,kind){const s=ta.selectionStart,e=ta.selectionEnd,v=ta.value,sel=v.slice(s,e);let ins,cur;
+ const W={b:['**','**','bold'],i:['*','*','italic'],code:['`','`','code'],block:['\n```\n','\n```\n','code']};
+ if(W[kind]){const[a,b,ph]=W[kind];ins=a+(sel||ph)+b;cur=[s+a.length,s+a.length+(sel||ph).length]}
+ else if(kind==='link'){ins=`[${sel||'link text'}](https://)`;cur=[s+ins.length-9,s+ins.length-1]}
+ else{const lines=(sel||'item').split('\n');ins=(s&&v[s-1]!=='\n'?'\n':'')+lines.map((l,i)=>(kind==='ul'?'- ':(i+1)+'. ')+l).join('\n');cur=[s+ins.length,s+ins.length]}
+ ta.setRangeText(ins,s,e,'end');ta.focus();ta.setSelectionRange(cur[0],cur[1]);ta.dispatchEvent(new Event('input',{bubbles:true}))}
+document.addEventListener('click',async e=>{if(view!=='support')return;const T=e.target,stop=()=>{e.preventDefault();e.stopImmediatePropagation()};let b;
+ if(b=T.closest('[data-supk]')){stop();supKind=b.dataset.supk;return render()}
+ if(b=T.closest('[data-md]')){stop();return mdWrap($('#supdesc'),b.dataset.md)}
+ if(b=T.closest('[data-stag]')){stop();const d=supDraft[supKind];d.tags=d.tags||[];const t=b.dataset.stag;d.tags=d.tags.includes(t)?d.tags.filter(x=>x!==t):[...d.tags,t];b.classList.toggle('on');return}
+ if(b=T.closest('[data-sfq]')){stop();supDraft[supKind].freq=b.dataset.sfq;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+ if(b=T.closest("[data-sfrm]")){stop();supDraft[supKind].files.splice(+b.dataset.sfrm,1);return render()}
+ if(T.closest('[data-supclr]')){stop();supDraft[supKind]={};return render()}
+ if(b=T.closest('[data-supt]')){stop();supT=b.dataset.supt;return render()}
+ if(b=T.closest('[data-supg]')){stop();supShut[b.dataset.supg]=!supShut[b.dataset.supg];return render()}
+ if(b=T.closest('[data-svote]')){stop();const k=S.tickets.find(x=>x.id===b.dataset.svote),me=ME().id;return supPut(k.key,{votes:k.votes.includes(me)?k.votes.filter(u=>u!==me):[...k.votes,me]})}
+ if(b=T.closest('[data-sshare]')){stop();const url=location.href.split('#')[0]+'#support/browse/'+b.dataset.sshare;try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(err){toast(url)}return}
+ if(b=T.closest('[data-sopen]')){stop();const key=b.dataset.sopen;supEditDesc='';supOpen=supOpen===key?'':key;history.replaceState(null,'','#support/browse'+(supOpen?'/'+supOpen:''));return render()}
+ if(b=T.closest('[data-stagx]')){stop();const k=supTk(supOpen);return supPut(supOpen,{tags:k.tags.filter(t=>t!==b.dataset.stagx)})}
+ if(b=T.closest('[data-sdesc]')){stop();supEditDesc=b.dataset.sdesc;render();return $('#sdesced')?.focus()}
+ if(T.closest('[data-sdcancel]')){stop();supEditDesc='';return render()}
+ if(T.closest('[data-sdsave]')){stop();const v=$('#sdesced').value;supEditDesc='';return supPut(supOpen,{desc:v})}
+ if(b=T.closest('[data-sfdel]')){stop();const k=supTk(supOpen),fs=[...(k.files||[])];fs.splice(+b.dataset.sfdel,1);return supPut(supOpen,{files:fs})}
+ if(b=T.closest('[data-ssug]')){stop();const k=supTk(supOpen);return supPut(supOpen,{assignee_id:b.dataset.ssug,status:k.status==='New'?'Triaged':k.status})}
+ if(T.closest('[data-sme]')){stop();const k=supTk(supOpen);return supPut(supOpen,{assignee_id:ME().id,status:k.status==='New'?'Triaged':k.status})}
+ if(T.closest('[data-srel]')){stop();const inN=new Set(S.releases.flatMap(r=>r.items.map(i=>i[2]).filter(Boolean))),pend=S.tickets.filter(k=>k.status==='Resolved'&&!inN.has(k.key));
+  S.releases.unshift({id:uid('r'),ver:nextVer(),date:iso(today()),title:'Fixes and improvements',items:pend.map(k=>[k.kind==='bug'?'fixed':'new',k.title,k.key])});pend.forEach(k=>{k.status='Closed';k.updated=iso(today())});if(store===Local)Local.save();render();return toast('Release drafted; those tickets are now Closed')}
+},true);
+document.addEventListener('change',e=>{if(view!=='support')return;const el=e.target;
+ if(el.matches('[data-supa]')){e.stopImmediatePropagation();supAsg=el.value;return render()}
+ if(el.matches('[data-supsort]')){e.stopImmediatePropagation();supSort=el.value;return render()}
+ if(el.matches('[data-stadd]')&&el.value){e.stopImmediatePropagation();const k=supTk(supOpen);return supPut(supOpen,{tags:[...(k.tags||[]),el.value]})}
+ if(el.matches('[data-sf]')){e.stopImmediatePropagation();const f=el.dataset.sf;let v=el.value;if(f==='title'){v=v.trim();if(!v)return render()}if(f==='sev5')v=+v;const p={[f]:v};const k=supTk(supOpen);if(f==='assignee_id'&&v&&k.status==='New')p.status='Triaged';return supPut(supOpen,p)}},true);
+document.addEventListener('keydown',e=>{if(view!=='support')return;const h=e.target.closest?.('[data-sopen]');if(h&&(e.key==='Enter'||e.key===' ')&&e.target===h){e.preventDefault();h.click()}});
+
+afterR.push(()=>{if(view!=='support')return;const c=$('#chips');if(c){c.className='chips';c.innerHTML='';c.style.display='none'}});
+const fitChips2=fitChips;fitChips=function(){if(S&&view==='support')return;const c=$('#chips');if(c)c.style.display='';fitChips2()};
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
