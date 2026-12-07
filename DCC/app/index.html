@@ -1559,6 +1559,30 @@ aside.cside{border-left:1px solid var(--line)!important;padding-left:14px!import
 @media (min-width:901px){#org{max-height:calc(100vh - 300px)!important}}
 @media (max-width:900px){.seg{flex-wrap:wrap!important;flex-shrink:1;max-width:100%}}
 
+/* r5e: Home and project overview flat too; Messages modernised */
+.homeg,.pdg{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.homeg{border-top:1px solid var(--line)!important}
+.pdg{border-top:1px solid var(--line)!important}
+/* Primary buttons: squarer, not pill shaped */
+#main .pri,#main button.pri,#main a.pri,.tdab{border-radius:7px!important}
+/* Messages */
+.dmfs{display:flex!important;flex-wrap:nowrap!important;gap:2px!important;overflow:hidden}
+.dmf{white-space:nowrap;padding:6px 7px!important;font-size:13px!important}
+.dmlh .pri{background:none!important;color:var(--teal,#2dd4bf)!important;box-shadow:none!important;border:0!important;padding:0 6px!important}
+.dmq{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding-left:0!important}
+a.dmcv{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.05)!important}
+a.dmcv.on{background:rgba(45,212,191,.06)!important;box-shadow:inset 3px 0 0 var(--teal,#2dd4bf)!important}
+a.dmcv:hover{background:rgba(255,255,255,.04)!important}
+.dmb{border:0!important;border-radius:14px!important;background:rgba(255,255,255,.055)!important;box-shadow:none!important}
+.dmbw.me .dmb,.dmm.me .dmb,.me>.dmb{background:rgba(45,212,191,.12)!important}
+a.dmref{border:0!important;border-radius:0!important;background:none!important;box-shadow:inset 2px 0 0 rgba(255,255,255,.18)!important;padding:2px 0 2px 10px!important}
+.dmcr{border-top:1px solid var(--line)!important;background:none!important;align-items:center!important;gap:8px!important}
+.dmcr textarea{border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important;padding:10px 4px!important;resize:none}
+.dmcr textarea:focus{box-shadow:none!important}
+.dmcr .pri{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;font-size:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+.dmcr .pri svg{width:16px!important;height:16px!important;margin:0!important}
+.dmcr .dmattb{border:0!important;background:none!important}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
