@@ -180,7 +180,7 @@ const rel=s=>{const n=diff(s);return n===0?'today':n===1?'tomorrow':n===-1?'yest
 const money=n=>'$'+(n>=1000?Math.round(n/1000)+'k':Math.round(n));
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 const RAGN={G:'On track',A:'At risk',R:'Off track',D:'Delivered',P:'Planning'};
-const BADGE={R:'off-track.png',A:'at-risk.png',G:'on-track.png',D:'delivered.png',P:'planning.svg'};
+const BADGE={R:'off-track.png',A:'at-risk.png',G:'on-track.png',D:'delivered.png',P:'planning.png'};
 const badgeL=(r,h)=>`<span class="bl">${badge(r,h)}<span class="${r}t">${RAGN[r]||''}</span></span>`;
 const badge=(r,h=44)=>BADGE[r]?`<img class="bdg" src="status/${BADGE[r]}" alt="${RAGN[r]}" title="${RAGN[r]}" height="${h}" width="${Math.round(h*.84)}">`:'';
 const PAL=['#2f80ed','#9b51e0','#e0483e','#16a085','#f2994a','#c2549d','#5b6ee1','#7a8b1f'];
