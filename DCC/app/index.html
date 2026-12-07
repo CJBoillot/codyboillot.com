@@ -4037,7 +4037,7 @@ afterR.push(()=>{const m=H2L[view];if(!m)return;document.querySelectorAll('main 
 /* sidebar: To-do and Needs you live under Home */
 const spaceNavY=spaceNav;spaceNav=function(tv){const h=spaceNavY(tv),i=h.indexOf('<a href="#messages"');if(i<0)return h;const n=S?(()=>{const G=needsModel();return G.cap.length+G.off.length})():0,td=S?tdMine().filter(t=>!t.done).length:0;
  const a=(k,l,c)=>`<a href="#${k}" class="nmsg ${tv===k?'on':''}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${l}</span>${c?`<em class="dmn nnc">${c}</em>`:''}</a>`;
- return h.slice(0,i)+a('needs','Needs you',n)+a('todo','To-do',td)+h.slice(i)};
+ return h.slice(0,i)+a('todo','To-do',td)+h.slice(i)};
 afterR.push(()=>{if(view!=='todo'&&view!=='needs')return;const c=$('#chips');if(c){c.className='chips';c.innerHTML='';c.style.display='none'}});
 const fitChipsY=fitChips;fitChips=function(){if(S&&(view==='todo'||view==='needs'))return;fitChipsY()};
 
