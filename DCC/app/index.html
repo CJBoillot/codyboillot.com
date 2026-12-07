@@ -1227,6 +1227,21 @@ html.light img.lgl{filter:none}
 @media(hover:hover){.tda{display:none;opacity:1}.tdi:hover .tda,.tdi:focus-within .tda{display:flex}.tdi:hover .tdd,.tdi:focus-within .tdd{display:none}}
 @media(max-width:1100px){.tdl{height:auto;flex:none;min-height:0}}
 
+/* ===== r4t: vertical project list on Home ===== */
+.tiles.plist{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.plr{display:grid;grid-template-columns:26px minmax(0,1.6fr) 80px minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:12px;padding:6px 10px 6px 12px;min-height:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;position:relative;font:inherit}
+.plr::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--pc)}
+.plr:hover{background:var(--soft)}
+.pln{display:flex;align-items:baseline;gap:8px;min-width:0}.pln b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.pln .sub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0}
+.pls{font-size:12.5px;font-weight:600;white-space:nowrap}
+.plm{display:flex;align-items:center;gap:8px}.plm .meter{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;display:block}.plm .meter i{display:block;height:100%;border-radius:6px}.plm b{font-size:12.5px;width:34px;text-align:right}
+.plnote{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+@media(max-width:900px){.plr{grid-template-columns:24px minmax(0,1fr) auto;row-gap:3px;padding:8px 8px 8px 12px}.pln{flex-direction:column;gap:0}.plm{grid-column:2/-1}.plnote{grid-column:2/-1;text-align:left}}
+@media(min-width:901px){.plr{padding:4px 10px 4px 12px;grid-template-columns:24px minmax(0,2fr) 76px minmax(0,1fr) minmax(0,1fr)}}.plr .bdg{width:24px;height:24px}
+.pln .sub{display:none}
+@media(min-width:901px){.homeg .burnw svg{max-height:clamp(140px,calc(100vh - 718px),250px)}}
+@media(max-width:900px){.pln b{white-space:normal}.pls{align-self:start}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3720,6 +3735,14 @@ document.addEventListener('click',e=>{const T=e.target;if(!T.closest||!T.closest
  const dl=q('[data-tddel]');if(dl){st();const t=S.todos.find(x=>x.id===dl.dataset.tddel);S.todos=S.todos.filter(x=>x!==t);tdSave();tdRender();return toast('Deleted: '+(t?.text||'to-do'))}
  if(q('[data-tdsd]')){st();tdShowDone=!tdShowDone;return tdRender()}
  if(q('[data-tdclr]')){st();const me=ME().id;const n=S.todos.filter(x=>x.owner===me&&x.done).length;S.todos=S.todos.filter(x=>!(x.owner===me&&x.done));tdShowDone=false;tdSave();tdRender();return toast(`Cleared ${n} done`)}},true);
+
+/* ===== r4t: Home project tiles become a vertical list under the burndown ===== */
+afterR.push(()=>{if(view!=='home')return;const tl=$('.homeg .tiles');if(!tl||tl.classList.contains('plist'))return;
+ const ids=[...tl.querySelectorAll('[data-p]')].map(b=>b.dataset.p);if(!ids.length)return;tl.classList.add('plist');
+ tl.innerHTML=ids.map(id=>{const p=proj(id);if(!p)return'';const live=['G','A','R'].includes(p.rag);let z=null;try{z=live?burnSeries(p):null}catch(e){}const late=z&&z.fin>z.e+7;
+  const pct=p.rag==='D'||p.rag==='X'?100:p.rag==='P'?0:p.progress;
+  const note=p.rag==='P'?'Starts '+esc(fmt(p.start_date)):p.rag==='D'?'Delivered '+esc(fmt(p.end_date)):p.rag==='X'?'All work done':z?`<span class="${late?'late':''}">${late?'Late ~'+(z.fin-z.e)+'d':'On pace'}</span> · ends ${esc(fmt(p.end_date))}`:'';
+  return `<button class="plr" data-p="${esc(p.id)}" style="--pc:${esc(p.color)}">${badge(p.rag,26)}<span class="pln"><b>${esc(p.name)}</b><span class="sub">${esc(p.client)}</span></span><span class="pls" style="color:${SCOL[p.rag]||'var(--mut)'}">${esc(RAGN[p.rag]||'')}</span><span class="plm"><span class="meter"><i style="width:${pct}%;background:${esc(p.color)}"></i></span><b>${pct}%</b></span><span class="plnote sub">${note}</span></button>`}).join('')});
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
