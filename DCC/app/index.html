@@ -1005,6 +1005,17 @@ section:has(> div > #src),section:has(#src){display:none!important}
 .tmeta>div{padding:5px 0}
 a.pri.sbtn{padding:7px 14px;border-radius:10px;color:#04121c;font-weight:600;background:linear-gradient(90deg,var(--teal),#8b5cf6)}
 
+.ivpw{padding-top:4px}.ivpage{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 22px}
+.ivpage .iv{max-width:none}.ivpgb{display:flex;gap:8px;align-items:center}
+a.btnl{text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+@media(max-width:900px){
+ .ivpage{padding:12px 12px}
+ #ivpage .ivh{flex-wrap:wrap;gap:8px}#ivpage .ivpgb{width:100%;justify-content:flex-end}#ivpage .ivpgb .sm{white-space:nowrap}
+ #ivpage .ivt{flex-wrap:wrap}#ivpage .ivt .wti{flex:1 1 100%;min-width:0;order:5}
+ #ivpage .ivrel{display:grid!important;grid-template-columns:1fr!important;gap:14px}
+ #ivpage .ivg{grid-template-columns:1fr!important}
+}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1278,7 +1289,7 @@ function render(){
  const BN=['home','portfolio','board','meetings'],ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`,inMore=!BN.includes(tv);
  $('#bnav').innerHTML=BN.map(k=>`<a href="#${k}" class="${tv===k?'on':''}">${ic(k)}<span>${k==='portfolio'?'Projects':k==='meetings'?'Meetings':VIEWS[k]}</span></a>`).join('')+`<button type="button" class="${inMore?'on':''}" data-more aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${inMore?esc(tv==='notes'?'Notes':VIEWS[tv]||'More'):'More'}</span></button>`;
  $('#moreg').innerHTML=Object.keys(VIEWS).filter(k=>!BN.includes(k)).map(k=>`<a href="#${k}" class="${tv===k?'on':''}" data-more-close>${ic(k)}${VIEWS[k]}</a>`).join('');
- $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,archive:vArchive,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
+ $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,archive:vArchive,item:vItem,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
  if(view==='portfolio')drawTL(vp);if(view==='board')bindBoard();if(view==='people')bindOrg();if(view==='work'){const w=$('#wq');if(w)w.oninput=e=>{wq=e.target.value;const p=e.target.selectionStart;render();const n=$('#wq');n.focus();n.setSelectionRange(p,p)}}if(view==='staff')bindStaff();if(view==='notes')bindNotes();if(view==='reports')bindReports(vp,ids);
  $('#src').textContent='Data source: '+store.name+'. All names, clients and figures are fictional sample data.';
  if(openPid)drawer(openPid);
@@ -2928,10 +2939,10 @@ document.addEventListener('click',async e=>{const T=e.target;if(view!=='work'&&!
  if(b=d('[data-xren]')){stop();unpop();wEdit={key:b.dataset.xren,f:'title'};return paintWork()}
  if(b=d('[data-xadd]')){stop();unpop();const k=b.dataset.xadd;wAdd={key:k};WO.add(k);if(WS.depth<=LV[kidT(k.split('|')[0])])WS.depth=LV[kidT(k.split('|')[0])]+1;wSave();return render()}
  if(b=d('[data-xmenu]')){stop();return pop(b,rowMenu(b.dataset.xmenu),'wrowm')}
- if(b=d('[data-xopen]')){stop();unpop();const[t,id]=b.dataset.xopen.split('|');wDr=1;wFocus=b.dataset.xopen;ivCur={t,id};return render()}
+ if(b=d('[data-xopen]')){stop();unpop();const[t,id]=b.dataset.xopen.split('|');wFocus=b.dataset.xopen;return issueView(t,id)}
  if(b=d('[data-xmv]')){stop();unpop();const p=b.dataset.xmv.split('|');return moveRank(p[0]+'|'+p[1],+p[2])}
  if(b=d('[data-xdel]')){stop();unpop();const[t,id]=b.dataset.xdel.split('|'),x=wget(t,id);return batch(`${x.key||WN[t]} deleted`,()=>{wdel(t,id);wSelSet.delete(b.dataset.xdel);if(ivCur&&ivCur.id===id){wDr=null;ivCur=null}})}
- if(b=d('[data-xr]')){if(d('input,button,select,a'))return;stop();const k=b.dataset.xr,[t,id]=k.split('|');clearTimeout(wClickT);if(e.detail>1)return;wClickT=setTimeout(()=>{wFocus=k;wDr=1;ivCur={t,id};render()},d('.wnm')?230:0);return}
+ if(b=d('[data-xr]')){if(d('input,button,select,a'))return;stop();const k=b.dataset.xr,[t,id]=k.split('|');clearTimeout(wClickT);if(e.detail>1)return;wClickT=setTimeout(()=>{wFocus=k;issueView(t,id)},d('.wnm')?230:0);return}
 },true);
 document.addEventListener('dblclick',e=>{const r=e.target.closest?.('[data-xr] .wnm');if(!r||view!=='work')return;e.preventDefault();clearTimeout(wClickT);wEdit={key:r.closest('[data-xr]').dataset.xr,f:'title'};paintWork()},true);
 document.addEventListener('change',async e=>{const el=e.target;if(view!=='work')return;let a;
@@ -2955,7 +2966,7 @@ document.addEventListener('keydown',async e=>{if(view!=='work')return;const el=e
  if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')&&t!=='project'){e.preventDefault();return moveRank(k,e.key==='ArrowUp'?-1:1)}
  if(e.key==='ArrowRight'){e.preventDefault();if(!WO.has(k)){WO.add(k);wSave();render();$(`[data-xr="${k}"]`)?.focus()}else go(i+1);return}
  if(e.key==='ArrowLeft'){e.preventDefault();if(WO.has(k)&&!fOn()){WO.delete(k);wSave();render();$(`[data-xr="${k}"]`)?.focus()}else{const pk=parentKey(t,x);const j=wRows.findIndex(r=>r.key===pk);if(j>=0)go(j)}return}
- if(e.key==='Enter'){e.preventDefault();wDr=1;ivCur={t,id:x.id};wFocus=k;render();return}
+ if(e.key==='Enter'){e.preventDefault();wFocus=k;issueView(t,x.id);return}
  if(e.key===' '){e.preventDefault();wSelSet.has(k)?wSelSet.delete(k):wSelSet.add(k);render();$(`[data-xr="${k}"]`)?.focus();return}
  if(e.key==='F2'){e.preventDefault();wEdit={key:k,f:'title'};return paintWork()}
  if(e.key==='Delete'&&t!=='project'&&!kidsRaw(t,x.id).length){e.preventDefault();return batch(`${x.key} deleted`,()=>wdel(t,x.id))}},true);
@@ -3203,6 +3214,28 @@ document.addEventListener('keydown',e=>{if(view!=='support')return;const h=e.tar
 
 afterR.push(()=>{if(view!=='support')return;const c=$('#chips');if(c){c.className='chips';c.innerHTML='';c.style.display='none'}});
 const fitChips2=fitChips;fitChips=function(){if(S&&view==='support')return;const c=$('#chips');if(c)c.style.display='';fitChips2()};
+
+/* ===== r4l: every work item has its own page: #<project-slug>/<key> ===== */
+VIEWS.item='Work item';SPV.add('item');
+let curItem=null;
+const pslug=p=>String(p.name||p.id).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ikey=(t,x)=>(x.key||(t+'-'+x.id)).toLowerCase();
+function itemHash(t,id){const x=wget(t,id);if(!x)return'';if(t==='project')return'project-'+x.id;const p=proj(x.project_id);return (p?pslug(p):'item')+'/'+ikey(t,x)}
+function findItem(ps,k){const p=S.projects.find(q=>pslug(q)===ps);if(!p)return null;for(const t of ['initiative','epic','story','task']){const x=S[WT[t]].find(y=>y.project_id===p.id&&ikey(t,y)===k);if(x)return{t,id:x.id,pid:p.id}}return null}
+function tryItem(){const h=decodeURIComponent(location.hash.slice(1)),[a,b]=h.split('/');if(S&&a&&b&&!VIEWS[a]&&!a.startsWith('project-')&&!a.startsWith('person-')){const f=findItem(a,b.toLowerCase());if(f){view='item';curItem=f;return true}}return false}
+const route0l=route;route=function(){if(tryItem())return;curItem=null;route0l()};
+const render0l=render;let itemRetry=0;render=function(){if(S&&view!=='item'&&location.hash.slice(1).includes('/'))tryItem();if(S&&view==='item'){if(!curItem||!wget(curItem.t,curItem.id)){view='work';curItem=null}else space=curItem.pid}render0l();
+ if(S&&view!=='item'&&location.hash.slice(1).includes('/')&&!itemRetry){itemRetry=1;if(tryItem()){space=curItem.pid;render0l()}itemRetry=0}};
+function vItem(){return `<section class="band ivpw"><div id="ivpage" class="ivpage"></div></section>`}
+afterR.push(()=>{if(view!=='item'||!curItem)return;ivCur=null;issueView(curItem.t,curItem.id);const w=$('#tabs a[href="#work"]');if(w)w.classList.add('on');document.title=(wget(curItem.t,curItem.id)?.key||'Work item')+' · DCC'});
+afterR.push(()=>{if(view!=='item')document.title='Delivery Command Center'});
+const issueView1=issueView;issueView=function(t,id){if(view==='item'&&curItem&&curItem.t===t&&curItem.id===id)return issueView1(t,id);const h=itemHash(t,id);if(!h)return;if(location.hash==='#'+h)return issueView1(t,id);location.hash=h};
+const ivShow1=ivShow;ivShow=function(h){const pg=view==='item'&&$('#ivpage');if(pg){pg.innerHTML=h.replace('<button class="sm" data-close>Close</button>','<span class="ivpgb"><button class="sm" data-ivcopy title="Copy link to this item">Copy link</button><a class="sm btnl" href="#work">Back to Work</a></span>');return}ivShow1(h)};
+function ivRefresh(){const c=(view==='item'&&$('#ivpage'))||(typeof wDr!=='undefined'&&wDr&&view==='work'&&$('#wdrw'))||($('#modal').classList.contains('on')&&$('#modal'));if(!ivCur||!c||!c.querySelector('.iv'))return;const sy=scrollY,sc=c.scrollTop,ae=document.activeElement?.id;issueView1(ivCur.t,ivCur.id);c.scrollTop=sc;if(view==='item')scrollTo(0,sy);if(ae)$('#'+ae)?.focus()}
+document.addEventListener('click',async e=>{if(view!=='item')return;const T=e.target;
+ if(T.closest('#ivpage [data-close]')){e.preventDefault();e.stopImmediatePropagation();location.hash='work';return}
+ if(T.closest('[data-ivcopy]')){e.preventDefault();e.stopImmediatePropagation();const u=location.href;try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(err){toast(u)}}},true);
+const taskModal1=taskModal;taskModal=function(id){if(id&&S.tasks.some(x=>x.id===id))return issueView('task',id);return taskModal1(id)};
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
