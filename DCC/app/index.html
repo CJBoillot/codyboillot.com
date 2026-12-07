@@ -1428,6 +1428,19 @@ h3.ih .h2l svg{width:13px;height:13px}
 .rmfb{display:flex;gap:6px;align-items:center}.rmdel{color:var(--r)}
 .rmk3 i.k-event{border:2px solid #f472b6;background:transparent}
 
+/* r5b: centered avatar initials everywhere; client stakeholders as one slim row */
+.av{justify-content:center;text-align:center}
+.ocl button.plc>span.av,.ocl .plc span.av{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;flex:none}
+.ocl{flex-wrap:nowrap;gap:0;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);min-width:0;overflow:hidden}
+.ocl>.sub{flex:none;margin-right:6px;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.ocl button.plc{background:none;border:0;border-radius:6px;padding:3px 12px;gap:7px;min-width:0;flex:0 1 auto;box-shadow:-1px 0 0 var(--line)}
+.ocl button.plc:hover{background:var(--soft)}
+.ocl button.plc .av{width:22px;height:22px;font-size:9.5px}
+.ocl button.plc>span:not(.av){display:flex;flex-direction:column;gap:0;min-width:0;white-space:nowrap;line-height:1.25}
+.ocl button.plc>span:not(.av) b{font-size:12.5px;font-weight:600;display:block}
+.ocl button.plc>span:not(.av) .sub{display:block;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+@media (max-width:900px){.ocl{flex-wrap:wrap;overflow:visible}.ocl>.sub{width:100%}.ocl button.plc{box-shadow:none;padding:4px 6px}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
