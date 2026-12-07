@@ -16,7 +16,7 @@
 --bg:#0a1124;--ink:#e9f0fa;--mut:#98a6c2;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.045);--soft:rgba(255,255,255,.035);
 --glass:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));--gl:rgba(255,255,255,.11);
 --teal:#19d3c5;--vio:#8b5cf6;--grad:linear-gradient(90deg,#19d3c5,#8b5cf6);--acc:#ff8a3d;
---g:#3ddc84;--a:#ffc14d;--r:#ff5d5d;--d:#4da3ff;--pl:#b18cff;--p:#b18cff;--gb:rgba(61,220,132,.14);--ab:rgba(255,193,77,.14);--rb:rgba(255,93,93,.15);
+--g:#3ddc84;--a:#ffc14d;--r:#ff5d5d;--d:#f0c14b;--pl:#b18cff;--p:#b18cff;--gb:rgba(61,220,132,.14);--ab:rgba(255,193,77,.14);--rb:rgba(255,93,93,.15);
 --sky:transparent;--skyink:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg) radial-gradient(1100px 700px at 100% -10%,rgba(139,92,246,.22),transparent 60%) fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -201,12 +201,12 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none;-webkit
 @media(max-width:700px){.kscroll{scroll-snap-type:x mandatory;scroll-padding:0 2px}body.dragging .kscroll{scroll-snap-type:none}.kbx .ch,.kbx .cell{scroll-snap-align:start}.cell{min-height:64px}.kbx{grid-template-columns:repeat(var(--n),calc(100vw - 112px));min-width:0}.kbx .corner{display:none}.kbx .lh{grid-column:1/-1;position:sticky;left:0;max-width:calc(100vw - 64px);flex-direction:row;flex-wrap:wrap;align-items:center}.kbx .lh .wl{flex:1;min-width:140px}}
 .hasw{position:relative;overflow:hidden;isolation:isolate;border-color:color-mix(in srgb,var(--sc) 38%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--sc) 30%,transparent),0 0 0 0 transparent}
 .hasw::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 100%,color-mix(in srgb,var(--sc) 16%,transparent),transparent 60%);pointer-events:none}
-.wm{position:absolute;z-index:-1;right:-26px;bottom:-30px;width:150px;height:auto;opacity:.24;transform:rotate(-16deg);pointer-events:none;filter:saturate(1.15) drop-shadow(0 0 18px color-mix(in srgb,var(--sc) 40%,transparent))}
-.wm[src$='planning.png'],.wm[src$='delivered.png']{opacity:.34}.sp>.wm{width:190px;right:-34px;top:-40px;bottom:auto;transform:rotate(14deg);opacity:.14}
+.wm{position:absolute;z-index:-1;right:-16px;bottom:-22px;width:172px;height:auto;opacity:.3;pointer-events:none;filter:saturate(1.1)}
+.sp>.wm{width:210px;right:-22px;top:-30px;bottom:auto;opacity:.2}
 .wmt{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sc)}.wmt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sc);box-shadow:0 0 8px var(--sc)}
 .sp>.wmt{position:absolute;right:16px;top:14px}.sp .sph{padding-right:90px}
 .sp .sec,.sp .addsec,.sp .sph{position:relative}
-@media(max-width:700px){.kbx .lh.hasw .wm{width:110px;bottom:-26px}}
+@media(max-width:700px){.kbx .lh.hasw .wm{width:120px;bottom:-24px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -252,10 +252,10 @@ const fmtD=s=>parse(s).toLocaleDateString(undefined,{weekday:'short',month:'shor
 const rel=s=>{const n=diff(s);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n<0?`${-n} days late`:`in ${n} days`};
 const money=n=>'$'+(n>=1000?Math.round(n/1000)+'k':Math.round(n));
 const uid=p=>p+Math.random().toString(36).slice(2,8);
-const RAGN={G:'On track',A:'At risk',R:'Off track',D:'Delivered',P:'Planning'};
-const BADGE={R:'off-track.png',A:'at-risk.png',G:'on-track.png',D:'delivered.png',P:'planning.png'};
-const SCOL={R:'var(--r)',A:'var(--a)',G:'var(--g)',D:'var(--d)',P:'var(--pl)'};
-const wm=r=>BADGE[r]?`<img class="wm" src="status/${BADGE[r]}" alt="" aria-hidden="true"><span class="wmt">${RAGN[r]}</span>`:'';
+const RAGN={G:'On track',A:'At risk',R:'Off track',D:'Delivered',P:'Planning',X:'Done'};
+const BADGE={R:'off-track.png',A:'at-risk.png',G:'on-track.png',D:'delivered.png',P:'planning.png',X:'done.png'};
+const SCOL={R:'var(--r)',A:'var(--a)',G:'var(--g)',D:'var(--d)',P:'var(--pl)',X:'#4da3ff'};
+const wm=r=>BADGE[r]?`<img class="wm" src="status/bg/${BADGE[r].replace('.png','.webp')}" alt="" aria-hidden="true"><span class="wmt">${RAGN[r]}</span>`:'';
 const badgeL=(r,h)=>`<span class="bl">${badge(r,h)}<span class="${r}t">${RAGN[r]||''}</span></span>`;
 const badge=(r,h=44)=>BADGE[r]?`<img class="bdg" src="status/${BADGE[r]}" alt="${RAGN[r]}" title="${RAGN[r]}" height="${h}" width="${Math.round(h*.84)}">`:'';
 const PAL=['#2f80ed','#9b51e0','#e0483e','#16a085','#f2994a','#c2549d','#5b6ee1','#7a8b1f'];
@@ -358,13 +358,14 @@ function seed(){
  setA('u4','p4','epic','Requested',-12,'Data use agreement in review with the county');setA('u12','p6','sap','Needed',-1,'Not requested yet; needed for glossary batch 2');
  setA('u16','p1','vpn','Requested',-6,'Needed to test reconciliation queries');setA('u13','p3','snow','Remove',-14,'Rolled off in October; access is still active','Write');
  const six=x=>x.filter(r=>(r.project_id||r.id)!=='p7');
+ for(const t of tasks)if(projects.find(p=>p.id===t.project_id)?.rag==='D'){t.status='Done';t.in_sprint=false}
  const sections=[];for(const p of six(projects))SECN.forEach((n,i)=>sections.push({id:'s'+p.id+'_'+i,project_id:p.id,name:n,ord:i}));
  for(const a of assignments)a.section_id='s'+a.project_id+'_'+(TEAMSEC[people.find(p=>p.id===a.person_id)?.team_id]??0);
  return {teams,people,assignments:six(assignments),projects:six(projects),initiatives,epics,stories,milestones:six(milestones),tasks:six(tasks),raid:six(raid),raci:six(raci),meetings:six(meetings),updates:six(updates),reports:[],systems,access:six(access),sections};
 }
 
 /* Storage: localStorage for the standalone demo; a Supabase adapter switches on only if config.js provides keys. */
-const KEY='dcc-v7';let S,store;
+const KEY='dcc-v8';let S,store;
 const Local={name:'Sample data, saved in this browser only',
  async load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!saved||!saved.data||!TABLES.every(t=>Array.isArray(saved.data[t])))return seed();
@@ -580,7 +581,7 @@ function vBoard(vp,ids){
  const tot=c=>ts.filter(t=>t.status===c).length;
  return `<section class="band"><div class="tools" style="margin-bottom:14px"><div class="seg">${[['project','By project'],['person','By person'],['team','By team']].map(([k,v])=>`<button class="sm ${groupBy===k?'on':''}" data-grp="${k}">${v}</button>`).join('')}</div>
  <input type="search" id="bq" placeholder="Search tasks or people" value="${esc(bq)}" aria-label="Search tasks"><label class="chk"><input type="checkbox" id="spo" ${sprintOnly?'checked':''}> Current sprint only</label><label class="chk"><input type="checkbox" id="sbl" ${showBl?'checked':''}> Show backlog</label><button class="pri" id="addT">Add task</button></div>
- <div class="wrap" style="padding:14px"><div class="kscroll"><div class="kbx" style="--n:${cols.length}"><div class="corner sub" style="align-self:end;padding:4px 6px">${lanes.length} ${groupBy==='person'?'people':groupBy==='team'?'teams':'projects'}</div>${cols.map(c=>`<div class="ch"><span class="cd" style="background:${CCOL[c]}"></span>${c}<span class="cnt">${tot(c)}</span></div>`).join('')}
+ <div class="wrap" style="padding:14px"><div class="kscroll"><div class="kbx" style="--n:${cols.length}"><div class="corner sub" style="align-self:end;padding:4px 6px">${lanes.length} ${groupBy==='person'?'people':groupBy==='team'?'teams':'projects'}</div>${cols.map(c=>`<div class="ch">${c==='Done'?`<img src="status/done.png" alt="" width="22" height="22" style="margin:-4px 0">`:`<span class="cd" style="background:${CCOL[c]}"></span>`}${c}<span class="cnt">${tot(c)}</span></div>`).join('')}
  ${lanes.map(l=>`<div class="lh ${l.cls||''}" style="${l.st||''}">${l.h}</div>`+cols.map(c=>`<div class="cell dz" data-accept="task" data-col="${c}" data-lane="${esc(l.k)}">${l.l.filter(t=>t.status===c).map(card).join('')}</div>`).join('')).join('')}</div></div>
  ${lanes.length?'':'<p class="empty">No tasks match.</p>'}</div>
  <p class="note">Drag a card to change its status${groupBy==='person'?', or drop it in another person’s row to reassign it':''}. On a phone, press and hold a card, then drag. Click a card to edit it. Red cards are past due. The workload bar compares open points with each person’s capacity from their allocation.</p></section>`}
@@ -822,13 +823,13 @@ function vProject(pid){const p=proj(pid);if(!p)return'<section class="band"><div
   ${sp&&p.sprint_goal?`<p style="margin:0 0 8px"><b>Goal:</b> ${esc(p.sprint_goal)}</p>`:''}<div class="sub">${dn} of ${tot} points done</div><div class="meter" style="margin-bottom:12px"><i style="width:${tot?dn/tot*100:0}%"></i></div>
   ${cur.map(storyBlock).join('')||'<p class="empty">Nothing in flight.</p>'}${loose.length?`<h3 style="margin:16px 0 6px">Tasks not linked to a story</h3>${loose.map(t=>`<div class="li tk"><div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)} · due ${esc(fmt(t.due))}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}`:''}</div>
  <div><div class="hd"><h2>Backlog</h2><p>${back.length} ${back.length===1?'story':'stories'} · ${back.reduce((a,s)=>a+ptsOf(s.id),0)} points</p></div>${back.map(storyBlock).join('')||'<p class="empty">Backlog is empty.</p>'}
-  ${done.length?`<h3 style="margin:16px 0 6px">Done</h3>${done.map(storyBlock).join('')}`:''}</div></div></section>`}
+  ${done.length?`<h3 style="margin:16px 0 6px;display:flex;align-items:center;gap:10px">${badge('X',56)} Done</h3>${done.map(storyBlock).join('')}`:''}</div></div></section>`}
 
 /* Work breakdown across projects */
 function vWork(vp){return `<section class="band"><div class="wrap"><div class="hd"><h2>Work breakdown</h2><p>Project › Initiative › Epic › Story › Task. Click to open each level.</p></div>
  ${vp.map(p=>{const ins=S.initiatives.filter(i=>i.project_id===p.id),loose=S.tasks.filter(t=>t.project_id===p.id&&!t.story_id);
   return `<details class="tree" open><summary>${lvl('Project')} <a href="#project-${esc(p.id)}"><b>${esc(p.name)}</b></a> ${badge(p.rag,72)}<span class="sub">${pl(ins.length,'initiative')} · ${pl(S.epics.filter(x=>x.project_id===p.id).length,'epic')} · ${pl(S.stories.filter(x=>x.project_id===p.id).length,'story','stories')} · ${pl(S.tasks.filter(x=>x.project_id===p.id).length,'task')}</span></summary>
-  ${ins.map(i=>`<details open><summary>${lvl('Initiative')} <b>${esc(i.title)}</b></summary>${S.epics.filter(x=>x.initiative_id===i.id).map(x=>{const st=epicStats(x.id);return `<details><summary>${lvl('Epic')} <b>${esc(x.title)}</b><span class="sub">${st.pct}% · ${pl(st.ss.length,'story','stories')} · target ${esc(fmt(x.target))}</span></summary>${st.ss.map(s=>`<details><summary>${lvl('Story')} ${esc(s.title)} ${stPill(stOf(s.id))}<span class="sub">${ptsOf(s.id)} pts</span></summary>${tasksOf(s.id).map(t=>`<div class="li tk">${lvl('Task')}<div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)} · ${+t.points||0} pt · due ${esc(fmt(t.due))}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}</details>`).join('')}</details>`}).join('')}</details>`).join('')}
+  ${ins.map(i=>`<details open><summary>${lvl('Initiative')} <b>${esc(i.title)}</b></summary>${S.epics.filter(x=>x.initiative_id===i.id).map(x=>{const st=epicStats(x.id);return `<details><summary>${lvl('Epic')} <b>${esc(x.title)}</b>${st.pct>=100?badge('X',52):''}<span class="sub">${st.pct}% · ${pl(st.ss.length,'story','stories')} · target ${esc(fmt(x.target))}</span></summary>${st.ss.map(s=>`<details><summary>${lvl('Story')} ${esc(s.title)} ${stPill(stOf(s.id))}<span class="sub">${ptsOf(s.id)} pts</span></summary>${tasksOf(s.id).map(t=>`<div class="li tk">${lvl('Task')}<div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)} · ${+t.points||0} pt · due ${esc(fmt(t.due))}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}</details>`).join('')}</details>`}).join('')}</details>`).join('')}
   ${loose.length?`<details><summary>${lvl('Unplanned')} ${loose.length} tasks not linked to a story</summary>${loose.map(t=>`<div class="li tk"><div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}</details>`:''}</details>`}).join('')}</div></section>`}
 
 /* Profile page */
