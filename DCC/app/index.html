@@ -543,6 +543,24 @@ body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11p
 .ivmt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;align-items:center}.ivmt input{min-height:32px;font-size:13px}.ivmt .sm{min-height:26px;padding:0 6px}
 .ivdep{display:flex;gap:6px;align-items:center;font-size:13px;margin-bottom:4px}.ivdep span{flex:1}.ivdep .sm{min-height:22px;padding:0 6px;font-size:11px}
 @media(max-width:900px){.ivg,.ivdd,.ivus{grid-template-columns:1fr}.modal.xl{padding:14px}}
+/* round 4c: open hierarchy, IDs, no boxes */
+.wkey{flex:none;font:700 11.5px/1 Inter,sans-serif;letter-spacing:.03em;padding:4px 7px;border-radius:6px;color:#0b1226;background:var(--lc);white-space:nowrap;justify-self:start}.wkey.big{font-size:13px;padding:5px 9px}
+.wkey.t-story,.wkey.t-task{color:var(--lc);background:color-mix(in srgb,var(--lc) 16%,transparent);border:1px solid color-mix(in srgb,var(--lc) 45%,transparent);padding:2px 6px;font-size:10.5px}
+.wtree .wp{padding:6px 8px 8px}.wpb{gap:2px;padding:0}
+.wi,.wi.open{border:0;background:none;border-radius:0}
+.wir,.wi.open>.wir{background:none;border:0;border-radius:8px;border-bottom:1px solid rgba(255,255,255,.06);padding:7px 6px}
+.wir .wtt{font-size:15px;color:#ffd27a}
+.wib{padding:2px 0 6px 6px;margin-left:19px;border-left:2px solid color-mix(in srgb,#ffc14d 55%,transparent);gap:0}
+.wibt{border:0;padding:4px 0 4px 8px;margin:0;gap:10px}.wibt .sm{min-height:26px;font-size:12px;padding:0 8px}
+.we,.we.open{background:none;border:0;border-radius:0}
+.wer{padding:6px 6px 6px 8px;border-bottom:1px solid rgba(255,255,255,.05)}.wer .wtt{color:#c9b5ff}
+.wstb{margin:0 0 4px 19px;border-top:0;border-left:2px solid color-mix(in srgb,#8b5cf6 60%,transparent);padding-left:6px}
+.wsth{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+.wstr{border-radius:6px}.wstr .wtt>span{display:block}.wstr .wkey{margin-right:4px;vertical-align:1px}.wchips{display:inline-flex;margin:0 0 0 4px;vertical-align:1px}
+.wtr{padding-left:6px}.wtr .wtt{padding-left:16px}
+.wqa{margin:2px 0 2px 8px}.wpb>.wqa{margin-left:4px}
+.wir>.wtag,.wer>.wtag{display:none}
+@container (max-width:640px){.wir,.wer{grid-template-columns:24px auto minmax(0,1fr) auto}.wib{margin-left:10px}.wstb{margin-left:10px}.wchips{display:none}}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1695,14 +1713,14 @@ function vWork(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||w
  /* story table: rows are stories, tasks fold out underneath */
  const storyTable=(ss,eid)=>`<div class="wstb"><div class="wsth"><span></span><span>Story</span><span>Status</span><span>Points</span><span>Tasks</span><span>Assignee</span></div>
   ${ss.map(s=>{const all=tasksOf(s.id),ts=all.filter(t=>!act0||tOk(t)),dn=all.filter(t=>t.status==='Done').length,ppl=[...new Set(all.map(t=>t.assignee_id))];
-   return `<div class="wstr ${selC('story',s.id)}" data-ws="story|${esc(s.id)}" tabindex="0">${chev(s.id,all.length)}<span class="wtt">${IDOC}<span>${esc(s.title)}<span class="wchips">${wReady(s)}</span></span></span>${tStat(stOf(s.id))}<span class="wnum">${estMode==='tee'?TEE(ptsOf(s.id)):ptsOf(s.id)}</span><span class="wnum ${dn===all.length&&all.length?'ok':''}">${ICHK}${dn}/${all.length}</span>${avs(ppl)}</div>
-   ${op(s.id)?ts.map(t=>{const late=t.status!=='Done'&&diff(t.due)<0;return `<div class="wtr ${selC('task',t.id)}" data-ws="task|${esc(t.id)}" tabindex="0"><span></span><span class="wtt"><span class="wtag t-task">Task</span>${esc(t.title)}</span>${tStat(t.status)}<span class="wnum">${est(t.points)}</span><span class="wnum ${late?'late':''}">${esc(fmt(t.due))}</span>${avs([t.assignee_id])}</div>`}).join(''):''}`}).join('')||'<p class="sub wem">No stories yet.</p>'}
+   return `<div class="wstr ${selC('story',s.id)}" data-ws="story|${esc(s.id)}" tabindex="0">${chev(s.id,all.length)}<span class="wtt"><span><span class="wkey t-story">${esc(s.key||'')}</span> ${esc(s.title)}<span class="wchips">${wReady(s)}</span></span></span>${tStat(stOf(s.id))}<span class="wnum">${estMode==='tee'?TEE(ptsOf(s.id)):ptsOf(s.id)}</span><span class="wnum ${dn===all.length&&all.length?'ok':''}">${ICHK}${dn}/${all.length}</span>${avs(ppl)}</div>
+   ${op(s.id)?ts.map(t=>{const late=t.status!=='Done'&&diff(t.due)<0;return `<div class="wtr ${selC('task',t.id)}" data-ws="task|${esc(t.id)}" tabindex="0"><span></span><span class="wtt">${wkey('task',t)}${esc(t.title)}</span>${tStat(t.status)}<span class="wnum">${est(t.points)}</span><span class="wnum ${late?'late':''}">${esc(fmt(t.due))}</span>${avs([t.assignee_id])}</div>`}).join(''):''}`}).join('')||'<p class="sub wem">No stories yet.</p>'}
   <button class="wqa" data-wnew="story|${esc(eid)}">+ Quick add story</button></div>`;
  const epicRow=e=>{const st=epicStats(e.id),late=st.pct<100&&diff(e.target)<0,ss=S.stories.filter(s=>s.epic_id===e.id).filter(s=>!act0||sOk(s)),started=st.ss.some(s=>stOf(s.id)!=='To do');
-  return `<div class="we ${selC('epic',e.id)} ${op(e.id)?'open':''}"><div class="wer" data-ws="epic|${esc(e.id)}" tabindex="0">${chev(e.id,st.ss.length)}${wtg('epic')}<span class="wtt">${esc(e.title)}</span><span class="wpw">${wbar(st.pct)}</span>${wStat(st.pct,late,started)}<span class="wnum">${st.tot} pts</span><span class="wdt ${late?'late':''}">${ICAL}${esc(fmt(e.target))}</span>${avs([e.owner_id])}</div>
+  return `<div class="we ${selC('epic',e.id)} ${op(e.id)?'open':''}"><div class="wer" data-ws="epic|${esc(e.id)}" tabindex="0">${chev(e.id,st.ss.length)}${wkey('epic',e)}<span class="wtt">${esc(e.title)}</span><span class="wpw">${wbar(st.pct)}</span>${wStat(st.pct,late,started)}<span class="wnum">${st.tot} pts</span><span class="wdt ${late?'late':''}">${ICAL}${esc(fmt(e.target))}</span>${avs([e.owner_id])}</div>
   ${op(e.id)?storyTable(ss,e.id):''}</div>`};
  const iniBlock=i=>{const st=iniStats(i.id),es=st.es.filter(e=>!act0||eOk(e)),att=st.es.filter(e=>epicStats(e.id).pct<100&&diff(e.target)<0).length;
-  return `<div class="wi ${op(i.id)?'open':''}"><div class="wir ${selC('initiative',i.id)}" data-ws="initiative|${esc(i.id)}" tabindex="0">${chev(i.id,st.es.length)}${wtg('initiative')}<span class="wtt">${esc(i.title)}</span>${health(st.pct,st.late,st.started)}<span class="wpw">${wbar(st.pct)}</span><span class="wnum">${pl(st.es.length,'epic')} · ${pl(st.ss,'story','stories')}</span><span class="wdt">${st.target?ICAL+esc(fmt(st.target)):''}</span>${avs(st.owners)}</div>
+  return `<div class="wi ${op(i.id)?'open':''}"><div class="wir ${selC('initiative',i.id)}" data-ws="initiative|${esc(i.id)}" tabindex="0">${chev(i.id,st.es.length)}${wkey('initiative',i)}<span class="wtt">${esc(i.title)}</span>${health(st.pct,st.late,st.started)}<span class="wpw">${wbar(st.pct)}</span><span class="wnum">${pl(st.es.length,'epic')} · ${pl(st.ss,'story','stories')}</span><span class="wdt">${st.target?ICAL+esc(fmt(st.target)):''}</span>${avs(st.owners)}</div>
   ${op(i.id)?`<div class="wib"><div class="wibt"><button class="sm" data-wnew="epic|${esc(i.id)}">+ Quick add epic</button><span class="sub">${pl(st.es.length,'epic')}</span>${att?`<span class="wna">▲ ${att} need${att===1?'s':''} attention</span>`:''}</div>${es.map(epicRow).join('')||'<p class="sub wem">No epics yet.</p>'}</div>`:''}</div>`};
  const prj=p=>{const ins=S.initiatives.filter(i=>i.project_id===p.id).filter(i=>!act0||iOk(i)),loose=S.tasks.filter(t=>t.project_id===p.id&&!t.story_id&&(!act0||tOk(t)));if(act0&&!ins.length&&!loose.length)return '';
   return `<div class="wp ${selC('project',p.id)}" style="--pc:${esc(p.color)}"><div class="wph" data-ws="project|${esc(p.id)}" tabindex="0">${chev(p.id,1)}<span class="wtag t-project">Project</span><b class="wtt">${esc(p.name)}</b>${badge(p.rag,40)}<span class="wpw">${wbar(p.progress)}</span><span class="sub">${pl(S.initiatives.filter(i=>i.project_id===p.id).length,'initiative')}</span></div>
@@ -1738,7 +1756,7 @@ function wDetail(){if(!wsel||!wget(wsel.t,wsel.id))return `<div class="wd0"><h3>
  else if(raid[0]&&rate(raid[0])>=6)tip=`Highest open risk on this project: “${raid[0].title}”. Check it has an owner and a response before the next status.`;
  else if(kidT&&!kids.length)tip=`No ${WN[kidT].toLowerCase()} items yet. Break this down so the team can plan it.`;
  else tip='On pace. Keep the next sprint’s items refined and estimated.';
- return `<div class="wdh">${wtg(t)}<input class="wti" data-wedit="title" value="${esc(x.title||x.name)}" aria-label="Title"><button class="sm" data-wsclose aria-label="Close">✕</button></div>
+ return `<div class="wdh">${t==="project"?wtg(t):wkey(t,x)}<input class="wti" data-wedit="title" value="${esc(x.title||x.name)}" aria-label="Title"><button class="sm" data-wsclose aria-label="Close">✕</button></div>
  ${par?`<div class="sub wpo">Part of <button class="lnk" data-ws="${parent[0]}|${esc(parent[1])}">${esc(par.title||par.name)}</button></div>`:p&&t!=='project'?`<div class="sub wpo">${esc(p.name)}</div>`:''}
  <div class="wring"><svg viewBox="0 0 72 72" width="84" height="84"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/><circle cx="36" cy="36" r="30" fill="none" stroke="url(#ng)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${pct}%</text></svg><div>${stat}${t==='project'?' '+badge(x.rag,40):''}<div class="sub" style="margin-top:6px">${esc(line)}</div></div></div>
  ${t!=='project'?`<div class="wrd">${x.ac&&x.ac.length?`<span class="wchip">AC ${tally(x.ac.map(a=>a.d))}/${x.ac.length}</span>`:''}<span class="wchip">Ready ${tally(x.dor)}/${STD.dor[t].length}</span><span class="wchip ${tally(x.dod)>=STD.dod[t].length?'ok':''}">Done ${tally(x.dod)}/${STD.dod[t].length}</span><button class="pri sm" data-iv="${t}|${esc(id)}">Open full view</button></div>
@@ -1747,7 +1765,7 @@ function wDetail(){if(!wsel||!wget(wsel.t,wsel.id))return `<div class="wd0"><h3>
  ${dateF?`<label><span class="sub">${dateF[1]}</span><input type="date" data-wedit="${dateF[0]}" value="${esc(x[dateF[0]]||'')}"></label>`:''}
  ${t==='task'?`<label><span class="sub">Status</span><select data-wedit="status">${o(COLS.map(c=>[c,c]),x.status)}</select></label><label><span class="sub">Points</span><input type="number" min="0" data-wedit="points" value="${+x.points||0}"></label>`:''}
  ${['initiative','epic','story'].includes(t)?`<label class="wfull"><span class="sub">Description</span><textarea data-wedit="desc" rows="2" placeholder="What does done look like?">${esc(x.desc||'')}</textarea></label>`:''}</div>
- ${kidT?`<div class="wds"><h4>${WN[kidT]==='Story'?'Stories':WN[kidT]+'s'} <span class="sub">${kids.length}</span></h4>${kids.slice(0,6).map(k=>`<button class="wkr" data-ws="${kidT}|${esc(k.id)}">${wtg(kidT)}<span>${esc(k.title)}</span>${kidT==='task'?tStat(k.status):kidT==='story'?tStat(stOf(k.id)):''}</button>`).join('')}${kids.length>6?`<span class="sub">+${kids.length-6} more</span>`:''}<button class="wqa" data-wnew="${kidT}|${esc(id)}">+ Add ${WN[kidT].toLowerCase()}</button></div>`:''}
+ ${kidT?`<div class="wds"><h4>${WN[kidT]==='Story'?'Stories':WN[kidT]+'s'} <span class="sub">${kids.length}</span></h4>${kids.slice(0,6).map(k=>`<button class="wkr" data-ws="${kidT}|${esc(k.id)}">${wkey(kidT,k)}<span>${esc(k.title)}</span>${kidT==='task'?tStat(k.status):kidT==='story'?tStat(stOf(k.id)):''}</button>`).join('')}${kids.length>6?`<span class="sub">+${kids.length-6} more</span>`:''}<button class="wqa" data-wnew="${kidT}|${esc(id)}">+ Add ${WN[kidT].toLowerCase()}</button></div>`:''}
  ${p?`<div class="wds"><h4>Risks <span class="sub">${raid.length}</span></h4>${raid.map(r=>`<div class="wrk"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</div>`).join('')||'<p class="sub">Nothing open.</p>'}</div>
  <div class="wds"><h4>Upcoming milestones</h4>${ms.map(m=>`<div class="mi"><span>${esc(m.title)}</span><span class="sub ${diff(m.due)<0?'late':''}">${esc(fmt(m.due))}</span></div>`).join('')||'<p class="sub">None open.</p>'}</div>`:''}
  <div class="wtip"><b>Suggested next step</b><p>${esc(tip)}</p><span class="sub">Rule-based, from dates, status and RAID.</span></div>
@@ -1916,7 +1934,11 @@ let STD=PREF.std||STD0;
 const tally=a=>(a||[]).filter(Boolean).length;
 const memberLike=(pid,rx)=>S.assignments.filter(a=>a.project_id===pid).map(a=>pers(a.person_id)).find(p=>p&&rx.test(p.role))?.id;
 const topAssignee=ts=>{const c={};ts.forEach(t=>c[t.assignee_id]=(c[t.assignee_id]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
-function enrichWork(){let ch=false;const n=(k,len,v)=>Array.from({length:STD[k[0]][k[1]].length},(_,i)=>typeof v==='function'?v(i):v);
+const KP={initiative:'INIT',epic:'EPIC',story:'STORY',task:'TASK'};
+function keyWork(){let ch=false;for(const t of ['initiative','epic','story','task']){const arr=S[WT[t]];let mx=100;arr.forEach(x=>{const n=+String(x.key||'').split('-')[1];if(n>mx)mx=n});
+ const ord=[...arr].sort((a,b)=>S.projects.findIndex(p=>p.id===a.project_id)-S.projects.findIndex(p=>p.id===b.project_id));for(const x of ord)if(!x.key){x.key=`${KP[t]}-${++mx}`;ch=true}}return ch}
+const wkey=(t,x)=>x&&x.key?`<span class="wkey t-${t}">${esc(x.key)}</span>`:wtg(t);
+function enrichWork(){let ch=keyWork();const n=(k,len,v)=>Array.from({length:STD[k[0]][k[1]].length},(_,i)=>typeof v==='function'?v(i):v);
  for(const i of S.initiatives){if(i.metrics!==undefined)continue;ch=true;const c=WC[i.title]||['',[],'Medium'],p=proj(i.project_id),s=iniStats(i.id);
   Object.assign(i,{objective:c[0],metrics:c[1].map(([m,b,t])=>({m,b,t})),priority:c[2],owner_id:p?.owner_id,sponsor_id:S.assignments.filter(a=>a.project_id===i.project_id).map(a=>pers(a.person_id)).find(u=>u?.kind==='Client')?.id||'u11',start:p?.start_date,desc:'',deps:[],
    dor:n(['dor','initiative'],0,true),dod:n(['dod','initiative'],0,k=>s.pct>=100||(p?.rag==='D'&&k<4))})}
@@ -1944,10 +1966,10 @@ function issueView(t,id){const x=wget(t,id);if(!x)return;ivCur={t,id};const p=pr
  if(t==='epic'){const s=epicStats(id);stat=wStat(s.pct,s.pct<100&&diff(x.target)<0,s.ss.some(z=>stOf(z.id)!=='To do'));kids=s.ss;kidT='story';pts=`${s.dn} / ${s.tot} pts done`}
  if(t==='story'){stat=tStat(stOf(id));kids=tasksOf(id);kidT='task';pts=`${donePts(id)} / ${ptsOf(id)} pts done`}
  const ac=x.ac||[],dor=STD.dor[t],dod=STD.dod[t],team=t==='story'?[...new Set(kids.map(k=>k.assignee_id))]:[];
- const kidRow=k=>`<button class="ivkid" data-iv="${kidT}|${esc(k.id)}">${wtg(kidT)}<span>${esc(k.title)}</span>${kidT==='task'?tStat(k.status)+av(k.assignee_id):kidT==='story'?tStat(stOf(k.id))+`<span class="sub">${ptsOf(k.id)} pts</span>`:wStat(epicStats(k.id).pct,epicStats(k.id).pct<100&&diff(k.target)<0,epicStats(k.id).ss.some(z=>stOf(z.id)!=='To do'))}</button>`;
+ const kidRow=k=>`<button class="ivkid" data-iv="${kidT}|${esc(k.id)}">${wkey(kidT,k)}<span>${esc(k.title)}</span>${kidT==='task'?tStat(k.status)+av(k.assignee_id):kidT==='story'?tStat(stOf(k.id))+`<span class="sub">${ptsOf(k.id)} pts</span>`:wStat(epicStats(k.id).pct,epicStats(k.id).pct<100&&diff(k.target)<0,epicStats(k.id).ss.some(z=>stOf(z.id)!=='To do'))}</button>`;
  const raid=p?S.raid.filter(r=>r.project_id===p.id&&r.status==='open').sort((a,b)=>rate(b)-rate(a)).slice(0,3):[];
  modal(`<div class="iv"><div class="ivh"><div class="ivbc sub"><a href="#project-${esc(p?.id)}" data-close>${esc(p?.name||'')}</a>${crumbs.map(c=>' › '+c).join('')}</div><button class="sm" data-close>Close</button></div>
- <div class="ivt">${wtg(t)}<input class="wti" data-ie="title" value="${esc(x.title)}" aria-label="Title">${stat}</div>
+ <div class="ivt">${wtg(t)}${x.key?`<span class="wkey big t-${t}">${esc(x.key)}</span>`:''}<input class="wti" data-ie="title" value="${esc(x.title)}" aria-label="Title">${stat}</div>
  <div class="ivg"><div class="ivm">
  ${t==='story'?`<section class="ivs"><h4>User story</h4><div class="ivus"><label>As a<input data-ie="as" value="${esc(x.as||'')}" placeholder="role"></label><label>I want<input data-ie="want" value="${esc(x.want||'')}" placeholder="goal"></label><label>so that<input data-ie="so" value="${esc(x.so||'')}" placeholder="benefit"></label></div><p class="ivq">“As a <b>${esc(x.as||'…')}</b>, I want <b>${esc(x.want||'…')}</b>, so that <b>${esc(x.so||'…')}</b>.”</p></section>`:''}
  ${t==='initiative'?`<section class="ivs"><h4>Business objective</h4><textarea data-ie="objective" rows="2">${esc(x.objective||'')}</textarea></section>
