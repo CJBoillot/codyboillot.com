@@ -561,6 +561,66 @@ body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11p
 .wqa{margin:2px 0 2px 8px}.wpb>.wqa{margin-left:4px}
 .wir>.wtag,.wer>.wtag{display:none}
 @container (max-width:640px){.wir,.wer{grid-template-columns:24px auto minmax(0,1fr) auto}.wib{margin-left:10px}.wstb{margin-left:10px}.wchips{display:none}}
+/* ===== Round 4f: one aligned column grid for every level + workflow pills distinct from health ===== */
+.wcolh,.wrow{display:grid;grid-template-columns:var(--ind,24px) minmax(0,1fr) 128px 128px 70px 92px 60px;gap:10px;align-items:center}
+.wcolh{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:6px 8px 6px 6px;border-bottom:1px solid var(--line);margin:2px 0 2px}
+.wrow{padding:6px 8px 6px 6px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;border-radius:6px;font-size:13.5px;min-height:38px}
+.wrow:hover{background:rgba(255,255,255,.04)}
+.wrow.sel{background:rgba(25,211,197,.1);box-shadow:inset 0 0 0 1px rgba(25,211,197,.55)}
+.wrow>.wchev{justify-self:end}
+.wrow.lv-1{--ind:24px}.wrow.lv-2{--ind:44px}.wrow.lv-3{--ind:64px}.wrow.lv-4{--ind:84px}
+.wrow .c-ti{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;row-gap:4px}
+.wrow .wtt{all:unset;font-weight:600;line-height:1.3;min-width:0;flex:1 1 140px;color:var(--ink)}
+.wrow .wtt::before{display:none}
+.wrow.lv-1 .wtt{font-size:15px;color:#ffd27a}
+.wrow.lv-2 .wtt{font-size:14px;color:#c9b5ff}
+.wrow.lv-3 .wtt{font-size:13.5px}
+.wrow.lv-4 .wtt{font-size:13px;font-weight:500;color:#c5d0e6}
+.wrow.lv-1{border-bottom-color:rgba(255,193,77,.18)}
+.wrow .c-st{justify-self:start}
+.wrow .c-pr{display:flex;align-items:center;gap:8px;min-width:0}
+.wrow .c-pr .wbar{min-width:40px}
+.wrow .wpc{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+.wrow .c-sz,.wrow .c-dt{font-size:12.5px;color:#c5d0e6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrow .c-dt .late{color:#ff7a6e;font-weight:600}
+.wrow .c-ow{justify-content:flex-start}
+.wrow .wchips{display:inline-flex;gap:4px}
+.wrow.un .wtag{margin-right:4px}
+.wna{font-size:11px;font-weight:700;color:#ff7a6e;white-space:nowrap}
+/* hierarchy rails: full-width children (so columns line up), rail drawn at the parent's chevron */
+.wkid{position:relative}
+.wkid::before{content:"";position:absolute;top:2px;bottom:6px;width:2px;border-radius:2px;pointer-events:none}
+.wkid.lk-ini::before{left:22px;background:color-mix(in srgb,#ffc14d 55%,transparent)}
+.wkid.lk-epic::before{left:42px;background:color-mix(in srgb,#8b5cf6 65%,transparent)}
+.wkid.lk-task::before{left:62px;background:rgba(152,166,194,.35)}
+.wpb>.wkid.lk-task::before{left:22px}
+.wkid>.wqa{margin:4px 0 6px calc(var(--qa,48px))}
+.wkid.lk-ini>.wqa{--qa:52px}.wkid.lk-epic>.wqa{--qa:72px}
+.wkid .wem{margin:4px 0 4px 72px}
+/* HEALTH (project-style RAG): solid, caps, square-ish, like the project status shields */
+.wh{border-radius:5px;padding:4px 8px;font-size:10.5px;letter-spacing:.06em;border:0!important}
+.wh.ok{background:#1f9d5c;color:#eafff3}
+.wh.ar{background:#e0a21e;color:#1d1400}
+.wh.dn{background:#2f6fd6;color:#eef5ff}
+.wh.ns{background:rgba(152,166,194,.22);color:#d4dbea}
+/* WORKFLOW (where the work sits): outlined round pill, sentence case, glyph; never green/amber */
+.wf{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 10px 2px 7px;border-radius:999px;border:1px solid;white-space:nowrap;background:transparent;line-height:18px}
+.wf i{font-style:normal;font-size:12px;width:12px;text-align:center}
+.wf-todo{color:#b4bfd6;border-color:rgba(180,191,214,.45)}
+.wf-backlog{color:#8a96b2;border-color:rgba(138,150,178,.5);border-style:dashed}
+.wf-inprogress{color:#5cc8ff;border-color:rgba(92,200,255,.6)}
+.wf-review{color:#c49bff;border-color:rgba(196,155,255,.6)}
+.wf-done{color:#8fb8ff;border-color:rgba(143,184,255,.55);background:rgba(77,130,255,.12)}
+.wlegend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px}
+.wlegend .sub{font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+@container (max-width:900px){.wcolh,.wrow{grid-template-columns:var(--ind,24px) minmax(0,1fr) 124px 110px 64px 60px}.wcolh>.c-dt,.wrow>.c-dt{display:none}}
+@container (max-width:720px){.wcolh,.wrow{grid-template-columns:var(--ind,24px) minmax(0,1fr) 120px 110px}.wcolh>.c-sz,.wrow>.c-sz,.wcolh>.c-ow,.wrow>.c-ow{display:none}.wrow .wchips{display:none}}
+@container (max-width:520px){.wcolh,.wrow{grid-template-columns:var(--ind,24px) minmax(0,1fr) 116px}.wcolh>.c-pr,.wrow>.c-pr{display:none}.wrow.lv-2{--ind:34px}.wrow.lv-3{--ind:44px}.wrow.lv-4{--ind:54px}.wkid.lk-epic::before{left:32px}.wkid.lk-task::before{left:42px}}
+.wf i{width:11px;height:11px;border-radius:50%;border:1.6px solid currentColor;box-sizing:border-box;flex:none;font-size:0}
+.wf-inprogress i{background:conic-gradient(currentColor 0 50%,transparent 0)}
+.wf-review i{background:conic-gradient(currentColor 0 75%,transparent 0)}
+.wf-backlog i{border-style:dashed}
+.wf-done i{border:0;width:auto;height:auto;border-radius:0;font-size:12px;background:none}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1696,12 +1756,15 @@ const wget=(t,id)=>S[WT[t]]?.find(x=>x.id===id);
 function wInit2(){if(wopen)return;wopen=new Set();const p=act().sort(byOrd).find(p=>S.initiatives.some(i=>i.project_id===p.id));if(p){wopen.add(p.id);const i=S.initiatives.find(i=>i.project_id===p.id);if(i){wopen.add(i.id);const e=S.epics.find(e=>e.initiative_id===i.id);if(e)wopen.add(e.id)}}}
 const iniStats=iid=>{const es=S.epics.filter(e=>e.initiative_id===iid),st=es.map(e=>epicStats(e.id)),tot=st.reduce((a,x)=>a+x.tot,0),dn=st.reduce((a,x)=>a+x.dn,0),late=es.some(e=>epicStats(e.id).pct<100&&diff(e.target)<0),tg=es.map(e=>e.target).sort().pop();
  return{es,tot,dn,pct:tot?Math.round(dn/tot*100):0,late,target:tg,ss:es.reduce((a,e)=>a+S.stories.filter(s=>s.epic_id===e.id).length,0),owners:[...new Set(es.map(e=>e.owner_id))],started:es.some(e=>S.stories.some(s=>s.epic_id===e.id&&stOf(s.id)!=='To do'))}};
-const wStat=(pct,late,started)=>pct>=100?'<span class="wst dn">Done</span>':late?'<span class="wst ar">At risk</span>':pct>0||started?'<span class="wst ip">In progress</span>':'<span class="wst td">To do</span>';
-const tStat=s=>`<span class="wst ${s==='Done'?'dn':s==='In progress'||s==='Review'?'ip':s==='Backlog'?'bl':'td'}">${esc(s)}</span>`;
 const wbar=p=>`<span class="wbar"><i style="width:${p}%"></i></span><span class="wpc">${p}%</span>`;
 const wtg=t=>`<span class="wtag t-${t}">${WN[t]}</span>`;
-const ICAL='<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',ICHK='<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',IDOC='<svg class="ic doc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>';
-const health=(pct,late,started)=>pct>=100?'<span class="wh dn">✓ Done</span>':late?'<span class="wh ar">▲ At risk</span>':started?'<span class="wh ok">● On track</span>':'<span class="wh ns">○ Not started</span>';
+const ICAL='<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',ICHK='<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',IDOC='';
+/* health = project-style RAG (filled, caps). workflow = where the work is (outlined, sentence case) */
+const health=(pct,late,started)=>pct>=100?'<span class="wh dn">✓ Delivered</span>':late?'<span class="wh ar">▲ At risk</span>':started?'<span class="wh ok">● On track</span>':'<span class="wh ns">○ Not started</span>';
+const WFG={Backlog:'◌','To do':'○','In progress':'◐',Review:'◑',Done:'✓'};
+const wfs=s=>`<span class="wf wf-${String(s).toLowerCase().replace(/\s+/g,'')}"><i>${s==='Done'?'✓':''}</i>${esc(s)}</span>`;
+const tStat=wfs;
+const wStat=(pct,late,started)=>wfs(pct>=100?'Done':started?'In progress':'To do');
 function vWork(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||wf.spr);
  const tOk=t=>(!wf.st||t.status===wf.st)&&(!wf.own||t.assignee_id===wf.own)&&(!wf.spr||(wf.spr==='in'?t.in_sprint:!t.in_sprint))&&(!q||t.title.toLowerCase().includes(q));
  const sOk=s=>tasksOf(s.id).some(tOk)||(!wf.st&&!wf.own&&!wf.spr&&q&&s.title.toLowerCase().includes(q));
@@ -1709,22 +1772,22 @@ function vWork(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||w
  const iOk=i=>S.epics.filter(e=>e.initiative_id===i.id).some(eOk)||(q&&!wf.st&&!wf.own&&!wf.spr&&i.title.toLowerCase().includes(q));
  const op=id=>act0||wopen.has(id),selC=(t,id)=>wsel&&wsel.t===t&&wsel.id===id?'sel':'';
  const chev=(id,has)=>has?`<button class="wchev ${op(id)?'o':''}" data-wo="${esc(id)}" aria-label="${op(id)?'Collapse':'Expand'}" aria-expanded="${op(id)}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`:'<span class="wchev"></span>';
- const avs=l=>`<span class="wav">${l.slice(0,3).map(u=>av(u)).join('')}${l.length>3?`<span class="avm">+${l.length-3}</span>`:''}</span>`;
- /* story table: rows are stories, tasks fold out underneath */
- const storyTable=(ss,eid)=>`<div class="wstb"><div class="wsth"><span></span><span>Story</span><span>Status</span><span>Points</span><span>Tasks</span><span>Assignee</span></div>
-  ${ss.map(s=>{const all=tasksOf(s.id),ts=all.filter(t=>!act0||tOk(t)),dn=all.filter(t=>t.status==='Done').length,ppl=[...new Set(all.map(t=>t.assignee_id))];
-   return `<div class="wstr ${selC('story',s.id)}" data-ws="story|${esc(s.id)}" tabindex="0">${chev(s.id,all.length)}<span class="wtt"><span><span class="wkey t-story">${esc(s.key||'')}</span> ${esc(s.title)}<span class="wchips">${wReady(s)}</span></span></span>${tStat(stOf(s.id))}<span class="wnum">${estMode==='tee'?TEE(ptsOf(s.id)):ptsOf(s.id)}</span><span class="wnum ${dn===all.length&&all.length?'ok':''}">${ICHK}${dn}/${all.length}</span>${avs(ppl)}</div>
-   ${op(s.id)?ts.map(t=>{const late=t.status!=='Done'&&diff(t.due)<0;return `<div class="wtr ${selC('task',t.id)}" data-ws="task|${esc(t.id)}" tabindex="0"><span></span><span class="wtt">${wkey('task',t)}${esc(t.title)}</span>${tStat(t.status)}<span class="wnum">${est(t.points)}</span><span class="wnum ${late?'late':''}">${esc(fmt(t.due))}</span>${avs([t.assignee_id])}</div>`}).join(''):''}`}).join('')||'<p class="sub wem">No stories yet.</p>'}
-  <button class="wqa" data-wnew="story|${esc(eid)}">+ Quick add story</button></div>`;
+ const avs=l=>`<span class="c-ow wav">${l.filter(Boolean).slice(0,2).map(u=>av(u)).join('')}${l.length>2?`<span class="avm">+${l.length-2}</span>`:''}</span>`;
+ const prog=(p,lab)=>`<span class="c-pr wpw"><span class="wbar"><i style="width:${p}%"></i></span><span class="wpc">${lab??p+'%'}</span></span>`;
+ const row=(lv,t,x,ch,title,st,pr,sz,dt,own,extra='')=>`<div class="wrow lv-${lv} ${selC(t,x.id)}" data-ws="${t}|${esc(x.id)}" tabindex="0">${ch}<span class="c-ti">${wkey(t,x)}<span class="wtt">${title}</span>${extra}</span><span class="c-st">${st}</span>${pr}<span class="c-sz">${sz}</span><span class="c-dt">${dt}</span>${own}</div>`;
+ const taskRow=t=>{const late=t.status!=='Done'&&diff(t.due)<0;return row(4,'task',t,'<span class="wchev"></span>',esc(t.title),wfs(t.status),'<span class="c-pr"></span>',est(t.points),`<span class="${late?'late':''}">${esc(fmt(t.due))}</span>`,avs([t.assignee_id]))};
+ const storyRow=s=>{const all=tasksOf(s.id),ts=all.filter(t=>!act0||tOk(t)),dn=all.filter(t=>t.status==='Done').length,ppl=[...new Set(all.map(t=>t.assignee_id))];
+  return row(3,'story',s,chev(s.id,all.length),esc(s.title),wfs(stOf(s.id)),prog(all.length?Math.round(dn/all.length*100):0,`${dn}/${all.length}`),estMode==='tee'?TEE(ptsOf(s.id)):ptsOf(s.id)+' pts',inSprint(s.id)?'Sprint':'<span class="sub">Backlog</span>',avs(ppl),`<span class="wchips">${wReady(s)}</span>`)+(op(s.id)?`<div class="wkid lk-task">${ts.map(taskRow).join('')}</div>`:'')};
  const epicRow=e=>{const st=epicStats(e.id),late=st.pct<100&&diff(e.target)<0,ss=S.stories.filter(s=>s.epic_id===e.id).filter(s=>!act0||sOk(s)),started=st.ss.some(s=>stOf(s.id)!=='To do');
-  return `<div class="we ${selC('epic',e.id)} ${op(e.id)?'open':''}"><div class="wer" data-ws="epic|${esc(e.id)}" tabindex="0">${chev(e.id,st.ss.length)}${wkey('epic',e)}<span class="wtt">${esc(e.title)}</span><span class="wpw">${wbar(st.pct)}</span>${wStat(st.pct,late,started)}<span class="wnum">${st.tot} pts</span><span class="wdt ${late?'late':''}">${ICAL}${esc(fmt(e.target))}</span>${avs([e.owner_id])}</div>
-  ${op(e.id)?storyTable(ss,e.id):''}</div>`};
- const iniBlock=i=>{const st=iniStats(i.id),es=st.es.filter(e=>!act0||eOk(e)),att=st.es.filter(e=>epicStats(e.id).pct<100&&diff(e.target)<0).length;
-  return `<div class="wi ${op(i.id)?'open':''}"><div class="wir ${selC('initiative',i.id)}" data-ws="initiative|${esc(i.id)}" tabindex="0">${chev(i.id,st.es.length)}${wkey('initiative',i)}<span class="wtt">${esc(i.title)}</span>${health(st.pct,st.late,st.started)}<span class="wpw">${wbar(st.pct)}</span><span class="wnum">${pl(st.es.length,'epic')} · ${pl(st.ss,'story','stories')}</span><span class="wdt">${st.target?ICAL+esc(fmt(st.target)):''}</span>${avs(st.owners)}</div>
-  ${op(i.id)?`<div class="wib"><div class="wibt"><button class="sm" data-wnew="epic|${esc(i.id)}">+ Quick add epic</button><span class="sub">${pl(st.es.length,'epic')}</span>${att?`<span class="wna">▲ ${att} need${att===1?'s':''} attention</span>`:''}</div>${es.map(epicRow).join('')||'<p class="sub wem">No epics yet.</p>'}</div>`:''}</div>`};
+  return row(2,'epic',e,chev(e.id,st.ss.length),esc(e.title),wStat(st.pct,late,started),prog(st.pct),`${st.tot} pts`,`<span class="${late?'late':''}">${esc(fmt(e.target))}</span>`,avs([e.owner_id]))
+  +(op(e.id)?`<div class="wkid lk-epic">${ss.map(storyRow).join('')||'<p class="sub wem">No stories yet.</p>'}<button class="wqa" data-wnew="story|${esc(e.id)}">+ Quick add story</button></div>`:'')};
+ const iniRow=i=>{const st=iniStats(i.id),es=st.es.filter(e=>!act0||eOk(e)),att=st.es.filter(e=>epicStats(e.id).pct<100&&diff(e.target)<0).length;
+  return row(1,'initiative',i,chev(i.id,st.es.length),esc(i.title),health(st.pct,st.late,st.started),prog(st.pct),`${st.tot} pts`,st.target?esc(fmt(st.target)):'',avs(st.owners),att?`<span class="wna">▲ ${att} late</span>`:'')
+  +(op(i.id)?`<div class="wkid lk-ini">${es.map(epicRow).join('')||'<p class="sub wem">No epics yet.</p>'}<button class="wqa" data-wnew="epic|${esc(i.id)}">+ Quick add epic</button></div>`:'')};
  const prj=p=>{const ins=S.initiatives.filter(i=>i.project_id===p.id).filter(i=>!act0||iOk(i)),loose=S.tasks.filter(t=>t.project_id===p.id&&!t.story_id&&(!act0||tOk(t)));if(act0&&!ins.length&&!loose.length)return '';
   return `<div class="wp ${selC('project',p.id)}" style="--pc:${esc(p.color)}"><div class="wph" data-ws="project|${esc(p.id)}" tabindex="0">${chev(p.id,1)}<span class="wtag t-project">Project</span><b class="wtt">${esc(p.name)}</b>${badge(p.rag,40)}<span class="wpw">${wbar(p.progress)}</span><span class="sub">${pl(S.initiatives.filter(i=>i.project_id===p.id).length,'initiative')}</span></div>
-  ${op(p.id)?`<div class="wpb">${ins.map(iniBlock).join('')}${loose.length?`<div class="wi open"><div class="wir un"><span class="wchev"></span><span class="wtag t-task">Unplanned</span><span class="wtt">${pl(loose.length,'task')} not linked to a story</span></div><div class="wib">${loose.map(t=>`<div class="wtr ${selC('task',t.id)}" data-ws="task|${esc(t.id)}"><span></span><span class="wtt">${esc(t.title)}</span>${tStat(t.status)}<span class="wnum">${est(t.points)}</span><span class="wnum ${t.status!=='Done'&&diff(t.due)<0?'late':''}">${esc(fmt(t.due))}</span>${avs([t.assignee_id])}</div>`).join('')}</div></div>`:''}<button class="wqa" data-wnew="initiative|${esc(p.id)}">+ Quick add initiative</button></div>`:''}</div>`};
+  ${op(p.id)?`<div class="wcolh"><span></span><span class="c-ti">Item</span><span class="c-st">Status</span><span class="c-pr">Progress</span><span class="c-sz">Size</span><span class="c-dt">Target / due</span><span class="c-ow">Owner</span></div>
+  <div class="wpb">${ins.map(iniRow).join('')}${loose.length?`<div class="wrow lv-1 un"><span class="wchev"></span><span class="c-ti"><span class="wtag t-task">Unplanned</span><span class="wtt">${pl(loose.length,'task')} not linked to a story</span></span></div><div class="wkid lk-task">${loose.map(taskRow).join('')}</div>`:''}<button class="wqa" data-wnew="initiative|${esc(p.id)}">+ Quick add initiative</button></div>`:''}</div>`};
  const ids=new Set(vp.map(p=>p.id)),cnt=t=>S[WT[t]].filter(x=>ids.has(x.project_id)).length,od=S.tasks.filter(t=>ids.has(t.project_id)&&t.status!=='Done'&&diff(t.due)<0).length;
  const o=(arr,v)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join(''),has=wsel&&wget(wsel.t,wsel.id);
  return `<section class="band wk2"><div class="wtb"><input type="search" id="wq" placeholder="Search work items" value="${esc(wq)}" aria-label="Search work">${msel('proj','Project',projOpts(),sel)}
@@ -1733,13 +1796,13 @@ function vWork(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||w
  <label class="csl"><span class="sub">Sprint</span><select data-wf="spr">${o([['','All'],['in','Current sprint'],['out','Not in sprint']],wf.spr)}</select></label>
  <span style="flex:1"></span><button class="lnk" data-stdopen>Standards</button><button class="lnk" data-wx="close">Collapse all</button><button class="lnk" data-wx="open">Expand all</button><button class="pri" data-wnew="">+ New item</button></div>
  <div class="wkpi">${[['project','Projects',vp.length],['initiative','Initiatives',cnt('initiative')],['epic','Epics',cnt('epic')],['story','Stories',cnt('story')],['task','Tasks',cnt('task')]].map(([t,n,v])=>`<div class="wk t-${t}"><i><svg viewBox="0 0 24 24">${WKI[t]}</svg></i><b>${v}</b><span>${n}</span></div>`).join('')}<div class="wk bad"><i><svg viewBox="0 0 24 24">${ICO.raid}</svg></i><b>${od}</b><span>Overdue</span></div></div>
+ <div class="wlegend"><span class="sub">Health</span>${health(0,false,true)}${health(0,true,true)}${health(100,false,true)}<span class="sub" style="margin-left:14px">Workflow</span>${['To do','In progress','Review','Done'].map(wfs).join('')}</div>
  <div class="wgrid ${has?'':'nodet'}"><div class="wtree">${vp.sort(byOrd).map(prj).join('')||'<p class="empty">Nothing matches.</p>'}</div>${has?`<aside class="wdet">${wDetail()}</aside>`:''}</div>
  ${has?'':'<p class="note">Click any row to open its breakdown on the right and edit it. Story status and points roll up from their tasks.</p>'}</section>`}
-
 function wDetail(){if(!wsel||!wget(wsel.t,wsel.id))return `<div class="wd0"><h3>Pick any row</h3><p class="sub">Click a project, initiative, epic, story or task to see its breakdown here and edit it.</p><div class="wlg">${Object.keys(WN).map(wtg).join('')}</div><p class="sub" style="margin-top:14px">Project › Initiative › Epic › Story › Task. Story status and points roll up from their tasks.</p></div>`;
  const {t,id}=wsel,x=wget(t,id),p=proj(x.project_id||x.id);let pct=0,line='',parent=null,kids=[],kidT=null,stat='',ppl=[];
  if(t==='project'){pct=x.progress;parent=null;kids=S.initiatives.filter(i=>i.project_id===x.id);kidT='initiative';stat=`<span class="wst ${x.rag==='D'?'dn':x.rag==='G'?'ip':'ar'}">${RAGN[x.rag]}</span>`;line=`${pl(kids.length,'initiative')} · ${pl(S.epics.filter(e=>e.project_id===x.id).length,'epic')}`}
- if(t==='initiative'){const s=iniStats(id);pct=s.pct;parent=['project',x.project_id];kids=s.es;kidT='epic';stat=wStat(s.pct,s.late,s.started);line=`${s.dn} / ${s.tot} pts · ${pl(s.ss,'story','stories')}`}
+ if(t==='initiative'){const s=iniStats(id);pct=s.pct;parent=['project',x.project_id];kids=s.es;kidT='epic';stat=health(s.pct,s.late,s.started);line=`${s.dn} / ${s.tot} pts · ${pl(s.ss,'story','stories')}`}
  if(t==='epic'){const s=epicStats(id);pct=s.pct;parent=['initiative',x.initiative_id];kids=s.ss;kidT='story';stat=wStat(s.pct,s.pct<100&&diff(x.target)<0,s.ss.some(z=>stOf(z.id)!=='To do'));line=`${s.dn} / ${s.tot} pts · ${s.ss.filter(z=>stOf(z.id)==='Done').length} of ${s.ss.length} stories done`}
  if(t==='story'){const ts=tasksOf(id);pct=ptsOf(id)?Math.round(donePts(id)/ptsOf(id)*100):0;parent=['epic',x.epic_id];kids=ts;kidT='task';stat=tStat(stOf(id));line=`${donePts(id)} / ${ptsOf(id)} pts · ${ts.filter(z=>z.status==='Done').length} of ${ts.length} tasks done`;ppl=[...new Set(ts.map(z=>z.assignee_id))]}
  if(t==='task'){pct=x.status==='Done'?100:x.status==='Review'?80:x.status==='In progress'?40:0;parent=x.story_id?['story',x.story_id]:['project',x.project_id];stat=tStat(x.status);line=`${est(x.points)} · due ${fmt(x.due)}`}
