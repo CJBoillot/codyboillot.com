@@ -6,7 +6,10 @@
 <title>Delivery Management for Data &amp; AI · Cody J. Boillot</title>
 <meta name="description" content="A 14-session course on delivery management for data and AI projects: consulting delivery, the modern data stack, and AI implementation, with a quiz in every session." />
 <meta name="author" content="Cody J. Boillot" />
-<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://codyboillot.com/DeliveryCourse/" />
+<meta property="og:title" content="Delivery Management for Data &amp; AI · Cody J. Boillot" />
+<meta property="og:description" content="A 14-session course on delivering data and AI projects, with a quiz in every session." />
+<meta property="og:image" content="https://codyboillot.com/assets/projects/course-cover.webp" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -101,7 +104,7 @@
       <a href="../DCC/" class="nav-hl"><span class="nl-1">Delivery </span>Command Center</a>
       <a href="../#experience">My Resume</a>
       <a href="../leadership/">Leadership</a>
-      <a href="../projects/">Projects</a>
+      <a href="../projects/" aria-current="page">Projects</a>
       <a href="../games/">Games</a>
       <a href="../" class="nav-cta">About me</a>
     </nav>
@@ -140,7 +143,7 @@
     var done = all.filter(function (s) { return rec(s.n).done; }).length;
     var h = '<div class="sec-tag">Course</div>' +
       '<h1>Delivery management for <span class="gradient-text">data and AI</span></h1>' +
-      '<p class="dc-lede">Fourteen one-hour sessions in three parts. Each session has a reading, an exercise, an interview question to answer out loud and a short quiz.</p>' +
+      '<p class="dc-lede">Fourteen one-hour sessions in three parts. Start any time and go at your own pace. Each session has a reading, an exercise, an interview question to answer out loud and a short quiz.</p>' +
       '<div class="dc-prog"><div class="dc-prog-top"><span><strong>' + done + ' of ' + all.length + '</strong> sessions complete</span>' +
       '<span>Progress and quiz scores stay in this browser only.</span></div>' +
       '<div class="dc-bar"><i style="width:' + (done / all.length * 100) + '%"></i></div></div>';
@@ -152,7 +155,7 @@
         else if (playable(s)) pill = '<span class="dc-pill ready">Ready</span>';
         else pill = '<span class="dc-pill">Outline</span>';
         h += '<a class="dc-card' + (r.done ? ' done' : '') + '" href="#/s/' + s.n + '"><span class="dc-num">' + s.n + '</span>' +
-          '<span><strong class="dc-t">' + esc(s.title) + '</strong><span class="dc-meta">Day ' + s.n + ' · ' + esc(s.date) + '</span></span>' + pill + '</a>';
+          '<span><strong class="dc-t">' + esc(s.title) + '</strong><span class="dc-meta">Session ' + s.n + ' · about an hour</span></span>' + pill + '</a>';
       });
       h += '</div></section>';
     });
@@ -170,7 +173,7 @@
     if (!s) return home();
     var i = all.indexOf(s), prev = all[i - 1], next = all[i + 1];
     var h = '<a class="dc-back" href="#/">← All sessions</a>' +
-      '<div class="sec-tag">' + esc(s.part.tag) + ' · Day ' + s.n + ' · ' + esc(s.date) + '</div>' +
+      '<div class="sec-tag">' + esc(s.part.tag) + ' · Session ' + s.n + ' of ' + all.length + '</div>' +
       '<h1>' + esc(s.title) + '</h1><p class="dc-goal">' + esc(s.goal) + '</p>';
 
     if (!playable(s)) {
@@ -209,10 +212,10 @@
     }
 
     h += '<div class="dc-nav">' +
-      (prev ? '<a class="btn btn-ghost" href="#/s/' + prev.n + '">← Day ' + prev.n + '</a>' : '<span></span>') +
-      (next ? '<a class="btn btn-ghost" href="#/s/' + next.n + '">Day ' + next.n + ' →</a>' : '<a class="btn btn-ghost" href="#/">All sessions</a>') + '</div>';
+      (prev ? '<a class="btn btn-ghost" href="#/s/' + prev.n + '">← Session ' + prev.n + '</a>' : '<span></span>') +
+      (next ? '<a class="btn btn-ghost" href="#/s/' + next.n + '">Session ' + next.n + ' →</a>' : '<a class="btn btn-ghost" href="#/">All sessions</a>') + '</div>';
     app.innerHTML = h;
-    document.title = "Day " + s.n + ": " + s.title + " · Cody J. Boillot";
+    document.title = "Session " + s.n + ": " + s.title + " · Cody J. Boillot";
 
     /* in-page jumps must not change the hash, which is the route */
     app.querySelectorAll("a[data-j]").forEach(function (a) {

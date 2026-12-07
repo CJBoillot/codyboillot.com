@@ -13,7 +13,7 @@ window.COURSE = {
       blurb: "How consulting delivery works commercially, and how data moves from a source system to a dashboard.",
       sessions: [
         {
-          n: 1, date: "Mon, Dec 7",
+          n: 1,
           title: "The Delivery Manager role in consulting",
           goal: "Explain what a Delivery Manager owns that a Scrum Master or program manager does not: the contract, the money and the client.",
           topics: ["Who owns what on an engagement", "MSA, SOW and change orders", "Fixed price vs. time and materials", "Utilization, margin and realization"],
@@ -90,16 +90,16 @@ window.COURSE = {
               why: "Options with trade-offs keep the relationship and the margin. The client decides with the cost in view." }
           ]
         },
-        { n: 2, date: "Tue, Dec 8", title: "The modern data stack, end to end",
+        { n: 2, title: "The modern data stack, end to end",
           goal: "Draw the path from source systems to a dashboard and name what happens at each step.",
           topics: ["Source systems and ingestion", "Warehouse, lake and lakehouse", "ETL vs. ELT and transformation", "The semantic layer and BI tools"] },
-        { n: 3, date: "Wed, Dec 9", title: "The platforms in plain English",
+        { n: 3, title: "The platforms in plain English",
           goal: "Say what each major data platform does and why a client would pick it.",
           topics: ["Snowflake and Databricks", "Microsoft Fabric and Power BI", "AWS data services", "Tableau and other BI tools"] },
-        { n: 4, date: "Thu, Dec 10", title: "Data modeling, quality and governance",
+        { n: 4, title: "Data modeling, quality and governance",
           goal: "Talk through how data is shaped, tested and protected before anyone trusts a number.",
           topics: ["Facts, dimensions and star schemas", "Data quality tests", "Lineage and catalogs", "Access control and personal data"] },
-        { n: 5, date: "Fri, Dec 11", title: "Running a data project",
+        { n: 5, title: "Running a data project",
           goal: "Estimate, de-risk and close out a pipeline or dashboard build.",
           topics: ["Discovery and requirements for analytics", "Estimating data work", "Definition of done and user acceptance", "Where data projects fail"] }
       ]
@@ -110,19 +110,19 @@ window.COURSE = {
       title: "AI implementation",
       blurb: "What the technology is, how it connects to a client's data, and what it takes to ship it safely.",
       sessions: [
-        { n: 6, date: "Mon, Dec 14", title: "AI vocabulary for delivery leads",
+        { n: 6, title: "AI vocabulary for delivery leads",
           goal: "Use the core terms correctly and tell machine learning, generative AI and agents apart.",
           topics: ["Machine learning vs. generative AI", "Models, tokens and context windows", "Embeddings", "Prompting, fine-tuning and retrieval"] },
-        { n: 7, date: "Tue, Dec 15", title: "AI on enterprise data",
+        { n: 7, title: "AI on enterprise data",
           goal: "Explain how a model answers from a client's own data and why data readiness decides the outcome.",
           topics: ["Retrieval-augmented generation", "Vector search", "Data readiness", "AI inside BI tools"] },
-        { n: 8, date: "Wed, Dec 16", title: "Agents and automation",
+        { n: 8, title: "Agents and automation",
           goal: "Describe what an agent is, where a person stays in the loop, and when to build or buy.",
           topics: ["Tool use and connectors", "Workflow automation", "Human-in-the-loop design", "Build vs. buy"] },
-        { n: 9, date: "Thu, Dec 17", title: "Testing and shipping AI",
+        { n: 9, title: "Testing and shipping AI",
           goal: "Explain how AI features are tested and monitored when the same input can give different output.",
           topics: ["Evaluations", "Hallucinations and grounding", "Monitoring in production", "Cost and latency"] },
-        { n: 10, date: "Fri, Dec 18", title: "AI risk and governance",
+        { n: 10, title: "AI risk and governance",
           goal: "Discuss the risks a client will ask about and the controls that answer them.",
           topics: ["Privacy and data handling", "Prompt injection", "Client AI policies", "Regulatory frameworks"] }
       ]
@@ -133,16 +133,16 @@ window.COURSE = {
       title: "Delivering AI and interview readiness",
       blurb: "Taking AI work from idea to adoption, then turning the course into interview answers.",
       sessions: [
-        { n: 11, date: "Mon, Dec 21", title: "The AI project lifecycle",
+        { n: 11, title: "The AI project lifecycle",
           goal: "Choose use cases, frame the return, and explain why pilots stall before production.",
           topics: ["Use-case selection", "Return on investment", "Proof of concept, pilot, production", "Scoping uncertain work"] },
-        { n: 12, date: "Tue, Dec 22", title: "Adoption and change management",
+        { n: 12, title: "Adoption and change management",
           goal: "Plan the rollout, training and measurement that make an AI tool get used.",
           topics: ["Stakeholders and champions", "Training plans", "Adoption metrics", "Handling resistance"] },
-        { n: 13, date: "Wed, Dec 23", title: "Translating your experience",
+        { n: 13, title: "Translating your experience",
           goal: "Map your own projects to Delivery Manager stories and drill technical questions.",
           topics: ["Story bank", "Technical question drills", "Talking about gaps", "Questions to ask a CEO"] },
-        { n: 14, date: "Thu, Dec 24", title: "Mock technical interview",
+        { n: 14, title: "Mock technical interview",
           goal: "Run a full mock interview and leave with a one-page cheat sheet.",
           topics: ["Full mock", "Self-review", "One-page cheat sheet"] }
       ]
