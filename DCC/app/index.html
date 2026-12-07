@@ -744,6 +744,101 @@ body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11p
 @media(min-width:901px){.blwrap{max-height:calc(100vh - 250px)}}
 @media(max-width:900px){.supg{grid-template-columns:1fr}.supa{grid-template-columns:1fr 1fr}.supbtn{grid-column:span 1;padding:10px}.supbtn b{white-space:normal;font-size:14px}.supl .wtb{flex-wrap:wrap}#tq2{flex:1 1 100%}.supt{order:2}}
 
+/* ===== Round 4h: Work list ===== */
+.wlv{--rh:36px;--wbg:#0e1529;--wln:rgba(255,255,255,.055);display:flex;flex-direction:column;gap:8px}
+.wsum{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mut);align-items:center}
+.wsum button,.wsum>span{all:unset;cursor:pointer;display:inline-flex;gap:5px;align-items:baseline;padding:2px 0;border-bottom:1px dashed transparent}.wsum>span{cursor:default}
+.wsum button:hover{color:var(--ink);border-bottom-color:var(--line)}.wsum b{color:var(--ink);font:600 15px Outfit,Inter,sans-serif}
+.wsum .a b{color:#ffc14d}.wsum .r b{color:#ff7a6e}
+.wtbar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:4px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.wsearch{display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.04);height:30px;min-width:160px}
+.wsearch svg{width:15px;height:15px;fill:none;stroke:var(--mut);stroke-width:2}.wsearch input{all:unset;font-size:13px;width:150px}
+.wtb2{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 9px;border-radius:7px;font-size:13px;color:#c5d0e6;white-space:nowrap}
+.wtb2:hover,.wtb2:focus-visible{background:rgba(255,255,255,.06);color:var(--ink)}.wtb2.on{color:#5ee6da;background:rgba(25,211,197,.1)}.wtb2.wv{color:var(--ink);font-weight:600}
+.wtb2 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wtbar .wsp{flex:1}.wtbar .pri.sm{height:30px;padding:0 12px}.wtbar .lnk{font-size:13px;padding:0 6px}
+.wbulk{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9px;background:rgba(25,211,197,.08);border:1px solid rgba(25,211,197,.35);font-size:13px}
+.wl-body{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}.wl-body.dr{grid-template-columns:minmax(0,1fr) min(460px,40%)}
+.wl-scroll{position:relative;overflow:auto;height:calc(100vh - 262px);min-height:300px;border:1px solid var(--line);border-radius:10px;background:var(--wbg)}
+.wl-head{position:sticky;top:0;z-index:3;display:grid;height:32px;align-items:center;background:#111a31;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--mut)}
+.wl-head>span{position:relative;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:100%;display:flex;align-items:center;user-select:none}
+.wl-head>.srt{cursor:pointer}.wl-head>.srt:hover{color:var(--ink)}.wl-head>.on{color:#5ee6da}
+.wl-head>.c-item{position:sticky;left:0;z-index:2;background:#111a31;padding-left:38px}
+.rz{position:absolute;right:0;top:6px;bottom:6px;width:6px;cursor:col-resize;border-right:1px solid var(--line)}.rz:hover{border-right:2px solid var(--teal)}
+.wl-rows{position:relative;min-width:100%}
+.wl-row{position:absolute;left:0;right:0;height:var(--rh);display:grid;align-items:center;border-bottom:1px solid var(--wln);font-size:13.5px;box-sizing:border-box;outline:none}
+.wl-row>span{min-width:0;padding:0 8px;display:flex;align-items:center;height:100%;box-sizing:border-box}
+.wl-row>.c-item{position:sticky;left:0;z-index:1;background:var(--wbg);gap:6px;padding-left:4px}
+.wl-row:hover,.wl-row:hover>.c-item{background:#141e38}
+.wl-row.sel,.wl-row.sel>.c-item{background:#13283a}
+.wl-row.cur,.wl-row.cur>.c-item{background:#162443;box-shadow:inset 2px 0 0 var(--teal)}
+.wl-row:focus-visible,.wl-row.foc:focus{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.wl-row.t-project{background:rgba(25,211,197,.035)}.wl-row.t-project>.c-item{background:#0f1a2e}
+.wl-row.t-project .wnm{font:600 14.5px Outfit,Inter,sans-serif}
+.wl-row.t-initiative .wnm{font-weight:600}.wl-row.t-epic .wnm{font-weight:500}.wl-row.t-story .wnm{font-weight:450}.wl-row.t-task .wnm{font-weight:400;color:#c9d2e6}
+.wsel{width:24px;flex:none;display:flex;justify-content:center;opacity:0;transition:opacity .1s}.wsel input{margin:0;width:14px;height:14px;accent-color:#19d3c5;cursor:pointer}
+.wl-row:hover .wsel,.wl-row.sel .wsel,.wl-row:focus-within .wsel{opacity:1}
+.wind{flex:none;height:100%;background-image:repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.07) 7px 8px,transparent 8px 16px)}
+.wtw{all:unset;flex:none;width:18px;height:18px;display:grid;place-items:center;border-radius:5px;color:var(--mut);cursor:pointer}
+.wtw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;transition:transform .12s}.wtw.o svg{transform:rotate(90deg)}.wtw:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.ti{width:15px;height:15px;flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ti-project{stroke:#19d3c5}.ti-initiative{stroke:#ffc14d;fill:rgba(255,193,77,.25)}.ti-epic{stroke:#a78bfa;fill:rgba(139,92,246,.35)}.ti-story{stroke:#4da3ff;fill:rgba(77,163,255,.25)}.ti-task{stroke:#98a6c2}.ti-task.dn{stroke:#8fb8ff;fill:rgba(77,130,255,.25)}
+.wtk{all:unset;cursor:pointer;display:grid;place-items:center;border-radius:4px}.wtk:hover .ti{stroke:#5ee6da}
+.wnm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.wid{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;letter-spacing:.02em}
+.wpath{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;flex:none}
+.wmini{font-size:10.5px;color:var(--mut);white-space:nowrap;flex:none}.wmini.ok{color:#8fb8ff}
+.wflag{font-size:10.5px;font-weight:700;white-space:nowrap;flex:none;padding:1px 5px;border-radius:4px}.wflag.bl{color:#ff9a90;background:rgba(224,72,62,.13)}.wflag.od{color:#ffb15c;background:rgba(255,177,92,.1)}
+.wc-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:24px;padding:0 4px;margin:0 -4px;border-radius:6px;font-size:13px;white-space:nowrap;overflow:hidden}
+.wc-btn:hover,.wc-btn:focus-visible{background:rgba(255,255,255,.07)}.wc-btn.ro{cursor:help}
+.wc-as .av{width:22px;height:22px;font-size:9.5px;flex:none}.wc-as span:last-child{overflow:hidden;text-overflow:ellipsis}
+.wc-dt,.wc-ro{font-size:12.5px;color:#c5d0e6;font-variant-numeric:tabular-nums;white-space:nowrap}.wc-dt.late,.wc-ro.late{color:#ff8a7e}
+.wc-num{justify-content:flex-end;width:100%}.c-points{justify-content:flex-end}.c-children{color:var(--mut)}
+.wc-in{all:unset;box-sizing:border-box;width:100%;height:26px;padding:0 6px;border-radius:6px;background:#0a1122;box-shadow:inset 0 0 0 1.5px var(--teal);font-size:13px;color-scheme:dark}
+.wc-title{flex:1;min-width:120px}
+.wmut{color:var(--mut);font-size:12px}
+.wpg{display:flex;align-items:center;gap:8px;width:100%;cursor:help}.wpg .wbar{height:5px;min-width:30px}.wpc{font-size:11.5px;color:var(--mut);min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.whs{display:inline-flex;align-items:center;gap:6px}.whs img{width:18px;height:auto}.whs span{font-size:12.5px}
+.wl-row .wh{font-size:10px;padding:3px 7px}.wl-row .wf{font-size:11.5px;padding:1px 8px 1px 6px;line-height:16px}
+.wact{display:flex;gap:2px;opacity:0;margin-left:auto}.wl-row:hover .wact,.wl-row:focus-within .wact,.wl-row.foc .wact{opacity:1}
+.wib{all:unset;cursor:pointer;width:24px;height:24px;display:grid;place-items:center;border-radius:6px;color:var(--mut);font-size:15px;line-height:1}.wib:hover,.wib:focus-visible{background:rgba(255,255,255,.08);color:var(--ink)}.wib:disabled{opacity:.3;cursor:default}
+.wl-g{grid-template-columns:1fr;background:#111a31}.wg-l{display:flex;align-items:center;gap:8px;padding:0 10px!important;font-size:13px}.wg-l .av{width:22px;height:22px;font-size:9.5px}
+.wl-add{background:rgba(25,211,197,.04)}
+.wempty{padding:40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wl-row.drg{opacity:.45}.wl-row.dz-into{box-shadow:inset 0 0 0 1.5px #8b5cf6;background:rgba(139,92,246,.12)}.wl-row.dz-before{box-shadow:inset 0 2px 0 #19d3c5}.wl-row.dz-after{box-shadow:inset 0 -2px 0 #19d3c5}.wl-row.dz-no{cursor:no-drop}
+/* drawer */
+.wdrw{height:calc(100vh - 262px);min-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--wbg);padding:12px 14px}
+.wdrw .iv{font-size:13.5px}.wdrw .ivg{grid-template-columns:1fr!important;display:flex;flex-direction:column;gap:6px}.wdrw .ivr{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border:0;padding:0}.wdrw .ivr>.ivs{grid-column:span 1;min-width:0}.wdrw .ivr>.ivs:first-child{grid-column:1/-1}
+.wdrw .ivt{flex-wrap:wrap;gap:6px}.wdrw .ivt .wti{font-size:18px;flex:1 1 100%;order:3}.wdrw .ivrel{grid-template-columns:1fr}.wdrw .ivdd{grid-template-columns:1fr}
+.wdrw .ivh{position:sticky;top:-12px;background:var(--wbg);z-index:2;padding:4px 0}
+.ivact{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;padding:3px 0}.ivact .av{width:20px;height:20px;font-size:9px;flex:none}
+/* popover */
+#wpop{position:fixed;z-index:80;display:none;min-width:200px;max-width:340px;max-height:min(70vh,520px);overflow:auto;padding:6px;border-radius:10px;background:#141d36;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:13px}
+#wpop.on{display:block}#wpop.wfilter{width:340px}
+#wpop>button,#wpop .wpl>button,#wpop .wpc-r>button:first-child{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:6px;cursor:pointer}
+#wpop>button:hover,#wpop .wpl>button:hover,#wpop button:focus-visible{background:rgba(255,255,255,.07)}#wpop button.on{background:rgba(25,211,197,.12)}#wpop .dang{color:#ff8a7e}#wpop button:disabled{opacity:.4;cursor:default}
+.wph{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:6px 8px 4px;display:flex;justify-content:space-between;align-items:center}.wph.sm{padding-top:10px}
+.wpq{width:100%;box-sizing:border-box;margin:2px 0 6px}.wpl{max-height:300px;overflow:auto}.wpl .av{width:24px;height:24px;font-size:10px;flex:none}.wpl b{display:block;font-weight:500}.wpl .wmut{font-size:11px}
+.wpc-r{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 4px}.wpc-r label{display:flex;gap:8px;align-items:center;cursor:pointer;padding:4px}.wpc-r>span{display:flex}
+.wfg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 6px;border-top:1px solid var(--line)}.wfg>span{width:100%;font-size:11px;color:var(--mut);font-weight:600}
+.wfg select{max-width:100%;flex:1}.wfc{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);cursor:pointer;font-size:12.5px}.wfc input{display:none}.wfc.on{border-color:rgba(25,211,197,.6);background:rgba(25,211,197,.1);color:#5ee6da}.wfc .ti{width:13px;height:13px}
+.wpadd{display:flex;gap:6px;padding:6px;border-top:1px solid var(--line);margin-top:4px}.wpadd input{flex:1}
+.wpp{padding:0 8px 6px;margin:0}
+#wsnack{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;display:flex;gap:12px;align-items:center;padding:8px 10px 8px 14px;border-radius:10px;background:#1b2542;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13.5px;transition:all .15s}
+#wsnack.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#wsnack button{all:unset;cursor:pointer;color:#5ee6da;font-weight:700;padding:2px 6px;border-radius:5px}#wsnack button:hover{background:rgba(25,211,197,.12)}
+@media(max-width:900px){.wl-body.dr{grid-template-columns:1fr}.wdrw{position:fixed;inset:0 0 0 0;z-index:60;height:auto;border-radius:0}.wl-scroll{height:calc(100vh - 300px)}.wsearch{flex:1 1 100%}.wtbar .wsp{display:none}.wtb2 span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.wsel{display:none}.wdrw .ivr{grid-template-columns:1fr}}
+.wlv{width:100%;box-sizing:border-box}
+.wl-head,.wl-row{width:auto}
+.wl-head{min-width:100%}
+.wtb2[title]{position:relative}
+.wtb2 [data-xtb]{}
+@media(max-width:1440px) and (min-width:901px){.wtb2.sq span{display:none}.wtb2.sq{padding:0 7px}}
+.wtb2.ic{padding:0 7px}
+.wl-body.dr{grid-template-columns:minmax(0,1fr) clamp(360px,34%,480px)}
+.wl-body.dr .wmini{display:none}
+.wdrw .ivdone .pri{font-size:14px;padding:7px 14px;min-height:0}
+.wdrw .ivt .wkey.big{font-size:12px;padding:3px 7px}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1887,7 +1982,7 @@ const WFG={Backlog:'◌','To do':'○','In progress':'◐',Review:'◑',Done:'�
 const wfs=s=>`<span class="wf wf-${String(s).toLowerCase().replace(/\s+/g,'')}"><i>${s==='Done'?'✓':''}</i>${esc(s)}</span>`;
 const tStat=wfs;
 const wStat=(pct,late,started)=>wfs(pct>=100?'Done':started?'In progress':'To do');
-function vWork(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||wf.spr);
+function vWorkL(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||wf.spr);
  const tOk=t=>(!wf.st||t.status===wf.st)&&(!wf.own||t.assignee_id===wf.own)&&(!wf.spr||(wf.spr==='in'?t.in_sprint:!t.in_sprint))&&(!q||t.title.toLowerCase().includes(q));
  const sOk=s=>tasksOf(s.id).some(tOk)||(!wf.st&&!wf.own&&!wf.spr&&q&&s.title.toLowerCase().includes(q));
  const eOk=e=>S.stories.filter(s=>s.epic_id===e.id).some(sOk)||(!wf.st&&!wf.spr&&(!wf.own||e.owner_id===wf.own)&&(!q||e.title.toLowerCase().includes(q))&&(q||wf.own));
@@ -2184,7 +2279,7 @@ function issueView(t,id){const x=wget(t,id);if(!x)return;if(!ivCur||ivCur.t!==t|
  const doneBox=done?`<div class="ivdone ok"><b>✓ ${t==='project'?'Delivered':'Done'}</b>${x.done_by?`<span class="sub">Marked by ${esc(person(x.done_by))}${x.done_at?' on '+esc(fmt(x.done_at)):''}</span>`:''}${t==='project'&&ok?'<button class="sm" data-ireopen>Reopen project</button>':t==='task'?'<button class="sm" data-ireopen>Reopen task</button>':''}</div>`
   :ivConfirm?`<div class="ivdone warn"><b>Close ${pl(open.length,'open task')} too?</b><span class="sub">Everything under this ${nm} will be marked done.</span><div class="ivbtns"><button class="pri sm" data-idone="yes">Yes, mark done</button><button class="sm" data-idone="no">Cancel</button></div></div>`
   :`<div class="ivdone"><button class="pri" data-idone="go" ${ok?'':'disabled'}>${t==='project'?'Mark project delivered':'Mark '+nm+' done'}</button><span class="sub">${ok?(open.length&&t!=='task'?`Also closes ${pl(open.length,'open task')}.`:'You can close this.'):`Only ${RULE[t][0]} can close a ${nm}. You are acting as ${esc(me.name)} (${esc(me.role)}).`}</span>${dod&&tally(x.dod)<dod.length?`<span class="sub">Definition of Done: ${tally(x.dod)} of ${dod.length} checked.</span>`:''}${blockers.length?`<span class="late">Still waiting on ${blockers.map(b=>esc(b.y.key||b.y.title)).join(', ')}.</span>`:''}</div>`;
- modal(`<div class="iv"><div class="ivh"><div class="ivbc sub"><button class="lnk" data-iv="project|${esc(p?.id)}">${esc(p?.name||'')}</button>${crumbs.map(c=>' › '+c).join('')}</div><button class="sm" data-close>Close</button></div>
+ ivShow(`<div class="iv"><div class="ivh"><div class="ivbc sub"><button class="lnk" data-iv="project|${esc(p?.id)}">${esc(p?.name||'')}</button>${crumbs.map(c=>' › '+c).join('')}</div><button class="sm" data-close>Close</button></div>
  <div class="ivt">${wtg(t)}${x.key?`<span class="wkey big t-${t}">${esc(x.key)}</span>`:''}<input class="wti" data-ie="title" value="${esc(cTitle(t,x))}" aria-label="Title">${stat}${blockers.length?`<span class="ivblk">⛔ Blocked by ${blockers.map(b=>esc(b.y.key||'')).join(', ')}</span>`:''}</div>
  <div class="ivg"><div class="ivm">
  <section class="ivs ivrel"><div class="ivpc"><h4>Parent</h4>${py?cLink(par[0],py):'<p class="sub">Top level. Projects have no parent.</p>'}</div>
@@ -2206,6 +2301,7 @@ function issueView(t,id){const x=wget(t,id);if(!x)return;if(!ivCur||ivCur.t!==t|
  <section class="ivs"><h4>Comments <span class="sub">${(x.comments||[]).length}</span></h4>
   <div class="ivcms">${(x.comments||[]).map((c,i)=>`<div class="ivcm">${av(c.by)}<div><div><b>${esc(person(c.by))}</b> <span class="sub">${esc(fmt(c.at))}</span>${c.by===me.id?`<button class="sm ivx" data-icmx="${i}" aria-label="Delete comment">✕</button>`:''}</div><p>${esc(c.text)}</p></div></div>`).join('')||'<p class="sub">No comments yet.</p>'}</div>
   <div class="ivcmadd">${av(me.id)}<textarea id="icmnew" rows="2" placeholder="Add a comment as ${esc(me.name)}"></textarea><button class="pri sm" data-icmadd>Comment</button></div></section>
+ <section class="ivs"><h4>Activity</h4>${(x.hist||[]).slice(-15).reverse().map(h=>`<div class="ivact">${av(h.by)}<span><b>${esc(first(h.by))}</b> set ${esc((HF[h.f]||h.f).toLowerCase())} to <b>${esc(h.v||'empty')}</b><span class="sub"> · ${esc(fmt(String(h.at).slice(0,10)))}</span></span></div>`).join('')||'<p class="sub">No changes recorded yet. Edits made here and in the list show up in this log.</p>'}</section>
  </div><aside class="ivr">
  <section class="ivs"><h4>Completion</h4>${doneBox}
   <label class="ivf"><span class="sub">Acting as (demo)</span><select data-ime>${S.people.map(u=>`<option value="${u.id}" ${u.id===me.id?'selected':''}>${esc(u.name)} · ${esc(u.role)}</option>`).join('')}</select></label>
@@ -2239,9 +2335,9 @@ function issueView(t,id){const x=wget(t,id);if(!x)return;if(!ivCur||ivCur.t!==t|
   ${(x.files||[]).map((f,i)=>`<div class="ivfile"><span class="ivfi">${esc((f.name.split('.').pop()||'file').slice(0,4).toUpperCase())}</span><div><b>${esc(f.name)}</b><span class="sub">${f.size>1e6?(f.size/1e6).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1e3))+' KB'} · ${esc(first(f.by))} · ${esc(fmt(f.at))}</span></div><button class="sm" data-ifx="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="sub">No files yet.</p>'}
   <label class="sm ivup">+ Attach files<input type="file" data-ifile multiple hidden></label><p class="sub ivhint">Demo keeps the file name and size only.</p></section>
  ${raid.length?`<section class="ivs"><h4>Open RAID on this project</h4>${raid.map(r=>`<div class="wrk"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</div>`).join('')}</section>`:''}
- </aside></div></div>`,'xl')}
-function ivRefresh(){if(!ivCur||!$('#modal').classList.contains('on')||!$('.iv'))return;const sc=$('#modal').scrollTop,ae=document.activeElement?.id;issueView(ivCur.t,ivCur.id);$('#modal').scrollTop=sc;if(ae)$('#'+ae)?.focus()}
-function ivPut(patch){const x=wget(ivCur.t,ivCur.id);if(!x)return;put(WT[ivCur.t],{...x,...patch});ivRefresh()}
+ </aside></div></div>`)}
+function ivRefresh(){const c=(typeof wDr!=='undefined'&&wDr&&view==='work'&&$('#wdrw'))||($('#modal').classList.contains('on')&&$('#modal'));if(!ivCur||!c||!c.querySelector('.iv'))return;const sc=c.scrollTop,ae=document.activeElement?.id;issueView(ivCur.t,ivCur.id);const c2=(wDr&&view==='work'&&$('#wdrw'))||$('#modal');c2.scrollTop=sc;if(ae)$('#'+ae)?.focus()}
+function ivPut(patch){const x=wget(ivCur.t,ivCur.id);if(!x)return;put(WT[ivCur.t],withHist(x,{...x,...patch}));ivRefresh()}
 function stdModal(){modal(`<div class="hd"><h2>Team standards</h2><button class="sm" data-close>Close</button></div><p class="sub">Definition of Ready says when work can start. Definition of Done says when it is finished. One item per line. They apply to every item at that level.</p>
  <form class="f" id="stdf">${['story','epic','initiative','task'].map(l=>`<div class="r"><label>${WN[l]}: Definition of Ready<textarea name="dor_${l}" rows="5">${esc(STD.dor[l].join('\n'))}</textarea></label><label>${WN[l]}: Definition of Done<textarea name="dod_${l}" rows="5">${esc(STD.dod[l].join('\n'))}</textarea></label></div>`).join('')}
  <div class="tools"><button class="pri">Save standards</button><button type="button" class="sm" id="stdreset">Reset to defaults</button></div></form>`,'xl');
@@ -2444,6 +2540,275 @@ function seedBacklog(){if(S.blseed)return;S.blseed=1;for(const pid in BLS){const
   const sid=uid('s');S.stories.push({id:sid,project_id:pid,epic_id:ep.id,title});ts.forEach(([tt,pts],j)=>S.tasks.push({id:uid('t'),project_id:pid,story_id:sid,title:tt,assignee_id:ppl[(i+j)%Math.max(1,ppl.length)]?.id||'u0',status:'Backlog',points:pts,due:add(14+i*3+j*2),in_sprint:false}));if(i===BLS[pid].length-1&&i>0)S.stories[S.stories.length-1].blnr=1})}
  enrichWork();S.stories.filter(x=>x.blnr).forEach(x=>{x.dor=x.dor.map((v,k)=>k<3);delete x.blnr});if(store===Local)Local.save()}
 const render0g=render;render=function(){if(S&&!S.blseed)seedBacklog();render0g()};
+
+/* ===== Round 4h: Work breakdown as a ClickUp-style hierarchical list ===== */
+const WCOLS={item:{lab:'Work item',w:0,min:260},status:{lab:'Status',w:124,sort:1},progress:{lab:'Progress',w:116,sort:1},assignee:{lab:'Assignee',w:118,sort:1},priority:{lab:'Priority',w:92,sort:1},start:{lab:'Start',w:78,sort:1},due:{lab:'Due',w:78,sort:1},points:{lab:'Points',w:62,sort:1},children:{lab:'Children',w:70},actions:{lab:'',w:56}};
+const WDEF={q:'',f:{types:[],owner:'',health:[],wstat:[],prio:[],blocked:false,overdue:false,due:'',hier:''},group:'project',sort:'manual',dir:1,depth:5,dens:'compact',cols:['item','status','progress','assignee','priority','due','points','children','actions'].map(k=>({k,on:true,w:WCOLS[k].w})).concat([{k:'start',on:false,w:78}]),view:'all'};
+let WS=(()=>{const v=PREF.wv?JSON.parse(JSON.stringify(PREF.wv)):JSON.parse(JSON.stringify(WDEF));v.f={...WDEF.f,...(v.f||{})};for(const c of WDEF.cols)if(!v.cols.some(x=>x.k===c.k))v.cols.push({...c});return v})();
+let WO=new Set(PREF.wopen||[]),wSelSet=new Set(),wFocus=null,wAdd=null,wEdit=null,wRows=[],wDr=null,UNDO=[],wHidden=[];
+const wSave=()=>{PREF.wv=WS;PREF.wopen=[...WO];savePref()};
+const LV={project:0,initiative:1,epic:2,story:3,task:4},TYPES=['project','initiative','epic','story','task'],TCOL={project:'#19d3c5',initiative:'#ffc14d',epic:'#8b5cf6',story:'#4da3ff',task:'#98a6c2'};
+const TICO={project:'<path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5l8 4.5 8-4.5"/>',initiative:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',epic:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',story:'<path d="M6 3h12v18l-6-4-6 4z"/>',task:'<rect x="4" y="4" width="16" height="16" rx="4"/>'};
+const ticon=(t,done)=>`<svg class="ti ti-${t} ${done?'dn':''}" viewBox="0 0 24 24" aria-hidden="true">${TICO[t]}${t==='task'&&done?'<path d="M8 12l3 3 5-6"/>':''}</svg>`;
+const RH={compact:36,comfortable:40,spacious:44};
+const kidT=t=>TYPES[LV[t]+1],parT=t=>TYPES[LV[t]-1];
+const kidsRaw=(t,id)=>t==='project'?S.initiatives.filter(x=>x.project_id===id):t==='initiative'?S.epics.filter(x=>x.initiative_id===id):t==='epic'?S.stories.filter(x=>x.epic_id===id):t==='story'?S.tasks.filter(x=>x.story_id===id):[];
+const parentKey=(t,x)=>{const p=parentOf(t,x);return p?p[0]+'|'+p[1]:null};
+/* per-paint memo of the existing rollup rules (no new math) */
+let MM=null;const mm=()=>MM||(MM={e:new Map(),i:new Map(),s:new Map(),b:new Map()});
+const mEp=id=>{const m=mm().e;if(!m.has(id))m.set(id,epicStats(id));return m.get(id)},mIn=id=>{const m=mm().i;if(!m.has(id))m.set(id,iniStats(id));return m.get(id)},mSt=id=>{const m=mm().s;if(!m.has(id))m.set(id,stOf(id));return m.get(id)};
+const tPct=x=>x.status==='Done'?100:x.status==='Review'?80:x.status==='In progress'?40:0;
+function info(t,x){/* everything a row needs, from the existing business rules */
+ if(t==='project'){let tot=0,dn=0;S.initiatives.filter(i=>i.project_id===x.id).forEach(i=>{const s=mIn(i.id);tot+=s.tot;dn+=s.dn});const ks=kidsRaw(t,x.id);
+  return{pct:+x.progress||0,tip:`Reported project progress ${+x.progress||0}%. Work rollup: ${dn} of ${tot} points done across ${pl(ks.length,'initiative')}.`,owner:x.owner_id,start:x.start_date,due:x.end_date,pts:tot,dpts:dn,kids:ks,kdone:ks.filter(i=>{const s=mIn(i.id);return s.tot&&s.pct>=100}).length,done:x.rag==='D'}}
+ if(t==='initiative'){const s=mIn(x.id);return{pct:s.pct,tip:`${s.dn} of ${s.tot} points done across ${pl(s.es.length,'epic')} and ${pl(s.ss,'story','stories')}. Points come from tasks.`,owner:x.owner_id,start:x.start,due:s.target,dueRO:1,pts:s.tot,dpts:s.dn,kids:s.es,kdone:s.es.filter(e=>mEp(e.id).pct>=100).length,late:s.late,s,done:s.tot>0&&s.pct>=100}}
+ if(t==='epic'){const s=mEp(x.id),late=s.pct<100&&diff(x.target)<0;return{pct:s.pct,tip:`${s.dn} of ${s.tot} points done. ${s.ss.filter(z=>mSt(z.id)==='Done').length} of ${pl(s.ss.length,'story','stories')} done. Points come from tasks.`,owner:x.owner_id,start:x.start,due:x.target,pts:s.tot,dpts:s.dn,kids:s.ss,kdone:s.ss.filter(z=>mSt(z.id)==='Done').length,late,started:s.ss.some(z=>mSt(z.id)!=='To do'),done:s.tot>0&&s.pct>=100}}
+ if(t==='story'){const ts=tasksOf(x.id),tot=ts.reduce((a,z)=>a+(+z.points||0),0),dn=ts.filter(z=>z.status==='Done').reduce((a,z)=>a+(+z.points||0),0),due=ts.map(z=>z.due).filter(Boolean).sort().pop(),st=mSt(x.id);
+  return{pct:tot?Math.round(dn/tot*100):0,tip:`${dn} of ${tot} points done. ${ts.filter(z=>z.status==='Done').length} of ${pl(ts.length,'task')} done.`,owner:x.assignee_id,due,dueRO:1,pts:tot,dpts:dn,kids:ts,kdone:ts.filter(z=>z.status==='Done').length,late:st!=='Done'&&due&&diff(due)<0,done:st==='Done'}}
+ const late=x.status!=='Done'&&x.due&&diff(x.due)<0;return{pct:tPct(x),tip:`Task progress follows its status: ${x.status} = ${tPct(x)}%.`,owner:x.assignee_id,due:x.due,pts:+x.points||0,kids:[],late,done:x.status==='Done'}}
+const blockedBy=(t,x)=>{if(t==='project')return[];const b=linksOf(t,x.id).filter(k=>k.rel==='dep'&&!isDone(k.ot,k.y)).map(k=>k.y.key||k.y.title);if(t==='task'&&x.blocked)b.push(x.blocked);return b};
+const ownerField=t=>t==='project'||t==='initiative'||t==='epic'?'owner_id':'assignee_id';
+/* status text used for filters and sort */
+const wfOf=(t,x)=>t==='task'?x.status:t==='story'?mSt(x.id):t==='epic'?(i=>i.done?'Done':i.started?'In progress':'To do')(info(t,x)):null;
+const hlOf=(t,x)=>t==='project'?(RAGN[x.rag]||''):t==='initiative'?(i=>i.done?'Delivered':i.late?'At risk':i.s.started?'On track':'Not started')(info(t,x)):null;
+const statusCell=(t,x,I)=>t==='project'?`<span class="whs">${badge(x.rag,22)}<span>${esc(RAGN[x.rag]||'')}</span></span>`:t==='initiative'?health(I.s.pct,I.s.late,I.s.started):t==='epic'?wStat(I.pct,I.late,I.started):wfs(t==='story'?mSt(x.id):x.status);
+/* ---- filters ---- */
+const fOn=()=>{const f=WS.f;return !!(WS.q||f.types.length||f.owner||f.health.length||f.wstat.length||f.prio.length||f.blocked||f.overdue||f.due||f.hier)};
+function matches(t,x){const f=WS.f,q=WS.q.toLowerCase(),I=info(t,x);
+ if(q&&!((t==='project'?x.name:x.title)||'').toLowerCase().includes(q)&&!(x.key||'').toLowerCase().includes(q))return false;
+ if(f.types.length&&!f.types.includes(t))return false;
+ if(f.owner&&I.owner!==(f.owner==='me'?ME().id:f.owner))return false;
+ if(f.health.length&&!f.health.includes(hlOf(t,x)))return false;
+ if(f.wstat.length&&!f.wstat.includes(wfOf(t,x)))return false;
+ if(f.prio.length&&!f.prio.includes(x.priority))return false;
+ if(f.blocked&&!blockedBy(t,x).length)return false;
+ if(f.overdue&&!I.late)return false;
+ if(f.due){if(!I.due||I.done)return false;const d=diff(I.due);if(f.due==='14'&&!(d>=0&&d<=14))return false;if(f.due==='done')return false}
+ if(f.hier){const[ht,hid]=f.hier.split('|');let k=t+'|'+x.id,ok=false,cur=[t,x];while(cur){if(cur[0]===ht&&cur[1].id===hid){ok=true;break}const p=parentOf(cur[0],cur[1]);cur=p?[p[0],wget(p[0],p[1])]:null;if(cur&&!cur[1])cur=null}if(!ok)return false}
+ return true}
+const VIEWS0=[['all','All work',{}],['mine','My work',{owner:'me'}],['ini','Active initiatives',{types:['initiative'],health:['On track','At risk','Not started']}],['epics','In-progress epics',{types:['epic'],wstat:['In progress']}],['blocked','Blocked items',{blocked:true}],['overdue','Overdue items',{overdue:true}],['upcoming','Upcoming deliverables',{types:['epic','task'],due:'14'}],['done','Completed work',{wstat:['Done'],types:['epic','story','task']}]];
+function applyView(id){const u=(PREF.wviews||[]).find(v=>v.id===id),b=VIEWS0.find(v=>v[0]===id);if(u){WS={...WS,...JSON.parse(JSON.stringify(u.state)),view:id}}else if(b){WS.f={...WDEF.f,...b[2]};WS.q='';WS.view=id;if(id!=='all'&&WS.depth<5&&(WS.f.types||[]).includes('task'))WS.depth=5;if(id==='mine'||id==='blocked'||id==='overdue'||id==='done')WS.depth=5}wSave();render()}
+/* ---- sorting siblings ---- */
+const PRANK=p=>p?PRIO.indexOf(p):9;
+function sortSib(t,arr){const s=WS.sort,d=WS.dir,I=x=>info(t,x);const by={manual:(a,b)=>(a.rank??0)-(b.rank??0),title:(a,b)=>(t==='project'?a.name:a.title).localeCompare(t==='project'?b.name:b.title)*d,due:(a,b)=>String(I(a).due||'9999').localeCompare(String(I(b).due||'9999'))*d,priority:(a,b)=>(PRANK(a.priority)-PRANK(b.priority))*d,progress:(a,b)=>(I(a).pct-I(b).pct)*d,points:(a,b)=>(I(a).pts-I(b).pts)*d,assignee:(a,b)=>person(I(a).owner).localeCompare(person(I(b).owner))*d,start:(a,b)=>String(I(a).start||'9999').localeCompare(String(I(b).start||'9999'))*d,status:(a,b)=>String(wfOf(t,a)||hlOf(t,a)).localeCompare(String(wfOf(t,b)||hlOf(t,b)))*d}[s]||((a,b)=>0);
+ return t==='project'&&s==='manual'?[...arr].sort(byOrd):[...arr].sort(by)}
+function rankInit2(){let ch=false;for(const t of TYPES.slice(1))S[WT[t]].forEach((x,i)=>{if(x.rank===undefined){x.rank=i+1;ch=true}});if(ch&&store===Local)Local.save()}
+/* ---- build the flat row model ---- */
+function buildRows(vp){MM=null;rankInit2();const rows=[],fo=fOn(),keep=new Set();const pids=new Set(vp.map(p=>p.id));
+ if(fo)for(const t of TYPES)for(const x of S[WT[t]]){const pid=t==='project'?x.id:x.project_id;if(!pids.has(pid))continue;if(matches(t,x)){let cur=[t,x];while(cur&&cur[1]){keep.add(cur[0]+'|'+cur[1].id);const p=parentOf(cur[0],cur[1]);cur=p?[p[0],wget(p[0],p[1])]:null}}}
+ const vis=(t,x)=>!fo||keep.has(t+'|'+x.id),isOpen=(t,x)=>fo?keep.has(t+'|'+x.id):WO.has(t+'|'+x.id);
+ if(WS.group!=='project'){const lt=TYPES[Math.min(4,Math.max(1,WS.depth-1))]||'story',items=S[WT[lt]].filter(x=>pids.has(x.project_id)&&(!fo||matches(lt,x)));const g={};
+  for(const x of items){const I=info(lt,x),k=WS.group==='owner'?(I.owner||''):WS.group==='status'?(wfOf(lt,x)||hlOf(lt,x)||''):WS.group==='priority'?(x.priority||'None'):'';(g[k]=g[k]||[]).push(x)}
+  const keys=Object.keys(g).sort((a,b)=>WS.group==='priority'?PRANK(a)-PRANK(b):WS.group==='owner'?person(a).localeCompare(person(b)):a.localeCompare(b));
+  for(const k of keys){rows.push({g:1,label:WS.group==='owner'?(k?person(k):'Unassigned'):k||'None',owner:WS.group==='owner'?k:null,n:g[k].length,key:'g|'+k});if(!WO.has('gc|'+k))for(const x of sortSib(lt,g[k]))rows.push({t:lt,x,lv:0,key:lt+'|'+x.id,flat:1})}
+  return rows}
+ const walk=(t,x,lv)=>{if(!vis(t,x))return;const key=t+'|'+x.id;rows.push({t,x,lv,key});
+  const kt=kidT(t);if(!kt||LV[kt]>=WS.depth)return;if(!isOpen(t,x))return;
+  const ks=sortSib(kt,kidsRaw(t,x.id));for(const k of ks)walk(kt,k,lv+1);
+  if(t==='project'){const loose=S.tasks.filter(z=>z.project_id===x.id&&!z.story_id);if(loose.length&&WS.depth>=5&&loose.some(z=>vis('task',z)))for(const z of sortSib('task',loose))walk('task',z,1)}
+  if(wAdd&&wAdd.key===key)rows.push({add:1,t:kt,lv:lv+1,key:'add|'+key,parent:[t,x.id]})};
+ for(const p of sortSib('project',vp))walk('project',p,0);
+ if(wAdd&&wAdd.key==='root')rows.unshift({add:1,t:'project',lv:0,key:'add|root'});
+ return rows}
+/* ---- columns ---- */
+const colsOn=()=>WS.cols.filter(c=>c.on&&WCOLS[c.k]);
+function fitCols(avail){const on=colsOn(),fixed=c=>c.k==='item'?WCOLS.item.min:c.w;let tot=on.reduce((a,c)=>a+fixed(c)+0,0);wHidden=[];const drop=['start','children','priority','points','progress','due'];const res=[...on];
+ for(const k of drop){if(tot<=avail)break;const i=res.findIndex(c=>c.k===k);if(i>=0){tot-=res[i].w;wHidden.push(k);res.splice(i,1)}}return res}
+const gridTpl=cs=>cs.map(c=>c.k==='item'?`minmax(${WCOLS.item.min}px,1fr)`:c.w+'px').join(' ');
+/* ---- cells ---- */
+const wName=(t,x)=>t==='project'?x.name:x.title;
+function cell(k,r){const{t,x}=r,I=info(t,x),ed=wEdit&&wEdit.key===r.key&&wEdit.f;
+ if(k==='status'){const can=t==='task';return `<button class="wc-btn ${can?'':'ro'}" data-xst="${r.key}" title="${can?'Change status':t==='project'?'Project health is set on the project page':t==='initiative'?'Health rolls up from its epics':'Status rolls up from its '+(t==='epic'?'stories':'tasks')}">${statusCell(t,x,I)}</button>`}
+ if(k==='progress'){const p=I.pct;return `<span class="wpg" title="${esc(I.tip)}"><span class="wbar"><i style="width:${p}%"></i></span><span class="wpc">${p}%</span></span>`}
+ if(k==='assignee'){const o=I.owner;return `<button class="wc-btn wc-as" data-xas="${r.key}" title="${t==='story'||t==='task'?'Assignee':'Owner'}: ${esc(person(o))}. Click to change">${o?av(o)+`<span>${esc(first(o))}</span>`:'<span class="wmut">—</span>'}</button>`}
+ if(k==='priority')return t==='project'?'':`<button class="wc-btn" data-xpr="${r.key}" title="Priority">${prChip(x.priority||'Medium')}</button>`;
+ if(k==='start'){if(t==='story'||t==='task')return '';const f=t==='project'?'start_date':'start';return ed===f?`<input type="date" class="wc-in" data-xin="${f}" value="${esc(x[f]||'')}">`:`<button class="wc-btn wc-dt" data-xdt="${r.key}|${f}" title="Start date">${x[f]?esc(fmt(x[f])):'<span class="wmut">—</span>'}</button>`}
+ if(k==='due'){const f=t==='project'?'end_date':t==='epic'?'target':t==='task'?'due':null,v=I.due;if(!f)return v?`<span class="wc-ro ${I.late?'late':''}" title="${t==='story'?'Latest task due date':'Latest epic target'}">${esc(fmt(v))}</span>`:'';
+  return ed===f?`<input type="date" class="wc-in" data-xin="${f}" value="${esc(x[f]||'')}">`:`<button class="wc-btn wc-dt ${I.late?'late':''}" data-xdt="${r.key}|${f}" title="${I.late?'Overdue. ':''}Click to change">${v?esc(fmt(v)):'<span class="wmut">—</span>'}</button>`}
+ if(k==='points'){if(t==='task')return ed==='points'?`<input type="number" min="0" class="wc-in" data-xin="points" value="${+x.points||0}">`:`<button class="wc-btn wc-num" data-xpt="${r.key}" title="Story points. Click to edit">${estMode==='tee'?TEE(+x.points||0):+x.points||0}</button>`;
+  return `<span class="wc-ro wc-num" title="${I.dpts} of ${I.pts} points done (rolled up from tasks)">${estMode==='tee'?TEE(I.pts):I.pts}</span>`}
+ if(k==='children'){const kt=kidT(t);return kt&&I.kids.length?`<span class="wc-ro" title="${I.kdone} of ${pl(I.kids.length,WN[kt].toLowerCase(),kt==='story'?'stories':null)} done">${I.kdone}/${I.kids.length}</span>`:''}
+ if(k==='actions')return `<span class="wact">${kidT(t)?`<button class="wib" data-xadd="${r.key}" title="Add ${WN[kidT(t)].toLowerCase()} under this">+</button>`:''}<button class="wib" data-xmenu="${r.key}" title="More actions">⋯</button></span>`;
+ return ''}
+function itemCell(r){const{t,x,lv}=r,I=info(t,x),kt=kidT(t),has=kt&&LV[kt]<WS.depth&&(I.kids.length||(t==='project'&&S.tasks.some(z=>z.project_id===x.id&&!z.story_id))),open=fOn()||WO.has(r.key),bl=blockedBy(t,x),sel=wSelSet.has(r.key);
+ const path=r.flat?(()=>{const p=parentOf(t,x),y=p&&wget(p[0],p[1]);return y?`<span class="wpath">${esc(y.key||wName(p[0],y))}</span>`:''})():'';
+ const extra=t==='story'?((x.ac||[]).length?`<span class="wmini" title="Acceptance criteria met">AC ${tally(x.ac.map(a=>a.d))}/${x.ac.length}</span>`:'')+`<span class="wmini ${tally(x.dod)>=STD.dod.story.length?'ok':''}" title="Definition of Done">DoD ${tally(x.dod)}/${STD.dod.story.length}</span>`:'';
+ const title=wEdit&&wEdit.key===r.key&&wEdit.f==='title'?`<input class="wc-in wc-title" data-xin="title" value="${esc(wName(t,x))}" aria-label="Rename">`:`<span class="wnm" title="${esc(wName(t,x))}">${esc(wName(t,x))}</span>`;
+ return `<span class="wsel"><input type="checkbox" data-xsel="${r.key}" ${sel?'checked':''} aria-label="Select ${esc(wName(t,x))}"></span><span class="wind" style="width:${lv*16}px"></span>${has?`<button class="wtw ${open?'o':''}" data-xtg="${r.key}" aria-label="${open?'Collapse':'Expand'}" aria-expanded="${open}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`:'<span class="wtw"></span>'}
+ ${t==='task'?`<button class="wtk" data-xdone="${r.key}" title="${I.done?'Mark not done':'Mark done'}" aria-label="${I.done?'Mark not done':'Mark done'}">${ticon('task',I.done)}</button>`:ticon(t)}${title}${x.key?`<span class="wid">${esc(x.key)}</span>`:''}${path}${extra}${bl.length?`<span class="wflag bl" title="Blocked by ${esc(bl.join(', '))}">⛔ Blocked</span>`:''}${I.late&&!I.done?`<span class="wflag od" title="Past its due date">Overdue</span>`:''}`}
+function rowHTML(r,i,cs){if(r.g)return `<div class="wl-row wl-g" style="top:${i*wRH()}px" data-xg="${esc(r.key)}"><span class="wg-l"><button class="wtw ${WO.has('gc|'+r.key.slice(2))?'':'o'}" data-xgc="${esc(r.key.slice(2))}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>${r.owner!==null&&r.owner?av(r.owner):''}<b>${esc(r.label)}</b><span class="wmut">${r.n}</span></span></div>`;
+ if(r.add)return `<div class="wl-row wl-add" style="top:${i*wRH()}px;grid-template-columns:${gridTpl(cs)}"><span class="c-item"><span class="wsel"></span><span class="wind" style="width:${r.lv*16}px"></span><span class="wtw"></span>${ticon(r.t)}<input class="wc-in wc-title" id="wnewin" placeholder="New ${WN[r.t].toLowerCase()} name, then Enter" aria-label="New ${WN[r.t].toLowerCase()}"><span class="wmut">Esc to cancel</span></span></div>`;
+ const{t,x}=r,cur=ivCur&&wDr&&ivCur.t===t&&ivCur.id===x.id;
+ return `<div class="wl-row lv${r.lv} t-${t} ${wSelSet.has(r.key)?'sel':''} ${cur?'cur':''} ${wFocus===r.key?'foc':''}" style="top:${i*wRH()}px;grid-template-columns:${gridTpl(cs)}" data-xr="${r.key}" data-i="${i}" tabindex="${wFocus===r.key||(!wFocus&&i===0)?0:-1}" role="row" aria-level="${r.lv+1}" draggable="true">${cs.map(c=>`<span class="c-${c.k}">${c.k==='item'?itemCell(r):cell(c.k,r)}</span>`).join('')}</div>`}
+const wRH=()=>RH[WS.dens]||36;
+/* ---- the view ---- */
+function vWork(vp){if(!PREF.wopen){S.projects.forEach(p=>WO.add('project|'+p.id));S.initiatives.forEach(i=>WO.add('initiative|'+i.id));wSave()}wRows=buildRows(vp);const f=WS.f,nF=[f.types.length,f.owner,f.health.length,f.wstat.length,f.prio.length,f.blocked,f.overdue,f.due,f.hier].filter(Boolean).length,vname=(VIEWS0.find(v=>v[0]===WS.view)||[0,((PREF.wviews||[]).find(v=>v.id===WS.view)||{}).name||'Custom'])[1];
+ const ids=new Set(vp.map(p=>p.id)),ins=S.initiatives.filter(i=>ids.has(i.project_id)),eps=S.epics.filter(e=>ids.has(e.project_id));MM=null;
+ const risk=ins.filter(i=>{const s=mIn(i.id);return s.late&&s.pct<100}).length,ipe=eps.filter(e=>wfOf('epic',e)==='In progress').length,blk=TYPES.slice(1).reduce((a,t)=>a+S[WT[t]].filter(x=>ids.has(x.project_id)&&blockedBy(t,x).length).length,0),od=S.tasks.filter(z=>ids.has(z.project_id)&&z.status!=='Done'&&z.due&&diff(z.due)<0).length+eps.filter(e=>info('epic',e).late).length,rem=S.tasks.filter(z=>ids.has(z.project_id)&&z.status!=='Done').reduce((a,z)=>a+(+z.points||0),0);
+ const tb=(id,lab,ic,extra='')=>`<button class="wtb2 ${extra}" data-xtb="${id}" title="${lab}">${ic?`<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`:''}<span>${lab}</span></button>`;
+ const DEP=['','Projects only','To initiatives','To epics','To stories','To tasks'];
+ return `<section class="wlv" style="--rh:${wRH()}px">
+ <div class="wsum"><button data-xview="all"><b>${vp.filter(p=>p.rag!=='D').length}</b> active projects</button><button data-xview="ini" class="${risk?'a':''}"><b>${risk}</b> initiatives at risk</button><button data-xview="epics"><b>${ipe}</b> epics in progress</button><button data-xview="blocked" class="${blk?'r':''}"><b>${blk}</b> blocked</button><button data-xview="overdue" class="${od?'r':''}"><b>${od}</b> overdue</button><span title="Points on tasks not yet done"><b>${rem}</b> points remaining</span></div>
+ <div class="wtbar"><label class="wsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input type="search" id="wq2" placeholder="Search" value="${esc(WS.q)}" aria-label="Search work"></label>
+  ${tb('views',vname,'<path d="M4 6h16M4 12h16M4 18h10"/>','wv')}${tb('filter','Filter'+(nF?' · '+nF:''),'<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',nF?'on':'')}${tb('group',({project:'Hierarchy',owner:'Assignee',status:'Status',priority:'Priority'}[WS.group]),'<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/>')}${tb('sort',({manual:'Manual',title:'Name',due:'Due',priority:'Priority',progress:'Progress',points:'Points',assignee:'Assignee',start:'Start',status:'Status'}[WS.sort]||'Manual'),'<path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/>')}
+  ${tb('depth',DEP[WS.depth],'<path d="M5 5h14M8 10h11M11 15h8M14 20h5"/>')}${tb('cols','Columns','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>','sq')}${tb('dens',WS.dens[0].toUpperCase()+WS.dens.slice(1),'<path d="M4 6h16M4 12h16M4 18h16"/>','sq')}
+  <span class="wsp"></span><button class="wtb2 ic" data-xtb="expand" title="Expand all" aria-label="Expand all"><svg viewBox="0 0 24 24"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></button><button class="wtb2 ic" data-xtb="collapse" title="Collapse all" aria-label="Collapse all"><svg viewBox="0 0 24 24"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg></button><button class="wtb2 ic" data-stdopen title="Team standards: Definition of Ready and Done" aria-label="Team standards"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></button><button class="pri sm" data-wnew="">+ New</button></div>
+ ${wSelSet.size?`<div class="wbulk"><b>${wSelSet.size} selected</b><button class="wtb2" data-xbulk="assign">Assign</button><button class="wtb2" data-xbulk="priority">Priority</button><button class="wtb2" data-xbulk="status">Task status</button><button class="wtb2" data-xbulk="delete">Delete</button><button class="lnk" data-xbulk="clear">Clear</button></div>`:''}
+ <div class="wl-body ${wDr?'dr':''}"><div class="wl-scroll" id="wls" role="treegrid" aria-label="Work breakdown"><div class="wl-head" id="wlh"></div><div class="wl-rows" id="wlr"></div></div>${wDr?'<aside class="wdrw" id="wdrw" aria-label="Work item details"></aside>':''}</div>
+ </section>`}
+function paintWork(){const sc=$('#wls');if(!sc)return;const cs=fitCols(sc.clientWidth-2),rh=wRH(),n=wRows.length,top=sc.scrollTop,h=sc.clientHeight,a=Math.max(0,Math.floor(top/rh)-12),b=Math.min(n,Math.ceil((top+h)/rh)+12);
+ const mw=cs.reduce((a,c)=>a+(c.k==='item'?WCOLS.item.min:c.w),0);const hd=$('#wlh');hd.style.gridTemplateColumns=gridTpl(cs);hd.style.minWidth=mw+'px';hd.innerHTML=cs.map(c=>`<span class="c-${c.k} ${WCOLS[c.k].sort?'srt':''} ${WS.sort===c.k?'on':''}" data-xcol="${c.k}" ${c.k!=='item'&&c.k!=='actions'?'draggable="true"':''} ${WCOLS[c.k].sort?`title="Sort by ${WCOLS[c.k].lab}"`:''}>${c.k==='item'?`${WS.group==='project'?'Work item':'Work item · grouped by '+({owner:'assignee',status:'status',priority:'priority'}[WS.group])}${wHidden.length?` <span class="wmut" title="Hidden to fit: ${wHidden.map(k=>WCOLS[k].lab).join(', ')}">· ${wHidden.length} hidden to fit</span>`:''}`:esc(WCOLS[c.k].lab)}${WS.sort===c.k?(WS.dir>0?' ↑':' ↓'):''}${c.k!=='item'&&c.k!=='actions'?'<i class="rz" data-xrz="'+c.k+'"></i>':''}</span>`).join('');
+ const box=$('#wlr');box.style.height=n*rh+'px';box.style.minWidth=mw+'px';box.innerHTML=n?wRows.slice(a,b).map((r,j)=>rowHTML(r,a+j,cs)).join(''):`<div class="wempty"><b>Nothing matches</b><p class="sub">Try another view or clear the filters.</p><button class="sm" data-xview="all">Show all work</button></div>`;
+ const ni=$('#wnewin');if(ni&&document.activeElement!==ni&&!ni.dataset.f){ni.dataset.f=1;ni.focus()}const ei=$('#wlr .wc-in');if(ei&&wEdit&&document.activeElement!==ei){ei.focus();if(ei.select&&ei.type!=='date')ei.select();if(ei.type==='date')try{ei.showPicker()}catch(e){}}}
+let wScrollKeep={l:0,d:0};
+const render0h=render;render=function(){const sc=$('#wls'),dr=$('#wdrw');if(sc)wScrollKeep.l=sc.scrollTop;if(dr)wScrollKeep.d=dr.scrollTop;render0h()};
+afterR.push(()=>{if(view!=='work')return;const sc=$('#wls');if(!sc)return;sc.scrollTop=wScrollKeep.l;paintWork();sc.onscroll=()=>{wScrollKeep.l=sc.scrollTop;paintWork()};
+ if(wDr&&ivCur){issueView(ivCur.t,ivCur.id);const d=$('#wdrw');if(d)d.scrollTop=wScrollKeep.d}
+ const q=$('#wq2');if(q)q.oninput=e=>{WS.q=e.target.value;WS.view='custom';wSave();const p=e.target.selectionStart;render();const n=$('#wq2');n.focus();n.setSelectionRange(p,p)}});
+addEventListener('resize',()=>{if(view==='work')paintWork()});
+/* ---- undo + history ---- */
+const HF={title:'Title',name:'Name',status:'Status',assignee_id:'Assignee',owner_id:'Owner',priority:'Priority',due:'Due',target:'Target',start:'Start',start_date:'Start',end_date:'End',points:'Points',desc:'Description',epic_id:'Parent epic',story_id:'Parent story',initiative_id:'Parent initiative',reviewer_id:'Reviewer',lead_id:'Lead',sponsor_id:'Sponsor',release:'Release'};
+function withHist(before,after){if(!before)return after;const ch=Object.keys(HF).filter(k=>JSON.stringify(before[k])!==JSON.stringify(after[k]));if(!ch.length)return after;const v=k=>{const z=after[k];return /_id$/.test(k)?(k.match(/epic|story|initiative/)?(wget(k.split('_')[0],z)?.key||''):person(z)):String(z??'')};
+ return{...after,hist:[...(before.hist||[]),...ch.map(k=>({at:new Date().toISOString(),by:ME().id,f:k,v:v(k).slice(0,60)}))].slice(-40)}}
+let ubatch=null;
+function wput(t,row){const tb=WT[t]||t,b=S[tb].find(z=>z.id===row.id);if(ubatch)ubatch.push([tb,b?JSON.parse(JSON.stringify(b)):null,row.id]);return put(tb,withHist(b,row),true)}
+function wdel(t,id){const tb=WT[t]||t,b=S[tb].find(z=>z.id===id);if(ubatch&&b)ubatch.push([tb,JSON.parse(JSON.stringify(b)),id]);S[tb]=S[tb].filter(z=>z.id!==id);try{store.remove(tb,id)}catch(e){}}
+async function batch(label,fn){ubatch=[];try{await fn()}finally{const ops=ubatch;ubatch=null;if(ops.length){UNDO.push({label,ops});if(UNDO.length>30)UNDO.shift();snack(label)}render()}}
+async function undo(){const u=UNDO.pop();if(!u)return toast('Nothing to undo');for(const[tb,b,id]of u.ops.reverse()){if(b)await put(tb,b,true);else{S[tb]=S[tb].filter(z=>z.id!==id);try{store.remove(tb,id)}catch(e){}}}render();toast('Undone: '+u.label)}
+function snack(m){let s=$('#wsnack');if(!s){s=document.createElement('div');s.id='wsnack';s.setAttribute('role','status');document.body.appendChild(s)}s.innerHTML=`<span>${esc(m)}</span><button data-xundo>Undo</button><span class="wmut">Ctrl+Z</span>`;s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),5000)}
+/* ---- popovers ---- */
+function pop(anchor,html,cls=''){let p=$('#wpop');if(!p){p=document.createElement('div');p.id='wpop';p.setAttribute('role','dialog');document.body.appendChild(p)}p.className='on '+cls;p.innerHTML=html;const r=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+ p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';p.style.top=(r.bottom+h+8>innerHeight?Math.max(8,r.top-h-4):r.bottom+4)+'px';const f=p.querySelector('input:not([type=checkbox]),button');f&&f.focus();return p}
+const unpop=()=>{const p=$('#wpop');if(p)p.className=''};
+const rowOf=key=>{const[t,id]=key.split('|');return[t,wget(t,id)]};
+const pplList=(cur,attr)=>`<input class="wpq" placeholder="Search people" aria-label="Search people" oninput="this.parentElement.querySelectorAll('[data-pn]').forEach(b=>b.hidden=!b.dataset.pn.includes(this.value.toLowerCase()))"><div class="wpl">${S.people.filter(u=>u.team_id!=='t7').map(u=>`<button data-${attr}="${u.id}" data-pn="${esc(u.name.toLowerCase()+' '+u.role.toLowerCase())}" class="${u.id===cur?'on':''}">${av(u.id)}<span><b>${esc(u.name)}</b><span class="wmut">${esc(u.role)}</span></span></button>`).join('')}</div>`;
+function colsMenu(){return `<div class="wph">Columns</div>${WS.cols.filter(c=>WCOLS[c.k]).map((c,i)=>`<div class="wpc-r"><label><input type="checkbox" data-xcolon="${c.k}" ${c.on?'checked':''} ${c.k==='item'?'disabled':''}> ${c.k==='actions'?'Actions':esc(WCOLS[c.k].lab)}${c.k==='item'?' <span class="wmut">frozen</span>':''}</label><span><button class="wib" data-xcolmv="${c.k}|-1" title="Move left" ${i<=1?'disabled':''}>↑</button><button class="wib" data-xcolmv="${c.k}|1" title="Move right" ${i===0||i===WS.cols.length-1?'disabled':''}>↓</button></span></div>`).join('')}<p class="wmut">Drag headers to reorder, drag their right edge to resize.</p><button class="lnk" data-xcolreset>Reset columns</button>`}
+function filterMenu(){const f=WS.f,ck=(g,v,lab)=>`<label class="wfc ${f[g].includes(v)?'on':''}"><input type="checkbox" data-xfa="${g}|${esc(v)}" ${f[g].includes(v)?'checked':''}>${lab||esc(v)}</label>`;
+ return `<div class="wph">Filter <button class="lnk" data-xfclear>Clear all</button></div>
+ <div class="wfg"><span>Type</span>${TYPES.map(t=>ck('types',t,ticon(t)+WN[t])).join('')}</div>
+ <div class="wfg"><span>Health</span>${['On track','At risk','Off track','Not started','Planning','Delivered'].map(v=>ck('health',v)).join('')}</div>
+ <div class="wfg"><span>Workflow</span>${['Backlog','To do','In progress','Review','Done'].map(v=>ck('wstat',v)).join('')}</div>
+ <div class="wfg"><span>Priority</span>${PRIO.map(v=>ck('prio',v)).join('')}</div>
+ <div class="wfg"><span>Owner</span><select data-xfo><option value="">Anyone</option><option value="me" ${f.owner==='me'?'selected':''}>Me (${esc(ME().name)})</option>${S.people.filter(u=>u.team_id!=='t7').map(u=>`<option value="${u.id}" ${f.owner===u.id?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div>
+ <div class="wfg"><span>Due</span><select data-xfd><option value="">Any time</option><option value="14" ${f.due==='14'?'selected':''}>Next 14 days</option></select><label class="wfc ${f.overdue?'on':''}"><input type="checkbox" data-xfb="overdue" ${f.overdue?'checked':''}>Overdue</label><label class="wfc ${f.blocked?'on':''}"><input type="checkbox" data-xfb="blocked" ${f.blocked?'checked':''}>Blocked</label></div>
+ <div class="wfg"><span>Within</span><select data-xfh><option value="">Any project, initiative or epic</option>${act().flatMap(p=>[[`project|${p.id}`,p.name],...S.initiatives.filter(i=>i.project_id===p.id).flatMap(i=>[[`initiative|${i.id}`,'  '+(i.key||'')+' '+i.title],...S.epics.filter(e=>e.initiative_id===i.id).map(e=>[`epic|${e.id}`,'    '+(e.key||'')+' '+e.title])])]).map(([v,n])=>`<option value="${esc(v)}" ${f.hier===v?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+ <p class="wmut">Matching items keep their parents visible for context.</p>`}
+function menuList(items,attr,cur){return items.map(([v,l])=>`<button data-${attr}="${esc(v)}" class="${v===cur?'on':''}">${l}</button>`).join('')}
+function viewsMenu(){const u=PREF.wviews||[];return `<div class="wph">Saved views</div>${menuList(VIEWS0.map(v=>[v[0],v[1]]),'xview',WS.view)}${u.length?'<div class="wph sm">Yours</div>'+u.map(v=>`<div class="wpc-r"><button data-xview="${esc(v.id)}" class="${WS.view===v.id?'on':''}">${esc(v.name)}</button><button class="wib" data-xvdel="${esc(v.id)}" title="Delete view">✕</button></div>`).join(''):''}<div class="wpadd"><input id="wvname" placeholder="Save current view as…" aria-label="View name"><button class="sm" data-xvsave>Save</button></div>`}
+function rowMenu(key){const[t,x]=rowOf(key),kt=kidT(t),pt=parT(t),cands=pt&&pt!=='project'?S[WT[pt]].filter(y=>y.project_id===x.project_id):[];return `<div class="wph">${esc(x.key||WN[t])}</div><button data-xopen="${key}">Open details</button><button data-xren="${key}">Rename <span class="wmut">F2</span></button>${kt?`<button data-xadd="${key}">Add ${WN[kt].toLowerCase()}</button>`:''}${t!=='project'?`<button data-xmv="${key}|-1">Move up</button><button data-xmv="${key}|1">Move down</button>`:''}
+ ${cands.length>1?`<div class="wph sm">Move to another ${WN[pt].toLowerCase()}</div><select data-xreparent="${key}"><option value="">Choose…</option>${cands.filter(y=>y.id!==parentOf(t,x)[1]).map(y=>`<option value="${y.id}">${esc((y.key||'')+' '+y.title)}</option>`).join('')}</select>`:''}
+ ${t!=='project'?`<button class="dang" data-xdel="${key}" ${kidsRaw(t,x.id).length?'disabled title="Move or delete its children first"':''}>Delete</button>`:''}`}
+/* ---- mutations ---- */
+const setOwner=(t,x,u)=>wput(t,{...wget(t,x.id),[ownerField(t)]:u});
+async function createChild(pt,pid,title){const kt=pt?kidT(pt):'project';const p=pt?wget(pt,pid):null,proj_id=pt==='project'?pid:p?.project_id,id=uid(kt[0]);let row;
+ const mx=arr=>Math.max(0,...arr.map(z=>z.rank||0))+1;
+ if(kt==='initiative')row={id,project_id:proj_id,title,rank:mx(S.initiatives.filter(z=>z.project_id===proj_id))};
+ if(kt==='epic')row={id,project_id:proj_id,initiative_id:pid,title,target:proj(proj_id)?.end_date||add(30),owner_id:p.owner_id||ME().id,rank:mx(S.epics.filter(z=>z.initiative_id===pid))};
+ if(kt==='story')row={id,project_id:proj_id,epic_id:pid,title,rank:mx(S.stories.filter(z=>z.epic_id===pid))};
+ if(kt==='task')row={id,project_id:proj_id,story_id:pid,title,assignee_id:p.assignee_id||ME().id,status:'To do',points:1,due:add(7),in_sprint:false,rank:mx(S.tasks.filter(z=>z.story_id===pid))};
+ if(!row)return;await batch(`${WN[kt]} added`,()=>wput(kt,row));WO.add(pt+'|'+pid);wSave()}
+async function moveRank(key,d){const[t,x]=rowOf(key),pk=parentKey(t,x),sib=sortSib(t,S[WT[t]].filter(y=>parentKey(t,y)===pk&&(t!=='task'||y.story_id||x.story_id?true:y.project_id===x.project_id)));const i=sib.findIndex(y=>y.id===x.id),o=sib[i+d];if(!o)return;
+ if(WS.sort!=='manual'){WS.sort='manual';wSave()}const ra=x.rank,rb=o.rank===ra?ra+d:o.rank;await batch(`${x.key||'Item'} moved`,async()=>{await wput(t,{...x,rank:rb});await wput(t,{...o,rank:ra})})}
+async function reparent(key,newPid,beforeId){const[t,x]=rowOf(key),pt=parT(t),f={initiative:'project_id',epic:'initiative_id',story:'epic_id',task:'story_id'}[t],np=wget(pt,newPid);if(!np)return;
+ if(t!=='initiative'&&np.project_id!==x.project_id)return toast('Items can only move within the same project');
+ const sib=S[WT[t]].filter(y=>y[f]===newPid&&y.id!==x.id).sort((a,b)=>(a.rank||0)-(b.rank||0));let rank;if(beforeId){const i=sib.findIndex(y=>y.id===beforeId);rank=i<=0?(sib[0]?.rank||1)-1:((sib[i-1].rank||0)+(sib[i].rank||0))/2}else rank=(sib.length?sib[sib.length-1].rank||0:0)+1;
+ if(WS.sort!=='manual'){WS.sort='manual'}WO.add(pt+'|'+newPid);wSave();await batch(`${x.key||WN[t]} moved under ${np.key||wName(pt,np)}`,()=>wput(t,{...x,[f]:newPid,rank}))}
+/* ---- events ---- */
+document.addEventListener('click',async e=>{const T=e.target;if(view!=='work'&&!T.closest('#wpop,#wsnack'))return;const stop=()=>{e.preventDefault();e.stopImmediatePropagation()},d=s=>T.closest(s);
+ if(d('[data-xundo]')){stop();$('#wsnack')?.classList.remove('on');return undo()}
+ const pp=$('#wpop');if(pp&&pp.classList.contains('on')&&!T.closest('#wpop')&&!T.closest('[data-xtb],[data-xst],[data-xas],[data-xpr],[data-xmenu],[data-xbulk]'))unpop();
+ if(d('#wdrw [data-close]')){stop();wDr=null;ivCur=null;return render()}
+ if(d('#wdrw')){const iv=d('[data-iv]');if(iv){stop();const[t,id]=iv.dataset.iv.split('|');wFocus=t+'|'+id;issueView(t,id);paintWork();return}return}
+ let b;
+ if(b=d('[data-xview]')){stop();unpop();return applyView(b.dataset.xview)}
+ if(b=d('[data-xtb]')){stop();const k=b.dataset.xtb;
+  if(k==='expand'){for(const t of TYPES.slice(0,4))S[WT[t]].forEach(x=>WO.add(t+'|'+x.id));if(WS.depth<5)WS.depth=5;wSave();return render()}
+  if(k==='collapse'){WO.clear();wSave();return render()}
+  if(k==='dens'){WS.dens={compact:'comfortable',comfortable:'spacious',spacious:'compact'}[WS.dens];wSave();return render()}
+  const html=k==='views'?viewsMenu():k==='filter'?filterMenu():k==='cols'?colsMenu():k==='group'?'<div class="wph">Group by</div>'+menuList([['project','Hierarchy (Project › Task)'],['owner','Assignee'],['status','Status'],['priority','Priority']],'xgrp',WS.group)+'<p class="wmut">Non-hierarchy groups list the deepest level shown.</p>'
+   :k==='sort'?'<div class="wph">Sort siblings by</div>'+menuList([['manual','Manual order'],['title','Name'],['due','Due date'],['start','Start date'],['priority','Priority'],['progress','Progress'],['points','Points'],['assignee','Assignee'],['status','Status']],'xsort',WS.sort)+`<button data-xdir>${WS.dir>0?'Ascending ↑':'Descending ↓'}</button>`
+   :k==='depth'?'<div class="wph">Show down to</div>'+menuList([[1,'Projects only'],[2,'Through initiatives'],[3,'Through epics'],[4,'Through stories'],[5,'Through tasks']],'xdepth',WS.depth):'';
+  return pop(b,html,'w'+k)}
+ if(b=d('[data-xgrp]')){stop();WS.group=b.dataset.xgrp;WS.view='custom';wSave();unpop();return render()}
+ if(b=d('[data-xsort]')){stop();WS.sort=b.dataset.xsort;wSave();unpop();return render()}
+ if(b=d('[data-xdir]')){stop();WS.dir=-WS.dir;wSave();unpop();return render()}
+ if(b=d('[data-xdepth]')){stop();WS.depth=+b.dataset.xdepth;for(const t of TYPES.slice(0,WS.depth-1))S[WT[t]].forEach(x=>WO.add(t+'|'+x.id));wSave();unpop();return render()}
+ if(b=d('[data-xfclear]')){stop();WS.f={...WDEF.f};WS.q='';WS.view='all';wSave();unpop();return render()}
+ if(b=d('[data-xcolmv]')){stop();const[k,dd]=b.dataset.xcolmv.split('|'),i=WS.cols.findIndex(c=>c.k===k),j=i+(+dd);if(j<1||j>=WS.cols.length)return;[WS.cols[i],WS.cols[j]]=[WS.cols[j],WS.cols[i]];wSave();paintWork();$('#wpop').innerHTML=colsMenu();return}
+ if(b=d('[data-xcolreset]')){stop();WS.cols=JSON.parse(JSON.stringify(WDEF.cols));wSave();paintWork();$('#wpop').innerHTML=colsMenu();return}
+ if(b=d('[data-xvsave]')){stop();const n=$('#wvname').value.trim();if(!n)return;const id='u'+Date.now();PREF.wviews=[...(PREF.wviews||[]),{id,name:n,state:{q:WS.q,f:WS.f,group:WS.group,sort:WS.sort,dir:WS.dir,depth:WS.depth}}];WS.view=id;wSave();unpop();render();return toast(`View "${n}" saved`)}
+ if(b=d('[data-xvdel]')){stop();PREF.wviews=(PREF.wviews||[]).filter(v=>v.id!==b.dataset.xvdel);if(WS.view===b.dataset.xvdel)WS.view='custom';wSave();$('#wpop').innerHTML=viewsMenu();return}
+ if(b=d('[data-xcol]')){if(d('[data-xrz]'))return;const k=b.dataset.xcol;if(!WCOLS[k].sort)return;stop();if(WS.sort===k)WS.dir=-WS.dir;else{WS.sort=k;WS.dir=1}wSave();return render()}
+ if(b=d('[data-xgc]')){stop();const k='gc|'+b.dataset.xgc;WO.has(k)?WO.delete(k):WO.add(k);wSave();return render()}
+ if(b=d('[data-xtg]')){stop();const k=b.dataset.xtg;if(fOn()){WS.f={...WDEF.f};WS.q=''}WO.has(k)?WO.delete(k):WO.add(k);wFocus=k;wSave();return render()}
+ if(b=d('[data-xsel]')){e.stopImmediatePropagation();const k=b.dataset.xsel;b.checked?wSelSet.add(k):wSelSet.delete(k);return render()}
+ if(b=d('[data-xdone]')){stop();const[t,x]=rowOf(b.dataset.xdone);const v=x.status==='Done'?'To do':'Done';return batch(`${x.key} ${v==='Done'?'done':'reopened'}`,()=>wput('task',{...x,status:v,...(v==='Done'?{done_by:ME().id,done_at:iso(today())}:{done_by:'',done_at:''})}))}
+ if(b=d('[data-xst]')){stop();const[t,x]=rowOf(b.dataset.xst);if(t!=='task')return pop(b,`<div class="wph">${t==='project'?'Project health':'Rolled-up status'}</div><p class="wmut wpp">${t==='project'?'Health is reported on the project page and in status updates.':t==='initiative'?'Initiative health comes from its epics: late epics make it At risk.':'This status rolls up from its '+(t==='epic'?'stories':'tasks')+'. Change the tasks, or open the details to mark it done.'}</p><button data-xopen="${b.dataset.xst}">Open details</button>`);
+  return pop(b,'<div class="wph">Status</div>'+COLS.map(c=>`<button data-xstv="${b.dataset.xst}|${c}" class="${c===x.status?'on':''}">${wfs(c)}</button>`).join(''))}
+ if(b=d('[data-xstv]')){stop();unpop();const[k,v]=[b.dataset.xstv.split('|').slice(0,2).join('|'),b.dataset.xstv.split('|')[2]],[t,x]=rowOf(k);return batch(`${x.key} → ${v}`,()=>wput('task',{...x,status:v,...(v==='Done'?{done_by:ME().id,done_at:iso(today())}:{})}))}
+ if(b=d('[data-xas]')){stop();const[t,x]=rowOf(b.dataset.xas);pop(b,`<div class="wph">${t==='story'||t==='task'?'Assignee':'Owner'}</div>`+pplList(info(t,x).owner,'xasv'),'wpeople').dataset.k=b.dataset.xas;return}
+ if(b=d('[data-xasv]')){stop();const k=$('#wpop').dataset.k;unpop();if(k==='bulk'){const ks=[...wSelSet];return batch(`${ks.length} items assigned to ${first(b.dataset.xasv)}`,async()=>{for(const kk of ks){const[t,x]=rowOf(kk);if(x)await setOwner(t,x,b.dataset.xasv)}})}const[t,x]=rowOf(k);return batch(`${x.key||WN[t]} assigned to ${first(b.dataset.xasv)}`,()=>setOwner(t,x,b.dataset.xasv))}
+ if(b=d('[data-xpr]')){stop();const[t,x]=rowOf(b.dataset.xpr);pop(b,'<div class="wph">Priority</div>'+PRIO.map(p=>`<button data-xprv="${p}" class="${p===x.priority?'on':''}">${prChip(p)}</button>`).join('')).dataset.k=b.dataset.xpr;return}
+ if(b=d('[data-xprv]')){stop();const k=$('#wpop').dataset.k;unpop();const v=b.dataset.xprv;if(k==='bulk'){const ks=[...wSelSet].filter(kk=>!kk.startsWith('project'));return batch(`Priority set to ${v} on ${ks.length} items`,async()=>{for(const kk of ks){const[t,x]=rowOf(kk);await wput(t,{...x,priority:v})}})}const[t,x]=rowOf(k);return batch(`${x.key} priority ${v}`,()=>wput(t,{...x,priority:v}))}
+ if(b=d('[data-xbulk]')){stop();const a=b.dataset.xbulk;if(a==='clear'){wSelSet.clear();return render()}
+  if(a==='assign'){pop(b,'<div class="wph">Assign selected</div>'+pplList('','xasv'),'wpeople').dataset.k='bulk';return}
+  if(a==='priority'){pop(b,'<div class="wph">Priority for selected</div>'+PRIO.map(p=>`<button data-xprv="${p}">${prChip(p)}</button>`).join('')).dataset.k='bulk';return}
+  if(a==='status'){return pop(b,'<div class="wph">Status for selected tasks</div>'+COLS.map(c=>`<button data-xbst="${c}">${wfs(c)}</button>`).join(''))}
+  if(a==='delete'){const ks=[...wSelSet].filter(k=>!k.startsWith('project')&&!kidsRaw(...rowOf(k).map((v,i)=>i?v.id:v)).length);if(!ks.length)return toast('Only items without children can be deleted');return batch(`${pl(ks.length,'item')} deleted`,()=>{ks.forEach(k=>{const[t,id]=k.split('|');wdel(t,id)});wSelSet.clear()})}}
+ if(b=d('[data-xbst]')){stop();unpop();const ks=[...wSelSet].filter(k=>k.startsWith('task|'));if(!ks.length)return toast('Select tasks to change status');return batch(`${pl(ks.length,'task')} → ${b.dataset.xbst}`,async()=>{for(const k of ks){const[,x]=rowOf(k);await wput('task',{...x,status:b.dataset.xbst})}})}
+ if(b=d('[data-xdt]')){stop();const[t,id,f]=b.dataset.xdt.split('|');wEdit={key:t+'|'+id,f};return paintWork()}
+ if(b=d('[data-xpt]')){stop();wEdit={key:b.dataset.xpt,f:'points'};return paintWork()}
+ if(b=d('[data-xren]')){stop();unpop();wEdit={key:b.dataset.xren,f:'title'};return paintWork()}
+ if(b=d('[data-xadd]')){stop();unpop();const k=b.dataset.xadd;wAdd={key:k};WO.add(k);if(WS.depth<=LV[kidT(k.split('|')[0])])WS.depth=LV[kidT(k.split('|')[0])]+1;wSave();return render()}
+ if(b=d('[data-xmenu]')){stop();return pop(b,rowMenu(b.dataset.xmenu),'wrowm')}
+ if(b=d('[data-xopen]')){stop();unpop();const[t,id]=b.dataset.xopen.split('|');wDr=1;wFocus=b.dataset.xopen;ivCur={t,id};return render()}
+ if(b=d('[data-xmv]')){stop();unpop();const p=b.dataset.xmv.split('|');return moveRank(p[0]+'|'+p[1],+p[2])}
+ if(b=d('[data-xdel]')){stop();unpop();const[t,id]=b.dataset.xdel.split('|'),x=wget(t,id);return batch(`${x.key||WN[t]} deleted`,()=>{wdel(t,id);wSelSet.delete(b.dataset.xdel);if(ivCur&&ivCur.id===id){wDr=null;ivCur=null}})}
+ if(b=d('[data-xr]')){if(d('input,button,select,a'))return;stop();const k=b.dataset.xr,[t,id]=k.split('|');clearTimeout(wClickT);if(e.detail>1)return;wClickT=setTimeout(()=>{wFocus=k;wDr=1;ivCur={t,id};render()},d('.wnm')?230:0);return}
+},true);
+document.addEventListener('dblclick',e=>{const r=e.target.closest?.('[data-xr] .wnm');if(!r||view!=='work')return;e.preventDefault();clearTimeout(wClickT);wEdit={key:r.closest('[data-xr]').dataset.xr,f:'title'};paintWork()},true);
+document.addEventListener('change',async e=>{const el=e.target;if(view!=='work')return;let a;
+ if(a=el.dataset?.xfa){e.stopImmediatePropagation();const[g,v]=a.split('|');WS.f[g]=el.checked?[...WS.f[g],v]:WS.f[g].filter(z=>z!==v);WS.view='custom';wSave();render();$('#wpop')&&($('#wpop').innerHTML=filterMenu());return}
+ if(el.matches('[data-xfo],[data-xfd],[data-xfh]')){e.stopImmediatePropagation();const k=el.matches('[data-xfo]')?'owner':el.matches('[data-xfd]')?'due':'hier';WS.f[k]=el.value;WS.view='custom';wSave();render();$('#wpop').innerHTML=filterMenu();return}
+ if(a=el.dataset?.xfb){e.stopImmediatePropagation();WS.f[a]=el.checked;WS.view='custom';wSave();render();$('#wpop').innerHTML=filterMenu();return}
+ if(a=el.dataset?.xcolon){e.stopImmediatePropagation();const c=WS.cols.find(c=>c.k===a);c.on=el.checked;wSave();paintWork();return}
+ if(a=el.dataset?.xreparent){e.stopImmediatePropagation();unpop();if(el.value)return reparent(a,el.value);return}
+ if(el.matches('#wlr [data-xin]'))return commitEdit(el)},true);
+async function commitEdit(el){if(!wEdit)return;const{key,f}=wEdit,[t,x]=rowOf(key);wEdit=null;if(!x)return render();let v=el.value;if(f==='points')v=+v||0;if(f==='title'){v=v.trim();if(!v)return paintWork()}const fld=f==='title'&&t==='project'?'name':f;if(String(x[fld]??'')===String(v))return paintWork();
+ return batch(`${x.key||WN[t]} ${HF[fld]||fld} updated`,()=>wput(t,{...x,[fld]:v}))}
+document.addEventListener('focusout',e=>{const el=e.target;if(view==='work'&&el.matches?.('#wlr .wc-in[data-xin]')&&el.type!=='date'&&wEdit)setTimeout(()=>{if(wEdit&&document.activeElement!==el)commitEdit(el)},0)},true);
+document.addEventListener('keydown',async e=>{if(view!=='work')return;const el=e.target;
+ if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!el.matches('input,textarea,select')){e.preventDefault();return undo()}
+ if(e.key==='Escape'){if($('#wpop.on')){unpop();return}if(wEdit){wEdit=null;return paintWork()}if(wAdd){wAdd=null;return render()}}
+ if(el.id==='wnewin'){if(e.key==='Enter'){e.preventDefault();const v=el.value.trim();if(!v)return;const r=wRows.find(r=>r.add);await createChild(r.parent?r.parent[0]:null,r.parent?r.parent[1]:null,v);const n=$('#wnewin');n&&n.focus()}return}
+ if(el.matches('#wlr .wc-in')){if(e.key==='Enter'){e.preventDefault();commitEdit(el)}return}
+ if(el.id==='wvname'&&e.key==='Enter'){e.preventDefault();$('[data-xvsave]').click();return}
+ const row=el.closest?.('[data-xr]');if(!row)return;const i=+row.dataset.i,k=row.dataset.xr,[t,x]=rowOf(k),go=j=>{j=Math.max(0,Math.min(wRows.length-1,j));while(wRows[j]&&(wRows[j].g||wRows[j].add)&&j<wRows.length-1)j++;const r=wRows[j];if(!r||r.g)return;wFocus=r.key;const sc=$('#wls'),rh=wRH();if(j*rh<sc.scrollTop+rh)sc.scrollTop=Math.max(0,j*rh-rh);if((j+2)*rh>sc.scrollTop+sc.clientHeight)sc.scrollTop=(j+2)*rh-sc.clientHeight;paintWork();$(`[data-xr="${r.key}"]`)?.focus()};
+ if(e.key==='ArrowDown'){e.preventDefault();return go(i+1)}if(e.key==='ArrowUp'){e.preventDefault();return go(i-1)}
+ if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')&&t!=='project'){e.preventDefault();return moveRank(k,e.key==='ArrowUp'?-1:1)}
+ if(e.key==='ArrowRight'){e.preventDefault();if(!WO.has(k)){WO.add(k);wSave();render();$(`[data-xr="${k}"]`)?.focus()}else go(i+1);return}
+ if(e.key==='ArrowLeft'){e.preventDefault();if(WO.has(k)&&!fOn()){WO.delete(k);wSave();render();$(`[data-xr="${k}"]`)?.focus()}else{const pk=parentKey(t,x);const j=wRows.findIndex(r=>r.key===pk);if(j>=0)go(j)}return}
+ if(e.key==='Enter'){e.preventDefault();wDr=1;ivCur={t,id:x.id};wFocus=k;render();return}
+ if(e.key===' '){e.preventDefault();wSelSet.has(k)?wSelSet.delete(k):wSelSet.add(k);render();$(`[data-xr="${k}"]`)?.focus();return}
+ if(e.key==='F2'){e.preventDefault();wEdit={key:k,f:'title'};return paintWork()}
+ if(e.key==='Delete'&&t!=='project'&&!kidsRaw(t,x.id).length){e.preventDefault();return batch(`${x.key} deleted`,()=>wdel(t,x.id))}},true);
+/* ---- drag and drop: reorder among siblings, or drop on a valid parent ---- */
+let wDrag=null,wClickT=null;
+document.addEventListener('dragstart',e=>{const h=e.target.closest?.('#wlh [data-xcol]');if(h){wDrag={col:h.dataset.xcol};e.dataTransfer.effectAllowed='move';return}const r=e.target.closest?.('#wlr [data-xr]');if(!r)return;wDrag={key:r.dataset.xr};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',r.dataset.xr);r.classList.add('drg')});
+const dropKind=(src,dst,y,el)=>{if(!src||src===dst)return null;const[st]=src.split('|'),[dt]=dst.split('|');if(st==='project')return null;if(dt===parT(st))return'into';if(dt===st){const b=el.getBoundingClientRect();return y<b.top+b.height/2?'before':'after'}return null};
+document.addEventListener('dragover',e=>{if(!wDrag)return;if(wDrag.col){const h=e.target.closest?.('#wlh [data-xcol]');if(h&&h.dataset.xcol!=='item'){e.preventDefault()}return}const r=e.target.closest?.('#wlr [data-xr]');document.querySelectorAll('.dz-into,.dz-before,.dz-after,.dz-no').forEach(z=>z.classList.remove('dz-into','dz-before','dz-after','dz-no'));if(!r)return;const k=dropKind(wDrag.key,r.dataset.xr,e.clientY,r);if(k){e.preventDefault();r.classList.add('dz-'+k)}else r.classList.add('dz-no')});
+document.addEventListener('drop',async e=>{if(!wDrag)return;const dg=wDrag;wDrag=null;if(dg.col){const h=e.target.closest?.('#wlh [data-xcol]');if(!h)return;e.preventDefault();const i=WS.cols.findIndex(c=>c.k===dg.col),j=WS.cols.findIndex(c=>c.k===h.dataset.xcol);if(i<1||j<1)return;const[c]=WS.cols.splice(i,1);WS.cols.splice(j,0,c);wSave();return paintWork()}
+ const r=e.target.closest?.('#wlr [data-xr]');document.querySelectorAll('.dz-into,.dz-before,.dz-after,.dz-no,.drg').forEach(z=>z.classList.remove('dz-into','dz-before','dz-after','dz-no','drg'));if(!r)return;e.preventDefault();const k=dropKind(dg.key,r.dataset.xr,e.clientY,r);if(!k)return toast('That move would break the hierarchy');
+ const[st,sid]=dg.key.split('|'),[dt,did]=r.dataset.xr.split('|');if(k==='into')return reparent(dg.key,did);const x=wget(st,sid),y=wget(dt,did),f={initiative:'project_id',epic:'initiative_id',story:'epic_id',task:'story_id'}[st];
+ if(y[f]!==x[f]){const idx=wRows.findIndex(z=>z.key===r.dataset.xr),nx=k==='after'?wRows.slice(idx+1).find(z=>z.t===st&&!z.add&&z.x[f]===y[f]):y;return reparent(dg.key,y[f],nx&&nx.x?nx.x.id:null)}
+ const sib=S[WT[st]].filter(z=>z[f]===x[f]&&z.id!==sid).sort((a,b)=>(a.rank||0)-(b.rank||0)),i=sib.findIndex(z=>z.id===did),nr=k==='before'?(i>0?((sib[i-1].rank||0)+(y.rank||0))/2:(y.rank||0)-1):(i<sib.length-1?((y.rank||0)+(sib[i+1].rank||0))/2:(y.rank||0)+1);
+ if(WS.sort!=='manual'){WS.sort='manual';wSave()}return batch(`${x.key} moved`,()=>wput(st,{...x,rank:nr}))});
+document.addEventListener('dragend',()=>{wDrag=null;document.querySelectorAll('.drg,.dz-into,.dz-before,.dz-after,.dz-no').forEach(z=>z.classList.remove('drg','dz-into','dz-before','dz-after','dz-no'))});
+/* column resize */
+document.addEventListener('mousedown',e=>{const h=e.target.closest?.('[data-xrz]');if(!h)return;e.preventDefault();e.stopPropagation();const c=WS.cols.find(c=>c.k===h.dataset.xrz),x0=e.clientX,w0=c.w;
+ const mv=ev=>{c.w=Math.max(44,Math.min(360,w0+ev.clientX-x0));paintWork()},up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);wSave()};addEventListener('mousemove',mv);addEventListener('mouseup',up)},true);
+
+function ivShow(h){const d=view==='work'&&wDr&&$('#wdrw');if(d){d.innerHTML=h;const iv=ivCur&&ivCur.t+'|'+ivCur.id;if(iv&&wFocus!==iv){wFocus=iv}paintWork()}else modal(h,'xl')}
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
