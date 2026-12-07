@@ -15,12 +15,13 @@ See [SkillTrainer](#skilltrainer) below.
 | `assets/site.css` | Shared styles for the detail and hub pages (a copy of the home page's CSS plus page extras). Update it when the home page's styles change. |
 | `assets/tiles.css` | The card-grid styles used by the home page and the `/games` and `/projects` hubs. |
 | `assets/projects/` | Covers and screenshots for the project pages. |
-| `404.html` | Site-wide not-found page. Also redirects wrong-case URLs to `/SkillTrainer/`, `/ClickToConquer/`, `/FactoryAFK/`, `/BattlePass/`, `/Scoreboard/` and `/games/`. |
+| `404.html` | Site-wide not-found page. Also redirects wrong-case URLs to `/DCC/`, `/SkillTrainer/`, `/ClickToConquer/`, `/FactoryAFK/`, `/BattlePass/`, `/Scoreboard/` and `/games/`. |
 | `assets/headshot.jpg` | The portrait on the hero. Falls back to a "CB" monogram if missing. |
 | `assets/favicon.svg` | Browser tab icon, used by both the home page and SkillTrainer. |
 | `resume.pdf` | Backs the résumé button. |
 | `games/` | `games/index.html` lists the games (codyboillot.com/games); `games/<name>/` holds each full write-up with screenshots. Card text lives in both the home page and the hubs; update both when a card changes. |
 | `SkillTrainer/` | The training-engine demo. |
+| `DCC/` | Delivery Command Center (DCC), a demo internal web app for a delivery manager running six projects at once: a calm Home (what needs you, next ceremonies), Portfolio with EVM, Ceremonies calendar, Boards, Team allocation, RACI, RAID and Meeting notes. One self-contained `index.html`, copied from the DCC project. Fictional sample data dated relative to today; edits save to localStorage only, with a Reset button. No database and no LLM API: Meeting notes copies a prompt for the visitor's own LLM. `config.js` is an intentional empty placeholder (it stops a 404 for the optional v2 database hook). Shown first in Projects with `assets/projects/dcc-cover.webp`; no detail page yet. |
 | `PMP/` | PMP Rapid-Fire, a PMP 2026 study app: themed 20-card flashcard sets, exam-style quizzes, scenario practice and progress tracking. Plain HTML/JS; optional Google sign-in syncs progress to Firestore (Firebase project `pmp-rapid-fire`, data at `users/{uid}/pmp/state` and `users/{uid}/quizzes/{id}`). |
 | `HowILead/` | The interactive "How I lead" wheel (people, process, product), shown on the Leadership page as "My Personality". One self-contained `index.html`. |
 | `MySprint/` | "My Sprint": an interactive two-week sprint inside a six-sprint PI. Click a ceremony for how it is run, how it goes wrong, and what changed with AI; Sprint 6 adds a PI dependency board. One self-contained `index.html`. |

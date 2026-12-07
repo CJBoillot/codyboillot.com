@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a delivery manager's Monday-morning control room; calm, exact, no noise.
+   IDEA: the airport departures board: the home screen says only which flights need you; depth sits behind tabs.
+   PICTURE: "needs you this week" beside today's ceremonies; each tab is one working tool.
+   COLOUR and TYPE: sky field band, white ground, ink #10223a, orange only for "act now"; Outfit + Inter.
+   LAYOUT: sky band with finding, project chips and tabs; the selected tool fills the page. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mut:light-dark(#5a6b80,#9db0c6);
+--line:light-dark(#dde6ef,#1f3450);--card:light-dark(#ffffff,#0f1f35);--soft:light-dark(#f2f7fb,#132840);
+--sky:light-dark(#4fb3e8,#1b5f8c);--skyink:light-dark(#0b2236,#eaf6ff);--acc:#ff7a1a;
+--g:light-dark(#23874d,#4cc07f);--a:light-dark(#b97a00,#f2b84b);--r:light-dark(#d23b30,#ff6a5e);
+--gb:light-dark(#e3f4ea,#173a29);--ab:light-dark(#fff3d6,#3e3014);--rb:light-dark(#fde4e1,#4a1f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px)}h2{font-size:22px}h3{font-size:17px}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:var(--skyink);padding-bottom:0}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.eyebrow{font-size:14px;font-weight:600;opacity:.85}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:28px}
+.fg{background:var(--soft);border-radius:12px;padding:12px 14px}
+.fg b{display:block;font:600 clamp(26px,3vw,32px)/1.1 Outfit,sans-serif;white-space:nowrap}.fg span{font-size:14px;color:var(--mut)}
+.ragbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:var(--line)}.ragbar i{display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:thin}
+.chip{flex:none;min-height:36px;border-radius:99px;padding:0 14px;font-size:14px;border:1px solid transparent;background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.22));color:var(--skyink);display:flex;align-items:center;gap:7px}
+.chip.on{background:var(--ink);color:var(--bg)}.chip i{width:9px;height:9px;border-radius:50%;display:block}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:12px}
+.tabs a{flex:none;padding:12px 16px;color:var(--skyink);text-decoration:none;font-weight:600;font-size:15px;border-radius:10px 10px 0 0}
+.tabs a.on{background:var(--bg);color:var(--ink)}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px}
+textarea{width:100%;min-height:90px;resize:vertical}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.sm{min-height:34px;padding:0 10px;font-size:14px}
+.top button{border-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hd p{margin:0;color:var(--mut);font-size:14px}
+.att{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.att li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.att li:hover{background:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:7px}
+.att .t{font-weight:500}.att .w{font-size:14px;color:var(--mut)}.att .d{font-size:14px;white-space:nowrap;color:var(--mut)}.late{color:var(--r)!important;font-weight:600}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--mut)}.fig .pl{fill:var(--ink);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;font-weight:600;color:var(--mut);text-align:left;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.click tbody tr{cursor:pointer}.click tbody tr:hover{background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap}.sub{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.G{background:var(--gb);color:var(--g)}.A{background:var(--ab);color:var(--a)}.R{background:var(--rb);color:var(--r)}
+.meter{height:6px;background:var(--line);border-radius:3px;margin-top:6px;position:relative;min-width:60px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink);max-width:100%}
+.meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+.heat{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px;font-size:13px;max-width:420px}
+.heat div{display:grid;place-items:center;min-height:58px;border-radius:8px}
+.heat .c{font:600 22px Outfit,sans-serif;cursor:pointer;border:2px solid transparent}.heat .c.on{border-color:var(--ink)}.heat .lab{color:var(--mut);min-height:0;padding:4px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.empty{color:var(--mut);padding:14px 0}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:600;color:#fff;flex:none;vertical-align:middle}
+.av.lg{width:44px;height:44px;font-size:15px}
+.ptag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--mut)}.ptag i{width:8px;height:8px;border-radius:2px;display:block;flex:none}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.cal{grid-template-columns:minmax(0,1fr)}}
+.day{background:var(--soft);border-radius:12px;padding:10px;min-height:200px}.day.today{outline:2px solid var(--acc)}
+.day h3{font-size:15px;margin-bottom:8px}
+.ev{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:8px 10px;margin-bottom:6px;min-height:0;font-size:14px;line-height:1.3}
+.ev b{display:block;font-weight:600}.ev span{font-size:12px;color:var(--mut)}
+.lane{margin-bottom:22px}.lane>h3{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.kb{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--soft);border-radius:12px;padding:8px;min-height:90px}.col.over{outline:2px dashed var(--acc)}
+.col h4{margin:2px 4px 8px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px;cursor:grab;font-size:14px;line-height:1.35}
+.card .cm{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.card.late{border-color:var(--r)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.pc .h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-top:10px;font-size:13px;color:var(--mut)}
+.kv b{display:block;font:600 18px Outfit,sans-serif;white-space:nowrap;color:var(--ink)}
+.raci td.x{text-align:center;padding:4px}.raci button{min-width:44px;font-weight:700}
+.rR{background:#2f80ed!important;color:#fff!important;border-color:#2f80ed!important}.rA{background:var(--ink)!important;color:var(--bg)!important}
+.rC{background:var(--ab)!important;color:var(--a)!important}.rI{background:var(--soft)!important;color:var(--mut)!important}
+.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rep{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.rep h3{margin:14px 0 6px}.rep label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:15px;padding:3px 0}
+input[type=checkbox]{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--ink)}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px}
+.scrim{position:fixed;inset:0;background:rgba(5,15,28,.45);display:none;z-index:5}.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:6;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;visibility:hidden}
+.drawer.on{transform:none;visibility:visible;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,94vw);max-height:90vh;overflow:auto;background:var(--bg);z-index:7;border-radius:14px;padding:24px;display:none;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal.on{display:block}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+.dh{background:var(--soft);padding:20px 22px;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line)}
+.db{padding:6px 22px 30px}.db section{padding:16px 0;border-bottom:1px solid var(--line)}
+.f{display:grid;gap:8px;margin-top:10px}.f .r{display:flex;gap:8px;flex-wrap:wrap}.f .r>*{flex:1 1 120px}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px}.li .x{flex:1}.done{text-decoration:line-through;color:var(--mut)}
+.ragpick{display:flex;gap:6px}.ragpick button{flex:1}.ragpick button.sel{outline:2px solid var(--ink)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:9;display:none;font-size:15px}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;padding:6px max(5vw,16px);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.demo button{min-height:30px;background:transparent;color:var(--bg);border-color:currentColor}
+.cl .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}.cl .row:hover{background:var(--soft)}
+.note{font-size:13px;color:var(--mut)}details summary{cursor:pointer;font-weight:500}
+a{color:inherit}pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="demo"><span>Demo data. Changes are saved only in this browser.</span><button class="sm" id="btnReset2">Reset</button></div>
+<header class="band top"><div class="wrap">
+  <div class="brand"><div class="eyebrow" id="wk">DCC · Delivery Command Center</div>
+  <div class="tools"><button class="sm" id="btnTx">Paste transcript</button><button class="sm pri" id="btnReport">Weekly status report</button></div></div>
+  <h1 id="headline">Loading the portfolio…</h1>
+  <div class="chips" id="chips" aria-label="Projects shown"></div>
+  <nav class="tabs" id="tabs"></nav>
+</div></header>
+
+<main id="main"></main>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <p class="note" id="src"></p>
+  <details><summary>Use your own data</summary>
+    <p class="note">Paste JSON with the same shape as the current data. Copy the current data first to see it.</p>
+    <textarea id="imp" aria-label="Portfolio JSON"></textarea>
+    <div class="tools"><button id="btnImp">Load pasted data</button><button id="btnExp">Copy current data</button><button id="btnReset">Reset to sample data</button></div>
+  </details>
+</div></section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Project details"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js" onerror="0"></script>
+<script>
+{
+const TABLES=['teams','people','assignments','projects','milestones','tasks','raid','raci','meetings','updates','reports'];
+const DATEF={projects:['start_date','end_date','last_update','sprint_start'],milestones:['due'],tasks:['due'],raid:['due'],meetings:['date'],updates:['date'],reports:['date']};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const add=(n,base=today())=>{const d=new Date(base);d.setDate(d.getDate()+n);return iso(d)};
+const diff=s=>Math.round((parse(s)-today())/864e5);
+const MON=-((today().getDay()+6)%7);
+const fmt=s=>parse(s).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const fmtD=s=>parse(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const rel=s=>{const n=diff(s);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n<0?`${-n} days late`:`in ${n} days`};
+const money=n=>'$'+(n>=1000?Math.round(n/1000)+'k':Math.round(n));
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const RAGN={G:'On track',A:'At risk',R:'Off track'};
+const PAL=['#2f80ed','#9b51e0','#e0483e','#16a085','#f2994a','#c2549d','#5b6ee1','#7a8b1f'];
+const TEAMC={t1:'#2f80ed',t2:'#9b51e0',t3:'#16a085',t4:'#c2549d',t5:'#34495e'};
+
+/* Sample data. All fictional. Every date is relative to today, so the demo never goes stale. */
+function seed(){
+ const teams=[{id:'t1',name:'Data Engineering'},{id:'t2',name:'BI & Analytics'},{id:'t3',name:'Data Science'},{id:'t4',name:'Governance & Quality'},{id:'t5',name:'Delivery'}];
+ const P=(id,name,role,team_id)=>({id,name,role,team_id});
+ const people=[P('u0','You','Delivery manager','t5'),P('u1','Priya Nair','Data engineering lead','t1'),P('u2','Marcus Bell','BI lead','t2'),P('u3','Elena Ruiz','Solution architect','t1'),P('u4','Tom Okafor','Analytics consultant','t3'),P('u5','Grace Lin','Data quality lead','t4'),P('u6','Sam Patel','Engagement manager','t5'),P('u7','Aisha Karim','Data scientist','t3'),P('u8','Diego Morales','Data engineer','t1'),P('u9','Hannah Cole','Power BI developer','t2'),P('u10','Kenji Watanabe','Scrum master','t5')];
+ const assignments=[];const as=(u,list)=>list.forEach(([p,a])=>assignments.push({id:uid('a'),person_id:u,project_id:p,alloc:a}));
+ as('u0',[['p1',10],['p2',10],['p3',15],['p4',10],['p5',5],['p6',10],['p7',10]]);as('u1',[['p1',60],['p3',30],['p6',20]]);as('u2',[['p2',60],['p7',40]]);
+ as('u3',[['p3',50],['p6',30],['p1',10],['p5',10]]);as('u4',[['p4',60],['p3',30]]);as('u5',[['p6',60],['p1',30],['p4',10]]);as('u6',[['p2',20],['p5',30],['p7',30],['p4',10]]);
+ as('u7',[['p3',70],['p7',30]]);as('u8',[['p1',50],['p3',40],['p5',10],['p6',20]]);as('u9',[['p2',70],['p1',20]]);as('u10',[['p1',25],['p2',25],['p3',25],['p6',25]]);
+ const pr=(id,color,name,client,owner_id,method,phase,rag,s,e,budget,spent,progress,lu,summary,sp)=>({id,color,name,client,owner_id,method,phase,rag,start_date:add(s),end_date:add(e),budget,spent,progress,last_update:add(lu),summary,sprint_len:14,sprint_start:add(MON+(sp?sp[0]:0)),sprint_base:sp?sp[1]:1,standup:sp?sp[2]:'10:00',sprint_goal:sp?sp[3]:''});
+ const projects=[
+  pr('p1',PAL[0],'Claims warehouse migration','Harbor Mutual Insurance','u1','Scrum','Build','A',-70,48,180000,112000,55,-2,'Move 12 years of claims history from on-prem SQL Server to Snowflake, with reconciled reporting.',[-7,5,'09:15','Finish 2014–2018 history load and decode legacy claim codes']),
+  pr('p2',PAL[1],'Executive sales dashboards','Northwind Outfitters','u2','Scrum','UAT','G',-60,12,64000,49000,82,-1,'Power BI suite for the exec team: bookings, pipeline, margin by region.',[0,5,'09:30','Close UAT defects and get exec sign-off']),
+  pr('p3',PAL[2],'Demand forecasting','Cobalt Freight','u3','Scrum','Build','R',-50,30,140000,92000,38,-1,'Weekly SKU-level forecast feeding the planners’ replenishment tool.',[-7,3,'09:45','Unblock the ERP extract and run the first backtest']),
+  pr('p4',PAL[3],'Patient flow analytics','St. Brennan Health','u4','Hybrid','Discovery','G',-10,90,95000,12000,15,-4,'Discovery and roadmap for ED and bed-management analytics.'),
+  pr('p5',PAL[4],'Finance close automation','Larkspur Capital','u6','Kanban','Hypercare','G',-120,6,72000,70000,95,-3,'Automated month-end reconciliations; now in hypercare.',[0,1,'10:00','']),
+  pr('p6',PAL[5],'Data governance and catalog','Meridian Utilities','u5','Scrum','Build','A',-45,60,110000,50000,47,-10,'Business glossary, data catalog and steward operating model.',[0,4,'10:15','Connect the catalog to two more sources']),
+  pr('p7',PAL[6],'Customer 360 pilot','Fernway Retail','u2','Hybrid','Discovery','G',-5,75,48000,3000,8,-2,'Pilot a unified customer profile across POS, e-commerce and loyalty.')];
+ const m=(project_id,title,d,done,owner_id)=>({id:uid('m'),project_id,title,due:add(d),done,owner_id});
+ const milestones=[m('p1','Source mapping signed off',-20,true,'u1'),m('p1','History load complete',4,false,'u1'),m('p1','Reconciliation pass',18,false,'u5'),m('p1','Cutover',48,false,'u1'),
+  m('p2','UAT round 1',-6,true,'u2'),m('p2','UAT sign-off',3,false,'u6'),m('p2','Go-live',12,false,'u2'),
+  m('p3','Feature pipeline ready',-3,false,'u1'),m('p3','Model v1 backtest',9,false,'u7'),m('p3','Planner pilot',30,false,'u4'),
+  m('p4','Stakeholder interviews done',5,false,'u4'),m('p4','Current-state map',21,false,'u4'),m('p4','Roadmap readout',40,false,'u6'),
+  m('p5','Hypercare exit review',6,false,'u6'),
+  m('p6','Glossary v1 published',-12,true,'u5'),m('p6','Catalog connected to 3 sources',2,false,'u3'),m('p6','Steward training',26,false,'u5'),
+  m('p7','Kickoff workshop',-1,true,'u6'),m('p7','Data source inventory',16,false,'u2')];
+ const t=(project_id,title,assignee_id,status,points,d,in_sprint=true)=>({id:uid('t'),project_id,title,assignee_id,status,points,due:add(d),in_sprint});
+ const tasks=[t('p1','Load 2014–2018 claims history','u8','In progress',5,3),t('p1','Decode legacy claim status codes','u1','In progress',3,2),t('p1','Reconciliation queries for paid amounts','u5','To do',3,8),t('p1','Snowflake cost dashboard','u9','To do',2,9),t('p1','Load 2019–2023 claims history','u8','Backlog',8,18,false),t('p1','Cutover runbook draft','u3','Backlog',3,30,false),t('p1','Set up dbt project structure','u8','Done',3,-6),t('p1','Source-to-target mapping','u1','Done',5,-8),
+  t('p2','Fix margin rounding defect','u9','Review',1,1),t('p2','Row-level security by region','u2','In progress',3,2),t('p2','UAT sign-off pack','u6','To do',2,3),t('p2','Exec training session','u2','To do',2,10),t('p2','Bookings page performance tune','u9','Done',3,-3),t('p2','Pipeline page drill-through','u9','Done',5,-5),
+  t('p3','ERP extract spec v2','u1','In progress',2,2),t('p3','Feature pipeline: weather and promo','u8','In progress',8,-3),t('p3','Backtest model v1','u7','To do',5,9),t('p3','Agree accuracy baseline with client','u4','To do',1,4),t('p3','Planner tool integration design','u3','Backlog',5,20,false),t('p3','Promo calendar ingest','u7','Done',3,-4),
+  t('p4','Interview ED nursing leads','u4','In progress',2,3,false),t('p4','Interview bed management team','u4','To do',2,5,false),t('p4','Current-state data flow map','u4','Backlog',3,21,false),t('p4','De-identified extract request','u5','Review',1,1,false),
+  t('p5','Month-end recon monitoring','u8','In progress',2,4,false),t('p5','Hypercare exit checklist','u6','To do',1,6,false),t('p5','Handover runbook to client ops','u3','Review',2,5,false),
+  t('p6','Connect catalog to Snowflake','u3','In progress',3,2),t('p6','Connect catalog to SAP BW','u8','To do',5,9),t('p6','Glossary terms batch 2','u5','In progress',3,6),t('p6','Data quality rules for meter reads','u5','To do',3,11),t('p6','Steward training deck','u5','Backlog',2,24,false),
+  t('p7','Kickoff workshop agenda','u6','Done',1,-1,false),t('p7','Source inventory: POS and loyalty','u2','To do',3,14,false),t('p7','Identity matching approach','u7','Backlog',5,25,false)];
+ const R=(project_id,type,title,owner_id,o,d,notes,status='open')=>({id:uid('x'),project_id,type,title,owner_id,likelihood:o.l||0,impact:o.i||0,severity:o.s||0,due:add(d),notes,status});
+ const raid=[R('p1','R','Legacy claims tables carry undocumented codes','u1',{l:3,i:2},-2,'Weekly decode session with client SMEs'),R('p1','R','Snowflake credit use above estimate','u3',{l:2,i:2},10,'Auto-suspend warehouses after 60s; weekly cost review'),
+  R('p3','R','Client ERP extract delayed by IT change freeze','u3',{l:3,i:3},1,''),R('p3','R','Forecast accuracy below 85% target','u4',{l:2,i:3},5,'Agree baseline accuracy with client this week'),
+  R('p2','R','Exec sponsor on leave during sign-off','u6',{l:2,i:2},3,'Named delegate approver in writing'),R('p6','R','Client has not assigned data stewards','u5',{l:3,i:2},-1,''),
+  R('p4','R','PHI access approvals take 3+ weeks','u4',{l:2,i:3},7,'Start with a de-identified extract'),R('p5','R','Month-end volume spike','u6',{l:1,i:2},-20,'Load-tested at 3x volume','closed'),
+  R('p1','A','Client SMEs give 4 hours a week to decode sessions','u1',{},14,'Confirmed by client PM in kickoff'),R('p3','A','Promo calendar from client is complete','u7',{},5,'Validate against last year’s promo spend'),
+  R('p4','A','ED data is available in Epic Clarity extracts','u4',{},10,'Check during interviews'),R('p7','A','Loyalty IDs are on 70%+ of POS transactions','u2',{},16,'Profile one month of data'),
+  R('p3','I','No ERP extract for 3 weeks (change freeze)','u3',{s:3},1,'Escalated to sponsor; on Thursday’s steering agenda'),R('p1','I','Test environment refresh failed twice','u8',{s:2},3,'Ticket open with client infra'),R('p2','I','Two UAT testers unavailable this week','u6',{s:1},4,'Rebalanced scripts to remaining testers'),
+  R('p3','D','Client opens firewall rule for SFTP server','u8',{},-1,'Change request submitted by client IT'),R('p6','D','Client names data stewards per domain','u5',{},3,'Needed before steward training'),
+  R('p1','D','Snowflake account upgrade to Business Critical','u3',{},10,'Required for PHI-adjacent claims data'),R('p7','D','Loyalty vendor grants API access','u2',{},12,'Requested via client procurement')];
+ const ACT=['Sprint planning and backlog','Data pipeline build','Reports and dashboards','Data quality testing','UAT and acceptance','Client status reporting','Change requests','Release and cutover'];
+ const raci=[];
+ const DOER=[['u10'],['u8','u1','u3'],['u9','u2'],['u5'],['u6','u5'],[],[],['u3','u8']];
+ for(const p of projects){const team=[...new Set(assignments.filter(a=>a.project_id===p.id).map(a=>a.person_id))],lead=p.owner_id;
+  ACT.forEach((act,i)=>{const roles={};team.forEach(u=>roles[u]='I');const dmA=i===5||i===6;const A=dmA?'u0':lead;roles[A]='A';
+   let r=dmA?lead:DOER[i].find(u=>team.includes(u)&&u!==A);if(!r)r=team.find(u=>u!==A&&u!=='u0')||lead;if(r!==A)roles[r]='R';if(!dmA&&A!=='u0')roles.u0='C';
+   if(p.id==='p6'&&i===4){roles[lead]='R'}
+   raci.push({id:uid('c'),project_id:p.id,activity:act,roles})})}
+ const meetings=[{id:'s1',type:'steer',project_id:'p1',date:add(MON+3),time:'15:00',dur:60,title:'Harbor Mutual steering committee'},{id:'s2',type:'steer',project_id:'p3',date:add(MON+3),time:'16:00',dur:60,title:'Cobalt Freight steering: change freeze escalation'},{id:'s3',type:'phase',project_id:'p4',date:add(MON+9),time:'13:00',dur:60,title:'Discovery phase gate'},{id:'s4',type:'phase',project_id:'p7',date:add(MON+17),time:'11:00',dur:60,title:'Pilot scope sign-off'}];
+ const u=(project_id,d,rag,note)=>({id:uid('n'),project_id,date:add(d),rag,note});
+ const updates=[u('p1',-9,'G','History load 40% done. Mapping signed off.'),u('p1',-2,'A','Found ~300 undocumented claim codes; decode sessions booked. Load date holds for now.'),
+  u('p2',-8,'G','UAT round 1 passed with 6 minor defects.'),u('p2',-1,'G','All defects fixed. Sign-off meeting booked.'),
+  u('p3',-8,'A','ERP extract slipping; client IT in change freeze.'),u('p3',-1,'R','Feature pipeline late: still no ERP extract. Escalated to client sponsor.'),
+  u('p4',-4,'G','Kickoff done. 9 of 14 interviews scheduled.'),u('p5',-3,'G','Second close cycle ran clean. Exit review next week.'),
+  u('p6',-10,'A','Glossary live; steward assignments still open on client side.'),u('p7',-2,'G','SOW signed. Kickoff workshop held.')];
+ const six=x=>x.filter(r=>(r.project_id||r.id)!=='p7');
+ return {teams,people,assignments:six(assignments),projects:six(projects),milestones:six(milestones),tasks:six(tasks),raid:six(raid),raci:six(raci),meetings:six(meetings),updates:six(updates),reports:[]};
+}
+
+/* Storage: localStorage for the standalone demo; a Supabase adapter switches on only if config.js provides keys. */
+const KEY='dcc-v3';let S,store;
+const Local={name:'Sample data, saved in this browser only',
+ async load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!saved||!saved.data||!TABLES.every(t=>Array.isArray(saved.data[t])))return seed();
+  const shift=Math.round((today()-parse(saved.on))/864e5);
+  if(shift)for(const t in DATEF)for(const row of saved.data[t])for(const f of DATEF[t])if(row[f])row[f]=add(shift,parse(row[f]));
+  return saved.data},
+ save(){try{localStorage.setItem(KEY,JSON.stringify({on:iso(today()),data:S}))}catch(e){}},
+ async upsert(){this.save()},async remove(){this.save()}};
+async function remote(){
+ const C=window.DM_CONFIG;if(!C||!C.supabaseUrl||!C.anonKey)return null;
+ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+ const sb=window.supabase.createClient(C.supabaseUrl,C.anonKey,{db:{schema:C.schema||'dm'}}),px=C.prefix||'';
+ return {name:'Live data from Supabase',
+  async load(){const o={};for(const t of TABLES){const{data,error}=await sb.from(px+t).select('*');if(error)throw error;o[t]=data}return o},
+  async upsert(t,row){const{error}=await sb.from(px+t).upsert(row);if(error)throw error},
+  async remove(t,id){const{error}=await sb.from(px+t).delete().eq('id',id);if(error)throw error}};
+}
+async function put(t,row,quiet){const i=S[t].findIndex(x=>x.id===row.id);i<0?S[t].push(row):S[t][i]=row;try{await store.upsert(t,row)}catch(e){toast('Saved here, but the database refused it: '+e.message)}if(!quiet)render()}
+async function del(t,id){S[t]=S[t].filter(x=>x.id!==id);try{await store.remove(t,id)}catch(e){}render()}
+
+/* Lookups and derived numbers */
+const pers=id=>S.people.find(p=>p.id===id);
+const person=id=>pers(id)?.name||'Unassigned';
+const first=id=>person(id).split(' ')[0];
+const proj=id=>S.projects.find(p=>p.id===id);
+const ini=n=>n==='You'?'ME':n.split(/\s+/).map(w=>w[0]).join('').slice(0,2);
+const av=(id,lg)=>{const p=pers(id);return p?`<span class="av ${lg?'lg':''}" style="background:${TEAMC[p.team_id]||'#5a6b80'}" title="${esc(p.name)}">${esc(ini(p.name))}</span>`:''};
+const ptag=id=>{const p=proj(id);return p?`<span class="ptag"><i style="background:${esc(p.color)}"></i>${esc(p.name)}</span>`:'<span class="ptag">All projects</span>'};
+const score=r=>r.likelihood*r.impact;
+const rate=r=>r.type==='R'?score(r):r.type==='I'?r.severity*3:0;
+let sel=new Set();
+const act=()=>S.projects.filter(p=>p.phase!=='Closed'&&(!sel.size||sel.has(p.id)));
+const evm=p=>{const s=parse(p.start_date),e=parse(p.end_date),f=Math.max(0,Math.min(1,(today()-s)/Math.max(1,e-s))),bac=+p.budget||0,ev=p.progress/100*bac,pv=f*bac,ac=+p.spent||0;
+ return{bac,ev,pv,ac,cpi:ac?ev/ac:1,spi:pv?ev/pv:1,eac:ev&&ac?bac/(ev/ac):bac}};
+const sprint=p=>{if(p.method!=='Scrum')return null;const d=Math.round((today()-parse(p.sprint_start))/864e5),n=Math.floor(d/p.sprint_len),day=d-n*p.sprint_len;
+ const ts=S.tasks.filter(t=>t.project_id===p.id&&t.in_sprint),tot=ts.reduce((a,t)=>a+(+t.points||0),0),dn=ts.filter(t=>t.status==='Done').reduce((a,t)=>a+(+t.points||0),0);
+ return{no:p.sprint_base+n,day:day+1,len:p.sprint_len,end:add(p.sprint_len-day-1),tot,dn}};
+const alloc=u=>S.assignments.filter(a=>a.person_id===u).reduce((s,a)=>s+(+a.alloc||0),0);
+function raciCheck(row){const v=Object.values(row.roles),a=v.filter(x=>x==='A').length,r=v.filter(x=>x==='R').length;return a!==1?(a?'More than one A':'No one accountable'):!r?'No one responsible':''}
+
+/* Ceremonies: generated from each project's method and cadence, plus scheduled one-off meetings */
+const CER={standup:{n:'Daily standup',dur:15,info:'Scrum: a 15-minute event for the developers to inspect progress toward the sprint goal and adapt the plan for the day.'},
+ planning:{n:'Sprint planning',dur:120,info:'Scrum: the team agrees the sprint goal and pulls the backlog items to reach it. Timeboxed (up to 8 hours for a one-month sprint; 2 hours here for two weeks).'},
+ refinement:{n:'Backlog refinement',dur:60,info:'Scrum: breaks down, clarifies and estimates upcoming backlog items so planning is fast and the backlog stays ready.'},
+ review:{n:'Sprint review',dur:60,info:'Scrum: the team shows working results to stakeholders, and together they decide what to do next.'},
+ retro:{n:'Sprint retrospective',dur:45,info:'Scrum: the team inspects how it worked (people, process, tools) and commits to improvements for the next sprint.'},
+ replenish:{n:'Replenishment',dur:30,info:'Kanban: decide which work items to pull into the ready queue next, respecting WIP limits.'},
+ sdr:{n:'Service delivery review',dur:45,info:'Kanban: review flow metrics (lead time, throughput, WIP) and service levels with the client.'},
+ sync:{n:'Team sync',dur:30,info:'Predictive or hybrid delivery: weekly working session on the schedule, open issues and next deliverables.'},
+ status:{n:'Weekly client status',dur:30,info:'PMBOK communications management: the scheduled status touchpoint set in the communications plan.'},
+ steer:{n:'Steering committee',dur:60,info:'Governance: sponsor-level decisions, escalations and approval of change requests.'},
+ phase:{n:'Phase gate review',dur:60,info:'PMBOK: confirm the phase deliverables are accepted before the next phase starts.'},
+ portfolio:{n:'Portfolio review',dur:45,info:'Delivery manager review of all projects: RAG, RAID, resourcing and escalations.'}};
+function meetingsOn(ds){const d=parse(ds),wd=d.getDay();if(wd===0||wd===6)return[];const out=[];
+ S.projects.forEach((p,pi)=>{if(p.phase==='Closed')return;
+  const a1=(type,time)=>out.push({id:`${p.id}~${type}~${ds}`,type,project_id:p.id,date:ds,time,dur:CER[type].dur});
+  const k=Math.round((d-parse(p.sprint_start))/864e5);
+  if(p.method==='Scrum'){const idx=((k%p.sprint_len)+p.sprint_len)%p.sprint_len;
+   if(idx===0)a1('planning','10:00');else a1('standup',p.standup);if(idx===9)a1('refinement','14:00');if(idx===11){a1('review','13:00');a1('retro','14:30')}}
+  else if(p.method==='Kanban'){a1('standup',p.standup);if(wd===1)a1('replenish','11:00');if(wd===5&&((Math.floor(k/7)%2)+2)%2===0)a1('sdr','15:00')}
+  else if(wd===2)a1('sync','10:00');
+  if(wd===4)a1('status',`${pad(11+Math.floor(pi/2))}:${pi%2?'30':'00'}`)});
+ if(wd===5)out.push({id:'pf~'+ds,type:'portfolio',project_id:null,date:ds,time:'09:00',dur:45});
+ for(const m of S.meetings)if(m.date===ds)out.push({...m});
+ return out.sort((a,b)=>a.time.localeCompare(b.time))}
+const mtitle=m=>m.title||CER[m.type].n;
+const attendees=m=>{if(!m.project_id)return [...new Set(S.projects.filter(p=>p.phase!=='Closed').map(p=>p.owner_id))].concat('u0');
+ const team=S.assignments.filter(a=>a.project_id===m.project_id).map(a=>a.person_id);return ['standup','refinement','retro','sync'].includes(m.type)?team.filter(u=>u!=='u0'):team};
+const weekMeetings=(off,ids)=>{const out=[];for(let i=0;i<5;i++){const ds=add(MON+off*7+i);out.push({ds,list:meetingsOn(ds).filter(m=>!m.project_id||ids.has(m.project_id))})}return out};
+const evBtn=m=>`<button class="ev" style="--c:${esc(proj(m.project_id)?.color||'#34495e')}" data-m="${esc(m.id)}"><b>${esc(m.time)} · ${esc(mtitle(m))}</b><span>${m.project_id?esc(proj(m.project_id).name):'All projects'} · ${m.dur} min</span></button>`;
+
+/* Attention rules */
+function attention(ids){const out=[],ok=id=>ids.has(id);
+ for(const m of S.milestones)if(ok(m.project_id)&&!m.done){const n=diff(m.due);
+  if(n<0)out.push({sev:3,pid:m.project_id,t:`Overdue milestone: ${m.title}`,w:`Owner ${person(m.owner_id)}. Agree a new date or unblock it.`,d:m.due,late:true});
+  else if(n<=7)out.push({sev:1,pid:m.project_id,t:`Milestone ${rel(m.due)}: ${m.title}`,w:`Owner ${person(m.owner_id)}. Confirm it is on track.`,d:m.due})}
+ for(const p of S.projects)if(ok(p.id)){const e=evm(p);
+  if(p.rag==='R')out.push({sev:3,pid:p.id,t:'Project is off track',w:'Needs a recovery plan and a sponsor conversation.',d:p.last_update});
+  const st=-diff(p.last_update);if(st>7)out.push({sev:2,pid:p.id,t:`No status update for ${st} days`,w:`Ask ${person(p.owner_id)} for an update.`,d:p.last_update,late:true});
+  if(e.cpi<.9)out.push({sev:2,pid:p.id,t:`Over budget: CPI ${e.cpi.toFixed(2)}`,w:`Forecast at completion ${money(e.eac)} against ${money(e.bac)}.`,d:p.end_date});
+  if(e.spi<.9)out.push({sev:2,pid:p.id,t:`Behind schedule: SPI ${e.spi.toFixed(2)}`,w:'Earned value is behind plan. Re-baseline or add capacity.',d:p.end_date})}
+ for(const r of S.raid)if(ok(r.project_id)&&r.status==='open'){
+  if(r.type==='R'&&score(r)>=6&&!r.notes)out.push({sev:3,pid:r.project_id,t:`High risk with no response: ${r.title}`,w:`Score ${score(r)} of 9. Owner ${person(r.owner_id)}.`,d:r.due});
+  else if(r.type==='I'&&r.severity>=3)out.push({sev:3,pid:r.project_id,t:`Critical issue: ${r.title}`,w:`Owner ${person(r.owner_id)}. ${r.notes}`,d:r.due});
+  else if(r.type==='D'&&diff(r.due)<0)out.push({sev:2,pid:r.project_id,t:`Dependency overdue: ${r.title}`,w:`Owner ${person(r.owner_id)}.`,d:r.due,late:true});
+  else if(r.type==='R'&&diff(r.due)<0)out.push({sev:1,pid:r.project_id,t:`Risk review overdue: ${r.title}`,w:`Owner ${person(r.owner_id)}.`,d:r.due,late:true})}
+ for(const p of S.people){const a=alloc(p.id);if(a>100&&S.assignments.some(x=>x.person_id===p.id&&ok(x.project_id)))out.push({sev:2,go:'people',t:`${p.name} is booked at ${a}%`,w:'Over-allocated across projects. Rebalance before it turns into a slip.',d:add(0)})}
+ for(const p of S.projects)if(ok(p.id)){const g=S.raci.filter(r=>r.project_id===p.id&&raciCheck(r));if(g.length)out.push({sev:1,go:'raci',pid:p.id,t:`RACI gap${g.length>1?'s':''}: ${g.map(r=>r.activity).join(', ')}`,w:`${p.name}. ${raciCheck(g[0])}.`,d:add(0)})}
+ for(const t of S.tasks)if(ok(t.project_id)&&t.status!=='Done'&&diff(t.due)<0)out.push({sev:1,go:'board',pid:t.project_id,t:`Task overdue: ${t.title}`,w:`${person(t.assignee_id)} · ${proj(t.project_id).name}`,d:t.due,late:true});
+ return out.sort((a,b)=>b.sev-a.sev||a.d.localeCompare(b.d))}
+const nextM=pid=>S.milestones.filter(m=>m.project_id===pid&&!m.done).sort((a,b)=>a.due.localeCompare(b.due))[0];
+
+/* Shell */
+const VIEWS={home:'Home',portfolio:'Portfolio',meetings:'Ceremonies',board:'Boards',people:'Team',raci:'RACI',raid:'RAID',notes:'Meeting notes'};
+let view='home',weekOff=0,showStand=false,groupBy='project',sprintOnly=false,bq='',raciPid=null,raidType='',heatSel=null,openPid=null,lastReport=null,notesPre=null,attAll=false;
+const SEVC={3:'var(--r)',2:'var(--acc)',1:'var(--a)'};
+function render(){
+ const vp=act(),ids=new Set(vp.map(p=>p.id)),att=attention(ids);
+ const needP=new Set(att.filter(a=>a.sev>=2&&a.pid).map(a=>a.pid)).size;
+ $('#wk').textContent='DCC · Delivery Command Center · week of '+fmt(add(MON));
+ $('#headline').textContent=vp.length?`${needP} of ${vp.length} projects need action this week`:'No projects selected';
+ $('#chips').innerHTML=`<button class="chip ${sel.size?'':'on'}" data-chip="">All projects</button>`+S.projects.filter(p=>p.phase!=='Closed').map(p=>`<button class="chip ${sel.has(p.id)?'on':''}" data-chip="${esc(p.id)}"><i style="background:${esc(p.color)}"></i>${esc(p.name)}</button>`).join('');
+ $('#tabs').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<a href="#${k}" class="${view===k?'on':''}">${v}</a>`).join('');
+ $('#main').innerHTML=({home:vHome,portfolio:vPortfolio,meetings:vMeetings,board:vBoard,people:vPeople,raci:vRaci,raid:vRaid,notes:vNotes})[view](vp,ids,att);
+ if(view==='portfolio')drawTL(vp);if(view==='board')bindBoard();if(view==='notes')bindNotes();
+ $('#src').textContent='Data source: '+store.name+'. All names, clients and figures are fictional sample data.';
+ if(openPid)drawer(openPid);
+}
+
+/* Home: calm. Four numbers, what needs you, and today's ceremonies. Everything else is one tab away. */
+function vHome(vp,ids,att){
+ const now=new Date(),hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+ let up=[];for(let i=0;i<14&&up.length<3;i++)up=up.concat(meetingsOn(add(i)).filter(m=>m.type!=='standup'&&(!m.project_id||ids.has(m.project_id))&&(i>0||m.time>=hm)));up=up.slice(0,3);
+ const shown=attAll?att:att.slice(0,5);
+ const list=[...vp].sort((a,b)=>'RAG'.indexOf(a.rag)-'RAG'.indexOf(b.rag)).map(p=>{const nm=nextM(p.id);return `<div class="row" data-p="${esc(p.id)}" tabindex="0"><div><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b> <span class="sub">${esc(p.client)}</span></div><span class="pill ${esc(p.rag)}">${RAGN[p.rag]}</span><div class="sub">${nm?`Next: ${esc(nm.title)}, <span class="${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}</span>`:'No open milestones'}</div></div>`}).join('');
+ return `<section class="band"><div class="wrap"><div class="grid2"><div><div class="hd"><h2>Needs you</h2><p>${att.filter(a=>a.sev>=2).length} need action · ${att.filter(a=>a.sev<2).length} more to keep an eye on</p></div>
+ <ul class="att">${shown.length?shown.map(a=>`<li ${a.go?`data-go="${a.go}" data-gp="${esc(a.pid||'')}"`:`data-p="${esc(a.pid)}"`} tabindex="0"><span class="dot" style="background:${SEVC[a.sev]}"></span><div><div class="t">${esc(a.t)}</div><div class="w">${a.pid&&!a.go?esc(proj(a.pid)?.name)+' · ':''}${esc(a.w)}</div></div><span class="d ${a.late?'late':''}">${esc(fmt(a.d))}</span></li>`).join(''):'<li class="empty">Nothing needs you this week.</li>'}</ul>
+ ${att.length>5?`<div style="margin-top:12px"><button class="sm" id="attMore">${attAll?'Show the top 5':'Show all '+att.length}</button></div>`:''}</div>
+ <div><div class="hd"><h2>Next up</h2><p><a href="#meetings">All ceremonies</a></p></div>
+ ${up.map(m=>evBtn(m).replace('<b>',`<b>${m.date===add(0)?'Today':esc(fmtD(m.date))}, `)).join('')||'<p class="empty">Nothing scheduled.</p>'}
+ <p class="note">Daily standups are left out here. They are on the Ceremonies tab.</p></div></div>
+ <div class="hd" style="margin-top:36px"><h2>Projects</h2><p><a href="#portfolio">Full portfolio</a></p></div><div class="cl">${list}</div></div></section>`}
+
+/* Portfolio */
+function vPortfolio(vp,ids){
+ const rows=[...vp].sort((a,b)=>'RAG'.indexOf(a.rag)-'RAG'.indexOf(b.rag)||a.end_date.localeCompare(b.end_date)).map(p=>{const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.round(p.spent/p.budget*100)):0,st=-diff(p.last_update),sp=sprint(p);
+  return `<tr data-p="${esc(p.id)}" tabindex="0"><td><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b><div class="sub">${esc(p.client)}</div></td><td>${av(p.owner_id)} <span class="sub">${esc(first(p.owner_id))}</span></td><td>${esc(p.method)}<div class="sub">${esc(p.phase)}</div></td><td><span class="pill ${esc(p.rag)}">${RAGN[p.rag]}</span></td>
+  <td><span class="sub">${p.progress}% done · ${burn}% spent</span><div class="meter"><i style="width:${p.progress}%"></i><u style="left:${burn}%"></u></div></td>
+  <td class="n"><span class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</span> / <span class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</span></td>
+  <td>${sp?`Sprint ${sp.no} · day ${sp.day}/${sp.len}<div class="sub">${sp.dn}/${sp.tot} pts done</div>`:'<span class="sub">'+(p.method==='Kanban'?'Continuous flow':'Phase based')+'</span>'}</td>
+  <td>${nm?`${esc(nm.title)}<div class="sub ${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}, ${esc(rel(nm.due))}</div>`:'<span class="sub">None open</span>'}</td>
+  <td class="n ${st>7?'late':''}">${st<=0?'Today':st+'d ago'}</td></tr>`}).join('')||'<tr><td colspan="9" class="empty">No projects selected.</td></tr>';
+ const open=S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open'&&r.type==='R');let h='<div></div><div class="lab">Low impact</div><div class="lab">Medium</div><div class="lab">High</div>';
+ for(const l of [3,2,1]){h+=`<div class="lab">${['','Unlikely','Possible','Likely'][l]}</div>`;for(const i of [1,2,3]){const n=open.filter(r=>r.likelihood===l&&r.impact===i).length,s=l*i,k=s>=6?'R':s>=3?'A':'G';h+=`<div class="c ${k} ${heatSel===l+'-'+i?'on':''}" data-h="${l}-${i}" role="button" tabindex="0" aria-label="${n} risks">${n||''}</div>`}}
+ const hs=heatSel?open.filter(r=>r.likelihood+'-'+r.impact===heatSel):open.filter(r=>score(r)>=6);
+ return `<section class="band"><div class="wrap"><div class="hd"><h2>Portfolio</h2><div class="tools"><p>Click a project to post status and manage milestones</p><button class="sm" id="btnNew">New project</button></div></div>
+ <div class="scroll"><table class="stack click"><thead><tr><th>Project</th><th>Lead</th><th>Method</th><th>Status</th><th>Progress vs budget</th><th class="n">CPI / SPI</th><th>Sprint</th><th>Next milestone</th><th class="n">Updated</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="note">CPI and SPI are PMBOK earned-value indexes: below 1.00 means over budget or behind schedule. Earned value is percent complete times budget; planned value assumes even progress from start to end date. The orange tick on each meter is budget spent.</p></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="hd"><h2>Milestones across projects</h2><p>Two weeks back, twelve ahead</p></div><div class="fig" id="tl"><svg id="tls" role="img" aria-label="Milestone timeline"></svg></div>
+ <p class="note">Bars run from start to end date. Diamonds are milestones: hollow is done, red is overdue. The orange line is today.</p></div></section>
+ <section class="band"><div class="wrap cols3"><div><div class="hd"><h2>Risk heatmap</h2><p>Open risks, likelihood by impact</p></div><div class="heat">${h}</div>
+ <div style="margin-top:12px">${heatSel?'':'<div class="sub">High risks (score 6+). Click a cell for others.</div>'}${hs.map(r=>`<div class="li" data-p="${esc(r.project_id)}" style="cursor:pointer"><div class="x"><b>${esc(r.title)}</b><div class="sub">${esc(proj(r.project_id)?.name)} · ${esc(person(r.owner_id))} · ${r.notes?esc(r.notes):'<span class="late">No response yet</span>'}</div></div></div>`).join('')||'<div class="empty">No risks here.</div>'}</div></div>
+ <div><div class="hd"><h2>How the flags work</h2></div><p style="margin-top:0">Every item in “Needs you this week” comes from a rule, so nothing depends on someone remembering to raise it:</p>
+ <ul style="padding-left:18px;margin:0;font-size:15px"><li>Milestone or task overdue; milestone due in 7 days</li><li>Project off track, or CPI / SPI below 0.90</li><li>High risk with no response; critical issue; overdue dependency or risk review</li><li>No status update for 7+ days</li><li>Anyone booked over 100% across projects</li><li>RACI activity with no single Accountable or no Responsible</li></ul></div>
+ <div><div class="hd"><h2>Methods in play</h2></div>${['Scrum','Kanban','Hybrid'].map(k=>{const ps=vp.filter(p=>p.method===k);return ps.length?`<p style="margin:0 0 10px"><b>${k}</b> · ${ps.map(p=>esc(p.name)).join(', ')}</p>`:''}).join('')}
+ <p class="note">Ceremonies and boards follow each project’s method: Scrum runs two-week sprints, Kanban runs continuous flow, hybrid projects run phase gates with a weekly sync.</p></div></div></section>`}
+let lastVP=[];
+function drawTL(vp){lastVP=[...vp].sort((a,b)=>a.end_date.localeCompare(b.end_date));$('#tl').style.height=(lastVP.length*36+44)+'px';tlro.disconnect();tlro.observe($('#tls'));paint()}
+function paint(){const tls=$('#tls');if(!tls)return;const W=tls.clientWidth,narrow=W<520,L=narrow?92:178,R=12,H=lastVP.length*36+44,d0=-14,d1=84,x=d=>L+(d-d0)/(d1-d0)*(W-L-R);if(W<50)return;
+ let s='';const k=Math.ceil(64/(x(7)-x(0)));for(let d=d0;d<=d1;d+=7){const wk=d+MON;if(wk<d0)continue;s+=`<line x1="${x(wk)}" x2="${x(wk)}" y1="22" y2="${H-6}" stroke="var(--line)"/>`;if(Math.round((wk-d0)/7)%k===0&&x(wk)<W-44)s+=`<text x="${x(wk)+3}" y="14">${esc(fmt(add(wk)))}</text>`}
+ lastVP.forEach((p,i)=>{const y=30+i*36,a=Math.max(d0,diff(p.start_date)),b=Math.min(d1,diff(p.end_date)),col=`var(--${p.rag.toLowerCase()})`;
+  const nm=narrow&&p.name.length>12?p.name.slice(0,11)+'…':p.name.length>24?p.name.slice(0,23)+'…':p.name;
+  s+=`<g data-p="${esc(p.id)}" style="cursor:pointer"><rect x="0" y="${y-4}" width="${W}" height="32" fill="transparent"/><text class="pl" x="0" y="${y+16}">${esc(nm)}</text>`;
+  if(b>=a)s+=`<rect x="${x(a)}" y="${y+6}" width="${Math.max(2,x(b)-x(a))}" height="12" rx="6" fill="${col}" opacity=".28"/>`;
+  for(const m of S.milestones.filter(m=>m.project_id===p.id)){const n=diff(m.due);if(n<d0||n>d1)continue;const cx=x(n),cy=y+12,late=!m.done&&n<0;
+   s+=`<path d="M${cx} ${cy-7}L${cx+7} ${cy}L${cx} ${cy+7}L${cx-7} ${cy}Z" fill="${m.done?'var(--bg)':late?'var(--r)':'var(--ink)'}" stroke="${late?'var(--r)':'var(--ink)'}" stroke-width="1.5"><title>${esc(m.title)}, ${esc(fmt(m.due))}</title></path>`}
+  s+='</g>'});
+ s+=`<line x1="${x(0)}" x2="${x(0)}" y1="18" y2="${H-4}" stroke="var(--acc)" stroke-width="2"/><text x="${x(0)+4}" y="${H-6}" style="fill:var(--acc);font-weight:600">Today</text>`;
+ tls.innerHTML=s}
+const tlro=new ResizeObserver(paint);
+
+/* Ceremonies */
+function vMeetings(vp,ids){const wk=weekMeetings(weekOff,ids);
+ const all=wk.flatMap(d=>d.list),hrs=all.reduce((a,m)=>a+m.dur,0)/60,stand=all.filter(m=>m.type==='standup').length;
+ const cad=vp.map(p=>{const sp=sprint(p);let nx=null;for(let i=0;i<28&&!nx;i++)nx=meetingsOn(add(i)).find(m=>m.project_id===p.id&&['planning','review','retro','sdr','phase','steer'].includes(m.type))||null;
+  return `<tr data-p="${esc(p.id)}" tabindex="0"><td><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b></td><td>${esc(p.method)}</td><td>${sp?`Sprint ${sp.no}, day ${sp.day} of ${sp.len}<div class="sub">Ends ${esc(fmt(sp.end))}</div>`:'<span class="sub">No sprints</span>'}</td><td>${esc(p.sprint_goal||'')}${sp?`<div class="meter"><i style="width:${sp.tot?sp.dn/sp.tot*100:0}%"></i></div><div class="sub">${sp.dn} of ${sp.tot} points done</div>`:''}</td><td>${nx?`${esc(mtitle(nx))}<div class="sub">${esc(fmtD(nx.date))}, ${esc(nx.time)}</div>`:'<span class="sub">None in 4 weeks</span>'}</td></tr>`}).join('');
+ return `<section class="band"><div class="wrap"><div class="hd"><h2>Ceremonies, week of ${esc(fmt(add(MON+weekOff*7)))}</h2><p>${all.length} meetings · ${hrs.toFixed(1)} hours · ${sel.size?sel.size+' selected project'+(sel.size>1?'s':''):'all projects'}</p></div>
+ <div class="tools" style="margin-bottom:14px"><button class="sm" data-wk="-1">Previous week</button><button class="sm" data-wk="0">This week</button><button class="sm" data-wk="1">Next week</button>
+ <label class="chk"><input type="checkbox" id="stand" ${showStand?'checked':''}> Show daily standups (${stand})</label></div>
+ <div class="cal">${wk.map(d=>{const l=d.list.filter(m=>showStand||m.type!=='standup'),ns=d.list.filter(m=>m.type==='standup').length;return `<div class="day ${d.ds===add(0)?'today':''}"><h3>${esc(fmtD(d.ds))}</h3>${l.map(evBtn).join('')||'<p class="sub">No key ceremonies</p>'}${!showStand&&ns?`<p class="sub">+ ${ns} standups</p>`:''}</div>`}).join('')}</div>
+ <p class="note">Use the project chips at the top to see one, several or all projects. Click a meeting for its purpose, attendees and a place to turn its transcript into notes.</p></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="hd"><h2>Cadence and sprint health</h2><p>Where each project is in its cycle</p></div>
+ <div class="scroll"><table class="stack click"><thead><tr><th>Project</th><th>Method</th><th>Sprint</th><th>Sprint goal</th><th>Next key ceremony</th></tr></thead><tbody>${cad}</tbody></table></div></div></section>`}
+function findMeeting(id){if(!id)return null;const[a,b,c]=id.split('~');if(c&&CER[b])return meetingsOn(c).find(m=>m.id===id);if(a==='pf')return meetingsOn(b).find(m=>m.id===id);return S.meetings.find(m=>m.id===id)}
+function meetingModal(id){const m=findMeeting(id);if(!m)return;const p=proj(m.project_id),c=CER[m.type];
+ modal(`<div class="hd"><div><div class="sub">${esc(fmtD(m.date))} · ${esc(m.time)} · ${m.dur} min</div><h2>${esc(mtitle(m))}</h2></div><button class="sm" data-close>Close</button></div>
+ <p style="margin-top:0">${p?ptag(p.id):'All projects'}</p><p>${esc(c.info)}</p>
+ ${p&&p.sprint_goal&&['planning','review','standup','refinement'].includes(m.type)?`<p><b>Sprint goal:</b> ${esc(p.sprint_goal)}</p>`:''}
+ <h3>Attendees</h3><div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px">${attendees(m).map(u=>`<span style="display:flex;gap:6px;align-items:center;font-size:14px">${av(u)}${esc(person(u))}</span>`).join('')}</div>
+ <div class="tools"><button class="pri" data-notes="${esc(m.id)}">Turn the transcript into notes</button>${p?`<button data-p="${esc(p.id)}">Open project</button>`:''}</div>`)}
+
+/* Boards */
+const COLS=['Backlog','To do','In progress','Review','Done'];
+function vBoard(vp,ids){
+ const ts=S.tasks.filter(t=>ids.has(t.project_id)&&(!sprintOnly||t.in_sprint)&&(!bq||(t.title+' '+person(t.assignee_id)).toLowerCase().includes(bq)));
+ let lanes;
+ if(groupBy==='project')lanes=vp.map(p=>({k:p.id,h:`<span class="ptag" style="font-size:17px;color:var(--ink)"><i style="background:${esc(p.color)};width:12px;height:12px"></i>${esc(p.name)}</span>`,ts:ts.filter(t=>t.project_id===p.id)}));
+ else if(groupBy==='person')lanes=S.people.map(p=>({k:p.id,h:`${av(p.id)} ${esc(p.name)} <span class="sub">${esc(p.role)}</span>`,ts:ts.filter(t=>t.assignee_id===p.id)})).filter(l=>l.ts.length);
+ else if(groupBy==='team')lanes=S.teams.map(t=>({k:t.id,h:`<span class="av" style="background:${TEAMC[t.id]}">${esc(ini(t.name))}</span> ${esc(t.name)}`,ts:ts.filter(x=>pers(x.assignee_id)?.team_id===t.id)})).filter(l=>l.ts.length);
+ else lanes=[{k:'all',h:'',ts}];
+ const card=t=>{const late=t.status!=='Done'&&diff(t.due)<0;return `<div class="card ${late?'late':''}" draggable="true" data-t="${esc(t.id)}" tabindex="0"><div>${esc(t.title)}</div><div class="cm">${groupBy==='project'?'':ptag(t.project_id)}<span class="sub ${late?'late':''}" style="white-space:nowrap">${+t.points||0} pt · ${esc(fmt(t.due))}</span>${groupBy==='person'?'':av(t.assignee_id)}</div></div>`};
+ const wip=l=>l.ts.filter(t=>t.status==='In progress').length;
+ return `<section class="band"><div class="wrap"><div class="hd"><h2>Boards</h2><p>${ts.length} tasks · ${ts.filter(t=>t.status==='In progress').length} in progress · drag cards between columns</p></div>
+ <div class="tools" style="margin-bottom:16px"><span class="sub">Group by</span><div class="seg">${[['project','Project'],['person','Person'],['team','Team'],['none','No grouping']].map(([k,v])=>`<button class="sm ${groupBy===k?'on':''}" data-grp="${k}">${v}</button>`).join('')}</div>
+ <input type="search" id="bq" placeholder="Search tasks or people" value="${esc(bq)}" aria-label="Search tasks"><label class="chk"><input type="checkbox" id="spo" ${sprintOnly?'checked':''}> Current sprint only</label><button class="pri" id="addT">Add task</button></div>
+ ${lanes.map(l=>`<div class="lane">${l.h?`<h3>${l.h} <span class="sub">${l.ts.length} tasks${groupBy==='person'&&wip(l)>3?' · <span class="late">'+wip(l)+' in progress, over the WIP limit of 3</span>':''}</span></h3>`:''}
+ <div class="kb">${COLS.map(c=>{const cs=l.ts.filter(t=>t.status===c);return `<div class="col" data-col="${c}" data-lane="${esc(l.k)}"><h4><span>${c}</span><span>${cs.length}</span></h4>${cs.map(card).join('')}</div>`}).join('')}</div></div>`).join('')||'<p class="empty">No tasks match.</p>'}
+ <p class="note">Grouped by person, dropping a card into someone else’s row reassigns it. Red cards are past their due date. Click a card to edit it.</p></div></section>`}
+function bindBoard(){let drag=null;
+ document.querySelectorAll('.card').forEach(c=>{c.ondragstart=e=>{drag=c.dataset.t;e.dataTransfer.setData('text/plain',drag)}});
+ document.querySelectorAll('.col').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');
+  col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const t=S.tasks.find(x=>x.id===(drag||e.dataTransfer.getData('text/plain')));if(!t)return;
+   const nt={...t,status:col.dataset.col};if(groupBy==='person'&&col.dataset.lane!==t.assignee_id)nt.assignee_id=col.dataset.lane;put('tasks',nt);toast(`Moved to ${col.dataset.col}`)}});
+ $('#bq').oninput=e=>{bq=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const n=$('#bq');n.focus();n.setSelectionRange(p,p)};
+ $('#spo').onchange=e=>{sprintOnly=e.target.checked;render()};$('#addT').onclick=()=>taskModal()}
+function taskModal(id){const t=S.tasks.find(x=>x.id===id)||{id:uid('t'),project_id:act()[0]?.id,title:'',assignee_id:'u1',status:'To do',points:2,due:add(7),in_sprint:true};
+ const o=(arr,v)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join('');
+ modal(`<div class="hd"><h2>${id?'Edit task':'New task'}</h2><button class="sm" data-close>Close</button></div><form class="f" id="tf"><label>Title<input name="title" required value="${esc(t.title)}"></label>
+ <div class="r"><label>Project<select name="project_id">${o(S.projects.map(p=>[p.id,p.name]),t.project_id)}</select></label><label>Assignee<select name="assignee_id">${o(S.people.map(p=>[p.id,p.name]),t.assignee_id)}</select></label></div>
+ <div class="r"><label>Status<select name="status">${o(COLS.map(c=>[c,c]),t.status)}</select></label><label>Points<input name="points" type="number" min="0" value="${+t.points||0}"></label><label>Due<input name="due" type="date" value="${esc(t.due)}"></label></div>
+ <label class="chk"><input type="checkbox" name="in_sprint" ${t.in_sprint?'checked':''}> In the current sprint</label>
+ <div class="tools"><button class="pri">Save</button>${id?'<button type="button" id="tdel">Delete task</button>':''}</div></form>`);
+ $('#tf').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));closeAll();put('tasks',{...t,...f,points:+f.points||0,in_sprint:!!f.in_sprint});toast('Task saved')};
+ if(id)$('#tdel').onclick=()=>{closeAll();del('tasks',id);toast('Task deleted')}}
+
+/* Team */
+function vPeople(vp,ids){const wk=weekMeetings(0,ids).flatMap(d=>d.list);
+ const teamRows=S.teams.map(t=>{const ps=S.people.filter(p=>p.team_id===t.id),ts=S.tasks.filter(x=>ids.has(x.project_id)&&x.status!=='Done'&&ps.some(p=>p.id===x.assignee_id));const avg=ps.length?Math.round(ps.reduce((a,p)=>a+alloc(p.id),0)/ps.length):0;
+  return `<tr><td><span class="av" style="background:${TEAMC[t.id]}">${esc(ini(t.name))}</span> <b>${esc(t.name)}</b></td><td class="n">${ps.length}</td><td class="n">${ts.length}</td><td class="n">${ts.reduce((a,x)=>a+(+x.points||0),0)}</td><td class="n ${avg>100?'late':''}">${avg}%</td></tr>`}).join('');
+ const cards=S.people.filter(p=>!sel.size||S.assignments.some(a=>a.person_id===p.id&&ids.has(a.project_id))).map(p=>{const as=S.assignments.filter(a=>a.person_id===p.id),tot=alloc(p.id),ts=S.tasks.filter(t=>t.assignee_id===p.id&&t.status!=='Done'&&ids.has(t.project_id)),
+  mh=wk.filter(m=>attendees(m).includes(p.id)).reduce((a,m)=>a+m.dur,0)/60,ip=ts.filter(t=>t.status==='In progress').length,ro=S.raid.filter(r=>r.owner_id===p.id&&r.status==='open'&&ids.has(r.project_id)).length;
+  return `<div class="pc"><div class="h">${av(p.id,1)}<div><b>${esc(p.name)}</b><div class="sub">${esc(p.role)} · ${esc(S.teams.find(t=>t.id===p.team_id)?.name)}</div></div></div>
+  <div class="sub" style="display:flex;justify-content:space-between"><span>Allocation</span><span class="${tot>100?'late':''}">${tot}%</span></div><div class="meter"><i style="width:${Math.min(100,tot)}%;background:${tot>100?'var(--r)':'var(--ink)'}"></i></div>
+  <div style="margin-top:10px">${as.map(a=>`<div style="display:flex;justify-content:space-between;font-size:14px">${ptag(a.project_id)}<span class="sub">${a.alloc}%</span></div>`).join('')}</div>
+  <div class="kv"><div><b>${ts.length}</b>Open tasks</div><div><b class="${ip>3?'late':''}">${ip}</b>In progress</div><div><b>${ro}</b>RAID owned</div><div><b>${mh.toFixed(1)}h</b>Ceremonies</div></div>
+  ${ts.length?`<details style="margin-top:10px"><summary class="sub">Their tasks</summary>${ts.map(t=>`<div class="li" style="font-size:14px"><div class="x">${esc(t.title)}<div class="sub">${esc(t.status)} · ${esc(fmt(t.due))} · ${esc(proj(t.project_id)?.name)}</div></div></div>`).join('')}</details>`:''}</div>`}).join('');
+ return `<section class="band"><div class="wrap"><div class="hd"><h2>Who works on what</h2><p>Allocation across projects, open work and ceremony hours this week</p></div><div class="pcards">${cards}</div></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="hd"><h2>By team</h2></div><div class="scroll"><table class="stack"><thead><tr><th>Team</th><th class="n">People</th><th class="n">Open tasks</th><th class="n">Open points</th><th class="n">Avg allocation</th></tr></thead><tbody>${teamRows}</tbody></table></div></div></section>`}
+
+/* RACI */
+const RNEXT={'':'R',R:'A',A:'C',C:'I',I:''};
+function vRaci(vp){if(!vp.some(p=>p.id===raciPid))raciPid=vp[0]?.id;const p=proj(raciPid);if(!p)return '<section class="band"><div class="wrap"><p class="empty">Select a project.</p></div></section>';
+ const ppl=[...new Set(S.assignments.filter(a=>a.project_id===p.id).map(a=>a.person_id))];const rows=S.raci.filter(r=>r.project_id===p.id);
+ return `<section class="band"><div class="wrap"><div class="hd"><h2>RACI matrix</h2><p>Click a cell to cycle R, A, C, I, blank</p></div>
+ <div class="tools" style="margin-bottom:14px"><select id="rp" aria-label="Project">${vp.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+ <span class="sub"><b>R</b> Responsible: does the work · <b>A</b> Accountable: the one owner who signs off · <b>C</b> Consulted · <b>I</b> Informed</span></div>
+ <div class="scroll"><table class="raci"><thead><tr><th>Activity</th>${ppl.map(u=>`<th style="text-align:center">${av(u)}<div class="sub">${esc(first(u))}</div></th>`).join('')}<th>Check</th></tr></thead>
+ <tbody>${rows.map(r=>{const c=raciCheck(r);return `<tr><td><b>${esc(r.activity)}</b></td>${ppl.map(u=>{const v=r.roles[u]||'';return `<td class="x"><button class="sm ${v?'r'+v:''}" data-rc="${esc(r.id)}" data-ru="${esc(u)}" aria-label="${esc(person(u))}: ${v||'none'}">${v||'·'}</button></td>`}).join('')}<td class="${c?'late':''}" style="white-space:nowrap">${c||'OK'}</td></tr>`}).join('')}</tbody></table></div>
+ <form class="tools" id="ra" style="margin-top:12px"><input name="a" placeholder="Add an activity" required aria-label="New activity"><button>Add</button></form>
+ <p class="note">Each activity should have exactly one Accountable and at least one Responsible. Gaps show up on Home as items to check.</p></div></section>`}
+
+/* RAID */
+const RT={R:'Risk',A:'Assumption',I:'Issue',D:'Dependency'};
+function vRaid(vp,ids){const all=S.raid.filter(r=>ids.has(r.project_id)),list=all.filter(r=>!raidType||r.type===raidType).sort((a,b)=>(a.status>b.status)-(a.status<b.status)||rate(b)-rate(a)||a.due.localeCompare(b.due));
+ const ratingCell=r=>r.type==='R'?`<span class="pill ${score(r)>=6?'R':score(r)>=3?'A':'G'}">${score(r)} / 9</span>`:r.type==='I'?`<span class="pill ${r.severity>=3?'R':r.severity===2?'A':'G'}">${['','Low','Medium','High'][r.severity]||''}</span>`:'';
+ return `<section class="band"><div class="wrap"><div class="hd"><h2>RAID log</h2><p>Risks, assumptions, issues and dependencies across ${sel.size?'the selected':'all'} projects</p></div>
+ <div class="seg" style="margin-bottom:14px"><button class="sm ${raidType?'':'on'}" data-rt="">All (${all.filter(r=>r.status==='open').length} open)</button>${Object.entries(RT).map(([k,v])=>`<button class="sm ${raidType===k?'on':''}" data-rt="${k}">${v}s (${all.filter(r=>r.type===k&&r.status==='open').length})</button>`).join('')}</div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Item</th><th>Project</th><th>Owner</th><th>Rating</th><th>Response / notes</th><th>Date</th><th></th></tr></thead>
+ <tbody>${list.map(r=>{const late=r.status==='open'&&diff(r.due)<0;return `<tr class="${r.status==='closed'?'done':''}"><td>${RT[r.type]}</td><td><b>${esc(r.title)}</b></td><td>${ptag(r.project_id)}</td><td>${av(r.owner_id)} <span class="sub">${esc(first(r.owner_id))}</span></td><td>${ratingCell(r)}</td><td>${r.notes?esc(r.notes):(r.type==='R'?'<span class="late">No response yet</span>':'')}</td><td class="${late?'late':''}" style="white-space:nowrap">${esc(fmt(r.due))}<div class="sub">${r.type==='R'?'review':r.type==='D'?'needed by':r.type==='A'?'validate by':'resolve by'}</div></td><td>${r.status==='open'?`<button class="sm" data-close-raid="${esc(r.id)}">Close</button>`:'Closed'}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Nothing logged.</td></tr>'}</tbody></table></div>
+ <h3 style="margin-top:24px">Log an item</h3><form class="f" id="rf"><div class="r"><label>Type<select name="type">${Object.entries(RT).map(([k,v])=>`<option value="${k}" ${raidType===k?'selected':''}>${v}</option>`).join('')}</select></label><label>Project<select name="project_id">${vp.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label><label>Owner<select name="owner_id">${S.people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label></div>
+ <label>Description<input name="title" required></label><div class="r"><label>Likelihood (risks)<select name="likelihood"><option value="1">Unlikely</option><option value="2" selected>Possible</option><option value="3">Likely</option></select></label><label>Impact or severity<select name="impact"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></label><label>Date<input name="due" type="date" value="${add(7)}"></label></div>
+ <label>Response / notes<input name="notes"></label><div><button class="pri">Add to RAID log</button></div></form></div></section>`}
+
+/* Meeting notes from transcripts. Rule-based: runs in the browser with no backend or keys. */
+const SAMPLE=`Kenji Watanabe: Okay, let's start the sprint review for demand forecasting. Elena, can you walk us through what's done?
+Elena Ruiz: We finished the feature store for weather and promotions. The ERP extract is still blocked by the client's change freeze.
+Aisha Karim: The model backtest is at 81 percent accuracy, so there's a risk we miss the 85 percent target.
+Sam Patel: The client is worried about the go-live date for the planner pilot.
+Elena Ruiz: We decided to use the last 18 months of history instead of 3 years so we can keep moving.
+Priya Nair: I'll send the revised extract spec to their IT team by Wednesday.
+Kenji Watanabe: Aisha, can you run a second backtest with the promo features by Friday?
+Aisha Karim: Yes. We're assuming the promo calendar they sent is complete.
+Sam Patel: Agreed that we'll escalate the change freeze to the sponsor at Thursday's steering committee.
+Diego Morales: The pipeline depends on the client opening the firewall rule for the SFTP server.
+Kenji Watanabe: Action: Diego to follow up on the firewall ticket tomorrow.`;
+const VERBS='send|share|update|follow up|follow|set up|schedule|draft|review|fix|create|check|reach out|run|book|confirm|prepare|write|test|escalate|email|call';
+const RX={dec:/\b(we decided|decided to|decision:|agreed|we('ll| will) go with|let's go with|approved|signed off)\b/i,
+ act:new RegExp(`\\b(action( item)?:|to ?do:|i'll|i will|we need to|\\w+ to (${VERBS})|will (${VERBS}))\\b`,'i'),ask:/\b(can you|could you|please)\b/i,
+ dep:/\b(depends on|dependent on|dependency|waiting (on|for))\b/i,iss:/\b(blocked|blocker|broken|failing|stuck|outage|still no|issue)\b/i,
+ risk:/\b(risk|worried|concern|might not|may not|may slip|could slip|could delay|at risk)\b/i,asm:/\b(assum(e|es|ing|ption))\b/i};
+function findPersonIn(s){for(const p of S.people){if(p.id==='u0')continue;const f=p.name.split(' ')[0].replace(/[^\w]/g,'');if(f&&new RegExp(`\\b${f}\\b`,'i').test(s))return p.id}return null}
+function dueFrom(s){const t=s.toLowerCase(),d=today().getDay(),W=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+ if(/\b(today|eod|end of day)\b/.test(t))return add(0);if(/\btomorrow\b/.test(t))return add(1);if(/\bend of (the )?week\b/.test(t))return add((5-d+7)%7);if(/\bnext week\b/.test(t))return add(7);
+ for(let i=0;i<7;i++)if(new RegExp(`\\b${W[i]}\\b(?!'s)`).test(t)){let n=(i-d+7)%7;if(!n)n=7;return add(n)}return null}
+function parseTranscript(txt){const spk=new Set(),r={attendees:[],decisions:[],actions:[],risks:[],issues:[],deps:[],assumptions:[]};
+ for(const line of txt.split(/\n+/).map(l=>l.trim()).filter(Boolean)){
+  const m=line.match(/^(?:\[?[\d:]+\]?\s*)?([A-Z][\w.'-]*(?: [A-Z][\w.'-]*){0,2})\s*:\s*(.+)$/),bad=m&&/^(action|action item|decision|todo|to do|note|risk|issue)$/i.test(m[1]);
+  const who=m&&!bad?m[1]:null,body=m&&!bad?m[2]:line,wid=who?findPersonIn(who):null;if(who)spk.add(who);
+  for(const sRaw of body.split(/(?<=[.!?])\s+/)){const s=sRaw.trim();if(s.length<8)continue;const clean=s.replace(/^(action( item)?|to ?do|decision)\s*:\s*/i,'');
+   if(RX.dec.test(s))r.decisions.push({text:clean,by:wid});
+   else if(RX.act.test(s)||(RX.ask.test(s)&&dueFrom(s))){const self=/\b(i'll|i will|i can)\b/i.test(s);r.actions.push({text:clean.replace(/^[A-Z]\w+,\s*/,'').replace(/\?$/,''),owner_id:self?wid:(findPersonIn(clean)||wid),due:dueFrom(s)||add(7)})}
+   else if(RX.dep.test(s))r.deps.push({text:clean,owner_id:wid});else if(RX.iss.test(s))r.issues.push({text:clean,owner_id:wid});
+   else if(RX.risk.test(s))r.risks.push({text:clean,owner_id:wid});else if(RX.asm.test(s))r.assumptions.push({text:clean,owner_id:wid})}}
+ r.attendees=[...spk];return r}
+function reportText(rp){const p=proj(rp.project_id),L=[rp.title,`${p?p.name+' ('+p.client+')':'All projects'} · ${fmtD(rp.date)}`,`Attendees: ${rp.attendees.join(', ')||'not captured'}`,'',
+ `Summary: ${rp.summary?rp.summary+' ':''}${rp.decisions.length} decisions, ${rp.actions.length} actions, ${rp.risks.length} risks, ${rp.issues.length} issues, ${rp.deps.length} dependencies, ${rp.assumptions.length} assumptions.`];
+ const sec=(h,a,f)=>{if(a.length){L.push('',h);a.forEach(x=>L.push('- '+f(x)))}};
+ sec('DECISIONS',rp.decisions,x=>x.text);sec('ACTIONS',rp.actions,x=>`${x.text} (owner: ${person(x.owner_id)}, due ${fmt(x.due)})`);sec('ISSUES',rp.issues,x=>x.text);sec('RISKS',rp.risks,x=>x.text);sec('DEPENDENCIES',rp.deps,x=>x.text);sec('ASSUMPTIONS',rp.assumptions,x=>x.text);return L.join('\n')}
+function vNotes(vp){const pre=findMeeting(notesPre);
+ const repHtml=lastReport?(()=>{const rp=lastReport,grp=(h,k,a,f)=>a.length?`<h3>${h}</h3>${a.map((x,i)=>`<label>${k?`<input type="checkbox" data-k="${k}" data-i="${i}" checked>`:''}<span>${f(x)}</span></label>`).join('')}`:'';
+  return `<div class="rep"><h2>${esc(rp.title)}</h2><div class="sub">${rp.project_id?esc(proj(rp.project_id)?.name)+' · ':''}${esc(fmtD(rp.date))} · attendees: ${esc(rp.attendees.join(', ')||'not captured')}</div>
+  ${rp.summary?`<p style="margin:10px 0 0">${esc(rp.summary)}</p>`:''}<p style="margin:10px 0 0"><b>${rp.decisions.length}</b> decisions · <b>${rp.actions.length}</b> actions · <b>${rp.risks.length+rp.issues.length+rp.deps.length+rp.assumptions.length}</b> RAID items</p>
+  ${grp('Decisions','',rp.decisions,x=>esc(x.text))}${grp('Actions, to the board','actions',rp.actions,x=>`${esc(x.text)} <span class="sub">· ${esc(person(x.owner_id))} · due ${esc(fmt(x.due))}</span>`)}
+  ${grp('Issues, to RAID','issues',rp.issues,x=>esc(x.text))}${grp('Risks, to RAID','risks',rp.risks,x=>esc(x.text))}${grp('Dependencies, to RAID','deps',rp.deps,x=>esc(x.text))}${grp('Assumptions, to RAID','assumptions',rp.assumptions,x=>esc(x.text))}
+  <div class="tools" style="margin-top:16px"><button class="pri" id="push">Add ticked items to board and RAID</button><button id="cpr">Copy report</button></div></div>`})():'<div class="rep"><p class="empty" style="margin:0">Paste a transcript and press Generate. Lines like “Name: what they said” work best; Teams, Zoom and Otter exports use that shape. Or load the sample.</p></div>';
+ const saved=S.reports.filter(r=>!r.project_id||vp.some(p=>p.id===r.project_id)).sort((a,b)=>b.date.localeCompare(a.date));
+ return `<section class="band"><div class="wrap grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><div class="hd"><h2>Meeting transcript to report</h2></div>
+ <form class="f" id="nf"><div class="r"><label>Project<select name="project_id">${vp.map(p=>`<option value="${esc(p.id)}" ${(pre?.project_id||'p3')===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><label>Meeting<select name="type">${Object.entries(CER).map(([k,v])=>`<option value="${k}" ${(pre?.type||'review')===k?'selected':''}>${v.n}</option>`).join('')}</select></label><label>Date<input name="date" type="date" value="${esc(pre?.date||add(0))}"></label></div>
+ <textarea name="tx" id="tx" style="min-height:300px;font-size:14px" placeholder="Paste the transcript here" aria-label="Transcript"></textarea>
+ <div class="tools"><button type="button" class="pri" id="cprompt">Copy prompt for your LLM</button><button type="button" id="sample">Load sample transcript</button></div></form>
+ <p class="note">Step 1: paste a transcript and copy the prompt. It bundles the transcript with this project’s team, sprint goal and open RAID items, and asks for a fixed JSON format. Paste it into ChatGPT, Claude, Copilot or whatever your company allows.</p>
+ <div class="f" style="margin-top:18px"><label>Step 2: paste the LLM’s reply<textarea id="llm" style="min-height:140px;font-size:14px" placeholder="Paste the reply here"></textarea></label>
+ <div class="tools"><button type="button" class="pri" id="imp2">Import reply</button><button type="button" id="sampleR">Load sample reply</button><button type="button" id="quick">No LLM? Quick extract in the browser</button></div></div>
+ <p class="note">Nothing is sent anywhere from this page. Quick extract uses simple language rules instead of an LLM, so it catches less.</p></div>
+ <div>${repHtml}</div></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="hd"><h2>Saved meeting reports</h2></div>${saved.map(r=>`<div class="li"><div class="x"><b>${esc(r.title)}</b><div class="sub">${esc(fmtD(r.date))} · ${r.project_id?esc(proj(r.project_id)?.name):''} · ${r.decisions.length} decisions · ${r.actions.length} actions</div></div><button class="sm" data-rep="${esc(r.id)}">Open</button></div>`).join('')||'<p class="empty">No reports yet.</p>'}</div></section>`}
+function buildPrompt(f){const p=proj(f.project_id),sp=p&&sprint(p),team=S.assignments.filter(a=>a.project_id===f.project_id).map(a=>`- ${person(a.person_id)} (${pers(a.person_id)?.role})`),raid=S.raid.filter(r=>r.project_id===f.project_id&&r.status==='open').map(r=>`- [${RT[r.type]}] ${r.title}`);
+ return [`You are helping a delivery manager turn a meeting transcript into structured notes.`,'',`Project: ${p?p.name+' for '+p.client:''} (${p?.method}, ${p?.phase} phase)`,sp?`Sprint ${sp.no}, goal: ${p.sprint_goal}`:'',`Meeting: ${CER[f.type].n} on ${f.date}. Today is ${add(0)}.`,'',`Team (use these exact names for owners):`,...team,'',`Open RAID items already logged (don't repeat them unless something changed):`,...(raid.length?raid:['- none']),'',
+ `Read the transcript and reply with a two-sentence summary, then one JSON code block in exactly this shape:`,'```json','{"summary":"","decisions":[""],"actions":[{"text":"","owner":"Full name from the team list","due":"YYYY-MM-DD"}],"risks":[""],"issues":[""],"dependencies":[""],"assumptions":[""]}','```',`Rules: only include what the transcript says. Use empty arrays when there is nothing. Pick a due date from what was said, or one week from today if none was given.`,'','Transcript:','"""',f.tx.trim(),'"""'].filter(x=>x!==null).join('\n')}
+function importReply(txt,f){const m=txt.match(/```(?:json)?\s*([\s\S]*?)```/),raw=m?m[1]:txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1);let j;try{j=JSON.parse(raw)}catch(e){return null}
+ const arr=k=>(Array.isArray(j[k])?j[k]:[]).filter(Boolean).map(x=>typeof x==='string'?{text:x}:x);
+ const own=n=>n?findPersonIn(String(n)):null;
+ return{summary:j.summary||'',attendees:[...new Set(arr('actions').map(a=>a.owner).filter(Boolean))],decisions:arr('decisions').map(x=>({text:x.text})),actions:arr('actions').map(a=>({text:a.text||'',owner_id:own(a.owner),due:/^\d{4}-\d{2}-\d{2}$/.test(a.due||'')?a.due:(dueFrom(String(a.due||''))||add(7))})),
+  risks:arr('risks').map(x=>({text:x.text})),issues:arr('issues').map(x=>({text:x.text})),deps:arr('dependencies').map(x=>({text:x.text})),assumptions:arr('assumptions').map(x=>({text:x.text}))}}
+const SAMPLE_REPLY=()=>`The sprint review confirmed the feature store is done but the ERP extract is still blocked by the client's change freeze. The team cut history to 18 months to keep moving and will escalate the freeze at steering.
+
+\`\`\`json
+${JSON.stringify({summary:'Feature store done; ERP extract blocked by change freeze. History cut to 18 months; escalation at Thursday steering.',decisions:['Use the last 18 months of history instead of 3 years','Escalate the change freeze to the sponsor at Thursday’s steering committee'],actions:[{text:'Send the revised extract spec to client IT',owner:'Priya Nair',due:add((3-today().getDay()+7)%7||7)},{text:'Run a second backtest with the promo features',owner:'Aisha Karim',due:add((5-today().getDay()+7)%7||7)},{text:'Follow up on the firewall ticket for the SFTP server',owner:'Diego Morales',due:add(1)}],risks:['Backtest accuracy is 81%, below the 85% target','Client is worried about the planner pilot go-live date'],issues:['ERP extract still blocked by the client change freeze'],dependencies:['Client must open the firewall rule for the SFTP server'],assumptions:['The promo calendar the client sent is complete']},null,1)}
+\`\`\``;
+function bindNotes(){$('#sample').onclick=()=>{$('#tx').value=SAMPLE};$('#sampleR').onclick=()=>{$('#llm').value=SAMPLE_REPLY()};
+ const fv=()=>Object.fromEntries(new FormData($('#nf')));
+ $('#cprompt').onclick=()=>{const f=fv();if(!f.tx.trim())return toast('Paste a transcript first, or load the sample');copy(buildPrompt(f),$('#tx'))};
+ const finish=(f,r,tx,llm)=>{lastReport={id:uid('rp'),project_id:f.project_id,type:f.type,date:f.date,title:`${CER[f.type].n} notes`,...r};put('reports',lastReport,true);render();$('#tx').value=tx;if(llm)$('#llm').value=llm;toast('Report ready and saved in this browser')};
+ $('#imp2').onclick=()=>{const f=fv(),t=$('#llm').value;if(!t.trim())return toast('Paste the LLM reply first');const r=importReply(t,f);if(!r){const n={summary:t.trim(),attendees:[],decisions:[],actions:[],risks:[],issues:[],deps:[],assumptions:[]};finish(f,n,f.tx,t);return toast('No JSON found, so the reply was kept as plain notes')}finish(f,r,f.tx,t)};
+ $('#quick').onclick=()=>{const f=fv();if(!f.tx.trim())return toast('Paste a transcript first');
+  const r=parseTranscript(f.tx);lastReport={id:uid('rp'),project_id:f.project_id,type:f.type,date:f.date,title:`${CER[f.type].n} notes`,summary:'',...r};
+  put('reports',lastReport,true);render();$('#tx').value=f.tx;toast('Quick extract done')};
+ if($('#cpr'))$('#cpr').onclick=()=>copy(reportText(lastReport));
+ if($('#push'))$('#push').onclick=async()=>{const rp=lastReport,ck=k=>[...document.querySelectorAll(`[data-k="${k}"]`)].filter(c=>c.checked).map(c=>rp[k][+c.dataset.i]);let n=0;
+  for(const a of ck('actions')){await put('tasks',{id:uid('t'),project_id:rp.project_id,title:a.text.slice(0,120),assignee_id:a.owner_id||'u0',status:'To do',points:1,due:a.due,in_sprint:true},true);n++}
+  const ty={risks:'R',issues:'I',deps:'D',assumptions:'A'};for(const k in ty)for(const x of ck(k)){await put('raid',{id:uid('x'),project_id:rp.project_id,type:ty[k],title:x.text.slice(0,140),owner_id:x.owner_id||'u0',likelihood:2,impact:2,severity:2,due:add(7),notes:'From '+rp.title.toLowerCase()+', '+fmt(rp.date),status:'open'},true);n++}
+  render();toast(`Added ${n} items to the board and RAID log`)}}
+
+/* Project drawer */
+function drawer(pid){const p=proj(pid);if(!p)return closeAll();openPid=pid;const e=evm(p),sp=sprint(p);
+ const ms=S.milestones.filter(m=>m.project_id===pid).sort((a,b)=>a.due.localeCompare(b.due)),us=S.updates.filter(u=>u.project_id===pid).sort((a,b)=>b.date.localeCompare(a.date)),rd=S.raid.filter(r=>r.project_id===pid&&r.status==='open');
+ const team=S.assignments.filter(a=>a.project_id===pid);
+ $('#drawer').innerHTML=`<div class="dh"><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="sub">${esc(p.client)} · ${esc(p.method)} · ${esc(p.phase)}</div><h2>${esc(p.name)}</h2></div><button class="sm" data-close aria-label="Close">Close</button></div>
+ <div class="kv"><div><b><span class="pill ${esc(p.rag)}">${RAGN[p.rag]}</span></b>Status</div><div><b>${p.progress}%</b>Complete</div><div><b class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</b>CPI</div><div><b class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</b>SPI</div><div><b>${money(e.eac)}</b>Forecast vs ${money(e.bac)}</div><div><b>${esc(fmt(p.end_date))}</b>Ends ${esc(rel(p.end_date))}</div></div></div>
+ <div class="db"><section><p style="margin:0">${esc(p.summary)}</p>${sp?`<p class="sub" style="margin:8px 0 0">Sprint ${sp.no}, day ${sp.day} of ${sp.len}: ${esc(p.sprint_goal)} (${sp.dn}/${sp.tot} points done)</p>`:''}
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">${team.map(a=>`<span style="display:flex;gap:6px;align-items:center;font-size:14px">${av(a.person_id)}${esc(first(a.person_id))} <span class="sub">${a.alloc}%</span></span>`).join('')}</div>
+  <div class="tools" style="margin-top:12px"><button class="sm" data-jump="board">Board</button><button class="sm" data-jump="raid">RAID (${rd.length} open)</button><button class="sm" data-jump="raci">RACI</button><button class="sm" data-jump="meetings">Ceremonies</button></div></section>
+ <section><h3>Post a status update</h3><form class="f" id="fu"><div class="ragpick" role="group" aria-label="Status">${['G','A','R'].map(g=>`<button type="button" class="sm ${g} ${p.rag===g?'sel':''}" data-rag="${g}">${RAGN[g]}</button>`).join('')}</div>
+  <textarea name="note" required placeholder="What changed, what is blocked, what you need" aria-label="Update note"></textarea>
+  <div class="r"><label>Progress %<input name="progress" type="number" min="0" max="100" value="${p.progress}"></label><label>Spent to date ($)<input name="spent" type="number" min="0" value="${+p.spent}"></label></div>
+  <button class="pri">Post update</button></form></section>
+ <section><h3>Milestones</h3>${ms.map(m=>`<div class="li"><input type="checkbox" data-ms="${esc(m.id)}" ${m.done?'checked':''} aria-label="Done"><div class="x ${m.done?'done':''}">${esc(m.title)}<div class="sub ${!m.done&&diff(m.due)<0?'late':''}">${esc(fmt(m.due))} · ${m.done?'done':esc(rel(m.due))} · ${esc(person(m.owner_id))}</div></div></div>`).join('')||'<div class="empty">No milestones yet.</div>'}
+  <form class="f" id="fm"><div class="r"><input name="title" required placeholder="New milestone" aria-label="Milestone title"><input name="due" type="date" required aria-label="Due date" value="${add(14)}"><select name="owner_id" aria-label="Owner">${S.people.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></div><button>Add milestone</button></form></section>
+ <section style="border:0"><h3>Status history</h3>${us.map(u=>`<div class="li"><span class="pill ${esc(u.rag)}">${esc(u.rag)}</span><div class="x">${esc(u.note)}<div class="sub">${esc(fmt(u.date))}</div></div></div>`).join('')||'<div class="empty">No updates yet.</div>'}</section></div>`;
+ $('#drawer').classList.add('on');$('#scrim').classList.add('on');
+ let rag=p.rag;
+ $('#drawer').querySelectorAll('[data-rag]').forEach(b=>b.onclick=()=>{rag=b.dataset.rag;$('#drawer').querySelectorAll('[data-rag]').forEach(x=>x.classList.toggle('sel',x===b))});
+ $('#fu').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),note=f.get('note').trim();if(!note)return;
+  await put('updates',{id:uid('n'),project_id:pid,date:add(0),rag,note},true);await put('projects',{...p,rag,progress:Math.max(0,Math.min(100,+f.get('progress')||0)),spent:+f.get('spent')||0,last_update:add(0)});toast('Update posted')};
+ $('#fm').onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target);put('milestones',{id:uid('m'),project_id:pid,title:f.get('title'),due:f.get('due'),done:false,owner_id:f.get('owner_id')});toast('Milestone added')};
+ $('#drawer').querySelectorAll('[data-ms]').forEach(c=>c.onchange=()=>{const m=S.milestones.find(x=>x.id===c.dataset.ms);put('milestones',{...m,done:c.checked})});
+ $('#drawer').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{sel=new Set([pid]);raciPid=pid;closeAll();location.hash=b.dataset.jump})}
+function closeAll(){openPid=null;$('#drawer').classList.remove('on');$('#modal').classList.remove('on');$('#scrim').classList.remove('on')}
+function modal(html){$('#modal').innerHTML=html;$('#modal').classList.add('on');$('#scrim').classList.add('on')}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+async function copy(text,ta){try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){if(ta){ta.focus();ta.select()}toast('Select the text and copy it')}}
+
+/* Weekly report */
+function report(){const vp=act(),ids=new Set(vp.map(p=>p.id)),att=attention(ids),c={G:0,A:0,R:0};vp.forEach(p=>c[p.rag]++);
+ const L=[`Portfolio status, week of ${fmt(add(MON))}`,`${vp.length} active projects: ${c.G} on track, ${c.A} at risk, ${c.R} off track.`,'','NEEDS ATTENTION'];
+ att.filter(a=>a.sev>=2).forEach(a=>L.push(`- ${a.pid?proj(a.pid).name+': ':''}${a.t}. ${a.w}`));
+ L.push('','MILESTONES IN THE NEXT 7 DAYS');S.milestones.filter(m=>ids.has(m.project_id)&&!m.done&&diff(m.due)>=0&&diff(m.due)<=7).sort((a,b)=>a.due.localeCompare(b.due)).forEach(m=>L.push(`- ${fmt(m.due)}: ${proj(m.project_id).name}, ${m.title} (${person(m.owner_id)})`));
+ L.push('','KEY CEREMONIES THIS WEEK');weekMeetings(0,ids).flatMap(d=>d.list).filter(m=>!['standup','status'].includes(m.type)).forEach(m=>L.push(`- ${fmtD(m.date)} ${m.time}: ${mtitle(m)}${m.project_id?' ('+proj(m.project_id).name+')':''}`));
+ L.push('','TOP RISKS AND ISSUES');S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open'&&(r.type==='R'||r.type==='I')).sort((a,b)=>rate(b)-rate(a)).slice(0,6).forEach(r=>L.push(`- [${RT[r.type]}${r.type==='R'?' '+score(r)+'/9':''}] ${proj(r.project_id).name}: ${r.title}. Response: ${r.notes||'none yet'}`));
+ L.push('','BY PROJECT');vp.forEach(p=>{const u=S.updates.filter(x=>x.project_id===p.id).sort((a,b)=>b.date.localeCompare(a.date))[0],e=evm(p);L.push(`- ${p.name} (${p.client}): ${RAGN[p.rag]}, ${p.progress}% complete, CPI ${e.cpi.toFixed(2)}, SPI ${e.spi.toFixed(2)}. ${u?u.note:'No update yet.'}`)});
+ const txt=L.join('\n');
+ modal(`<div class="hd"><h2>Weekly status report</h2><button class="sm" data-close>Close</button></div><p class="note" style="margin-top:0">Built from the live data and the selected projects. Paste it into email, Teams or Slack.</p><textarea id="rep" style="min-height:340px;font-size:14px" aria-label="Report text">${esc(txt)}</textarea><div class="tools"><button class="pri" id="cp">Copy report</button></div>`);
+ $('#cp').onclick=()=>copy(txt,$('#rep'))}
+function newProject(){const o=S.people.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+ modal(`<div class="hd"><h2>New project</h2><button class="sm" data-close>Close</button></div><form class="f" id="np"><label>Name<input name="name" required></label><label>Client<input name="client" required></label>
+ <div class="r"><label>Lead<select name="owner_id">${o}</select></label><label>Method<select name="method"><option>Scrum</option><option>Kanban</option><option>Hybrid</option></select></label><label>Phase<select name="phase"><option>Discovery</option><option>Build</option><option>UAT</option><option>Hypercare</option></select></label></div>
+ <div class="r"><label>Start<input name="start_date" type="date" value="${add(0)}" required></label><label>End<input name="end_date" type="date" value="${add(90)}" required></label><label>Budget ($)<input name="budget" type="number" min="0" value="50000"></label></div>
+ <label>Summary<textarea name="summary"></textarea></label><button class="pri">Create project</button></form>`);
+ $('#np').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const id=uid('p');closeAll();
+  await put('projects',{id,...f,color:PAL[S.projects.length%PAL.length],budget:+f.budget||0,spent:0,progress:0,rag:'G',last_update:add(0),sprint_len:14,sprint_start:add(MON),sprint_base:1,standup:'09:30',sprint_goal:''},true);
+  for(const u of [...new Set([f.owner_id,'u0'])])await put('assignments',{id:uid('a'),person_id:u,project_id:id,alloc:u==='u0'?10:50},true);
+  for(const a of ['Planning and backlog','Build','Testing and acceptance','Client status reporting','Change requests']){const dm=a.includes('Client')||a.includes('Change');await put('raci',{id:uid('c'),project_id:id,activity:a,roles:f.owner_id==='u0'?{u0:'A'}:{[f.owner_id]:dm?'R':'A',u0:dm?'A':'C'}},true)}
+  render();drawer(id)}}
+
+/* Events */
+document.addEventListener('click',e=>{const T=e.target;
+ if(T.closest('[data-close]')||T.id==='scrim')return closeAll();
+ if(T.id==='attMore'){attAll=!attAll;return render()}
+ if(T.id==='btnNew')return newProject();
+ const ch=T.closest('[data-chip]');if(ch){const id=ch.dataset.chip;if(!id)sel.clear();else sel.has(id)?sel.delete(id):sel.add(id);return render()}
+ const h=T.closest('[data-h]');if(h){heatSel=heatSel===h.dataset.h?null:h.dataset.h;return render()}
+ const go=T.closest('[data-go]');if(go){if(go.dataset.gp)raciPid=go.dataset.gp;location.hash=go.dataset.go;return}
+ const mt=T.closest('[data-m]');if(mt)return meetingModal(mt.dataset.m);
+ const nt=T.closest('[data-notes]');if(nt){notesPre=nt.dataset.notes;lastReport=null;closeAll();if(location.hash==='#notes')render();else location.hash='notes';return}
+ const wk=T.closest('[data-wk]');if(wk){weekOff=+wk.dataset.wk?weekOff+(+wk.dataset.wk):0;return render()}
+ const gp=T.closest('[data-grp]');if(gp){groupBy=gp.dataset.grp;return render()}
+ const rt=T.closest('[data-rt]');if(rt){raidType=rt.dataset.rt;return render()}
+ const cr=T.closest('[data-close-raid]');if(cr){const r=S.raid.find(x=>x.id===cr.dataset.closeRaid);put('raid',{...r,status:'closed'});return toast('Closed')}
+ const rc=T.closest('[data-rc]');if(rc){const r=S.raci.find(x=>x.id===rc.dataset.rc),u=rc.dataset.ru,v=RNEXT[r.roles[u]||''],roles={...r.roles};if(v)roles[u]=v;else delete roles[u];return put('raci',{...r,roles})}
+ const rp=T.closest('[data-rep]');if(rp){lastReport=S.reports.find(x=>x.id===rp.dataset.rep);render();return scrollTo({top:$('#main').offsetTop,behavior:'smooth'})}
+ const card=T.closest('[data-t]');if(card)return taskModal(card.dataset.t);
+ const p=T.closest('[data-p]');if(p&&!T.closest('#drawer'))drawer(p.dataset.p)});
+document.addEventListener('change',e=>{if(e.target.id==='stand'){showStand=e.target.checked;render()}if(e.target.id==='rp'){raciPid=e.target.value;render()}});
+document.addEventListener('submit',e=>{if(e.target.id==='nf')e.preventDefault();if(e.target.id==='ra'){e.preventDefault();const a=new FormData(e.target).get('a').trim();if(a)put('raci',{id:uid('c'),project_id:raciPid,activity:a,roles:{}})}
+ if(e.target.id==='rf'){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));put('raid',{id:uid('x'),...f,likelihood:+f.likelihood,impact:+f.impact,severity:+f.impact,status:'open'});toast('Logged')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Enter'){const p=e.target.closest?.('[data-p],[data-h],[data-go],[data-t]');if(p&&!e.target.closest('#drawer')&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))p.click()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);view=VIEWS[h]?h:'home';closeAll();render();scrollTo(0,0)});
+$('#btnReport').onclick=report;$('#btnTx').onclick=()=>{notesPre=null;lastReport=null;if(location.hash==='#notes')render();else location.hash='notes'};
+$('#btnExp').onclick=()=>{const t=JSON.stringify(S,null,1);$('#imp').value=t;copy(t,$('#imp'))};
+$('#btnImp').onclick=()=>{try{const d=JSON.parse($('#imp').value);if(!TABLES.every(t=>Array.isArray(d[t])))throw new Error('needs arrays for '+TABLES.join(', '));S=d;Local.save();render();toast('Loaded your data')}catch(e){toast('Could not load: '+e.message)}};
+$('#btnReset2').onclick=()=>$('#btnReset').click();$('#btnReset').onclick=()=>{S=seed();Local.save();sel.clear();lastReport=null;render();toast('Sample data restored')};
+
+(async()=>{store=Local;try{const r=await remote();if(r){S=await r.load();store=r}}catch(e){console.warn('Supabase unavailable, using sample data',e)}
+ if(!S){S=await Local.load();Local.save()}
+ if(store!==Local){$('#btnReset').hidden=true;$('#btnImp').hidden=true}
+ const h=location.hash.slice(1);view=VIEWS[h]?h:'home';render()})();
+}
+</script>
+</body>
+</html>
