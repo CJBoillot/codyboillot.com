@@ -1458,13 +1458,13 @@ function inbox(ids){const ap=approvals(ids),ag=todayAgenda(ids),now=new Date(),h
 
 /* ===== Home ===== */
 function vHome0(vp,ids,att){
- const c={G:0,A:0,R:0,D:0,P:0};vp.forEach(p=>c[p.rag]++);
+ const c={G:0,A:0,R:0,D:0,P:0,X:0};vp.forEach(p=>c[p.rag]++);
  const live=vp.filter(p=>['G','A','R'].includes(p.rag));
  const tiles=[...vp].sort((a,b)=>byOrd(a,b)).map(p=>{const z=['G','A','R'].includes(p.rag)?burnSeries(p):null,late=z&&z.fin>z.e+7;
   return `<button class="tile" data-p="${esc(p.id)}" style="--pc:${esc(p.color)}">${badge(p.rag,66)}<span class="tn"><i></i>${esc(sname(p))}</span><span class="sub">${p.rag==='P'?'Starts '+esc(fmt(p.start_date)):p.rag==='D'?'Delivered':p.progress+'% done'}${z?` · <span class="${late?'late':''}">${late?'late ~'+(z.fin-z.e)+'d':'on pace'}</span>`:''}</span></button>`}).join('');
  const shown=attAll?att:att.slice(0,4);
  return `<section class="band"><div class="homeg">
- <div class="wrap hero"><div class="hd"><div><h2>Portfolio pulse</h2><p class="sub" style="margin:2px 0 0">${c.G+c.A+c.R} active · <span style="color:var(--g)">${c.G} on track</span> · <span style="color:var(--a)">${c.A} at risk</span> · <span style="color:var(--r)">${c.R} off track</span>${c.P?` · ${c.P} planning`:''}${c.D?` · ${c.D} delivered`:''}</p></div>
+ <div class="wrap hero"><div class="hd"><div><h2>Portfolio pulse</h2><p class="sub" style="margin:2px 0 0">${c.G+c.A+c.R} active · <span style="color:var(--g)">${c.G} on track</span> · <span style="color:var(--a)">${c.A} at risk</span> · <span style="color:var(--r)">${c.R} off track</span>${c.P?` · ${c.P} planning`:''}${c.X?` · ${c.X} done`:''}${c.D?` · ${c.D} delivered`:''}</p></div>
   <div class="lgd">${live.map(p=>`<span><i style="background:${esc(p.color)}"></i>${esc(sname(p))}</span>`).join('')}<span class="lk"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg>forecast</span><span class="lk"><svg width="12" height="12"><path d="M6 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>planned end</span></div></div>
   <div class="burnw">${burnSVG(vp)}</div>
   <div class="tiles">${tiles||'<p class="empty">No projects selected.</p>'}</div></div>
@@ -1665,7 +1665,7 @@ function raidModal(pid){const p=proj(pid);modal(`<div class="hd"><h2>Log a RAID 
 /* ===== Reports: written summary + infographic ===== */
 let repTab='text',repAud='exec',repPer=7;
 const AUD={exec:['Executive','CEO and leadership'],client:['Client sponsor','Client-facing summary'],team:['Delivery team','Internal working detail']};
-function repData(vp,ids){const c={G:0,A:0,R:0,D:0,P:0};vp.forEach(p=>c[p.rag]++);const live=vp.filter(p=>['G','A','R'].includes(p.rag));
+function repData(vp,ids){const c={G:0,A:0,R:0,D:0,P:0,X:0};vp.forEach(p=>c[p.rag]++);const live=vp.filter(p=>['G','A','R'].includes(p.rag));
  const bud=vp.reduce((a,p)=>a+(+p.budget||0),0),spent=vp.reduce((a,p)=>a+(+p.spent||0),0),ev=live.reduce((a,p)=>a+evm(p).ev,0),ac=live.reduce((a,p)=>a+evm(p).ac,0),cpi=ac?ev/ac:1;
  const msDone=S.milestones.filter(m=>ids.has(m.project_id)&&m.done&&diff(m.due)>=-30),msDue30=S.milestones.filter(m=>ids.has(m.project_id)&&diff(m.due)>=-30&&diff(m.due)<=0),msNext=S.milestones.filter(m=>ids.has(m.project_id)&&!m.done&&diff(m.due)>=-7&&diff(m.due)<=repPer*2).sort((a,b)=>a.due.localeCompare(b.due));
  const risks=S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open'&&(r.type==='R'||r.type==='I')).sort((a,b)=>rate(b)-rate(a));
@@ -2809,6 +2809,8 @@ document.addEventListener('mousedown',e=>{const h=e.target.closest?.('[data-xrz]
  const mv=ev=>{c.w=Math.max(44,Math.min(360,w0+ev.clientX-x0));paintWork()},up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);wSave()};addEventListener('mousemove',mv);addEventListener('mouseup',up)},true);
 
 function ivShow(h){const d=view==='work'&&wDr&&$('#wdrw');if(d){d.innerHTML=h;const iv=ivCur&&ivCur.t+'|'+ivCur.id;if(iv&&wFocus!==iv){wFocus=iv}paintWork()}else modal(h,'xl')}
+/* demo: one project per phase. Data governance is finished work (Done), awaiting handover */
+const render0p=render;render=function(){if(S&&!S.phaseFix){S.phaseFix=1;const p=S.projects.find(x=>x.id==='p6');if(p&&p.rag!=='D'){p.prev_rag=p.rag;p.rag='X';p.progress=100;S.tasks.filter(t=>t.project_id==='p6').forEach(t=>{t.status='Done';t.in_sprint=false});S.milestones.filter(m=>m.project_id==='p6').forEach(m=>m.done=true);S.stories.filter(s=>s.project_id==='p6').forEach(s=>{if(Array.isArray(s.dod))s.dod=s.dod.map(()=>true);(s.ac||[]).forEach(a=>a.d=true)})}if(store===Local)Local.save()}render0p()};
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
