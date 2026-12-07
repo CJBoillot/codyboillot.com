@@ -648,6 +648,102 @@ body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11p
 .ivcm .ivx{border:0;background:none;color:var(--mut)}
 .ivrel .ivkid>span:nth-of-type(2),.ivlk .ivkid>span:nth-of-type(2){white-space:normal;overflow:visible}.ivrel{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 
+/* ===== Round 4g: grouped sidebar ===== */
+#tabs{gap:1px;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin}
+#tabs a{padding:8px 12px;font-size:14.5px}
+#tabs svg.ngc{width:14px;height:14px;transition:transform .15s;stroke-width:2.2}
+.ng{display:flex;flex-direction:column;gap:1px;margin:2px 0}
+.ngh{display:flex;align-items:center}.ngh a{flex:1;min-width:0}
+.ngt,.ngl{all:unset;cursor:pointer;color:var(--mut);border-radius:8px}
+.ngt{width:28px;height:28px;display:grid;place-items:center;flex:none}.ngt:hover,.ngl:hover{color:var(--ink);background:var(--soft)}
+.ngl{display:flex;gap:12px;align-items:center;padding:8px 12px;font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.ngl>svg:first-child{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ngl span{flex:1}.ngl.has{color:var(--ink)}
+.ng.c .ngc{transform:rotate(-90deg)}.ng.c .ngk{display:none}
+.ngk{display:flex;flex-direction:column;gap:1px;margin-left:21px;padding-left:8px;border-left:1px solid var(--line)}
+#tabs .ngk a{padding:6px 10px;font-size:13.5px;gap:10px;border-radius:9px}
+#tabs .ngk svg{width:17px;height:17px}
+#tabs .ngk a.on{box-shadow:0 4px 14px rgba(139,92,246,.3)}
+.app.sc .ngk{margin-left:0;padding-left:0;border-left:0}.app.sc .ngl span,.app.sc .ngl .ngc,.app.sc .ngt{display:none}.app.sc .ngl{justify-content:center;padding:6px 0;border-top:1px solid var(--line);border-radius:0;margin-top:2px}
+.app.sc .ng.c .ngk{display:flex}
+.mgh{grid-column:1/-1;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:8px 2px 0}
+.mgh:first-child{margin-top:0}
+/* ===== Backlogs ===== */
+.blcol,.blrow{display:grid;grid-template-columns:30px minmax(0,1fr) 84px 104px 64px 120px 40px 196px;gap:10px;align-items:center}
+.blcol{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:6px 12px 6px 14px;border-bottom:1px solid var(--line)}
+.blwrap{max-height:calc(100vh - 290px);overflow:auto;display:flex;flex-direction:column;gap:12px;padding:10px 2px 2px}
+.blp-sec{border:1px solid var(--line);border-left:3px solid var(--pc);border-radius:14px;background:var(--card);padding:6px 10px 8px}
+.blh{display:flex;align-items:center;gap:12px;padding:4px 2px 8px;flex-wrap:wrap}.blh b{font:600 16px Outfit,sans-serif}
+.blcap{display:flex;align-items:center;gap:8px;margin-left:auto}.blcap .wbar{width:120px;flex:none}
+.blrow{padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;border-radius:6px;font-size:13.5px}
+.blrow:hover{background:rgba(255,255,255,.04)}
+.blrow .c-ti{display:flex;align-items:center;gap:8px;min-width:0}
+.blrow .wtt,.tkr .wtt{all:unset;font-weight:600;line-height:1.3;min-width:0;flex:1}
+.blrow .wtt::before,.tkr .wtt::before{display:none}
+.blr{font-size:12px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.blp{font-size:12.5px;color:#c5d0e6}
+.bla{display:flex;gap:4px;justify-content:flex-end}.bla .ic{width:30px;padding:0}.bla button:disabled{opacity:.3}
+.blsp{margin:0 0 6px;border:1px dashed rgba(92,200,255,.35);border-radius:10px;padding:4px 8px;background:rgba(92,200,255,.04)}
+.blsp>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#5cc8ff;padding:4px 0}
+.blem{margin:6px 4px}
+.prc{font-size:12px;font-weight:600;white-space:nowrap}.pr-0{color:#ff7a6e}.pr-1{color:#ffb15c}.pr-2{color:#c5d0e6}.pr-3,.pr-4{color:#8a96b2}
+@media(max-width:1250px){.blcol,.blrow{grid-template-columns:26px minmax(0,1fr) 96px 56px 104px 160px}.blcol>:nth-child(3),.blrow>.ble,.blcol>:nth-child(7),.blrow>.wav{display:none}}
+@media(max-width:900px){.blcol{display:none}.blwrap{max-height:none}.blrow{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.blrow>.blr,.blrow>.blp,.blrow>:nth-child(4){display:none}.blrow>:nth-child(6){grid-column:1}.blrow>.bla{grid-column:2;grid-row:1/3}.blcap{margin-left:0}}
+/* ===== Support ===== */
+.supa{display:grid;grid-template-columns:1.3fr 1.3fr repeat(4,1fr);gap:10px;margin-bottom:12px}
+.supbtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:transform .12s,border-color .12s}
+.supbtn:hover{transform:translateY(-1px)}.supbtn b{display:block;font-size:15px}.supbtn .sub{font-size:12.5px}
+.supbtn.idea{border-color:rgba(25,211,197,.45);background:linear-gradient(135deg,rgba(25,211,197,.14),rgba(25,211,197,.03))}
+.supbtn.bug{border-color:rgba(255,122,110,.45);background:linear-gradient(135deg,rgba(224,72,62,.16),rgba(224,72,62,.03))}
+.supi{font-size:24px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.06);flex:none}
+.supk{display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.supk b{font:700 24px/1.1 Outfit,sans-serif}.supk span{font-size:12px;color:var(--mut)}
+.supk.warn b{color:#ffc14d}.supk.bad b{color:#ff7a6e}
+.supg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+.supl{border:1px solid var(--gl);border-radius:16px;background:var(--glass);padding:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{all:unset;cursor:pointer;padding:7px 12px;font-size:13px;font-weight:600;color:var(--mut)}.seg button.on{background:var(--grad);color:#fff}
+.tkh,.tkr{display:grid;grid-template-columns:minmax(0,1fr) 100px 110px 120px 130px 44px;gap:10px;align-items:center}
+.tkh{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:8px 8px 6px;border-bottom:1px solid var(--line)}
+.tkl{max-height:calc(100vh - 380px);min-height:200px;overflow:auto}
+.tkr{padding:8px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;border-radius:6px;font-size:13.5px}.tkr:hover{background:rgba(255,255,255,.04)}
+.tkr.cl{opacity:.55}.tkr .c-ti{display:flex;align-items:center;gap:8px;min-width:0}
+.wkey.tk{background:rgba(152,166,194,.18);color:#d4dbea;border:1px solid rgba(152,166,194,.4)}
+.tkt{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;flex:none}
+.tkt.bug{color:#ff9a90;background:rgba(224,72,62,.16)}.tkt.idea{color:#5ee6da;background:rgba(25,211,197,.14)}
+.sev{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:5px}.sv-0{background:#c2372c;color:#fff}.sv-1{background:rgba(224,72,62,.22);color:#ff9a90}.sv-2{background:rgba(255,193,77,.16);color:#ffc14d}.sv-3{background:rgba(152,166,194,.16);color:#c5d0e6}
+.vote{font-size:12.5px;font-weight:700;color:#5ee6da}
+.tka{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px}
+.supt{border:1px solid var(--gl);border-radius:16px;background:var(--glass);padding:14px;display:flex;flex-direction:column;gap:6px}.supt h4{margin:0}
+.supp{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) 22px;grid-template-rows:auto auto;column-gap:10px;row-gap:4px;align-items:center;padding:7px 8px;border-radius:10px}
+.supp:hover{background:rgba(255,255,255,.05)}.supp.on{background:rgba(25,211,197,.1);box-shadow:inset 0 0 0 1px rgba(25,211,197,.5)}
+.supp>.av{grid-row:1/3}.supp b{display:block;font-size:13px}.supp .sub{font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.supp .supn{font:700 16px Outfit,sans-serif;text-align:right}.supp .wbar{grid-column:2/4;height:4px}
+.wf-new{color:#d4dbea;border-color:rgba(212,219,234,.5);border-style:dashed}.wf-triaged{color:#c49bff;border-color:rgba(196,155,255,.6)}
+.wf-resolved{color:#8fb8ff;border-color:rgba(143,184,255,.55);background:rgba(77,130,255,.12)}.wf-closed{color:#8a96b2;border-color:rgba(138,150,178,.4)}
+.wf-new i{border-style:dashed}.wf-triaged i{background:conic-gradient(currentColor 0 25%,transparent 0)}.wf-resolved i,.wf-closed i{background:currentColor}
+.tkv .ivt .wti{flex:1}
+.ptk{margin-top:18px}.ptk h3{display:flex;gap:10px;align-items:baseline}.ptk h5{margin:10px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+@media(max-width:1250px){.supa{grid-template-columns:1fr 1fr 1fr 1fr}.supbtn{grid-column:span 2}.tkh,.tkr{grid-template-columns:minmax(0,1fr) 96px 110px 120px 40px}.tkh>:nth-child(2),.tkr>:nth-child(2){display:none}}
+@media(max-width:900px){.supg{grid-template-columns:1fr}.supa{grid-template-columns:1fr 1fr}.supbtn{grid-column:auto}.tkh{display:none}.tkl{max-height:none}.tkr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.tkr>:nth-child(2),.tkr>:nth-child(6){display:none}.tkr>:nth-child(3){grid-column:1}.supbtn{padding:10px}.supi{width:34px;height:34px;font-size:18px}}
+/* fixes */
+.blcol{padding:6px 2px;margin-bottom:2px}
+.tkh,.tkr{grid-template-columns:minmax(0,1fr) 84px 118px 124px 38px}
+.tkr .wtt{display:flex;flex-direction:column}.tkar{font-size:11.5px;font-weight:500}
+.supg{grid-template-columns:minmax(0,1fr) 250px}
+.supa{grid-template-columns:auto auto repeat(4,minmax(0,1fr))}
+.supbtn{padding:10px 14px}.supbtn b{white-space:nowrap}.supk{padding:6px 12px}.supk b{font-size:22px}
+.supl .wtb{flex-wrap:wrap;gap:8px}#tq2{width:170px;flex:none}
+.supl .wtb .csl select{max-width:150px}
+.tkl{max-height:calc(100vh - 360px)}
+@media(max-width:1500px){.supbtn .sub{display:none}.supi{width:34px;height:34px;font-size:18px}}
+@media(max-width:1250px){.supa{grid-template-columns:1fr 1fr 1fr 1fr}.supbtn{grid-column:span 2}.tkh,.tkr{grid-template-columns:minmax(0,1fr) 84px 118px 120px 36px}.tkh>:nth-child(2),.tkr>:nth-child(2){display:revert}}
+@media(max-width:900px){.tkr{grid-template-columns:minmax(0,1fr) auto}.tkr>:nth-child(2){display:block}.tkr>:nth-child(5){display:none}.tkr>:nth-child(3){grid-column:2;grid-row:1}.tkr>:nth-child(2){grid-column:1}.tkr>:nth-child(4){grid-column:2}}
+#tabs a{padding:7px 12px}#tabs .ngk a{padding:5px 10px}.ngl{padding:7px 12px}
+@media(min-width:901px) and (max-height:780px){.sidebtns{gap:4px}.sidebtns button{padding:6px 10px;font-size:13px;min-height:0}.logo{padding-bottom:6px}#tabs a{padding:6px 12px}#tabs .ngk a{padding:4px 10px}.ngl{padding:5px 12px}}
+@media(min-width:901px){.supg{height:calc(100vh - 250px);min-height:340px}.supl{display:flex;flex-direction:column;min-height:0;height:100%;box-sizing:border-box}.tkl{flex:1;max-height:none;min-height:0}.supt{height:100%;box-sizing:border-box;overflow:auto}
+ .supl .wtb{flex-wrap:nowrap}.supl .wtb .csl>.sub{display:none}#tq2{width:auto;flex:1;min-width:120px}.supl .wtb .csl select{max-width:170px}}
+.supt>.sub{margin:0 0 4px}
+@media(min-width:901px){.blwrap{max-height:calc(100vh - 250px)}}
+@media(max-width:900px){.supg{grid-template-columns:1fr}.supa{grid-template-columns:1fr 1fr}.supbtn{grid-column:span 1;padding:10px}.supbtn b{white-space:normal;font-size:14px}.supl .wtb{flex-wrap:wrap}#tq2{flex:1 1 100%}.supt{order:2}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -921,7 +1017,7 @@ function render(){
  const BN=['home','portfolio','board','meetings'],ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`,inMore=!BN.includes(tv);
  $('#bnav').innerHTML=BN.map(k=>`<a href="#${k}" class="${tv===k?'on':''}">${ic(k)}<span>${k==='portfolio'?'Projects':k==='meetings'?'Meetings':VIEWS[k]}</span></a>`).join('')+`<button type="button" class="${inMore?'on':''}" data-more aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${inMore?esc(tv==='notes'?'Notes':VIEWS[tv]||'More'):'More'}</span></button>`;
  $('#moreg').innerHTML=Object.keys(VIEWS).filter(k=>!BN.includes(k)).map(k=>`<a href="#${k}" class="${tv===k?'on':''}" data-more-close>${ic(k)}${VIEWS[k]}</a>`).join('');
- $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
+ $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
  if(view==='portfolio')drawTL(vp);if(view==='board')bindBoard();if(view==='people')bindOrg();if(view==='work'){const w=$('#wq');if(w)w.oninput=e=>{wq=e.target.value;const p=e.target.selectionStart;render();const n=$('#wq');n.focus();n.setSelectionRange(p,p)}}if(view==='staff')bindStaff();if(view==='notes')bindNotes();if(view==='reports')bindReports(vp,ids);
  $('#src').textContent='Data source: '+store.name+'. All names, clients and figures are fictional sample data.';
  if(openPid)drawer(openPid);
@@ -2191,6 +2287,163 @@ document.addEventListener('change',e=>{const el=e.target;if(!ivCur||!el.closest?
  for(const k of ['idor','idod'])if(el.matches(`[data-${k}]`)){const key=k.slice(1),arr=[...(x[key]||[])];arr[+el.dataset[k]]=el.checked;return ivPut({[key]:arr})}
  if(el.matches('[data-im]')){const[i,f]=el.dataset.im.split('|'),metrics=x.metrics.map((m,j)=>j===+i?{...m,[f]:el.value}:m);return ivPut({metrics})}},true);
 document.addEventListener('keydown',e=>{const id=e.target.id,map={iacnew:'[data-iacadd]',icknew:'[data-ickadd]',ilnew:'[data-iladd]'};if(e.key==='Enter'&&map[id]){e.preventDefault();$(map[id])?.click()}if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&id==='icmnew'){e.preventDefault();$('[data-icmadd]')?.click()}});
+
+/* ===== Round 4g: grouped sidebar, Backlogs, Support hub ===== */
+Object.assign(VIEWS,{backlog:'Backlogs',support:'Support'});
+Object.assign(PT,{backlog:['Backlogs','Ranked work waiting for a sprint, by project'],support:['Support','Suggestions and bugs, triaged and assigned to people'],people:['Reporting lines','Who reports to whom. Click a person to edit'],staff:['Project teams','Who works on which project, in which role']});
+Object.assign(ICO,{backlog:'<path d="M4 6h16M4 12h10M4 18h6"/><path d="M18 14v6M15 17l3 3 3-3"/>',support:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>'});
+const NLAB={people:'Reporting lines',staff:'Project teams',backlog:'Backlogs',meetings:'Ceremonies',notes:'Meeting notes'};
+const NAVG=[{k:'home'},{k:'portfolio',kids:['work','raci','raid','backlog','board','meetings']},{g:'people',lab:'People',ic:'people',kids:['people','staff','access']},{g:'rep',lab:'Reports',ic:'reports',kids:['notes','reports']},{k:'support'}];
+const CHEV='<svg class="ngc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function navHTML(tv){const cl=PREF.navc||{};const a=(k,c='')=>`<a href="#${k}" class="${c} ${tv===k?'on':''}" aria-label="${esc(NLAB[k]||VIEWS[k])}" title="${esc(NLAB[k]||VIEWS[k])}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${esc(NLAB[k]||VIEWS[k])}</span></a>`;
+ return NAVG.map(g=>{if(!g.kids)return a(g.k);const id=g.g||g.k,on=g.kids.includes(tv)||g.k===tv,c=!!cl[id]&&!on;
+  const head=g.k?`<div class="ngh">${a(g.k,'ngp')}<button class="ngt" data-navg="${id}" aria-label="${c?'Show':'Hide'} ${esc(VIEWS[g.k])} pages" aria-expanded="${!c}">${CHEV}</button></div>`
+   :`<button class="ngl ${on?'has':''}" data-navg="${id}" aria-expanded="${!c}" title="${g.lab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[g.ic]}</svg><span>${g.lab}</span>${CHEV}</button>`;
+  return `<div class="ng ${c?'c':''}">${head}<div class="ngk">${g.kids.map(k=>a(k,'nk')).join('')}</div></div>`}).join('')}
+afterR.unshift(()=>{const tv=view==='project'?'portfolio':view==='person'?'people':view;const t=$('#tabs');if(t)t.innerHTML=navHTML(tv);
+ const m=$('#moreg');if(m){const BN=['home','portfolio','board','meetings'],ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+  m.innerHTML=[['Projects',['work','raci','raid','backlog']],['People',['people','staff','access']],['Reports',['notes','reports']],['Help',['support']]].map(([h,ks])=>`<div class="mgh">${h}</div>${ks.map(k=>`<a href="#${k}" class="${tv===k?'on':''}" data-more-close>${ic(k)}${esc(NLAB[k]||VIEWS[k])}</a>`).join('')}`).join('')}});
+
+/* ---------- Backlogs ---------- */
+let blq='',blRd='',blOpen=new Set();
+const PRI_I=p=>Math.max(0,PRIO.indexOf(p||'Medium'));
+function rankInit(){let ch=false;for(const p of S.projects){const ss=S.stories.filter(s=>s.project_id===p.id&&s.rank===undefined).sort((a,b)=>PRI_I(a.priority)-PRI_I(b.priority));let mx=Math.max(0,...S.stories.filter(s=>s.project_id===p.id&&s.rank!==undefined).map(s=>s.rank));ss.forEach(s=>{s.rank=++mx;ch=true})}return ch}
+const blStories=pid=>S.stories.filter(s=>s.project_id===pid&&stOf(s.id)!=='Done'&&!inSprint(s.id)).sort((a,b)=>a.rank-b.rank);
+const spStories=pid=>S.stories.filter(s=>s.project_id===pid&&inSprint(s.id));
+const prChip=p=>`<span class="prc pr-${PRI_I(p)}">${p==='Highest'?'⇈':p==='High'?'↑':p==='Low'?'↓':p==='Lowest'?'⇊':'='} ${esc(p||'Medium')}</span>`;
+const isReady=s=>tally(s.dor)>=STD.dor.story.length;
+function blRow(s,i,inSp){const ep=S.epics.find(e=>e.id===s.epic_id),dr=tally(s.dor),pts=ptsOf(s.id);
+ return `<div class="blrow" data-blo="${esc(s.id)}" tabindex="0"><span class="blr">${inSp?'':i+1}</span><span class="c-ti">${wkey('story',s)}<span class="wtt">${esc(s.title)}</span></span>
+ <span class="ble">${ep?`${wkey('epic',ep)}`:''}</span><span>${prChip(s.priority)}</span><span class="blp">${estMode==='tee'?TEE(pts):pts+' pts'}</span>
+ <span>${isReady(s)?'<span class="wchip ok">Ready</span>':`<span class="wchip nr">Not ready ${dr}/${STD.dor.story.length}</span>`}</span><span class="wav">${av(s.assignee_id)}</span>
+ <span class="bla">${inSp?`<button class="sm" data-blout="${esc(s.id)}">Remove</button>`:`<button class="sm ic" data-blmv="${esc(s.id)}|-1" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="sm ic" data-blmv="${esc(s.id)}|1" aria-label="Move down">↓</button><button class="sm pri" data-blin="${esc(s.id)}">To sprint</button>`}</span></div>`}
+function vBacklog(vp){if(rankInit()&&store===Local)Local.save();const q=blq.toLowerCase(),f=s=>(!q||s.title.toLowerCase().includes(q)||(s.key||'').toLowerCase().includes(q))&&(!blRd||(blRd==='r'?isReady(s):!isReady(s)));
+ const tot=vp.reduce((a,p)=>a+blStories(p.id).length,0),rdy=vp.reduce((a,p)=>a+blStories(p.id).filter(isReady).length,0),pts=vp.reduce((a,p)=>a+blStories(p.id).reduce((x,s)=>x+ptsOf(s.id),0),0);
+ const sec=p=>{const bl=blStories(p.id).filter(f),sp=spStories(p.id).filter(f),sr=sprint(p),vel=p.velocity||Math.max(12,Math.round((sr?.tot||20)*1.0)),plan=sr?.tot||0,o=blOpen.has(p.id);
+  return `<div class="blp-sec" style="--pc:${esc(p.color)}"><div class="blh"><b>${esc(p.name)}</b>${badge(p.rag,30)}<span class="sub">${pl(blStories(p.id).length,'story','stories')} waiting · ${blStories(p.id).filter(isReady).length} ready</span>
+   ${sr?`<span class="blcap"><span class="sub">Sprint ${sr.no} · ${plan} pts planned</span><span class="wbar"><i style="width:${Math.min(100,Math.round(plan/vel*100))}%"></i></span></span>`:`<span class="sub blcap">${esc(p.method||'Kanban')}: pull when ready</span>`}
+   </div>
+   <div class="blcol"><span>#</span><span>Story</span><span>Epic</span><span>Priority</span><span>Size</span><span>Ready</span><span>Owner</span><span></span></div>
+   ${sr?`<details class="blsp" ${o?'open':''} data-blsp="${esc(p.id)}"><summary>Sprint ${sr.no} (current) · ${pl(sp.length,'story','stories')}</summary>${sp.map((s,i)=>blRow(s,i,1)).join('')||'<p class="sub">Nothing planned yet.</p>'}</details>`:''}
+   ${bl.map((s,i)=>blRow(s,i)).join('')||'<p class="sub blem">Backlog is empty.</p>'}</div>`};
+ return `<section class="band blg"><div class="wtb"><input type="search" id="blq" placeholder="Search the backlog" value="${esc(blq)}" aria-label="Search backlog">
+  <label class="csl"><span class="sub">Ready</span><select data-blrd><option value="">All</option><option value="r" ${blRd==='r'?'selected':''}>Ready only</option><option value="n" ${blRd==='n'?'selected':''}>Not ready</option></select></label>
+  <span class="sub">${tot} stories · ${pts} pts · ${rdy} ready</span><span style="flex:1"></span><button class="lnk" data-stdopen>Definition of Ready</button><button class="pri" data-wnew="">+ New item</button></div>
+  <div class="blwrap">${[...vp].sort(byOrd).filter(p=>p.rag!=='D').map(sec).join('')||'<p class="empty">No active projects selected.</p>'}</div></section>`}
+afterR.push(()=>{if(view!=='backlog')return;const w=$('#blq');if(w)w.oninput=e=>{blq=e.target.value;const p=e.target.selectionStart;render();const n=$('#blq');n.focus();n.setSelectionRange(p,p)}});
+
+/* ---------- Support hub ---------- */
+const TST=['New','Triaged','In progress','Resolved','Closed'],SEV=['Critical','High','Medium','Low'];
+const AREAS=['Home','Projects','Work','Backlogs','Boards','Ceremonies','People','RACI','RAID','Reports','Meeting notes','Access','Support','Other'];
+const AREA_OWN={Home:'u3',Projects:'u0',Work:'u10',Backlogs:'u10',Boards:'u10',Ceremonies:'u10',People:'u6',RACI:'u0',RAID:'u0',Reports:'u2','Meeting notes':'u12',Access:'u5',Support:'u0',Other:'u0'};
+let sk='all',sst='open',sown='',tq2='';
+function seedTickets(){if(S.tickets)return false;let n=100;const T=(kind,title,area,status,sev,rep,asg,d,desc,x={})=>({id:uid('k'),key:'SUP-'+(++n),kind,title,area,status,sev,reporter_id:rep,assignee_id:asg,created:add(-d),desc,votes:x.votes||[],steps:x.steps||'',expected:x.expected||'',actual:x.actual||'',comments:x.comments||[],files:[]});
+ S.tickets=[T('bug','Board card jumps back after drag on phone','Boards','In progress','High','u9','u10',3,'Long-press drag on iPhone drops the card back in its old column about one time in five.',{steps:'1. Open Boards on a phone\n2. Long-press a card\n3. Drag to Review',expected:'Card stays in Review',actual:'Card snaps back to In progress',comments:[{by:'u10',at:add(-2),text:'Reproduced on iOS 18. Looking at the touch end handler.'}]}),
+  T('idea','Show sprint capacity on Home','Home','Triaged','', 'u6','u0',6,'A small capacity bar per project on Home would save a click before stand-up.',{votes:['u6','u1','u10','u2']}),
+  T('bug','Report infographic cuts off the last project','Reports','New','Medium','u2','',1,'With six projects selected, the infographic hides Finance close.',{steps:'1. Reports\n2. All projects\n3. Infographic',expected:'All six projects',actual:'Five shown'}),
+  T('idea','Export RAID log to Excel','RAID','Triaged','', 'u15','u0',9,'Client IT wants the RAID log in a spreadsheet for their steering pack.',{votes:['u15','u6']}),
+  T('bug','Access request stuck on Pending','Access','Resolved','Critical','u8','u5',12,'Snowflake prod request for Diego shows Pending although it was approved.',{comments:[{by:'u5',at:add(-10),text:'Approval sync fixed. Diego confirmed access.'}]}),
+  T('idea','Recurring ceremonies from a template','Ceremonies','New','', 'u10','',2,'Let me pick a sprint template that books planning, stand-ups, review and retro in one go.',{votes:['u10']}),
+  T('bug','Story points do not add up on epic','Work','Triaged','Low','u12','u10',4,'EPIC-104 shows 12 pts but its stories sum to 13.'),
+  T('idea','Weekly digest email for sponsors','Reports','Closed','', 'u14','u2',20,'A Friday digest for client sponsors.',{votes:['u14','u17','u11'],comments:[{by:'u2',at:add(-15),text:'Covered by the exec summary in Reports. Closing for now.'}]})];return true}
+const tkOpen=k=>!['Resolved','Closed'].includes(k.status);
+const age=d=>{const n=-diff(d);return n<=0?'today':n+'d'};
+const tkType=k=>k.kind==='bug'?'<span class="tkt bug">Bug</span>':'<span class="tkt idea">Idea</span>';
+const sevChip=s=>s?`<span class="sev sv-${SEV.indexOf(s)}">${esc(s)}</span>`:'';
+const loadOf=u=>S.tickets.filter(k=>k.assignee_id===u&&tkOpen(k)).length;
+const supTeam=()=>S.people.filter(u=>u.team_id!=='t7');
+function vSupport(){if(seedTickets()&&store===Local)Local.save();const me=ME(),q=tq2.toLowerCase();
+ const L=S.tickets.filter(k=>(sk==='all'||k.kind===sk)&&(sst==='all'||(sst==='open'?tkOpen(k):!tkOpen(k)))&&(!sown||(sown==='none'?!k.assignee_id:sown==='me'?k.assignee_id===me.id:k.assignee_id===sown))&&(!q||k.title.toLowerCase().includes(q)||k.key.toLowerCase().includes(q)))
+  .sort((a,b)=>(tkOpen(b)-tkOpen(a))||((a.kind==='bug'?SEV.indexOf(a.sev):9)-(b.kind==='bug'?SEV.indexOf(b.sev):9))||(b.votes.length-a.votes.length)||b.created.localeCompare(a.created));
+ const op=S.tickets.filter(tkOpen),un=op.filter(k=>!k.assignee_id).length,crit=op.filter(k=>k.kind==='bug'&&['Critical','High'].includes(k.sev)).length,res=S.tickets.filter(k=>k.status==='Resolved'&&-diff(k.resolved||k.created)<=7).length;
+ const team=supTeam().map(u=>[u,loadOf(u.id)]).filter(([u,n])=>n||Object.values(AREA_OWN).includes(u.id)).sort((a,b)=>b[1]-a[1]);
+ const o=(arr,v)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join('');
+ return `<section class="band sup"><div class="supa"><button class="supbtn idea" data-tknew="idea"><span class="supi">💡</span><span><b>Submit a suggestion</b><span class="sub">An idea to make DCC better</span></span></button>
+  <button class="supbtn bug" data-tknew="bug"><span class="supi">🐞</span><span><b>Report a bug</b><span class="sub">Something broken or wrong</span></span></button>
+  <div class="supk"><b>${op.length}</b><span>Open</span></div><div class="supk ${un?'warn':''}"><b>${un}</b><span>Unassigned</span></div><div class="supk ${crit?'bad':''}"><b>${crit}</b><span>High or critical bugs</span></div><div class="supk"><b>${res}</b><span>Resolved this week</span></div></div>
+ <div class="supg"><div class="supl"><div class="wtb"><div class="seg">${[['all','All'],['bug','Bugs'],['idea','Suggestions']].map(([k,n])=>`<button class="${sk===k?'on':''}" data-sk="${k}">${n}</button>`).join('')}</div>
+  <input type="search" id="tq2" placeholder="Search tickets" value="${esc(tq2)}" aria-label="Search tickets">
+  <label class="csl"><span class="sub">Status</span><select data-sst>${o([['open','Open'],['done','Resolved or closed'],['all','All']],sst)}</select></label>
+  <label class="csl"><span class="sub">Assignee</span><select data-sown>${o([['','Anyone'],['me','Assigned to me'],['none','Unassigned'],...supTeam().map(u=>[u.id,u.name])],sown)}</select></label></div>
+  <div class="tkh"><span>Ticket</span><span>Severity / votes</span><span>Status</span><span>Assignee</span><span>Age</span></div>
+  <div class="tkl">${L.map(k=>`<div class="tkr ${tkOpen(k)?'':'cl'}" data-tk="${esc(k.id)}" tabindex="0"><span class="c-ti"><span class="wkey tk">${esc(k.key)}</span>${tkType(k)}<span class="wtt">${esc(k.title)}<span class="sub tkar">${esc(k.area)}</span></span></span>
+   <span>${k.kind==='bug'?sevChip(k.sev):`<span class="vote">▲ ${k.votes.length}</span>`}</span><span>${wfs(k.status)}</span><span class="tka">${k.assignee_id?av(k.assignee_id)+`<span>${esc(first(k.assignee_id))}</span>`:'<span class="wchip nr">Unassigned</span>'}</span><span class="sub">${age(k.created)}</span></div>`).join('')||'<p class="empty">No tickets match.</p>'}</div></div>
+ <aside class="supt"><h4>Who's on support</h4><p class="sub">Open tickets per person. Click to filter.</p>${team.map(([u,n])=>`<button class="supp ${sown===u.id?'on':''}" data-sown2="${u.id}">${av(u.id)}<span><b>${esc(u.name)}</b><span class="sub">${esc(Object.keys(AREA_OWN).filter(a=>AREA_OWN[a]===u.id).join(', ')||u.role)}</span></span><span class="supn">${n}</span><span class="wbar"><i style="width:${Math.min(100,n*25)}%"></i></span></button>`).join('')}
+  <p class="sub ivhint">New tickets go to the owner of that area unless you pick someone.</p></aside></div></section>`}
+afterR.push(()=>{if(view!=='support')return;const w=$('#tq2');if(w)w.oninput=e=>{tq2=e.target.value;const p=e.target.selectionStart;render();const n=$('#tq2');n.focus();n.setSelectionRange(p,p)}});
+const pOpts=(v,blank='Auto: area owner')=>`<option value="">${blank}</option>`+supTeam().map(u=>`<option value="${u.id}" ${u.id===v?'selected':''}>${esc(u.name)} · ${loadOf(u.id)} open</option>`).join('');
+function tkNew(kind){const me=ME(),bug=kind==='bug',cur=VIEWS[view]&&view!=='support'?(NLAB[view]||VIEWS[view]):'Work';
+ modal(`<div class="hd"><h2>${bug?'Report a bug':'Submit a suggestion'}</h2><button class="sm" data-close>Close</button></div>
+ <form class="f" id="tkf"><label>${bug?'What went wrong?':'Your idea in one line'}<input name="title" required placeholder="${bug?'Short summary of the problem':'e.g. Show sprint capacity on Home'}"></label>
+ <div class="r"><label>Area<select name="area">${AREAS.map(a=>`<option ${a===cur?'selected':''}>${a}</option>`).join('')}</select></label>${bug?`<label>Severity<select name="sev">${SEV.map(s=>`<option ${s==='Medium'?'selected':''}>${s}</option>`).join('')}</select></label>`:''}<label>Assign to<select name="asg">${pOpts('')}</select></label></div>
+ <label>${bug?'Details':'What problem does it solve?'}<textarea name="desc" rows="3" placeholder="${bug?'What were you doing, and what did you see?':'Who benefits, and how?'}"></textarea></label>
+ ${bug?`<label>Steps to reproduce<textarea name="steps" rows="3" placeholder="1. Go to …\n2. Click …\n3. See …"></textarea></label><div class="r"><label>Expected<input name="expected"></label><label>Actual<input name="actual"></label></div>`:''}
+ <p class="sub">Submitted by ${esc(me.name)}. ${bug?'Critical and high bugs show at the top of the queue.':'Teammates can vote it up.'}</p>
+ <div class="tools"><button class="pri">${bug?'Submit bug':'Submit suggestion'}</button></div></form>`);
+ const f=$('#tkf');f.querySelector('[name=title]').focus();f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),n=Math.max(100,...S.tickets.map(k=>+k.key.split('-')[1]))+1,asg=v.asg||AREA_OWN[v.area]||'u0';
+  const row={id:uid('k'),key:'SUP-'+n,kind,title:v.title.trim(),area:v.area,status:'New',sev:bug?v.sev:'',reporter_id:me.id,assignee_id:asg,created:iso(today()),desc:v.desc||'',steps:v.steps||'',expected:v.expected||'',actual:v.actual||'',votes:bug?[]:[me.id],comments:[],files:[]};
+  put('tickets',row,true);closeAll();if(view==='support')render();toast(`${row.key} created and assigned to ${first(asg)}`)}}
+let tkCur=null;
+function tkView(id){const k=S.tickets.find(x=>x.id===id);if(!k)return;tkCur=id;const me=ME(),bug=k.kind==='bug',sug=AREA_OWN[k.area];
+ modal(`<div class="iv tkv"><div class="ivh"><div class="ivbc sub">Support › ${bug?'Bugs':'Suggestions'}</div><button class="sm" data-close>Close</button></div>
+ <div class="ivt">${tkType(k)}<span class="wkey big tk">${esc(k.key)}</span><input class="wti" data-te="title" value="${esc(k.title)}" aria-label="Title">${wfs(k.status)}</div>
+ <div class="ivg"><div class="ivm"><section class="ivs"><h4>${bug?'Details':'Problem it solves'}</h4><textarea data-te="desc" rows="3">${esc(k.desc)}</textarea></section>
+ ${bug?`<section class="ivs"><h4>Steps to reproduce</h4><textarea data-te="steps" rows="4">${esc(k.steps)}</textarea><div class="ivf2"><label class="ivf"><span class="sub">Expected</span><input data-te="expected" value="${esc(k.expected)}"></label><label class="ivf"><span class="sub">Actual</span><input data-te="actual" value="${esc(k.actual)}"></label></div></section>`
+  :`<section class="ivs"><h4>Votes <span class="sub">${k.votes.length}</span></h4><div class="avs">${k.votes.map(u=>av(u)).join('')}</div><button class="sm ${k.votes.includes(me.id)?'on':''}" data-tvote style="margin-top:8px">${k.votes.includes(me.id)?'▲ Voted':'▲ Vote for this'}</button></section>`}
+ <section class="ivs"><h4>Comments <span class="sub">${k.comments.length}</span></h4><div class="ivcms">${k.comments.map(c=>`<div class="ivcm">${av(c.by)}<div><div><b>${esc(person(c.by))}</b> <span class="sub">${esc(fmt(c.at))}</span></div><p>${esc(c.text)}</p></div></div>`).join('')||'<p class="sub">No comments yet.</p>'}</div>
+  <div class="ivcmadd">${av(me.id)}<textarea id="tcmnew" rows="2" placeholder="Reply as ${esc(me.name)}"></textarea><button class="pri sm" data-tcm>Comment</button></div></section></div>
+ <aside class="ivr"><section class="ivs"><h4>Triage</h4>
+  <label class="ivf"><span class="sub">Status</span><select data-te="status">${TST.map(s=>`<option ${s===k.status?'selected':''}>${s}</option>`).join('')}</select></label>
+  <label class="ivf"><span class="sub">Assignee</span><select data-te="assignee_id">${pOpts(k.assignee_id,'Unassigned')}</select></label>
+  ${sug&&sug!==k.assignee_id?`<button class="lnk" data-tsug="${sug}">Suggested: ${esc(person(sug))}, owns ${esc(k.area)} · ${loadOf(sug)} open</button>`:''}
+  ${k.assignee_id!==me.id?`<button class="sm" data-tme>Assign to me</button>`:''}
+  ${bug?`<label class="ivf"><span class="sub">Severity</span><select data-te="sev">${SEV.map(s=>`<option ${s===k.sev?'selected':''}>${s}</option>`).join('')}</select></label>`:''}
+  <label class="ivf"><span class="sub">Area</span><select data-te="area">${AREAS.map(a=>`<option ${a===k.area?'selected':''}>${a}</option>`).join('')}</select></label></section>
+ <section class="ivs"><h4>People</h4><div class="ivf"><span class="sub">Reported by</span><span>${plink?plink(k.reporter_id):esc(person(k.reporter_id))}</span></div>${k.assignee_id?`<div class="ivf"><span class="sub">Assignee</span><span>${plink?plink(k.assignee_id):esc(person(k.assignee_id))}</span></div>`:''}<div class="ivf"><span class="sub">Opened</span><span>${esc(fmt(k.created))} · ${age(k.created)} ago</span></div></section></aside></div></div>`,'xl')}
+const tkPut=patch=>{const k=S.tickets.find(x=>x.id===tkCur);if(!k)return;const n={...k,...patch};if(patch.status&&['Resolved','Closed'].includes(patch.status)&&!k.resolved)n.resolved=iso(today());put('tickets',n,true);tkView(tkCur);if(view==='support'||view==='person')render()};
+document.addEventListener('click',e=>{const T=e.target,stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+ const ng=T.closest('[data-navg]');if(ng){stop();PREF.navc=PREF.navc||{};const g=ng.dataset.navg;PREF.navc[g]=!PREF.navc[g];savePref();return render()}
+ const mv=T.closest('[data-blmv]');if(mv){stop();const[id,d]=mv.dataset.blmv.split('|'),s=S.stories.find(x=>x.id===id),L=blStories(s.project_id),i=L.findIndex(x=>x.id===id),o=L[i+(+d)];if(!o)return;const r=s.rank;put('stories',{...s,rank:o.rank},true);put('stories',{...o,rank:r});return}
+ const bi=T.closest('[data-blin]');if(bi){stop();const ts=tasksOf(bi.dataset.blin).filter(t=>t.status!=='Done');if(!ts.length)return toast('Add tasks to this story first');ts.forEach(t=>put('tasks',{...t,in_sprint:true,status:t.status==='Backlog'?'To do':t.status},true));blOpen.add(S.stories.find(x=>x.id===bi.dataset.blin).project_id);render();return toast('Moved into the current sprint')}
+ const bo=T.closest('[data-blout]');if(bo){stop();tasksOf(bo.dataset.blout).filter(t=>t.status!=='Done').forEach(t=>put('tasks',{...t,in_sprint:false},true));render();return toast('Back in the backlog')}
+ const sp=T.closest('details[data-blsp]>summary');if(sp){const id=sp.parentElement.dataset.blsp;setTimeout(()=>{sp.parentElement.open?blOpen.add(id):blOpen.delete(id)},0);return}
+ const blo=T.closest('[data-blo]');if(blo){stop();return issueView('story',blo.dataset.blo)}
+ const tn=T.closest('[data-tknew]');if(tn){stop();return tkNew(tn.dataset.tknew)}
+ const skb=T.closest('[data-sk]');if(skb){stop();sk=skb.dataset.sk;return render()}
+ const so=T.closest('[data-sown2]');if(so){stop();sown=sown===so.dataset.sown2?'':so.dataset.sown2;return render()}
+ const tk=T.closest('[data-tk]');if(tk){stop();return tkView(tk.dataset.tk)}
+ if(!tkCur||!T.closest('.tkv'))return;const k=S.tickets.find(x=>x.id===tkCur);if(!k)return;
+ if(T.closest('[data-tvote]')){stop();const me=ME().id;return tkPut({votes:k.votes.includes(me)?k.votes.filter(u=>u!==me):[...k.votes,me]})}
+ if(T.closest('[data-tme]')){stop();return tkPut({assignee_id:ME().id,status:k.status==='New'?'Triaged':k.status})}
+ const sg=T.closest('[data-tsug]');if(sg){stop();return tkPut({assignee_id:sg.dataset.tsug,status:k.status==='New'?'Triaged':k.status})}
+ if(T.closest('[data-tcm]')){stop();const v=$('#tcmnew').value.trim();if(v)tkPut({comments:[...k.comments,{by:ME().id,at:iso(today()),text:v}]});return}
+},true);
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.matches('[data-blrd]')){e.stopImmediatePropagation();blRd=el.value;return render()}
+ if(el.matches('[data-sst]')){e.stopImmediatePropagation();sst=el.value;return render()}
+ if(el.matches('[data-sown]')){e.stopImmediatePropagation();sown=el.value;return render()}
+ if(el.closest?.('.tkv')&&el.matches('[data-te]')){e.stopImmediatePropagation();const f=el.dataset.te,v=f==='title'?el.value.trim():el.value;if(f==='title'&&!v)return tkView(tkCur);const p={[f]:v};if(f==='assignee_id'&&v){const k=S.tickets.find(x=>x.id===tkCur);if(k.status==='New')p.status='Triaged'}return tkPut(p)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest?.('[data-tk],.blrow')&&!e.target.closest('button')){e.preventDefault();e.target.click()}});
+/* person page: their support tickets */
+afterR.push(()=>{if(view!=='person'||!S.tickets)return;const id=curId,ts=S.tickets.filter(k=>k.assignee_id===id&&tkOpen(k)),rs=S.tickets.filter(k=>k.reporter_id===id&&tkOpen(k)&&k.assignee_id!==id);const w=$('#main .wrap');if(!w||(!ts.length&&!rs.length))return;
+ w.insertAdjacentHTML('beforeend',`<div class="ptk"><h3>Support tickets <a class="sub" href="#support">Open Support</a></h3>${[['Assigned',ts],['Reported, still open',rs]].filter(x=>x[1].length).map(([h,l])=>`<h5>${h} · ${l.length}</h5>${l.map(k=>`<button class="ivkid" data-tk="${esc(k.id)}"><span class="wkey tk">${esc(k.key)}</span><span>${esc(k.title)}</span>${tkType(k)}${wfs(k.status)}</button>`).join('')}`).join('')}</div>`)});
+/* backlog seed: realistic ranked stories waiting for a sprint */
+const BLS={p1:[['Reconciliation and cutover','Automate the parallel-run variance report','finance analyst','a daily variance report between old and new claims totals','I can sign off cutover without manual checks','High',[['Build variance query',3],['Schedule daily report',2]]],
+  ['Platform cost control','Auto-suspend idle warehouses','platform owner','idle warehouses to suspend after five minutes','we stay inside the credit budget','Medium',[['Set auto-suspend policy',1],['Alert on credit spikes',2]]],
+  ['Legacy code decoding','Map rider codes to the new product model','claims analyst','legacy rider codes mapped to current products','old and new claims compare cleanly','Low',[['Pull rider code list',2],['Review mapping with SMEs',3]]]],
+ p2:[['Secure rollout','Row-level security for regional VPs','regional VP','to see only my region’s KPIs','sensitive numbers stay private','Highest',[['Define RLS roles',3],['Test with three VPs',2]]],
+  ['UAT and sign-off','Mobile layout for the CEO scorecard','CEO','the scorecard to read well on my phone','I can check it between meetings','Medium',[['Build phone layout',3],['UAT on iPhone and Android',1]]]],
+ p3:[['Planner integration','Push forecasts into the planning tool nightly','demand planner','forecasts in my planning tool each morning','I stop copying numbers by hand','Highest',[['Build export job',5],['Map SKUs to planner IDs',3]]],
+  ['Forecast model v1','Add promotions as a model feature','data scientist','promotion calendars in the model','forecasts stop missing promo spikes','High',[['Ingest promo calendar',3],['Retrain and backtest',5]]],
+  ['Data foundation','Weather feed for top 50 stores','data scientist','daily weather for key stores','the model can learn weather effects','Low',[['Pick weather API',1],['Load 3 years of history',3]]]],
+ p4:[['Current-state assessment','Score data quality maturity','program sponsor','a maturity score per domain','we can prioritize the roadmap','High',[['Draft scoring rubric',2],['Score five domains',3]]]],
+ p6:[['Glossary and quality','Quality rules for customer master','data steward','automated checks on customer master fields','bad records are caught before reporting','High',[['Write 12 quality rules',3],['Wire alerts to stewards',2]]],
+  ['Catalog connections','Connect Power BI to the catalog','analyst','report lineage in the catalog','I can see where each KPI comes from','Medium',[['Set up scanner',2],['Validate lineage',2]]]]};
+function seedBacklog(){if(S.blseed)return;S.blseed=1;for(const pid in BLS){const ppl=S.assignments.filter(a=>a.project_id===pid).map(a=>pers(a.person_id)).filter(u=>u&&u.team_id!=='t7'&&u.id!=='u0'&&u.id!=='u11');
+ BLS[pid].forEach(([et,title,as,want,so,prio,ts],i)=>{const ep=S.epics.find(e=>e.project_id===pid&&e.title===et);if(!ep)return;WC[title]=[as,want,so,[`Given ${want}, when it is demoed, then the ${as} accepts it`,'Given bad or missing input, when it runs, then the team is alerted'],prio];
+  const sid=uid('s');S.stories.push({id:sid,project_id:pid,epic_id:ep.id,title});ts.forEach(([tt,pts],j)=>S.tasks.push({id:uid('t'),project_id:pid,story_id:sid,title:tt,assignee_id:ppl[(i+j)%Math.max(1,ppl.length)]?.id||'u0',status:'Backlog',points:pts,due:add(14+i*3+j*2),in_sprint:false}));if(i===BLS[pid].length-1&&i>0)S.stories[S.stories.length-1].blnr=1})}
+ enrichWork();S.stories.filter(x=>x.blnr).forEach(x=>{x.dor=x.dor.map((v,k)=>k<3);delete x.blnr});if(store===Local)Local.save()}
+const render0g=render;render=function(){if(S&&!S.blseed)seedBacklog();render0g()};
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
