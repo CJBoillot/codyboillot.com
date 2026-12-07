@@ -839,6 +839,26 @@ body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11p
 .wdrw .ivdone .pri{font-size:14px;padding:7px 14px;min-height:0}
 .wdrw .ivt .wkey.big{font-size:12px;padding:3px 7px}
 
+/* spaces */
+.nsps{gap:1px}
+#tabs a.nsp{display:flex;align-items:center;gap:9px;padding:5px 8px;font-size:13.5px}
+#tabs a.nsp>i{width:9px;height:9px;border-radius:3px;flex:none}
+#tabs a.nsp>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabs a.nsp .bdg{width:15px;height:auto;opacity:.9}
+#tabs a.nsp.cur{background:rgba(255,255,255,.05);opacity:1;font-weight:600}
+.nspk{display:flex;flex-direction:column;gap:1px;margin:1px 0 4px 12px;padding-left:8px;border-left:1px solid var(--line)}
+#tabs .nspk a{padding:4px 10px;font-size:13px;gap:9px;border-radius:8px}#tabs .nspk svg{width:15px;height:15px}
+#tabs .nspk a.on{box-shadow:0 4px 14px rgba(139,92,246,.3)}
+.app.sc .nspk{margin-left:0;padding-left:0;border-left:0}.app.sc #tabs a.nsp .bdg{display:none}
+.chips.spbar{display:flex;align-items:center;gap:12px;overflow:visible}
+.spsw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.spsw:hover,.spsw:focus-visible{background:rgba(255,255,255,.07)}.spsw>i{width:10px;height:10px;border-radius:3px}.spsw b{font:600 15px Outfit,Inter,sans-serif}.spsw .bdg{width:20px;height:auto}
+.spsw svg{width:14px;height:14px;fill:none;stroke:var(--mut);stroke-width:2.4}.spk{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.sph{font-size:12.5px}
+.spdot{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+#wpop.spm .bdg{width:16px;height:auto}
+@media(max-width:900px){.sph{display:none}.spsw{height:34px;max-width:100%}.spsw b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2648,7 +2668,7 @@ function vWork(vp){if(!PREF.wopen){S.projects.forEach(p=>WO.add('project|'+p.id)
  const tb=(id,lab,ic,extra='')=>`<button class="wtb2 ${extra}" data-xtb="${id}" title="${lab}">${ic?`<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`:''}<span>${lab}</span></button>`;
  const DEP=['','Projects only','To initiatives','To epics','To stories','To tasks'];
  return `<section class="wlv" style="--rh:${wRH()}px">
- <div class="wsum"><button data-xview="all"><b>${vp.filter(p=>p.rag!=='D').length}</b> active projects</button><button data-xview="ini" class="${risk?'a':''}"><b>${risk}</b> initiatives at risk</button><button data-xview="epics"><b>${ipe}</b> epics in progress</button><button data-xview="blocked" class="${blk?'r':''}"><b>${blk}</b> blocked</button><button data-xview="overdue" class="${od?'r':''}"><b>${od}</b> overdue</button><span title="Points on tasks not yet done"><b>${rem}</b> points remaining</span></div>
+ <div class="wsum">${vp.length>1?`<button data-xview="all"><b>${vp.filter(p=>p.rag!=='D').length}</b> active projects</button>`:''}<button data-xview="ini" class="${risk?'a':''}"><b>${risk}</b> initiatives at risk</button><button data-xview="epics"><b>${ipe}</b> epics in progress</button><button data-xview="blocked" class="${blk?'r':''}"><b>${blk}</b> blocked</button><button data-xview="overdue" class="${od?'r':''}"><b>${od}</b> overdue</button><span title="Points on tasks not yet done"><b>${rem}</b> points remaining</span></div>
  <div class="wtbar"><label class="wsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input type="search" id="wq2" placeholder="Search" value="${esc(WS.q)}" aria-label="Search work"></label>
   ${tb('views',vname,'<path d="M4 6h16M4 12h16M4 18h10"/>','wv')}${tb('filter','Filter'+(nF?' · '+nF:''),'<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',nF?'on':'')}${tb('group',({project:'Hierarchy',owner:'Assignee',status:'Status',priority:'Priority'}[WS.group]),'<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/>')}${tb('sort',({manual:'Manual',title:'Name',due:'Due',priority:'Priority',progress:'Progress',points:'Points',assignee:'Assignee',start:'Start',status:'Status'}[WS.sort]||'Manual'),'<path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/>')}
   ${tb('depth',DEP[WS.depth],'<path d="M5 5h14M8 10h11M11 15h8M14 20h5"/>')}${tb('cols','Columns','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>','sq')}${tb('dens',WS.dens[0].toUpperCase()+WS.dens.slice(1),'<path d="M4 6h16M4 12h16M4 18h16"/>','sq')}
@@ -2811,6 +2831,31 @@ document.addEventListener('mousedown',e=>{const h=e.target.closest?.('[data-xrz]
 function ivShow(h){const d=view==='work'&&wDr&&$('#wdrw');if(d){d.innerHTML=h;const iv=ivCur&&ivCur.t+'|'+ivCur.id;if(iv&&wFocus!==iv){wFocus=iv}paintWork()}else modal(h,'xl')}
 /* demo: one project per phase. Data governance is finished work (Done), awaiting handover */
 const render0p=render;render=function(){if(S&&!S.phaseFix){S.phaseFix=1;const p=S.projects.find(x=>x.id==='p6');if(p&&p.rag!=='D'){p.prev_rag=p.rag;p.rag='X';p.progress=100;S.tasks.filter(t=>t.project_id==='p6').forEach(t=>{t.status='Done';t.in_sprint=false});S.milestones.filter(m=>m.project_id==='p6').forEach(m=>m.done=true);S.stories.filter(s=>s.project_id==='p6').forEach(s=>{if(Array.isArray(s.dod))s.dod=s.dod.map(()=>true);(s.ac||[]).forEach(a=>a.d=true)})}if(store===Local)Local.save()}render0p()};
+
+/* ===== Round 4i: one space per project ===== */
+const SPV=new Set(['work','backlog','board','meetings','raci','raid','notes','reports','project','portfolio']);
+let space=PREF.space||null,allSel=null,scoped=false;
+const spaces=()=>[...S.projects].sort(byOrd);
+const SPAGES=[['project','Overview','portfolio'],['work','Work','work'],['backlog','Backlogs','backlog'],['board','Boards','board'],['meetings','Ceremonies','meetings'],['raci','RACI','raci'],['raid','RAID','raid']];
+const render0i=render;render=function(){if(S&&view==='portfolio'){view='project';curId=space||(spaces().find(p=>!['D','X'].includes(p.rag))||S.projects[0]).id}if(S){if(!space||!proj(space)){space=(spaces().find(p=>['A','R','G'].includes(p.rag))||S.projects[0]).id}
+  if(view==='project'&&curId&&proj(curId)&&curId!==space){space=curId}
+  if(SPV.has(view)){if(!scoped){allSel=new Set(sel);scoped=true}sel=new Set([space])}else if(scoped){sel=new Set(allSel||[]);scoped=false}
+  if(PREF.space!==space){PREF.space=space;savePref()}}render0i()};
+function spaceNav(tv){if(!PREF.navi){PREF.navi=1;PREF.navc={...(PREF.navc||{}),people:true,rep:true};savePref()}const cl=PREF.navc||{},a=(k,lab,ic,c='')=>`<a href="#${k}" class="${c} ${tv===k?'on':''}" title="${esc(lab)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg><span>${esc(lab)}</span></a>`;
+ const grp=(id,lab,ic,kids)=>{const on=kids.some(k=>k[0]===tv),c=!!cl[id]&&!on;return `<div class="ng ${c?'c':''}"><button class="ngl ${on?'has':''}" data-navg="${id}" aria-expanded="${!c}" title="${lab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg><span>${lab}</span>${CHEV}</button><div class="ngk">${kids.map(([k,l])=>a(k,l,k,'nk')).join('')}</div></div>`};
+ const inSp=SPV.has(view),c=!!cl.spaces&&!inSp;
+ const sp=spaces().map(p=>{const cur=p.id===space,open=cur&&inSp;return `<a href="#project-${esc(p.id)}" class="nsp ${cur?'cur':''} ${open&&view==='project'?'on':''}" data-space="${esc(p.id)}" title="${esc(p.name)}"><i style="background:${esc(p.color)}"></i><span>${esc(sname(p))}</span>${badge(p.rag,18)}</a>${cur?`<div class="nspk">${SPAGES.slice(1).map(([k,l,ic])=>`<a href="#${k}" class="${inSp&&tv===k?'on':''}" data-space="${esc(p.id)}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg><span>${l}</span></a>`).join('')}</div>`:''}`}).join('');
+ return a('home','Home','home')+`<div class="ng ${c?'c':''}"><button class="ngl ${inSp?'has':''}" data-navg="spaces" aria-expanded="${!c}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Spaces</span>${CHEV}</button><div class="ngk nsps">${sp}</div></div>`
+  +grp('people','People','people',[['people','Reporting lines'],['staff','Project teams'],['access','Access']])+grp('rep','Reports','reports',[['notes','Meeting notes'],['reports','Reports']])+a('support','Support','support')}
+function spaceBar(){const p=proj(space);if(!p)return '';return `<button class="spsw" data-spsw aria-haspopup="true" title="Switch space"><i style="background:${esc(p.color)}"></i><span class="spk">Space</span><b>${esc(p.name)}</b>${badge(p.rag,22)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="sub sph">Only this project is shown here. People are shared across spaces.</span>`}
+afterR.push(()=>{const tv=view==='person'?'people':view;const t=$('#tabs');if(t)t.innerHTML=spaceNav(tv);
+ const c=$('#chips');if(c&&SPV.has(view)){c.className='chips spbar';c.innerHTML=spaceBar()}
+ const m=$('#moreg');if(m&&!m.querySelector('.mgsp'))m.insertAdjacentHTML('afterbegin',`<div class="mgh mgsp">Spaces</div>${spaces().map(p=>`<a href="#project-${esc(p.id)}" class="${p.id===space?'on':''}" data-space="${esc(p.id)}" data-more-close><i class="spdot" style="background:${esc(p.color)}"></i>${esc(sname(p))}</a>`).join('')}`)});
+document.addEventListener('click',e=>{const T=e.target;const s=T.closest('[data-space]');if(s){space=s.dataset.space;PREF.space=space;savePref();if(location.hash===s.getAttribute('href')){e.preventDefault();render()}return}
+ const sw=T.closest('[data-spsw]');if(sw){e.preventDefault();e.stopImmediatePropagation();return pop(sw,'<div class="wph">Switch space</div>'+spaces().map(p=>`<button data-spgo="${esc(p.id)}" class="${p.id===space?'on':''}"><i class="spdot" style="background:${esc(p.color)}"></i>${esc(p.name)}<span style="margin-left:auto">${badge(p.rag,18)}</span></button>`).join('')+'<button data-spgo="">Home: all projects at a glance</button>','spm')}
+ const g=T.closest('[data-spgo]');if(g){e.preventDefault();e.stopImmediatePropagation();unpop();if(!g.dataset.spgo){location.hash='#home';return}space=g.dataset.spgo;PREF.space=space;savePref();if(view==='project')location.hash='#project-'+space;else render();return}
+ if(!T.closest('#wpop')&&$('#wpop.on.spm'))unpop()},true);
+const fitChips0=fitChips;fitChips=function(){if(S&&SPV.has(view)){const c=$('#chips');if(c){c.className='chips spbar';c.innerHTML=spaceBar()}return}fitChips0()};
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
