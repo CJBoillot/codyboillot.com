@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Delivery Command Center</title>
+<link rel="icon" type="image/png" href="brand/icon-64.png"><link rel="apple-touch-icon" href="brand/icon-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -336,12 +337,163 @@ button.ag:hover{border-color:var(--line);background:var(--soft)}.ag .tm{font-wei
 @media(max-width:900px){.igrid{grid-template-columns:1fr}.inums{grid-template-columns:repeat(2,1fr)}.rdoc{padding:24px 20px}.ih1{flex-direction:column;gap:12px;align-items:flex-start}}
 @media print{body.printing .side,body.printing .topbar,body.printing .demo,body.printing #bnav,body.printing .rcfg,body.printing .ptitle,body.printing .band~.band,body.printing #more,body.printing .toast,body.printing .mainw>.band{display:none!important}
  body.printing{background:#fff!important;padding:0!important}body.printing .app{display:block}body.printing .mainw{padding:0}body.printing .rdoc,body.printing .info{box-shadow:none;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* round 4: shell */
+.logo{position:relative}.logo .lgl{display:block;width:100%;max-width:200px;height:auto;margin:-6px 0 -4px}.logo .lgi,.logo .lgt{display:none}
+.sidet{position:absolute;top:30px;right:-14px;z-index:8;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:#16224a;border:1px solid var(--gl);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.sidet svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .2s}.app.sc .sidet svg{transform:rotate(180deg)}
+.sidet:hover{background:var(--teal);color:#06121f}
+@media(min-width:901px){.app{transition:grid-template-columns .2s}.app.sc{grid-template-columns:72px minmax(0,1fr)}.app.sc .side{padding:22px 10px}.app.sc .logo .lgl{display:none}.app.sc .logo .lgi{display:block;width:40px;height:40px;margin:0 auto}.app.sc .logo{padding:0;justify-content:center}
+ .app.sc #tabs a{justify-content:center;padding-left:0;padding-right:0}.app.sc #tabs a span{display:none}.app.sc .sidebtns{display:none}}
+@media(max-width:900px){.logo .lgl{display:none}.logo .lgi{display:block;width:30px;height:30px}.logo .lgt{display:block;font:700 22px/1 Outfit,sans-serif}.sidet{display:none}}
+/* chips: whole names, dropdown when they do not fit */
+@media(min-width:901px){.chips{overflow:hidden;flex-wrap:nowrap}.chip{flex:none;min-width:0;justify-content:center;white-space:nowrap}.chip span{overflow:visible}}
+.chips.drop{overflow:visible;align-items:center}.chips.drop .msel summary{min-height:36px}.chsel{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden}
+/* projects rows */
+.pr2{border:1.5px solid var(--sc)!important;border-radius:14px;background:rgba(14,22,48,.55);overflow:hidden}.pr2.open{background:var(--card)}
+.pr2>.wm{width:150px;right:6px;bottom:auto;top:-34px;opacity:.16}
+.prh2{display:grid;grid-template-columns:32px 54px minmax(220px,2.1fr) minmax(96px,.8fr) minmax(130px,1.1fr) 86px minmax(190px,1.7fr) 64px;gap:12px;align-items:center;padding:6px 12px;cursor:pointer;font-size:14px;min-height:62px}
+.prh2:hover{background:rgba(255,255,255,.03)}.prh2 .c2{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.25}.prh2 .c2>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prh2 .pn b{font-size:15px;display:flex;align-items:center;gap:7px;overflow:hidden;text-overflow:ellipsis}.prh2 .sub{font-size:12px}.prh2 .ln{display:flex;align-items:center;gap:6px}
+.pdot2{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}.prh2 .bdg,.prh2 img{flex:none}
+.pr2.open .exp svg{transform:rotate(90deg)}.pr2 .prx{border-top:1px solid var(--line)}
+@media(max-width:1180px){.prh2{grid-template-columns:32px 48px minmax(0,1fr) minmax(150px,1fr)}.prh2 .c2:not(.pn):not(.nm){display:none}}
+@media(max-width:600px){.prh2{grid-template-columns:30px 44px minmax(0,1fr)}.prh2 .c2.nm{display:none}}
+/* boards: bordered swimlanes */
+.kbx .lane{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:10px;padding:10px 0;border-top:2px solid color-mix(in srgb,var(--lc,#3a4a74) 70%,transparent);border-bottom:2px solid color-mix(in srgb,var(--lc,#3a4a74) 70%,transparent);border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--lc,#3a4a74) 9%,transparent),transparent 40%)}
+.kbx .lane+.lane{margin-top:6px}
+@media(max-width:700px){.kbx .lane{display:contents}}
+/* project tabs */
+.ptabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:1px solid var(--line)}.ptabs a{display:flex;gap:8px;align-items:baseline;padding:9px 16px;border-radius:10px 10px 0 0;text-decoration:none;color:var(--mut);font-weight:600;border:1px solid transparent;border-bottom:0;margin-bottom:-1px}
+.ptabs a.on{color:var(--ink);background:var(--card);border-color:var(--line);box-shadow:inset 0 2px 0 var(--teal)}.ptabs a .sub{font-weight:400;font-size:12px}
+.rsl{color:var(--ink);font-weight:700;text-decoration:none}.rsl:hover{color:var(--teal);text-decoration:underline}.rsl span{color:var(--teal)}
+.pr2>.wmt{display:none}
+@media(min-width:901px){.kbx{grid-template-columns:200px repeat(var(--n),minmax(165px,1fr));min-width:calc(200px + var(--n) * 175px)}.btools #addT{margin-left:auto}.btools #bq{width:150px}}
+
+/* round 4: ceremonies calendar */
+.cer{--hh:clamp(34px,calc((100vh - 440px) / 10),70px)}
+.ctb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.ctb .crng{font:600 18px Outfit,sans-serif;min-width:150px}.ctb #cq{min-height:36px;font-size:14px;width:190px;margin-left:auto}
+.ctf{margin-bottom:10px}.csl{display:flex;gap:6px;align-items:center;font-size:13px}.csl select{min-height:34px;font-size:13px;padding:0 8px;max-width:170px}
+.cwrap{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:14px;align-items:start}.cwrap.noside{grid-template-columns:minmax(0,1fr)}
+.cmain{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cgrid{padding:0;overflow:hidden}.cgh2{display:grid;grid-template-columns:54px repeat(var(--nd),minmax(0,1fr));border-bottom:1px solid var(--line)}
+.cgh2 .tz{align-self:end;padding:6px;font-size:11px}.cdh{all:unset;cursor:pointer;padding:8px 10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-align:center}.cdh b{font:600 14px Outfit,sans-serif}.cdh .sub{font-size:11px}.cdh:hover{background:rgba(255,255,255,.03)}
+.cdh.today{box-shadow:inset 0 3px 0 #f2994a;background:rgba(242,153,74,.07)}
+.cbody{display:grid;grid-template-columns:54px repeat(var(--nd),minmax(0,1fr));position:relative}
+.chrs{position:relative;height:calc(var(--hh)*10)}.chrs span{position:absolute;right:8px;transform:translateY(-6px);font-size:11px;color:var(--mut)}.chrs span:first-child{transform:none}
+.cday{position:relative;height:calc(var(--hh)*10);border-left:1px solid var(--line);cursor:copy}.cday.today{background:rgba(242,153,74,.045);box-shadow:inset 0 0 0 1.5px rgba(242,153,74,.55)}
+.cday .hl{position:absolute;left:0;right:0;border-top:1px solid rgba(255,255,255,.05)}
+.cnow{position:absolute;left:-4px;right:0;height:2px;background:#ff5d73;z-index:4;pointer-events:none}.cnow::before{content:"";position:absolute;left:-2px;top:-4px;width:10px;height:10px;border-radius:50%;background:#ff5d73;box-shadow:0 0 8px #ff5d73}
+.cev{position:absolute;z-index:2;box-sizing:border-box;border-radius:7px;padding:3px 6px;overflow:hidden;cursor:grab;font-size:12px;line-height:1.25;display:flex;flex-direction:column;gap:1px;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--c) 34%,#0d1530),color-mix(in srgb,var(--c) 18%,#0d1530));border:1px solid color-mix(in srgb,var(--c) 60%,transparent);border-left:3px solid var(--c);color:var(--ink)}
+.cev b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:4px;align-items:center}.cev span{color:color-mix(in srgb,var(--ink) 72%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.cev .ct{display:flex;align-items:center;gap:3px}.cev .ct svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;margin-left:4px}
+.cev.tiny{padding:0 6px;justify-content:center}.cev.tiny b{font-size:11px}
+.cev:hover{z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.45)}.cev.drag{z-index:9;cursor:grabbing;box-shadow:0 10px 26px rgba(0,0,0,.6);opacity:.92}.cev.drag::after{content:attr(data-tip);position:absolute;right:4px;top:2px;font-size:10px;background:#000a;padding:1px 4px;border-radius:4px}
+.cev.cf{border-color:var(--r);box-shadow:0 0 0 1px var(--r)}.cfi{flex:none;width:14px;height:14px;border-radius:50%;background:var(--r);color:#fff;font:700 10px/14px Inter,sans-serif;text-align:center;font-style:normal}
+.cev.grp{border-style:dashed;cursor:pointer;background:rgba(255,255,255,.05);--c:#98a6c2}.cev.fx{background:repeating-linear-gradient(135deg,rgba(91,110,225,.18) 0 6px,rgba(91,110,225,.08) 6px 12px)}
+.cev .rz{position:absolute;left:0;right:0;bottom:0;height:6px;cursor:ns-resize}.cev .rz::after{content:"";position:absolute;left:50%;bottom:2px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:rgba(255,255,255,.35);opacity:0}.cev:hover .rz::after{opacity:1}
+.cfree{all:unset;position:absolute;left:3px;right:3px;z-index:1;border:1px dashed rgba(255,193,77,.35);border-radius:7px;font-size:10px;color:rgba(255,193,77,.75);padding:2px 6px;box-sizing:border-box;cursor:pointer;background:rgba(255,193,77,.035)}.cfree:hover{background:rgba(255,193,77,.1)}
+.cgrid.one .cev{font-size:13px}
+.ccards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}.ccards.shut{display:flex;justify-content:flex-end}
+.cct{position:absolute;right:0;top:-34px;font-size:12px;min-height:28px}.ccards.shut .cct{position:static}
+.ccd{display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.ccd>i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:18px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.ccd b{font:700 18px Outfit,sans-serif;display:block}.ccd span{font-size:12px;color:var(--mut);line-height:1.25;display:block}.ccd.bad{border-color:color-mix(in srgb,var(--r) 50%,transparent)}.ccd .sm{margin-left:auto;font-size:12px}
+.cside{display:flex;flex-direction:column;gap:10px}.csb{padding:12px 14px}.csb .hd{margin-bottom:6px}.csb h3{font-size:15px;margin:0}
+.cmini{padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card)}.cmih{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.cmih b{font:600 14px Outfit,sans-serif}.cmih .sm{min-height:26px;padding:0 8px}
+.cmig{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.cmig span{font-size:10px}.cmig button{all:unset;cursor:pointer;font-size:12px;padding:4px 0;border-radius:6px}.cmig button.out{opacity:.35}.cmig button.inr{background:rgba(25,211,197,.14)}.cmig button.today{background:var(--grad);color:#fff;font-weight:700}.cmig button:hover{background:rgba(255,255,255,.08)}
+.cup{all:unset;cursor:pointer;display:flex;flex-direction:column;padding:6px 8px 6px 10px;border-left:3px solid var(--c);border-radius:6px;margin-bottom:6px;background:rgba(255,255,255,.025);font-size:13px}.cup:hover{background:rgba(255,255,255,.06)}.cup .sub{font-size:12px}
+.chl{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:13px}.chl .dot{margin-top:5px;flex:none}.chl .sub{font-size:12px}.chl .sm{margin-left:auto;font-size:12px;min-height:26px;padding:0 8px}
+.tgl{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:4px 0;cursor:pointer}.tgl input{position:absolute;opacity:0;pointer-events:none}.tgl i{width:34px;height:20px;border-radius:20px;background:#2a3557;position:relative;flex:none;transition:background .2s}
+.tgl i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}.tgl input:checked+i{background:var(--teal)}.tgl input:checked+i::after{transform:translateX(14px)}.tgl input:disabled+i{opacity:.7}
+.cmo{padding:10px}.cmh{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;color:var(--mut);padding:0 4px 6px}.cmg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cmd{min-height:calc((100vh - 420px)/6);border-radius:10px;border:1px solid var(--line);padding:4px 5px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0}.cmd.out{opacity:.4}.cmd.today{border-color:#f2994a}.cmd>b{font-size:12px}
+.cmp{all:unset;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c);padding-left:4px;border-radius:3px;background:rgba(255,255,255,.03)}.cmp.cf{color:var(--r)}
+.cag{padding:12px 16px;max-height:calc(100vh - 300px);overflow:auto}.cagd h4{margin:10px 0 4px;font-size:14px}.cagd h4.tdy{color:#f2994a}
+.cagr{all:unset;cursor:pointer;display:grid;grid-template-columns:96px 4px minmax(0,1.4fr) minmax(0,1fr) 80px auto;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;font-size:13px;width:100%;box-sizing:border-box}.cagr:hover{background:rgba(255,255,255,.05)}.cagr>i{height:22px;border-radius:2px;background:var(--c)}.cagr .ct{font-variant-numeric:tabular-nums;color:var(--mut)}
+.cgw{padding:14px}.cga{margin-top:8px;font-size:13px}.cga summary{cursor:pointer;color:var(--teal)}.cga ol{margin:6px 0 0;padding-left:18px}
+.cmd2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}.cmd2 h4{margin:12px 0 6px;font-size:14px}.cprep{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.cprep h4{margin-top:0}.cprep h5{margin:10px 0 4px;font-size:13px}
+.cagl{margin:0;padding-left:18px;font-size:14px}.cavs{display:flex;flex-wrap:wrap;gap:8px}.cavs span{display:flex;flex-direction:column;align-items:center;gap:2px}.cavs em{font-size:11px;font-style:normal;color:var(--mut)}
+.cwarn{background:rgba(224,72,62,.1);border:1px solid rgba(224,72,62,.4);border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+.cmvf{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:1180px){.cwrap{grid-template-columns:minmax(0,1fr)}.cside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cer{--hh:52px}.cgrid:not(.one){overflow-x:auto}.cgrid:not(.one) .cgh2,.cgrid:not(.one) .cbody{min-width:calc(54px + var(--nd)*130px)}.ctb #cq{width:100%;margin-left:0}.cside{grid-template-columns:1fr}.cmd2{grid-template-columns:1fr}.cagr{grid-template-columns:80px 4px minmax(0,1fr)}.cagr>.sub,.cagr>.pill{display:none}.cmd{min-height:64px}.cmp{display:none}.cday{cursor:default}}
+
+/* round 4: work */
+.wtb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.wtb #wq{min-height:36px;font-size:14px;width:180px}
+.wkpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.wk{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.wk i{grid-row:1/3;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--lc);background:color-mix(in srgb,var(--lc) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc) 45%,transparent)}.wk b{font:700 20px/1.1 Outfit,sans-serif}.wk span{font-size:12px;color:var(--mut)}
+.wk.bad{--lc:var(--r);border-color:color-mix(in srgb,var(--r) 45%,transparent)}.wk.bad b{color:var(--r)}
+.t-project{--lc:#19d3c5}.t-initiative{--lc:#8b5cf6}.t-epic{--lc:#ffc14d}.t-story{--lc:#4da3ff}.t-task{--lc:#98a6c2}
+.wtag{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:6px;color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,transparent);border:1px solid color-mix(in srgb,var(--lc) 40%,transparent)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.wtree{max-height:calc(100vh - 300px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.wp{border:1px solid var(--line);border-left:3px solid var(--pc);border-radius:14px;background:var(--card);padding:6px 8px}.wp.sel{box-shadow:0 0 0 1.5px var(--teal)}
+.wph{display:flex;align-items:center;gap:10px;padding:6px 4px;cursor:pointer;border-radius:8px}.wph:hover{background:rgba(255,255,255,.03)}.wph .wtt{font:600 16px Outfit,sans-serif}.wph .wpw{margin-left:auto;width:200px}
+.wchev{all:unset;flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:6px;cursor:pointer;color:var(--mut)}.wchev svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .15s}.wchev.o svg{transform:rotate(90deg)}button.wchev:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.wkids{margin-left:14px;border-left:1px solid rgba(255,255,255,.08);padding-left:8px}
+.wr{display:grid;grid-template-columns:24px auto minmax(0,1fr) 84px 110px 70px 50px 56px;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;font-size:13.5px;cursor:pointer;min-height:34px}
+.wr:hover{background:rgba(255,255,255,.04)}.wr.sel{background:rgba(25,211,197,.1);box-shadow:inset 0 0 0 1px rgba(25,211,197,.5)}
+.wr.lv1 .wtt{font-weight:600}.wr.lv3,.wr.lv4{font-size:13px}.wr.lv4{grid-template-columns:24px auto minmax(0,1fr) 84px 110px 70px 50px 56px}.wr.un{cursor:default;color:var(--mut)}
+.wtt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wpw{display:flex;align-items:center;gap:8px}.wbar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;min-width:50px}.wbar i{display:block;height:100%;background:var(--grad);border-radius:6px}.wpc{font-size:12px;color:var(--mut);width:34px;text-align:right}
+.wpts,.wdt,.wcnt{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wcnt{display:flex;align-items:center;gap:4px}.wcnt svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}.wav{display:flex;justify-content:flex-end}.wav .av+.av{margin-left:-6px}
+.wst{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:7px;white-space:nowrap;text-align:center}.wst.dn{background:rgba(61,220,132,.16);color:#3ddc84}.wst.ip{background:rgba(255,193,77,.15);color:#ffc14d}.wst.td{background:rgba(152,166,194,.14);color:#c5d0e6}.wst.ar{background:rgba(224,72,62,.16);color:#ff7a6e}.wst.bl{background:rgba(107,120,150,.16);color:#98a6c2}
+.wqa{all:unset;cursor:pointer;color:var(--teal);font-size:12.5px;padding:4px 8px;margin:2px 0 4px 30px}.wqa:hover{text-decoration:underline}.wem{margin:4px 0 4px 34px;font-size:12px}
+.wdet{position:sticky;top:12px;max-height:calc(100vh - 300px);overflow:auto;border-radius:16px;border:1.5px solid rgba(139,92,246,.45);background:linear-gradient(180deg,rgba(26,32,70,.9),rgba(14,22,48,.9));padding:14px 16px;box-shadow:0 0 0 1px rgba(139,92,246,.15),0 16px 40px rgba(0,0,0,.35)}
+.wd0 h3{margin:0 0 6px}.wlg{display:flex;flex-wrap:wrap;gap:6px}
+.wdh{display:flex;gap:8px;align-items:center}.wti{flex:1;min-width:0;font:600 18px Outfit,sans-serif;background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 6px;color:var(--ink)}.wti:hover,.wti:focus{border-color:var(--gl);background:rgba(255,255,255,.04)}.wdh .sm{min-height:28px;padding:0 9px}
+.wpo{margin:4px 0 8px 2px;font-size:13px}.wring{display:flex;gap:14px;align-items:center;margin:4px 0 10px}
+.wfs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.wfs label,.wfs>div{display:flex;flex-direction:column;gap:3px;font-size:13px;min-width:0}.wfs select,.wfs input{min-height:32px;font-size:13px;padding:0 8px}.wfs textarea{font-size:13px;min-height:52px}.wfs .wfull{grid-column:1/-1}
+.wds{margin-top:10px}.wds h4{margin:0 0 6px;font-size:14px}.wkr{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:7px;font-size:13px;width:100%;box-sizing:border-box}.wkr span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wkr:hover{background:rgba(255,255,255,.05)}.wds .wqa{margin-left:6px}
+.wrk{font-size:13px;margin-bottom:5px}
+.wtip{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(139,92,246,.5);background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(25,211,197,.06))}.wtip p{margin:4px 0;font-size:13.5px}.wtip .sub{font-size:11px}
+.wdel{margin-top:12px}
+@media(max-width:1280px){.wr,.wr.lv4{grid-template-columns:24px auto minmax(0,1fr) 92px 64px 64px}.wr>.wpw,.wr>.wdt,.wr>.wcnt{display:none}.wgrid{grid-template-columns:minmax(0,1fr) 320px}}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr}.wdet{position:static;max-height:none}.wtree{max-height:none}.wkpi{grid-template-columns:repeat(3,1fr)}.wr,.wr.lv4{grid-template-columns:24px minmax(0,1fr) 88px}.wr>.wtag,.wr>.wpts,.wr>.wav{display:none}.wph .wpw{display:none}.wtb #wq{width:100%}.wkids{margin-left:6px;padding-left:4px}}
+
+.wk i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.wtb .csl select{max-width:140px}.wr .wpts{font-size:11.5px}
+
+/* round 4: people and staffing */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+.oseg a{text-decoration:none;color:var(--ink)}.oseg a.on{color:#06121f}
+.org{height:calc(100vh - 290px)}.oc{cursor:pointer}.oc.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),0 10px 26px rgba(0,0,0,.5)}.oc.ch{border-color:rgba(25,211,197,.6)}.ol.on{stroke:var(--teal);stroke-width:2.6}
+.ocl .plc{cursor:pointer;font:inherit;text-align:left}
+.pedit{position:sticky;top:12px;max-height:calc(100vh - 190px);overflow:auto;padding:14px 16px;border:1.5px solid rgba(139,92,246,.45);background:linear-gradient(180deg,rgba(26,32,70,.9),rgba(14,22,48,.9))}
+.pe0 h3{margin:0 0 6px}.peh{display:flex;gap:10px;align-items:center}.pen{flex:1;min-width:0;display:flex;flex-direction:column}.pen .wti{font-size:17px;padding:2px 6px}
+.pei{background:transparent;border:1px solid transparent;border-radius:7px;padding:2px 6px;color:var(--mut);font-size:13px;min-height:0}.pei:hover,.pei:focus{border-color:var(--gl);color:var(--ink)}.peh .sm{min-height:28px;padding:0 9px}
+.pes{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}.pes h4{margin:0;font-size:14px;display:flex;align-items:center;gap:7px}.pes h4 svg{width:16px;height:16px;fill:none;stroke:var(--teal);stroke-width:2}
+.pes label{display:flex;flex-direction:column;gap:3px;font-size:13px}.pes select{min-height:32px;font-size:13px;padding:0 8px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pch{all:unset;cursor:pointer;display:flex;gap:5px;align-items:center;font-size:12px;padding:2px 8px 2px 2px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}.pch:hover{border-color:var(--teal)}
+.pal{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}.pal .wlb{grid-column:1/-1}
+.pas{border:1px solid var(--line);border-left:3px solid var(--pc);border-radius:10px;padding:6px 8px;background:rgba(255,255,255,.02)}.pat{display:flex;gap:6px;align-items:center;font-size:13px}.pat i{display:none}.pat a{flex:1;color:var(--ink);font-weight:600;text-decoration:none}.pat a:hover{text-decoration:underline}.pat .sm{min-height:24px;padding:0 7px;font-size:12px}
+.pa2{display:flex;gap:6px;margin-top:5px}.pa2 select{flex:1;min-height:30px;font-size:12.5px;padding:0 6px}.pnum{display:flex;align-items:center;gap:3px;font-size:12px}.pnum input{width:58px;min-height:30px;font-size:12.5px;padding:0 6px}
+.padd{display:flex;gap:6px}.padd select{flex:1;min-height:32px;font-size:13px}
+.pool2 h3{margin:0 0 8px;font-size:16px}.pool2 input{width:100%;min-height:34px;font-size:13px}.pool2 .spc{padding:6px 8px;margin-bottom:5px}.pool2 .spc .pn b{font-size:13px}.pool2 .spc .sub{font-size:11.5px}
+.pool2.over{outline:2px dashed var(--teal);outline-offset:4px;border-radius:12px}
+.stw{padding:14px}.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 12px;max-height:calc(100vh - 290px);overflow:auto;padding:4px 2px;background:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px}
+.tcol{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.tcard{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--sc)!important;background:linear-gradient(180deg,#1a2650,#141d3d);box-shadow:0 8px 20px rgba(0,0,0,.35)}.tcard>.wm{width:120px;right:-12px;top:-22px;bottom:auto;opacity:.22}.tcard>.wmt{display:none}
+.tcard a{color:var(--ink);font:600 14.5px Outfit,sans-serif;text-decoration:none;display:flex;gap:6px;align-items:center;padding-right:20px}.tcard a:hover{text-decoration:underline}.tcard .sub{font-size:11.5px}
+.ttree{position:relative;margin-left:14px;padding-left:12px;border-left:2px solid #3b4a72;padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.tsec{position:relative;border-radius:10px;padding:4px 4px 4px 6px;border:1.5px dashed transparent}.tsec::before{content:"";position:absolute;left:-14px;top:15px;width:12px;border-top:2px solid #3b4a72}
+.tsec.over{border-color:var(--teal);background:rgba(25,211,197,.07)}.tsec.empty{opacity:.55}.tsec.empty:hover,body.dragging .tsec.empty{opacity:1}
+.tsh{display:flex;gap:4px;align-items:center}.tsh .secn{flex:1;min-width:0;background:transparent;border:1px solid transparent;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:2px 4px;min-height:0}.tsh .secn:focus,.tsh .secn:hover{border-color:var(--gl);color:var(--ink)}.tsh .sub{font-size:11px}.tsh .sm{min-height:20px;padding:0 6px;font-size:11px}
+body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11px;color:var(--teal);padding:2px 4px}
+.mc2{display:flex;gap:8px;align-items:center;padding:5px 8px;margin:3px 0;border-radius:10px;background:linear-gradient(180deg,#1a2650,#141d3d);border:1px solid var(--gl);cursor:grab;user-select:none;-webkit-user-select:none;font-size:12.5px}.mc2:hover{border-color:var(--teal)}.mc2.sel{box-shadow:0 0 0 2px var(--teal)}.mc2.ov{border-color:rgba(255,93,93,.55)}
+.mcn{flex:1;min-width:0;display:flex;flex-direction:column}.mcn b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcn .sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc2 em{font-style:normal;font-size:11.5px;color:var(--mut)}
+.ttree .addsec input{width:100%;min-height:28px;font-size:12px;background:transparent;border:1px dashed var(--line);border-radius:8px;padding:0 8px}
+@media(max-width:1100px){.pgrid{grid-template-columns:1fr}.pedit{position:static;max-height:none}.tgrid{max-height:none}}
+@media(max-width:600px){.tgrid{grid-template-columns:1fr}}
+.oseg{padding:3px}.oseg a{display:inline-flex;align-items:center;padding:0 12px;min-height:30px;border-radius:9px;font-size:14px;color:var(--mut)}.oseg a.on{background:var(--grad);color:#fff;font-weight:600}
+.ocl button.plc{all:unset;cursor:pointer;display:flex;flex-direction:row;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:13px}.ocl button.plc:hover{border-color:var(--teal)}.ocl button.plc>span{display:flex;flex-direction:column}
+.pa2 select{min-width:0}.pnum{flex:none;white-space:nowrap}.pnum input{width:52px}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="demo"><span>Demo data<span class="lgx">. Changes are saved only in this browser.</span><span class="smx">, saved in this browser only</span></span><button class="sm" id="btnReset2">Reset</button></div>
-<div class="app"><aside class="side"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d3c5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M17 2l13 7.5v15L17 32 4 24.5v-15z" fill="none" stroke="url(#lg)" stroke-width="4"/></svg><div><b>DCC</b><span>Delivery Command Center</span></div></div>
+<div class="app"><aside class="side"><div class="logo"><img class="lgl" src="brand/lockup.png" alt="DCC, Delivery Command Center" width="200" height="66"><img class="lgi" src="brand/icon-64.png" alt="DCC" width="40" height="40"><b class="lgt">DCC</b></div><button type="button" class="sidet" id="sideT" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
 <nav id="tabs" aria-label="Sections"></nav><div class="sidebtns"><button class="sm" id="btnTx">Paste transcript</button><button class="sm pri" id="btnReport"><span class="lgx">Generate a report</span><span class="smx">Report</span></button></div></aside>
 <div class="mainw"><div class="topbar"><div class="chips" id="chips" aria-label="Projects shown"></div></div>
 <main id="main"></main>
@@ -495,7 +647,7 @@ function seed(){
 }
 
 /* Storage: localStorage for the standalone demo; a Supabase adapter switches on only if config.js provides keys. */
-const KEY='dcc-v9';let S,store;
+const KEY='dcc-v10';let S,store;
 const Local={name:'Sample data, saved in this browser only',
  async load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!saved||!saved.data||!TABLES.every(t=>Array.isArray(saved.data[t])))return seed();
@@ -549,7 +701,7 @@ const CER={standup:{n:'Daily standup',dur:15,info:'Scrum: a 15-minute event for 
  steer:{n:'Steering committee',dur:60,info:'Governance: sponsor-level decisions, escalations and approval of change requests.'},
  phase:{n:'Phase gate review',dur:60,info:'PMBOK: confirm the phase deliverables are accepted before the next phase starts.'},
  portfolio:{n:'Portfolio review',dur:45,info:'Delivery manager review of all projects: RAG, RAID, resourcing and escalations.'}};
-function meetingsOn(ds){const d=parse(ds),wd=d.getDay();if(wd===0||wd===6)return[];const out=[];
+function meetingsOn0(ds){const d=parse(ds),wd=d.getDay();if(wd===0||wd===6)return[];const out=[];
  S.projects.forEach((p,pi)=>{if(p.phase==='Closed')return;
   const a1=(type,time)=>out.push({id:`${p.id}~${type}~${ds}`,type,project_id:p.id,date:ds,time,dur:CER[type].dur});
   const k=Math.round((d-parse(p.sprint_start))/864e5);
@@ -597,7 +749,7 @@ const VIEWS={home:'Home',portfolio:'Projects',meetings:'Ceremonies',board:'Board
 const PT={portfolio:['Projects','Health, earned value and milestones across the portfolio'],meetings:['Ceremonies','Every meeting your projects run, by week'],board:['Boards','Work in motion across people and projects'],work:['Work','Project › Initiative › Epic › Story › Task'],people:['People','Who works on what, and how loaded they are'],staff:['Staffing','Drag people onto projects and into roles. Totals update as you go'],raci:['RACI','Who is responsible, accountable, consulted and informed'],raid:['RAID','Risks, assumptions, issues and dependencies'],access:['Access','Who has, or still needs, which systems'],notes:['Meeting notes','Turn a transcript into decisions, actions and RAID items'],reports:['Reports','A written status summary and an infographic, built from live data']};
 const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',portfolio:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/>',meetings:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',board:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',work:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3 3 0 0 1 0 6M17.5 14c2.5.5 4 2.6 4 5"/>',staff:'<circle cx="7" cy="7" r="3"/><path d="M2 16c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M9 19h3"/>',raci:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',raid:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',access:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
 let curId=null;
-function route(){const h=location.hash.slice(1);if(h.startsWith('project-')&&proj(h.slice(8))){view='project';curId=h.slice(8)}else if(h.startsWith('person-')&&pers(h.slice(7))){view='person';curId=h.slice(7)}else view=VIEWS[h]?h:'home'}
+function route0(){const h=location.hash.slice(1);if(h.startsWith('project-')&&proj(h.slice(8))){view='project';curId=h.slice(8)}else if(h.startsWith('person-')&&pers(h.slice(7))){view='person';curId=h.slice(7)}else view=VIEWS[h]?h:'home'}
 let view='home',weekOff=0,showStand=false,groupBy='project',sprintOnly=false,bq='',showBl=false,sq='',raciPid=null,raidType='',heatSel=null,openPid=null,lastReport=null,notesPre=null,attAll=false;
 const SEVC={3:'var(--r)',2:'var(--acc)',1:'var(--a)'};
 function render(){
@@ -631,7 +783,7 @@ function paint(){const tls=$('#tls');if(!tls)return;const W=tls.clientWidth,narr
 const tlro=new ResizeObserver(paint);
 
 function findMeeting(id){if(!id)return null;const[a,b,c]=id.split('~');if(c&&CER[b])return meetingsOn(c).find(m=>m.id===id);if(a==='pf')return meetingsOn(b).find(m=>m.id===id);return S.meetings.find(m=>m.id===id)}
-function meetingModal(id){const m=findMeeting(id);if(!m)return;const p=proj(m.project_id),c=CER[m.type];
+function meetingModal0(id){const m=findMeeting(id);if(!m)return;const p=proj(m.project_id),c=CER[m.type];
  modal(`<div class="hd"><div><div class="sub">${esc(fmtD(m.date))} · ${esc(m.time)} · ${m.dur} min</div><h2>${esc(mtitle(m))}</h2></div><button class="sm" data-close>Close</button></div>
  <p style="margin-top:0">${p?ptag(p.id):'All projects'}</p><p>${esc(c.info)}</p>
  ${p&&p.sprint_goal&&['planning','review','standup','refinement'].includes(m.type)?`<p><b>Sprint goal:</b> ${esc(p.sprint_goal)}</p>`:''}
@@ -644,7 +796,7 @@ const BCOLS=['To do','In progress','Review','Done'],CCOL={Backlog:'#6b7896','To 
 /* Staffing */
 const secs=pid=>S.sections.filter(x=>x.project_id===pid).sort((a,b)=>(a.ord||0)-(b.ord||0));
 const secOf=a=>{const l=secs(a.project_id);return l.some(x=>x.id===a.section_id)?a.section_id:l[0]?.id};
-function vStaff(vp,ids){
+function vStaff0(vp,ids){
  const cl=p=>p.team_id==='t7'||p.kind==='Client';
  const pool=S.people.filter(p=>!sq||(p.name+' '+p.role).toLowerCase().includes(sq)).sort((a,b)=>cl(a)-cl(b)||S.teams.findIndex(t=>t.id===a.team_id)-S.teams.findIndex(t=>t.id===b.team_id));
  const pc=p=>{const a=alloc(p.id),ov=a>100;return `<div class="spc dg" data-kind="person" data-su="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}, ${a}% booked">${av(p.id)}<div class="pn"><b>${esc(p.name)}</b><div class="sub">${esc(p.role)}</div></div>${cl(p)?'<span class="sub" style="font-size:12px">Client</span>':`<div class="pl"><span class="sub ${ov?'late':''}" style="font-size:12px">${a}%</span><div class="wlb"><i class="${ov?'r':''}" style="width:${Math.min(100,a)}%"></i></div></div>`}</div>`};
@@ -660,7 +812,7 @@ function vStaff(vp,ids){
  ${pool.map(pc).join('')}</div>
  <div class="spg">${vp.map(panel).join('')||'<p class="empty">No projects selected.</p>'}</div></div>
  <p class="note">Click a person to add them without dragging, or click a project member to change their allocation, move them to another section or remove them. Section names are editable: click one to rename it. Changes are saved in this browser only.</p></section>`}
-function bindStaff(){const q=$('#sq');if(q)q.oninput=e=>{sq=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const n=$('#sq');n.focus();n.setSelectionRange(p,p)};
+function bindStaff0(){const q=$('#sq');if(q)q.oninput=e=>{sq=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const n=$('#sq');n.focus();n.setSelectionRange(p,p)};
  document.querySelectorAll('[data-secn]').forEach(i=>{i.onkeydown=e=>{if(e.key==='Enter')i.blur()};i.onchange=()=>{const sc=S.sections.find(x=>x.id===i.dataset.secn),n=i.value.trim();if(sc&&n&&n!==sc.name){put('sections',{...sc,name:n});toast('Section renamed')}}});
  document.querySelectorAll('[data-addsec]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const n=new FormData(f).get('n').trim(),pid=f.dataset.addsec;if(!n)return;put('sections',{id:uid('s'),project_id:pid,name:n,ord:secs(pid).length});toast('Section added')})}
 function asgModal(aid){const a=S.assignments.find(x=>x.id===aid);if(!a)return;const p=proj(a.project_id),u=pers(a.person_id),sid=secOf(a);
@@ -954,10 +1106,10 @@ function inbox(ids){const ap=approvals(ids),ag=todayAgenda(ids),now=new Date(),h
  <div class="agl">${ag.map(e=>`<${e.m?'button':'div'} class="ag ${e.t<hm&&e.src!=='DCC'?'past':''}" ${e.m?`data-m="${esc(e.m)}"`:''}><span class="tm">${esc(e.t)}</span><span class="bar" style="background:${e.c||(e.src==='Outlook'?'#2f80ed':'#ea4335')}"></span><span class="x"><b>${esc(e.title)}</b><span class="sub">${e.d} min · ${e.src==='DCC'?'Ceremony':e.src}</span></span></${e.m?'button':'div'}>`).join('')||'<p class="empty">Nothing on your calendar today.</p>'}</div></div>`}
 
 /* ===== Home ===== */
-function vHome(vp,ids,att){
+function vHome0(vp,ids,att){
  const c={G:0,A:0,R:0,D:0,P:0};vp.forEach(p=>c[p.rag]++);
  const live=vp.filter(p=>['G','A','R'].includes(p.rag));
- const tiles=[...vp].sort((a,b)=>'RAGPD'.indexOf(a.rag)-'RAGPD'.indexOf(b.rag)).map(p=>{const z=['G','A','R'].includes(p.rag)?burnSeries(p):null,late=z&&z.fin>z.e+7;
+ const tiles=[...vp].sort((a,b)=>byOrd(a,b)).map(p=>{const z=['G','A','R'].includes(p.rag)?burnSeries(p):null,late=z&&z.fin>z.e+7;
   return `<button class="tile" data-p="${esc(p.id)}" style="--pc:${esc(p.color)}">${badge(p.rag,66)}<span class="tn"><i></i>${esc(sname(p))}</span><span class="sub">${p.rag==='P'?'Starts '+esc(fmt(p.start_date)):p.rag==='D'?'Delivered':p.progress+'% done'}${z?` · <span class="${late?'late':''}">${late?'late ~'+(z.fin-z.e)+'d':'on pace'}</span>`:''}</span></button>`}).join('');
  const shown=attAll?att:att.slice(0,4);
  return `<section class="band"><div class="homeg">
@@ -970,7 +1122,7 @@ function vHome(vp,ids,att){
  <ul class="att att2">${shown.length?shown.map(a=>`<li ${a.go?`data-go="${a.go}" data-gp="${esc(a.pid||'')}"`:`data-p="${esc(a.pid)}"`} tabindex="0"><span class="dot" style="background:${SEVC[a.sev]}"></span><div><div class="t">${esc(a.t)}</div><div class="w">${a.pid&&!a.go?esc(sname(proj(a.pid)))+' · ':''}${esc(a.w)}</div></div><span class="d ${a.late?'late':''}">${esc(fmt(a.d))}</span></li>`).join(''):'<li class="empty">Nothing needs you this week.</li>'}</ul></div></div></section>`}
 
 /* ===== Projects ===== */
-function prow(p){const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.round(p.spent/p.budget*100)):0,st=-diff(p.last_update),sp=sprint(p),o=pexp.has(p.id);
+function prow0(p){const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.round(p.spent/p.budget*100)):0,st=-diff(p.last_update),sp=sprint(p),o=pexp.has(p.id);
  const u=S.updates.filter(x=>x.project_id===p.id).sort((a,b)=>b.date.localeCompare(a.date))[0],ms=S.milestones.filter(m=>m.project_id===p.id&&!m.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3),rd=S.raid.filter(r=>r.project_id===p.id&&r.status==='open').sort((a,b)=>rate(b)-rate(a)).slice(0,3),team=S.assignments.filter(a=>a.project_id===p.id);
  return `<div class="pr ${o?'open':''}" style="--pc:${esc(p.color)}"><div class="prh" data-p="${esc(p.id)}" tabindex="0">
  <button class="sm exp" data-pexp="${esc(p.id)}" aria-expanded="${o}" aria-label="${o?'Collapse':'Expand'} ${esc(p.name)}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -985,8 +1137,8 @@ function prow(p){const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.r
  <div><h4>Milestones</h4>${ms.map(m=>`<div class="mi"><span>${esc(m.title)}</span><span class="sub ${diff(m.due)<0?'late':''}">${esc(fmt(m.due))}</span></div>`).join('')||'<p class="sub">None open</p>'}</div>
  <div><h4>Top risks and issues</h4>${rd.map(r=>`<div class="mi"><span><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</span></div>`).join('')||'<p class="sub">Nothing open</p>'}</div>
  <div><h4>Team</h4><div class="avs">${team.slice(0,10).map(a=>av(a.person_id)).join('')}</div><div class="tools" style="margin-top:10px"><a class="sm btnl" href="#project-${esc(p.id)}">Open dashboard</a><button class="sm" data-drawer="${esc(p.id)}">Post status</button></div></div></div>`:''}</div>`}
-function vPortfolio(vp,ids){
- const list=[...vp].sort((a,b)=>'RAGPD'.indexOf(a.rag)-'RAGPD'.indexOf(b.rag)||a.end_date.localeCompare(b.end_date));
+function vPortfolio0(vp,ids){
+ const list=[...vp].sort((a,b)=>byOrd(a,b)||a.end_date.localeCompare(b.end_date));
  const open=S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open'&&r.type==='R');let h='<div></div><div class="lab">Low impact</div><div class="lab">Medium</div><div class="lab">High</div>';
  for(const l of [3,2,1]){h+=`<div class="lab">${['','Unlikely','Possible','Likely'][l]}</div>`;for(const i of [1,2,3]){const n=open.filter(r=>r.likelihood===l&&r.impact===i).length,s=l*i,k=s>=6?'R':s>=3?'A':'G';h+=`<div class="c ${k} ${heatSel===l+'-'+i?'on':''}" data-h="${l}-${i}" role="button" tabindex="0" aria-label="${n} risks">${n||''}</div>`}}
  const hs=heatSel?open.filter(r=>r.likelihood+'-'+r.impact===heatSel):open.filter(r=>score(r)>=6);
@@ -1006,7 +1158,7 @@ const CERX={standup:['Scrum, Kanban','Daily','The developers','Today’s plan an
  sdr:['Kanban','Every two weeks','Team, client service owner','Flow metrics and service-level actions'],sync:['Hybrid','Weekly','Delivery team','Updated schedule and issue owners'],
  status:['All methods','Weekly','DM, project lead, client contact','Status note, RAID updates'],steer:['Governance','Monthly or on escalation','Sponsor, DM, leads','Decisions and approved changes'],
  phase:['Predictive, hybrid','End of each phase','Sponsor, DM, leads','Go or no-go for the next phase'],portfolio:['Portfolio','Weekly','DM and leadership','Escalations and resourcing calls']};
-function vMeetings(vp,ids){const wk=weekMeetings(weekOff,ids);
+function vMeetings0(vp,ids){const wk=weekMeetings(weekOff,ids);
  const all=wk.flatMap(d=>d.list),hrs=all.reduce((a,m)=>a+m.dur,0)/60,stand=all.filter(m=>m.type==='standup').length;
  return `<section class="band"><div class="wrap"><div class="hd"><h2>Week of ${esc(fmt(add(MON+weekOff*7)))}</h2><p>${all.length} meetings · ${hrs.toFixed(1)} hours</p></div>
  <div class="tools" style="margin-bottom:12px">${msel('proj','Projects',projOpts(),sel)}<div class="seg"><button class="sm" data-wk="-1">‹ Prev</button><button class="sm ${weekOff?'':'on'}" data-wk="0">This week</button><button class="sm" data-wk="1">Next ›</button></div>
@@ -1014,7 +1166,7 @@ function vMeetings(vp,ids){const wk=weekMeetings(weekOff,ids);
  <div class="cal">${wk.map(d=>{const l=d.list.filter(m=>showStand||m.type!=='standup'),ns=d.list.filter(m=>m.type==='standup').length;return `<div class="day ${d.ds===add(0)?'today':''}"><h3>${esc(fmtD(d.ds))}</h3>${l.map(evBtn).join('')||'<p class="sub">No key ceremonies</p>'}${!showStand&&ns?`<p class="sub">+ ${ns} standups</p>`:''}</div>`}).join('')}</div></div></section>
  <section class="band"><div class="wrap"><div class="hd"><h2>Ceremony guide</h2><p>What each meeting is for, so every invite has a purpose</p></div>
  <div class="cg">${Object.entries(CER).map(([k,c])=>{const x=CERX[k];return `<div class="cgc"><div class="cgh"><b>${esc(c.n)}</b><span class="pill N">${c.dur} min</span></div><div class="sub">${esc(x[0])} · ${esc(x[1])}</div><p>${esc(c.info.replace(/^[^:]+:\s*/,''))}</p><div class="cgf"><span><i>Who</i>${esc(x[2])}</span><span><i>Output</i>${esc(x[3])}</span></div></div>`}).join('')}</div></div></section>`}
-function cerModal(){const vp=act();modal(`<div class="hd"><h2>Add a ceremony</h2><button class="sm" data-close>Close</button></div><form class="f" id="cf">
+function cerModal0(){const vp=act();modal(`<div class="hd"><h2>Add a ceremony</h2><button class="sm" data-close>Close</button></div><form class="f" id="cf">
  <div class="r"><label>Project<select name="project_id">${vp.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label><label>Type<select name="type">${Object.entries(CER).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('')}</select></label></div>
  <label>Title (optional)<input name="title" placeholder="For example: Sprint 4 review with the sponsor"></label>
  <div class="r"><label>Date<input name="date" type="date" value="${add(1)}" required></label><label>Time<input name="time" type="time" value="10:00" required></label><label>Minutes<input name="dur" type="number" min="5" step="5" value="60"></label></div>
@@ -1030,7 +1182,7 @@ function vBoard(vp,ids){
  const open=l=>l.filter(t=>t.status!=='Done'),pts=l=>l.reduce((a,t)=>a+(+t.points||0),0),wip=l=>l.filter(t=>t.status==='In progress').length;
  const bar=(load,cap,unit)=>{const ov=load>cap;return `<div class="wl"><div class="wlb"><i class="${ov?'r':''}" style="width:${Math.min(100,cap?load/cap*100:0)}%"></i></div><span class="sub ${ov?'late':''}" style="white-space:nowrap">${load} / ${cap} ${unit}</span></div>`};
  let lanes;
- if(gb==='project')lanes=vp.map(p=>{const l=ts.filter(t=>t.project_id===p.id);return {k:p.id,l,h:`<div class="lt"><span class="pdot" style="background:${esc(p.color)};color:${esc(p.color)};margin:0"></span><div style="min-width:0"><a href="#project-${esc(p.id)}">${esc(p.name)}</a><div class="sub">${esc(p.client||'')}</div></div></div><div class="sub">${l.length} tasks · ${pts(open(l))} open pts</div>${wm(p.rag)}`,cls:'hasw',st:`--sc:${SCOL[p.rag]}`}}).filter(x=>!bpeople.size||x.l.length);
+ if(gb==='project')lanes=vp.map(p=>{const l=ts.filter(t=>t.project_id===p.id);return {k:p.id,l,h:`<div class="lt"><span class="pdot" style="background:${esc(p.color)};color:${esc(p.color)};margin:0"></span><div style="min-width:0"><a href="#project-${esc(p.id)}">${esc(p.name)}</a><div class="sub">${esc(p.client||'')}</div></div></div><div class="sub">${l.length} tasks · ${pts(open(l))} open pts</div>${wm(p.rag)}`,cls:'hasw',lc:p.color,st:`--sc:${SCOL[p.rag]}`}}).filter(x=>!bpeople.size||x.l.length);
  else if(gb==='person')lanes=S.people.filter(p=>p.kind!=='Client'&&p.team_id!=='t7').map(p=>{const l=ts.filter(t=>t.assignee_id===p.id),w=wip(l),allT=S.tasks.filter(t=>t.assignee_id===p.id&&t.status!=='Done'&&t.status!=='Backlog'&&ids.has(t.project_id)),cap=capOf(p.id);return {k:p.id,l,has:l.length||S.assignments.some(a=>a.person_id===p.id&&ids.has(a.project_id)&&+a.alloc>0),h:`<div class="lt">${av(p.id,1)}<div style="min-width:0"><a href="#person-${esc(p.id)}">${esc(p.name)}</a><div class="sub">${esc(p.role)}</div></div></div>${w>3?`<span class="wipf">Over WIP limit · ${w} in progress</span>`:''}${bar(pts(allT),cap,'pts')}`}}).filter(x=>x.has);
  else lanes=S.teams.filter(t=>t.id!=='t7').map(tm=>{const ps=S.people.filter(p=>p.team_id===tm.id),l=ts.filter(x=>pers(x.assignee_id)?.team_id===tm.id),cap=ps.reduce((a,p)=>a+capOf(p.id),0);return {k:tm.id,l,h:`<div class="lt"><span class="av lg" style="background:${TEAMC[tm.id]}">${esc(ini(tm.name))}</span><div style="min-width:0"><b>${esc(tm.name)}</b><div class="sub">${ps.length} people</div></div></div><div class="avs">${ps.slice(0,6).map(p=>av(p.id)).join('')}</div>${bar(pts(open(l)),cap,'pts')}`}}).filter(x=>x.l.length);
  const card=t=>{const late=t.status!=='Done'&&diff(t.due)<0,p=proj(t.project_id);return `<div class="kc dg ${late?'late':''}" data-kind="task" data-t="${esc(t.id)}" tabindex="0" aria-label="${esc(t.title)}, ${esc(t.status)}"><div class="kt"><span class="pdot" style="background:${esc(p?.color)};color:${esc(p?.color)}"></span><span>${esc(t.title)}</span></div>${gb==='project'?'':`<div class="kp">${esc(sname(p))}</div>`}<div class="km"><span class="pts ${estMode}">${est(t.points)}</span>${late?`<span class="sub late" style="font-size:12px">Due ${esc(fmt(t.due))}</span>`:''}${gb==='person'?'':av(t.assignee_id)}</div></div>`};
@@ -1041,7 +1193,7 @@ function vBoard(vp,ids){
  <input type="search" id="bq" placeholder="Search tasks" value="${esc(bq)}" aria-label="Search tasks"><label class="chk"><input type="checkbox" id="spo" ${sprintOnly?'checked':''}> Sprint only</label><label class="chk"><input type="checkbox" id="sbl" ${showBl?'checked':''}> Backlog</label><button class="pri" id="addT">+ Add task</button></div>
  ${estKey()}
  <div class="wrap" style="padding:12px"><div class="kscroll"><div class="kbx" style="--n:${cols.length}"><div class="corner sub" style="align-self:end;padding:4px 6px">${lanes.length} ${gb==='person'?'people':gb==='team'?'teams':'projects'}${bpeople.size?' · '+bpeople.size+' people':''}</div>${cols.map(c=>`<div class="ch">${c==='Done'?`<img src="status/done.png" alt="" width="22" height="22" style="margin:-4px 0">`:`<span class="cd" style="background:${CCOL[c]}"></span>`}${c}<span class="cnt">${tot(c)}</span></div>`).join('')}
- ${lanes.map(l=>`<div class="lh ${l.cls||''}" style="${l.st||''}">${l.h}</div>`+cols.map(c=>`<div class="cell dz" data-accept="task" data-col="${c}" data-lane="${esc(l.k)}">${l.l.filter(t=>t.status===c).map(card).join('')}</div>`).join('')).join('')}</div></div>
+ ${lanes.map(l=>`<div class="lane" style="--lc:${esc(l.lc||'#3a4a74')}"><div class="lh ${l.cls||''}" style="${l.st||''}">${l.h}</div>`+cols.map(c=>`<div class="cell dz" data-accept="task" data-col="${c}" data-lane="${esc(l.k)}">${l.l.filter(t=>t.status===c).map(card).join('')}</div>`).join('')+'</div>').join('')}</div></div>
  ${lanes.length?'':'<p class="empty">No tasks match.</p>'}</div>
  <p class="note">Drag a card to change its status${gb==='person'?', or drop it in another person’s row to reassign it':''}. On a phone, press and hold a card, then drag. Click a card to edit it. Red cards are past due.</p></section>`}
 function bindBoard(){
@@ -1049,7 +1201,7 @@ function bindBoard(){
  $('#spo').onchange=e=>{sprintOnly=e.target.checked;render()};$('#sbl').onchange=e=>{showBl=e.target.checked;render()};$('#addT').onclick=()=>taskModal()}
 
 /* ===== Project dashboard: one screen on desktop ===== */
-function vProject(pid){const p=proj(pid);if(!p)return'<section class="band"><div class="wrap"><p class="empty">Project not found.</p></div></section>';
+function vProject0(pid){const p=proj(pid);if(!p)return'<section class="band"><div class="wrap"><p class="empty">Project not found.</p></div></section>';
  const e=evm(p),sp=sprint(p),u=S.updates.filter(x=>x.project_id===pid).sort((a,b)=>b.date.localeCompare(a.date))[0];
  const team=S.assignments.filter(a=>a.project_id===pid),cli=team.filter(a=>pers(a.person_id)?.kind==='Client'),own=team.filter(a=>pers(a.person_id)?.kind!=='Client');
  const raid=S.raid.filter(r=>r.project_id===pid&&r.status==='open').sort((a,b)=>rate(b)-rate(a));
@@ -1083,7 +1235,7 @@ function wInit(){if(wcol)return;wcol=new Set(S.stories.map(s=>s.id))}
 const wtag=t=>`<span class="wl2" style="--lc:${LVC[t]||'#98a6c2'}">${t}</span>`;
 function wnode(id,level,head,kids,count){const c=wcol.has(id);
  return `<div class="tn ${c?'wcl':''}" style="--lc:${LVC[level]||'#98a6c2'}"><div class="tnh"><button class="tg" data-wtog="${esc(id)}" aria-expanded="${!c}" aria-label="${c?'Expand':'Collapse'}">${c?'+':'−'}</button>${head}${c&&count?`<span class="hid">${count} hidden</span>`:''}</div>${c?'':`<div class="tnc"><button class="rail" data-wtog="${esc(id)}" aria-label="Collapse"></button><div class="tnk">${kids}</div></div>`}</div>`}
-function vWork(vp){wInit();const q=wq.toLowerCase(),hit=t=>!q||t.toLowerCase().includes(q);
+function vWork0(vp){wInit();const q=wq.toLowerCase(),hit=t=>!q||t.toLowerCase().includes(q);
  const task=t=>`<div class="tk2 ${t.status==='Done'?'dn':''}" data-t="${esc(t.id)}" tabindex="0">${wtag('Task')}<span class="tt">${esc(t.title)}</span><span class="pill ${t.status==='Done'?'G':['In progress','Review'].includes(t.status)?'A':'N'}">${esc(t.status)}</span><span class="pts ${estMode}">${est(t.points)}</span>${av(t.assignee_id)}<span class="sub ${t.status!=='Done'&&diff(t.due)<0?'late':''}">${esc(fmt(t.due))}</span></div>`;
  const story=s=>{const ts=tasksOf(s.id).filter(t=>hit(t.title)||hit(s.title));if(q&&!ts.length&&!hit(s.title))return '';const st=stOf(s.id);
   return wnode(s.id,'Story',`${wtag('Story')}<b class="tt">${esc(s.title)}</b>${stPill(st)}<span class="sub">${ptsOf(s.id)} pts · ${pl(tasksOf(s.id).length,'task')}</span>`,ts.map(task).join('')||'<p class="sub">No tasks yet.</p>',ts.length)};
@@ -1109,7 +1261,7 @@ function orgLayout(){const W=184,H=86,GX=22,GY=46,ST=H+12;const inn=S.people.fil
   const w=Math.max(1,c-col);pos[p.id]={x:(col+(w-1)/2)*(W+GX),y};return w}
  let col=0;for(const r of roots)col+=lay(r,col,0);
  const mx=Math.max(...Object.values(pos).map(v=>v.x))+W,my=Math.max(...Object.values(pos).map(v=>v.y))+H;return{pos,links,W,H,mx,my}}
-function vPeople(vp,ids){const L=orgLayout(),{pos,W,H}=L,hl=sel.size?new Set(S.assignments.filter(a=>sel.has(a.project_id)).map(a=>a.person_id)):null;
+function vPeople0(vp,ids){const L=orgLayout(),{pos,W,H}=L,hl=sel.size?new Set(S.assignments.filter(a=>sel.has(a.project_id)).map(a=>a.person_id)):null;
  let svg='';for(const [a,b,stk] of L.links){const p=pos[a],c=pos[b];if(!p||!c)continue;const px=p.x+W/2,py=p.y+H,mid=py+20,cx=c.x+W/2;
   svg+=stk?`<path d="M${px} ${py}V${mid}H${c.x-12}V${c.y+H/2}H${c.x}" class="ol"/>`:`<path d="M${px} ${py}V${mid}H${cx}V${c.y}" class="ol"/>`}
  for(const p of S.people)for(const d of p.dotted||[]){const a=pos[p.id],b=pos[d];if(!a||!b)continue;const x1=a.x+W/2,y1=a.y+H/2,x2=b.x+W/2,y2=b.y+H/2,cxm=(x1+x2)/2,cym=Math.min(y1,y2)-60;
@@ -1130,7 +1282,7 @@ function bindOrg(){const o=$('#org'),i=$('#orgi');if(!o)return;const cw=o.client
  document.querySelectorAll('[data-oz]').forEach(b=>b.onclick=()=>{const z=+b.dataset.oz;if(!z){Object.assign(orgV,fit())}else{const s=Math.max(.3,Math.min(2.2,orgV.s*(z>0?1.2:1/1.2))),cx=cw/2,cy=ch/2;orgV.x=cx-(cx-orgV.x)*s/orgV.s;orgV.y=cy-(cy-orgV.y)*s/orgV.s;orgV.s=s}ap()})}
 
 /* ===== RACI: per project, or by person ===== */
-function raciTable(p){const ppl=[...new Set(S.assignments.filter(a=>a.project_id===p.id).map(a=>a.person_id))];const rows=S.raci.filter(r=>r.project_id===p.id),gaps=rows.filter(raciCheck).length;
+function raciTable0(p){const ppl=[...new Set(S.assignments.filter(a=>a.project_id===p.id).map(a=>a.person_id))];const rows=S.raci.filter(r=>r.project_id===p.id),gaps=rows.filter(raciCheck).length;
  return `<details class="wrap rsec" ${secClosed.has('rc'+p.id)?'':'open'} data-sec="rc${esc(p.id)}" style="--pc:${esc(p.color)}"><summary><span class="pdot" style="background:${esc(p.color)};color:${esc(p.color)};margin:0"></span><b>${esc(p.name)}</b><span class="sub">${pl(rows.length,'activity','activities')} · ${ppl.length} people</span>${gaps?`<span class="pill R">${pl(gaps,'gap')}</span>`:'<span class="pill G">All clear</span>'}</summary>
  <div class="scroll"><table class="raci"><thead><tr><th>Activity</th>${ppl.map(u=>`<th style="text-align:center"><a href="#person-${esc(u)}" style="text-decoration:none" title="${esc(person(u))}">${av(u)}<div class="sub">${esc(first(u))}</div></a></th>`).join('')}<th>Check</th></tr></thead>
  <tbody>${rows.map(r=>{const c=raciCheck(r);return `<tr><td><b>${esc(r.activity)}</b></td>${ppl.map(u=>{const v=r.roles[u]||'';return `<td class="x"><button class="sm ${v?'r'+v:''}" data-rc="${esc(r.id)}" data-ru="${esc(u)}" aria-label="${esc(person(u))}: ${v||'none'}">${v||'·'}</button></td>`}).join('')}<td class="${c?'late':''}" style="white-space:nowrap">${c||'OK'}</td></tr>`}).join('')}</tbody></table></div>
@@ -1146,7 +1298,7 @@ function vRaci(vp){const RN={R:'Responsible',A:'Accountable',C:'Consulted',I:'In
 
 /* ===== RAID: separated per project ===== */
 let raidClosed=false,secClosed=new Set();
-function vRaid(vp,ids){const ratingCell=r=>r.type==='R'?`<span class="pill ${score(r)>=6?'R':score(r)>=3?'A':'G'}">${score(r)}/9</span>`:r.type==='I'?`<span class="pill ${r.severity>=3?'R':r.severity===2?'A':'G'}">${['','Low','Med','High'][r.severity]||''}</span>`:'';
+function vRaid0(vp,ids){const ratingCell=r=>r.type==='R'?`<span class="pill ${score(r)>=6?'R':score(r)>=3?'A':'G'}">${score(r)}/9</span>`:r.type==='I'?`<span class="pill ${r.severity>=3?'R':r.severity===2?'A':'G'}">${['','Low','Med','High'][r.severity]||''}</span>`:'';
  const types=raidType?[raidType]:['R','A','I','D'];
  const item=r=>{const late=r.status==='open'&&diff(r.due)<0;return `<div class="ri ${r.status==='closed'?'done':''}"><div class="rit"><b>${esc(r.title)}</b>${ratingCell(r)}</div><div class="sub">${av(r.owner_id)} ${esc(first(r.owner_id))} · <span class="${late?'late':''}">${esc(fmt(r.due))}</span></div>${r.notes?`<div class="sub rin">${esc(r.notes)}</div>`:(r.type==='R'&&r.status==='open'?'<div class="sub late">No response yet</div>':'')}${r.status==='open'?`<button class="sm ric" data-close-raid="${esc(r.id)}">Close</button>`:''}</div>`};
  const sec=p=>{const all=S.raid.filter(r=>r.project_id===p.id),op=all.filter(r=>r.status==='open'),hi=op.filter(r=>rate(r)>=6).length,k='rd'+p.id,o=!secClosed.has(k);
@@ -1220,6 +1372,412 @@ function bindReports(vp,ids){const md=()=>repMarkdown(act(),new Set(act().map(p=
  const c=$('#repCopy');if(c)c.onclick=()=>copy(md());
  const m=$('#repMd');if(m)m.onclick=()=>{const b=new Blob([md()],{type:'text/markdown'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`portfolio-status-${add(0)}.md`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  $('#repPrint').onclick=()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}}
+
+/* ===== Round 4: shell, ordering, projects, boards, project tabs ===== */
+const ORD='PRAGXD',byOrd=(a,b)=>ORD.indexOf(a.rag)-ORD.indexOf(b.rag);
+Object.assign(SHORTN,{p2:'Exec KPIs'});
+let ptab='overview',sideC=!!PREF.side,chipDrop=false;
+function route(){const h=decodeURIComponent(location.hash.slice(1));const [a,b]=h.split('/');
+ if(a.startsWith('project-')&&proj(a.slice(8))){view='project';curId=a.slice(8);ptab=['raci','raid','team'].includes(b)?b:'overview'}
+ else if(a.startsWith('person-')&&pers(a.slice(7))){view='person';curId=a.slice(7)}else view=VIEWS[a]?a:'home'}
+function chipsHTML(){const ps=S.projects.filter(p=>p.phase!=='Closed').sort(byOrd);
+ if(chipDrop)return `<button class="chip ${sel.size?'':'on'}" data-chip="">All projects</button>${msel('proj','Projects',ps.map(p=>[p.id,p.name,p.color]),sel)}<span class="chsel">${[...sel].map(proj).filter(Boolean).map(p=>`<span class="ptag"><i style="background:${esc(p.color)}"></i>${esc(sname(p))}</span>`).join('')}</span>`;
+ return `<button class="chip ${sel.size?'':'on'}" data-chip="">All projects</button>`+ps.map(p=>`<button class="chip ${sel.has(p.id)?'on':''}" data-chip="${esc(p.id)}" title="${esc(p.name)}" aria-pressed="${sel.has(p.id)}"><i style="background:${esc(p.color)};flex:none"></i><span>${esc(sname(p))}</span></button>`).join('')}
+function fitChips(){const c=$('#chips');if(!c)return;chipDrop=false;c.classList.remove('drop');c.innerHTML=chipsHTML();
+ if(innerWidth>900&&c.scrollWidth>c.clientWidth+2){chipDrop=true;c.classList.add('drop');c.innerHTML=chipsHTML()}}
+const render0b=render;
+render=function(){render0b();fitChips();document.querySelector('.app').classList.toggle('sc',sideC);const t=$('#sideT');if(t){t.setAttribute('aria-label',sideC?'Show menu':'Hide menu');t.title=sideC?'Show menu':'Hide menu'}afterR.forEach(f=>f())};
+const afterR=[];
+addEventListener('resize',()=>{clearTimeout(window.__fc);window.__fc=setTimeout(fitChips,120)});
+
+/* Home: Planning left, Done and Delivered on the right */
+function vHome(vp,ids,att){return vHome0([...vp].sort(byOrd),ids,att)}
+
+/* Projects: two-line rows, status border, badge on the left */
+function prow(p){const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.round(p.spent/p.budget*100)):0,st=-diff(p.last_update),o=pexp.has(p.id),sp=sprint(p);
+ const u=S.updates.filter(x=>x.project_id===p.id).sort((a,b)=>b.date.localeCompare(a.date))[0],ms=S.milestones.filter(m=>m.project_id===p.id&&!m.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3),rd=S.raid.filter(r=>r.project_id===p.id&&r.status==='open').sort((a,b)=>rate(b)-rate(a)).slice(0,3),team=S.assignments.filter(a=>a.project_id===p.id);
+ return `<div class="pr2 hasw ${o?'open':''}" style="--sc:${SCOL[p.rag]};--pc:${esc(p.color)}">${wm(p.rag)}<div class="prh2" data-p="${esc(p.id)}" tabindex="0">
+ <button class="sm exp" data-pexp="${esc(p.id)}" aria-expanded="${o}" aria-label="${o?'Collapse':'Expand'} ${esc(p.name)}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+ ${badge(p.rag,54)}
+ <div class="c2 pn"><b><i class="pdot2" style="background:${esc(p.color)}"></i>${esc(p.name)}</b><span class="sub">${esc(p.client)} · ${esc(p.method)} · ${esc(p.phase)}</span></div>
+ <div class="c2"><span class="sub">Lead</span><span class="ln">${av(p.owner_id)} ${esc(first(p.owner_id))}</span></div>
+ <div class="c2"><span class="sub">${p.progress}% done · ${burn}% spent</span><div class="meter"><i style="width:${p.progress}%;background:var(--grad)"></i><u style="left:${burn}%"></u></div></div>
+ <div class="c2"><span class="sub">CPI / SPI</span><span>${p.rag==='P'?'<span class="sub">Not started</span>':`<span class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</span> / <span class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</span>`}</span></div>
+ <div class="c2 nm"><span class="sub">Next milestone${nm?` · <span class="${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}</span>`:''}</span><span class="el" title="${nm?esc(nm.title):''}">${nm?esc(nm.title):p.rag==='D'?'All delivered':'None open'}</span></div>
+ <div class="c2 n"><span class="sub">Updated</span><span class="${st>7?'late':''}">${st<=0?'Today':st+'d ago'}</span></div></div>
+ ${o?`<div class="prx"><div><h4>Latest status</h4><p>${u?esc(u.note):'No update yet.'}</p>${sp?`<p class="sub">Sprint ${sp.no}, day ${sp.day} of ${sp.len} · ${sp.dn} of ${sp.tot} pts done</p>`:''}</div>
+ <div><h4>Milestones</h4>${ms.map(m=>`<div class="mi"><span>${esc(m.title)}</span><span class="sub ${diff(m.due)<0?'late':''}">${esc(fmt(m.due))}</span></div>`).join('')||'<p class="sub">None open</p>'}</div>
+ <div><h4>Top risks and issues</h4>${rd.map(r=>`<div class="mi"><span><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</span></div>`).join('')||'<p class="sub">Nothing open</p>'}</div>
+ <div><h4>Team <span class="sub">${team.length}</span></h4><div class="avs">${team.slice(0,10).map(a=>av(a.person_id)).join('')}</div><div class="tools" style="margin-top:10px"><a class="sm btnl" href="#project-${esc(p.id)}">Open dashboard</a><button class="sm" data-xaddp="${esc(p.id)}">+ Add person</button><button class="sm" data-drawer="${esc(p.id)}">Post status</button></div></div></div>`:''}</div>`}
+function vPortfolio(vp,ids){return vPortfolio0([...vp].sort(byOrd),ids)}
+
+/* Add a person to a project */
+function addPersonModal(pid){const p=proj(pid);if(!p)return;const on=new Set(S.assignments.filter(a=>a.project_id===pid).map(a=>a.person_id));
+ const ppl=S.people.filter(u=>!on.has(u.id)).sort((a,b)=>(a.kind==='Client')-(b.kind==='Client')||alloc(a.id)-alloc(b.id));
+ modal(`<div class="hd"><h2>Add a person to ${esc(sname(p))}</h2><button class="sm" data-close>Close</button></div>${ppl.length?`<form class="f" id="apf">
+ <label>Person<select name="u">${ppl.map(u=>`<option value="${esc(u.id)}">${esc(u.name)}, ${esc(u.role)}${u.kind==='Client'?'':` (booked ${alloc(u.id)}%)`}</option>`).join('')}</select></label>
+ <div class="r"><label>Role section<select name="sec">${secs(pid).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label><label>Allocation (%)<input name="alloc" type="number" min="0" max="100" step="5" value="20"></label></div>
+ <p class="sub">They join the project team, its RACI table and its staffing chart.</p><button class="pri">Add to project</button></form>`:'<p>Everyone is already on this project.</p>'}`);
+ const f=$('#apf');if(!f)return;const sync=()=>{const u=pers(f.u.value);if(u?.kind==='Client'){f.alloc.value=0;const c=secs(pid).find(x=>/client/i.test(x.name));if(c)f.sec.value=c.id}};f.u.onchange=sync;sync();
+ f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));closeAll();put('assignments',{id:uid('a'),person_id:d.u,project_id:pid,section_id:d.sec,alloc:+d.alloc||0});toast(`${person(d.u)} added to ${sname(p)}`)}}
+
+/* Project page: Overview, RACI and RAID tabs */
+function vProject(pid){const p=proj(pid);if(!p)return vProject0(pid);
+ let h=vProject0(pid);
+ h=h.replace(/<button class="sm" data-jp="[^"]*" data-jump="raid">RAID<\/button><button class="sm" data-jp="[^"]*" data-jump="raci">RACI<\/button>/,'')
+  .replace(/<a href="#raid" data-jp="[^"]*" data-jump="raid">/,`<a href="#project-${esc(pid)}/raid">`)
+  .replace(/<h2>Team<\/h2><p>([^<]*)<\/p><\/div>/,`<h2>Team</h2><p>$1 · <button class="lnk" data-xaddp="${esc(pid)}">+ Add person</button></p></div>`);
+ const raidN=S.raid.filter(r=>r.project_id===pid&&r.status==='open').length,raciN=S.raci.filter(r=>r.project_id===pid).length,gaps=S.raci.filter(r=>r.project_id===pid&&raciCheck(r)).length;
+ const tabs=`<nav class="ptabs" aria-label="Project sections">${[['overview','Overview',''],['raci','RACI',`${raciN}${gaps?` · <span class="late">${gaps} gap${gaps>1?'s':''}</span>`:''}`],['raid','RAID',`${raidN} open`]].map(([k,n,c])=>`<a href="#project-${esc(pid)}${k==='overview'?'':'/'+k}" class="${ptab===k?'on':''}">${n}${c?`<span class="sub">${c}</span>`:''}</a>`).join('')}</nav>`;
+ const cut=h.indexOf('<section class="band"><div class="pdg">');const head=h.slice(0,cut),body=h.slice(cut);
+ if(ptab==='raci'){const keep=raciMode;const one=vRaci([p]);return head+tabs+one.replace('<section class="band">','<section class="band ptab-b">')}
+ if(ptab==='raid')return head+tabs+vRaid([p],new Set([pid])).replace('<section class="band">','<section class="band ptab-b">');
+ return head+tabs+body}
+
+/* RACI and RAID: project names open the project page at that section */
+function raciTable(p){return raciTable0(p).replace(/<b>([^<]*)<\/b><span class="sub">/,`<a class="rsl" href="#project-${esc(p.id)}/raci" title="Open ${esc(p.name)} at its RACI">$1 <span aria-hidden="true">›</span></a><span class="sub">`)
+ .replace(/<button class="sm">Add<\/button><\/form>/,`<button class="sm">Add</button><button type="button" class="sm" data-xaddp="${esc(p.id)}">+ Add person</button></form>`)}
+function vRaid(vp,ids){let h=vRaid0(vp,ids);for(const p of vp)h=h.replace(`<b>${esc(p.name)}</b>${badge(p.rag,40)}`,`<a class="rsl" href="#project-${esc(p.id)}/raid" title="Open ${esc(p.name)} at its RAID">${esc(p.name)} <span aria-hidden="true">›</span></a>${badge(p.rag,40)}`);return h}
+
+/* Round 4 clicks: capture phase, before the main handler */
+document.addEventListener('click',e=>{const T=e.target;
+ const ap=T.closest('[data-xaddp]');if(ap){e.preventDefault();e.stopImmediatePropagation();return addPersonModal(ap.dataset.xaddp)}
+ if(T.closest('#sideT')){e.stopImmediatePropagation();sideC=PREF.side=!sideC;savePref();render();return}
+ if(T.closest('a.rsl')){e.stopImmediatePropagation();return}
+},true);
+
+/* ===== Round 4: Ceremonies calendar ===== */
+CER.focus={n:'Focus time',dur:120,info:'Protected time with no meetings, for planning, reviews and deep work.'};
+CERX.focus=['Personal','As needed','You','Uninterrupted work, protected on the calendar'];
+const AGENDA={standup:['What moved since yesterday','What is next today','Blockers and who can help'],
+ planning:['Confirm the sprint goal','Review capacity and holidays','Pull and estimate backlog items','Agree the sprint backlog and risks'],
+ refinement:['Walk the top of the backlog','Clarify acceptance criteria','Estimate and split large items','Flag dependencies'],
+ review:['Sprint goal: met or not','Demo of finished work','Stakeholder feedback','Update the backlog and release plan'],
+ retro:['What went well','What did not','One or two actions with owners','Check last retro’s actions'],
+ replenish:['Throughput since last session','WIP limits and blocked items','Pull the next items into Ready'],
+ sdr:['Lead time and throughput trend','Service levels and escalations','Agreed improvements'],
+ sync:['Schedule and critical path','Open issues and owners','Next deliverables'],
+ status:['RAG and headline','Progress since last week','Risks, issues and decisions needed','Next week'],
+ steer:['Health summary','Decisions and approvals needed','Change requests','Escalations'],
+ phase:['Deliverables against exit criteria','Open risks','Go or no-go'],
+ portfolio:['RAG across projects','Cross-project risks and dependencies','Resourcing and bookings','Escalations to leadership'],
+ focus:['Block distractions','Pick one outcome for this block']};
+let cv=PREF.cv||(innerWidth<=900?'day':'wweek'),cAnchor=null,cMine=PREF.cmine||'all',cTypes=new Set(),cTeam='',cAtt='',cq='',standMode=PREF.stand||'group',cSide=!!PREF.cside,cCards=!!PREF.ccards,cTab='cal';
+const H0=8,H1=18;
+const tmin=t=>{const[a,b]=String(t).split(':').map(Number);return a*60+(b||0)},tstr=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const dts=ds=>parse(ds).getDay();
+const mondayOf=ds=>add(-((dts(ds)+6)%7),parse(ds));
+function meetingsOn(ds){const hide=new Set(S.meetings.filter(m=>m.ovr).map(m=>m.ovr));return meetingsOn0(ds).filter(m=>!hide.has(m.id))}
+const isGen=m=>!S.meetings.some(x=>x.id===m.id);
+const mAtt=m=>m.type==='focus'?['u0']:attendees(m);
+const iAttend=m=>m.type==='focus'||!m.project_id||mAtt(m).includes('u0')||proj(m.project_id)?.owner_id==='u0';
+const hashN=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%9973;return h};
+const attRate=m=>m.type==='focus'?100:72+hashN(m.id)%27;
+function cFilter(list,ids){const q=cq.toLowerCase();return list.filter(m=>(!m.project_id||ids.has(m.project_id))&&(!cTypes.size||cTypes.has(m.type))&&(cMine==='all'||iAttend(m))
+ &&(!cTeam||mAtt(m).some(u=>pers(u)?.team_id===cTeam))&&(!cAtt||mAtt(m).includes(cAtt))&&(!q||(mtitle(m)+' '+(proj(m.project_id)?.name||'')).toLowerCase().includes(q)))}
+function cRange(){const a=cAnchor||add(0);if(cv==='day')return[a];if(cv==='month'){const d=parse(a),f=add(0,new Date(d.getFullYear(),d.getMonth(),1)),m0=mondayOf(f);return Array.from({length:42},(_,i)=>add(i,parse(m0)))}
+ if(cv==='agenda')return Array.from({length:14},(_,i)=>add(i,parse(a)));const m=mondayOf(a);return Array.from({length:cv==='week'?7:5},(_,i)=>add(i,parse(m)))}
+/* overlap layout: columns inside each cluster */
+function layDay(list){const ev=list.map(m=>({m,s:tmin(m.time),e:tmin(m.time)+(+m.dur||30)})).sort((a,b)=>a.s-b.s||b.e-a.e);let cl=[],end=-1;const out=[];
+ const flush=()=>{const cols=[];for(const x of cl){let c=cols.findIndex(e=>e<=x.s);if(c<0){c=cols.length;cols.push(0)}cols[c]=x.e;x.c=c}cl.forEach(x=>x.n=cols.length);out.push(...cl);cl=[]};
+ for(const x of ev){if(x.s>=end&&cl.length)flush();cl.push(x);end=Math.max(end,x.e)}if(cl.length)flush();return out}
+function conflictsOf(list){const mine=list.filter(iAttend).map(m=>({m,s:tmin(m.time),e:tmin(m.time)+(+m.dur||30)})),bad=new Set();let pairs=0;
+ for(let i=0;i<mine.length;i++)for(let j=i+1;j<mine.length;j++){const a=mine[i],b=mine[j];if(a.s<b.e&&b.s<a.e&&a.m.date===b.m.date){pairs++;bad.add(a.m.id);bad.add(b.m.id)}}return{pairs,bad}}
+function freeGaps(ds,list,min=60){const mine=list.filter(m=>m.date===ds&&iAttend(m)).map(m=>[tmin(m.time),tmin(m.time)+(+m.dur||30)]).sort((a,b)=>a[0]-b[0]);const out=[];let t=9*60;
+ for(const [s,e] of mine){if(s-t>=min)out.push([t,s]);t=Math.max(t,e)}if(17*60-t>=min)out.push([t,17*60]);return out}
+function withStand(list,ds){if(standMode==='show')return list;const st=list.filter(m=>m.type==='standup'),rest=list.filter(m=>m.type!=='standup');if(standMode==='hide'||!st.length)return rest;
+ const s=Math.min(...st.map(m=>tmin(m.time))),e=Math.max(...st.map(m=>tmin(m.time)+m.dur));return [...rest,{id:'grp~'+ds,type:'standup',grp:st,project_id:null,date:ds,time:tstr(s),dur:Math.max(30,e-s),title:`Standups (${st.length})`}]}
+const pcol=m=>m.type==='focus'?'#5b6ee1':proj(m.project_id)?.color||'#19d3c5';
+function cevHTML(x,bad,big){const m=x.m,top=(Math.max(x.s,H0*60)-H0*60)/60,h=(Math.min(x.e,H1*60)-Math.max(x.s,H0*60))/60,w=100/x.n,p=proj(m.project_id),cf=bad.has(m.id),gr=!!m.grp,att=mAtt(m).length;
+ return `<div class="cev ${m.type==='focus'?'fx':''} ${gr?'grp':''} ${cf?'cf':''} ${h<.5?'tiny':''}" data-cm="${esc(m.id)}" data-ds="${esc(m.date)}" style="--c:${esc(pcol(m))};top:calc(var(--hh)*${top});height:calc(var(--hh)*${h} - 2px);left:calc(${x.c*w}% + 2px);width:calc(${w}% - 4px)" tabindex="0" title="${esc(mtitle(m))}${p?' · '+esc(p.name):''} · ${esc(m.time)}–${tstr(x.e)}${cf?' · Conflict':''}">
+ <b>${cf?'<i class="cfi" aria-label="Conflict">!</i>':''}${esc(mtitle(m))}</b>${h>=.75||big?`<span>${gr?m.grp.map(g=>esc(sname(proj(g.project_id)))).join(', '):p?esc(sname(p)):m.type==='focus'?'Just you':'All projects'}</span>`:''}${h>=1.1||big?`<span class="ct">${esc(m.time)}–${tstr(x.e)}${gr?'':` · <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/></svg>${att}`}</span>`:''}${gr||isGen(m)&&false?'':'<i class="rz" aria-hidden="true"></i>'}</div>`}
+function vMeetings(vp,ids){
+ const days=cRange(),list={};for(const ds of days)list[ds]=cFilter(meetingsOn(ds),ids);
+ const wk=cv==='month'||cv==='agenda'?Array.from({length:5},(_,i)=>add(i,parse(mondayOf(cAnchor||add(0))))):days.filter(d=>dts(d)%6);
+ const wl=wk.flatMap(d=>cv==='month'||cv==='agenda'?cFilter(meetingsOn(d),ids):list[d]||[]);
+ const {pairs,bad}=conflictsOf(days.flatMap(d=>list[d]));const wc=conflictsOf(wl);
+ const mineW=wl.filter(m=>iAttend(m)&&m.type!=='focus'),hrs=mineW.reduce((a,m)=>a+(+m.dur||0),0)/60,att=wl.filter(m=>m.type!=='focus');
+ const avgAtt=att.length?Math.round(att.reduce((a,m)=>a+attRate(m),0)/att.length):0,free=wk.reduce((a,d)=>a+freeGaps(d,cFilter(meetingsOn(d),ids)).reduce((x,[s,e])=>x+(e-s),0),0)/60;
+ const a0=cAnchor||add(0),title=cv==='day'?fmtD(a0):cv==='month'?parse(a0).toLocaleDateString('en-US',{month:'long',year:'numeric'}):`${fmt(days[0])} – ${fmt(days[days.length-1])}`;
+ const tmsel=msel('ctype','Type',Object.entries(CER).map(([k,c])=>[k,c.n,null]),cTypes).replace(/data-msv=/g,'data-xmsv=').replace(/data-msall=/g,'data-xmsall=');
+ const tool=`<div class="ctb"><button class="sm" data-cnav="0">Today</button><div class="seg"><button class="sm" data-cnav="-1" aria-label="Previous">‹</button><button class="sm" data-cnav="1" aria-label="Next">›</button></div><b class="crng">${esc(title)}</b>
+ <div class="seg">${[['day','Day'],['wweek','Work week'],['week','Week'],['month','Month'],['agenda','Agenda']].map(([k,n])=>`<button class="sm ${cv===k&&cTab==='cal'?'on':''}" data-cv="${k}">${n}</button>`).join('')}</div>
+ <div class="seg"><button class="sm ${cMine==='mine'?'on':''}" data-cmine="mine" title="Only meetings you attend">Mine</button><button class="sm ${cMine==='all'?'on':''}" data-cmine="all" title="Every meeting across your projects">Portfolio</button></div>
+ <input type="search" id="cq" placeholder="Search ceremonies" value="${esc(cq)}" aria-label="Search ceremonies"><button class="pri" data-cadd="">+ Add ceremony</button></div>
+ <div class="ctb ctf">${tmsel}<label class="csl"><span class="sub">Team</span><select id="cteam"><option value="">All teams</option>${S.teams.filter(t=>t.id!=='t7').map(t=>`<option value="${t.id}" ${cTeam===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
+ <label class="csl"><span class="sub">Attendee</span><select id="catt"><option value="">Anyone</option>${S.people.filter(p=>p.team_id!=='t7').map(p=>`<option value="${p.id}" ${cAtt===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+ <div class="seg"><span class="segl">Standups</span>${[['show','Show'],['group','Group'],['hide','Hide']].map(([k,n])=>`<button class="sm ${standMode===k?'on':''}" data-cstand="${k}">${n}</button>`).join('')}</div>
+ ${cTypes.size||cTeam||cAtt||cq?'<button class="lnk" data-cclear>Clear filters</button>':''}<span style="flex:1"></span><button class="sm" data-ccards aria-expanded="${!cCards}">${cCards?'Show insights':'Hide insights'}</button><button class="sm ${cTab==='guide'?'on':''}" data-ctab="${cTab==='guide'?'cal':'guide'}">${cTab==='guide'?'Back to calendar':'Ceremony guide'}</button><button class="sm" data-cside aria-label="${cSide?'Show':'Hide'} side panel">${cSide?'Show panel ‹':'Hide panel ›'}</button></div>`;
+ let main;
+ if(cTab==='guide')main=`<div class="wrap cgw"><div class="cg">${Object.entries(CER).map(([k,c])=>{const x=CERX[k];return `<div class="cgc"><div class="cgh"><b>${esc(c.n)}</b><span class="pill N">${c.dur} min</span></div><div class="sub">${esc(x[0])} · ${esc(x[1])}</div><p>${esc(c.info.replace(/^[^:]+:\s*/,''))}</p><div class="cgf"><span><i>Who</i>${esc(x[2])}</span><span><i>Output</i>${esc(x[3])}</span></div><details class="cga"><summary>Agenda template</summary><ol>${AGENDA[k].map(a=>`<li>${esc(a)}</li>`).join('')}</ol></details></div>`}).join('')}</div></div>`;
+ else if(cv==='month'){const mo=parse(a0).getMonth();main=`<div class="wrap cmo"><div class="cmh">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}</div><div class="cmg">${days.map(ds=>{const l=withStand(list[ds],ds).sort((a,b)=>a.time.localeCompare(b.time)),d=parse(ds);
+  return `<div class="cmd ${d.getMonth()!==mo?'out':''} ${ds===add(0)?'today':''}" data-cday="${ds}"><b>${d.getDate()}</b>${l.slice(0,3).map(m=>`<button class="cmp ${bad.has(m.id)?'cf':''}" data-cm="${esc(m.id)}" data-ds="${ds}" style="--c:${esc(pcol(m))}">${esc(m.time)} ${esc(mtitle(m))}</button>`).join('')}${l.length>3?`<span class="sub">+${l.length-3} more</span>`:''}</div>`}).join('')}</div></div>`}
+ else if(cv==='agenda'){main=`<div class="wrap cag">${days.map(ds=>{const l=withStand(list[ds],ds).sort((a,b)=>a.time.localeCompare(b.time));if(!l.length)return '';return `<div class="cagd"><h4 class="${ds===add(0)?'tdy':''}">${esc(fmtD(ds))}${ds===add(0)?' · Today':''}</h4>${l.map(m=>{const p=proj(m.project_id),e=tmin(m.time)+(+m.dur||30);return `<button class="cagr ${bad.has(m.id)?'cf':''}" data-cm="${esc(m.id)}" data-ds="${ds}" style="--c:${esc(pcol(m))}"><span class="ct">${esc(m.time)}–${tstr(e)}</span><i></i><b>${esc(mtitle(m))}</b><span class="sub">${p?esc(p.name):m.type==='focus'?'Just you':'All projects'}</span><span class="sub">${m.grp?'':mAtt(m).length+' people'}</span>${bad.has(m.id)?'<span class="pill R">Conflict</span>':''}</button>`}).join('')}</div>`}).join('')||'<p class="empty">No ceremonies in the next two weeks.</p>'}</div>`}
+ else{const now=new Date(),nm=now.getHours()*60+now.getMinutes(),hrsL=Array.from({length:H1-H0},(_,i)=>H0+i);
+  main=`<div class="wrap cgrid ${cv==='day'?'one':''}" style="--nd:${days.length}"><div class="cgh2"><span class="sub tz">ET</span>${days.map(ds=>{const l=list[ds],h=l.filter(m=>m.type!=='focus').reduce((a,m)=>a+(+m.dur||0),0)/60;return `<button class="cdh ${ds===add(0)?'today':''}" data-cday="${ds}"><b>${esc(fmtD(ds))}</b><span class="sub">${l.filter(m=>m.type!=='focus').length} events · ${h.toFixed(1)}h</span></button>`}).join('')}</div>
+  <div class="cbody"><div class="chrs">${hrsL.map(h=>`<span style="top:calc(var(--hh)*${h-H0})">${h>12?h-12:h}${h>=12?' PM':' AM'}</span>`).join('')}</div>${days.map(ds=>{const l=withStand(list[ds],ds),lay=layDay(l),gaps=cMine==='mine'||cv==='day'?freeGaps(ds,list[ds],90).filter(()=>dts(ds)%6):[];
+   return `<div class="cday ${ds===add(0)?'today':''}" data-cds="${ds}">${hrsL.map(h=>`<i class="hl" style="top:calc(var(--hh)*${h-H0})"></i>`).join('')}
+   ${gaps.map(([s,e])=>`<button class="cfree" data-cfocus="${ds}|${tstr(s)}|${Math.min(120,e-s)}" style="top:calc(var(--hh)*${(s-H0*60)/60});height:calc(var(--hh)*${(e-s)/60} - 2px)" title="Free ${((e-s)/60).toFixed(1)}h. Click to reserve focus time">Focus window · ${((e-s)/60).toFixed(1)}h</button>`).join('')}
+   ${lay.map(x=>cevHTML(x,bad,cv==='day')).join('')}${ds===add(0)&&nm>=H0*60&&nm<=H1*60?`<i class="cnow" style="top:calc(var(--hh)*${(nm-H0*60)/60})"></i>`:''}</div>`}).join('')}</div></div>`}
+ const mini=(()=>{const d=parse(a0),f=new Date(d.getFullYear(),d.getMonth(),1),m0=parse(mondayOf(add(0,f))),wkSet=new Set(cv==='month'?[]:days);
+  return `<div class="cmini"><div class="cmih"><button class="sm" data-cmon="-1" aria-label="Previous month">‹</button><b>${d.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button class="sm" data-cmon="1" aria-label="Next month">›</button></div><div class="cmig">${['M','T','W','T','F','S','S'].map(x=>`<span class="sub">${x}</span>`).join('')}${Array.from({length:42},(_,i)=>{const ds=add(i,m0),x=parse(ds);return `<button class="${x.getMonth()!==d.getMonth()?'out':''} ${ds===add(0)?'today':''} ${wkSet.has(ds)?'inr':''}" data-cday="${ds}">${x.getDate()}</button>`}).join('')}</div></div>`})();
+ const nowS=add(0)+' '+tstr(new Date().getHours()*60+new Date().getMinutes()),up=[];for(let i=0;i<14&&up.length<3;i++){const ds=add(i);for(const m of cFilter(meetingsOn(ds),ids).filter(m=>m.type!=='standup'&&m.type!=='focus').sort((a,b)=>a.time.localeCompare(b.time)))if(ds+' '+m.time>=nowS&&up.length<3)up.push(m)}
+ const health=[];for(const p of vp.filter(p=>['G','A','R'].includes(p.rag))){const nx=Array.from({length:14},(_,i)=>meetingsOn(add(i)).filter(m=>m.project_id===p.id)).flat(),has=t=>nx.some(m=>m.type===t);
+  const need=p.method==='Scrum'?['review','retro','status']:p.method==='Kanban'?['replenish','sdr','status']:['sync','status'];const miss=need.filter(t=>!has(t));
+  if(miss.length)health.push([p,'R',`No ${miss.map(t=>CER[t].n.toLowerCase()).join(', ')} in the next two weeks`]);
+  if(['A','R'].includes(p.rag)&&!Array.from({length:30},(_,i)=>meetingsOn(add(i))).flat().some(m=>m.project_id===p.id&&m.type==='steer'))health.push([p,'A',`${RAGN[p.rag]} with no steering committee booked in 30 days`])}
+ const side=`<aside class="cside">${mini}
+ <div class="wrap csb"><div class="hd"><h3>Upcoming</h3><span class="sub">Next 3</span></div>${up.map(m=>{const p=proj(m.project_id);return `<button class="cup" data-cm="${esc(m.id)}" data-ds="${m.date}" style="--c:${esc(pcol(m))}"><b>${esc(mtitle(m))}${p?' · '+esc(sname(p)):''}</b><span class="sub">${m.date===add(0)?'Today':esc(fmtD(m.date))}, ${esc(m.time)} (${m.dur} min)</span></button>`}).join('')||'<p class="sub">Nothing coming up.</p>'}</div>
+ <div class="wrap csb"><div class="hd"><h3>Ceremony health</h3><span class="sub">${health.length?health.length+' flag'+(health.length>1?'s':''):'All good'}</span></div>${health.map(([p,k,t])=>`<div class="chl"><span class="dot" style="background:var(--${k.toLowerCase()})"></span><div><b>${esc(sname(p))}</b><div class="sub">${esc(t)}</div></div><button class="sm" data-cadd="${esc(p.id)}">Book</button></div>`).join('')||'<p class="sub">Every active project has its core ceremonies booked.</p>'}</div>
+ <div class="wrap csb"><div class="hd"><h3>Integrations</h3><span class="sub">Simulated</span></div>${[['Outlook','Microsoft Outlook'],['Teams','Microsoft Teams'],['Google','Google Calendar']].map(([k,n])=>`<label class="tgl"><span>${n}</span><input type="checkbox" data-cint="${k}" ${PREF['int'+k]!==false?'checked':''}><i></i></label>`).join('')}<label class="tgl"><span>Auto-create sprint ceremonies</span><input type="checkbox" checked disabled><i></i></label><p class="sub" style="margin:6px 0 0;font-size:12px">Real calendar sync comes with the v2 backend.</p></div></aside>`;
+ const cards=`<div class="ccards">${cCards?'':`
+ <div class="ccd"><i style="--c:#8b5cf6">◷</i><div><b>${hrs.toFixed(1)} hrs</b><span>Meeting load · ${Math.round(hrs/40*100)}% of 40h</span></div></div>
+ <div class="ccd ${wc.pairs?'bad':''}"><i style="--c:var(--r)">!</i><div><b>${wc.pairs}</b><span>Conflicts on your calendar</span></div></div>
+ <div class="ccd"><i style="--c:var(--teal)">✓</i><div><b>${avgAtt}%</b><span>Avg. attendance (sample)</span></div></div>
+ <div class="ccd"><i style="--c:#ffc14d">⚡</i><div><b>${free.toFixed(1)} hrs</b><span>Free for focus work</span></div><button class="sm" data-cfocusall>Reserve</button></div>`}</div>`;
+ return `<section class="band cer">${tool}<div class="cwrap ${cSide?'noside':''}"><div class="cmain">${main}${cTab==='cal'&&!cCards?cards:''}</div>${cSide?'':side}</div></section>`}
+/* create, move, details */
+function cerModal(pid,ds,time,dur){const vp=act();modal(`<div class="hd"><h2>Add a ceremony</h2><button class="sm" data-close>Close</button></div><form class="f" id="cf">
+ <div class="r"><label>Project<select name="project_id"><option value="">All projects (portfolio)</option>${vp.map(p=>`<option value="${esc(p.id)}" ${p.id===(pid||vp[0]?.id)?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><label>Type<select name="type">${Object.entries(CER).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('')}</select></label></div>
+ <label>Title (optional)<input name="title" placeholder="For example: Sprint 4 review with the sponsor"></label>
+ <div class="r"><label>Date<input name="date" type="date" value="${ds||add(1)}" required></label><label>Time<input name="time" type="time" value="${time||'10:00'}" step="900" required></label><label>Minutes<input name="dur" type="number" min="15" step="15" value="${dur||60}"></label></div>
+ <div class="r"><label>Repeats<select name="rep"><option value="0">Does not repeat</option><option value="7">Weekly, 6 times</option><option value="14">Every sprint (2 weeks), 4 times</option></select></label></div>
+ <p class="sub" id="cfi"></p><div class="sub" id="cfa"></div><p class="sub" id="cfc"></p><button class="pri">Add to calendar</button></form>`);
+ const f=$('#cf'),info=()=>{const t=f.type.value;$('#cfi').textContent=CER[t].info;if(!dur)f.dur.value=CER[t].dur;$('#cfa').innerHTML='<b>Agenda template:</b> '+AGENDA[t].map(esc).join(' · ')};
+ const chk=()=>{const s=tmin(f.time.value),e=s+(+f.dur.value||30),c=meetingsOn(f.date.value).filter(m=>iAttend(m)&&tmin(m.time)<e&&s<tmin(m.time)+m.dur);$('#cfc').innerHTML=c.length?`<span class="late">Clashes with ${c.map(m=>esc(mtitle(m))).join(', ')}.</span> ${sugg(f.date.value,+f.dur.value||30).map(t=>`<button type="button" class="sm" data-cfsug="${t}">${t}</button>`).join(' ')}`:'<span style="color:var(--g)">No clashes on your calendar.</span>'};
+ f.type.onchange=()=>{info();chk()};[f.date,f.time,f.dur].forEach(i=>i.oninput=chk);info();chk();
+ f.onclick=e=>{const b=e.target.closest('[data-cfsug]');if(b){f.time.value=b.dataset.cfsug;chk()}};
+ f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),n=+d.rep?(+d.rep===7?6:4):1;closeAll();for(let i=0;i<n;i++)put('meetings',{id:uid('s'),type:d.type,project_id:d.project_id||null,date:add(i*(+d.rep||0),parse(d.date)),time:d.time,dur:+d.dur||CER[d.type].dur,title:d.title.trim()||''},i<n-1);toast(n>1?`${n} ceremonies added`:'Ceremony added')}}
+function sugg(ds,dur,skip){const l=meetingsOn(ds).filter(m=>m.id!==skip&&iAttend(m)).map(m=>[tmin(m.time),tmin(m.time)+m.dur]),out=[];for(let t=9*60;t+dur<=17*60&&out.length<3;t+=15){if(t>=12*60&&t<13*60)continue;if(!l.some(([s,e])=>t<e&&s<t+dur))out.push(tstr(t))}return out}
+function findM(id,ds){if(id.startsWith('grp~'))return null;return meetingsOn(ds||id.split('~')[2]||'').find(m=>m.id===id)||S.meetings.find(m=>m.id===id)||findMeeting(id)}
+function moveMeeting(m,ds,time,dur,quiet){const own=S.meetings.find(x=>x.id===m.id);if(own)put('meetings',{...own,date:ds,time,dur},quiet);else put('meetings',{id:uid('o'),type:m.type,project_id:m.project_id,date:ds,time,dur,title:m.title||'',ovr:m.id},quiet)}
+function meetingModal(id,ds){if(String(id).startsWith('grp~')){const d=id.slice(4),st=meetingsOn(d).filter(m=>m.type==='standup');return modal(`<div class="hd"><div><div class="sub">${esc(fmtD(d))}</div><h2>Standups (${st.length})</h2></div><button class="sm" data-close>Close</button></div>${st.map(m=>`<button class="cagr" data-cm="${esc(m.id)}" data-ds="${d}" style="--c:${esc(pcol(m))}"><span class="ct">${esc(m.time)}</span><i></i><b>${esc(sname(proj(m.project_id)))}</b><span class="sub">${m.dur} min · ${mAtt(m).length} people</span></button>`).join('')}<p class="sub">Grouped to keep the calendar calm. Switch Standups to Show to see each one.</p>`)}
+ const m=findM(id,ds);if(!m)return;const p=proj(m.project_id),c=CER[m.type]||CER.status,sp=p&&sprint(p),e=tmin(m.time)+(+m.dur||30);
+ const same=meetingsOn(m.date).filter(x=>x.id!==m.id&&iAttend(x)&&tmin(x.time)<e&&tmin(m.time)<tmin(x.time)+x.dur);
+ const raid=p?S.raid.filter(r=>r.project_id===p.id&&r.status==='open').sort((a,b)=>rate(b)-rate(a)).slice(0,3):[],od=p?S.tasks.filter(t=>t.project_id===p.id&&t.status!=='Done'&&diff(t.due)<0):[],u=p&&S.updates.filter(x=>x.project_id===p.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const att=mAtt(m),ar=attRate(m);
+ modal(`<div class="hd"><div><div class="sub">${esc(fmtD(m.date))} · ${esc(m.time)}–${tstr(e)} · ${m.dur} min${sp&&['planning','review','retro','refinement','standup'].includes(m.type)?` · Sprint ${sp.no}, day ${sp.day} of ${sp.len}`:''}</div><h2>${esc(mtitle(m))}</h2></div><button class="sm" data-close>Close</button></div>
+ <div class="cmd2"><div>
+ <p style="margin:0 0 8px">${p?ptag(p.id)+' '+badge(p.rag,34):m.type==='focus'?'<span class="pill N">Just you</span>':'All projects'}</p><p class="sm2">${esc(c.info)}</p>
+ ${same.length?`<div class="cwarn"><b>Conflict:</b> overlaps ${same.map(x=>esc(mtitle(x))+(x.project_id?' ('+esc(sname(proj(x.project_id)))+')':'')).join(', ')}.<div class="tools" style="margin-top:6px"><span class="sub">Free slots that day:</span>${sugg(m.date,m.dur,m.id).map(t=>`<button class="sm" data-cmv="${esc(m.id)}|${m.date}|${t}|${m.dur}">Move to ${t}</button>`).join('')||'<span class="sub">none, try another day</span>'}</div></div>`:''}
+ <h4>Agenda</h4><ol class="cagl">${(AGENDA[m.type]||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ol>
+ <h4>Attendees <span class="sub">${att.length}${m.type==='focus'?'':` · ${ar}% typical attendance (sample)`}</span></h4><div class="cavs">${att.map(u=>`<span title="${esc(person(u))}">${av(u)}<em>${esc(first(u))}</em></span>`).join('')}</div>
+ ${m.type==='focus'?'':`<div class="tools" style="margin-top:12px"><button class="sm" data-cjoin>Join on Teams</button><button class="sm pri" data-notes="${esc(m.id)}">Turn the transcript into notes</button></div>`}</div>
+ ${p?`<div class="cprep"><h4>Prep for this meeting</h4>${u?`<div class="li">${badge(u.rag,40)}<div class="x sm2">${esc(u.note)}<div class="sub">Last status, ${esc(fmt(u.date))}</div></div></div>`:''}
+ <h5>Open RAID</h5>${raid.map(r=>`<div class="mi"><span><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</span></div>`).join('')||'<p class="sub">Nothing open</p>'}
+ <h5>Overdue tasks <span class="sub">${od.length}</span></h5>${od.slice(0,3).map(t=>`<div class="mi"><span>${esc(t.title)}</span><span class="sub late">${esc(fmt(t.due))}</span></div>`).join('')||'<p class="sub">None</p>'}
+ <a class="sm btnl" href="#project-${esc(p.id)}" style="margin-top:8px">Open project</a></div>`:''}</div>
+ <form class="f cmvf" id="cmvf"><div class="r"><label>Date<input name="date" type="date" value="${esc(m.date)}"></label><label>Start<input name="time" type="time" step="900" value="${esc(m.time)}"></label><label>Minutes<input name="dur" type="number" min="15" step="15" value="${m.dur}"></label></div><div class="tools"><button class="pri sm">Reschedule</button><button type="button" class="sm" data-cdel="${esc(m.id)}|${m.date}">${m.type==='focus'?'Release this focus time':'Cancel this occurrence'}</button></div></form>`);
+ $('#cmvf').onsubmit=ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));closeAll();moveMeeting(m,f.date,f.time,+f.dur||m.dur);toast('Rescheduled')}}
+/* drag to move, drag the bottom edge to resize */
+function bindCal(){const g=document.querySelector('.cbody');if(!g)return;
+ const q=$('#cq');if(q)q.oninput=e=>{cq=e.target.value;const p=e.target.selectionStart;render();const n=$('#cq');n.focus();n.setSelectionRange(p,p)};
+ if(innerWidth<=900)return;
+ let st=null;const hh=()=>g.querySelector('.cday').getBoundingClientRect().height/(H1-H0);
+ g.onpointerdown=e=>{const ev=e.target.closest('.cev');if(!ev||e.button!==0||ev.classList.contains('grp'))return;const m=findM(ev.dataset.cm,ev.dataset.ds);if(!m)return;
+  st={ev,m,rz:!!e.target.closest('.rz'),x:e.clientX,y:e.clientY,s:tmin(m.time),d:+m.dur||30,ds:m.date,moved:false,h:hh()};ev.setPointerCapture(e.pointerId);e.preventDefault()};
+ g.onpointermove=e=>{if(!st)return;const dy=e.clientY-st.y;if(!st.moved&&Math.hypot(e.clientX-st.x,dy)<5)return;st.moved=true;st.ev.classList.add('drag');
+  const snap=v=>Math.round(v/15)*15;
+  if(st.rz){st.nd=Math.max(15,snap(st.d+dy/st.h*60));st.ev.style.height=`calc(var(--hh)*${st.nd/60} - 2px)`;st.ev.querySelector('.ct')?.replaceChildren(`${tstr(st.s)}–${tstr(st.s+st.nd)}`);return}
+  st.ev.style.visibility='hidden';const el=document.elementFromPoint(e.clientX,e.clientY);st.ev.style.visibility='';const col=el?.closest?.('.cday');
+  const ns=Math.max(H0*60,Math.min(H1*60-st.d,snap(st.s+dy/st.h*60)));st.ns=ns;st.nds=col?col.dataset.cds:st.ds;
+  if(col&&st.ev.parentElement!==col)col.append(st.ev);st.ev.style.top=`calc(var(--hh)*${(ns-H0*60)/60})`;st.ev.style.left='2px';st.ev.style.width='calc(100% - 4px)';st.ev.dataset.tip=`${tstr(ns)}–${tstr(ns+st.d)}`};
+ g.onpointerup=e=>{if(!st)return;const s=st;st=null;if(!s.moved)return meetingModal(s.m.id,s.ds);dragT=Date.now();
+  if(s.rz){if(s.nd&&s.nd!==s.d){moveMeeting(s.m,s.ds,tstr(s.s),s.nd);toast(`${mtitle(s.m)} now ${s.nd} min`)}else render();return}
+  if(s.ns==null||(s.ns===s.s&&s.nds===s.ds))return render();moveMeeting(s.m,s.nds,tstr(s.ns),s.d);toast(`Moved to ${fmtD(s.nds)}, ${tstr(s.ns)}`)};
+ g.onpointercancel=()=>{if(st){st=null;render()}};
+ g.onclick=e=>{if(Date.now()-dragT<400)return;if(e.target.closest('.cev,.cfree,.cnow'))return;const col=e.target.closest('.cday');if(!col)return;const r=col.getBoundingClientRect(),m=Math.floor(((e.clientY-r.top)/r.height*(H1-H0)*60)/30)*30+H0*60;cerModal(null,col.dataset.cds,tstr(m),60)}}
+afterR.push(()=>{if(view==='meetings')bindCal()});
+document.addEventListener('click',e=>{const T=e.target;if(view!=='meetings'&&!T.closest('#modal'))return;const stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+ const cm=T.closest('[data-cm]');if(cm&&!T.closest('.cbody')){stop();return meetingModal(cm.dataset.cm,cm.dataset.ds)}
+ const n=T.closest('[data-cnav]');if(n){stop();const k=+n.dataset.cnav,a=cAnchor||add(0);if(!k)cAnchor=add(0);else if(cv==='month'){const d=parse(a);cAnchor=add(0,new Date(d.getFullYear(),d.getMonth()+k,1))}else cAnchor=add(k*(cv==='day'?1:cv==='agenda'?14:7),parse(a));return render()}
+ const v=T.closest('[data-cv]');if(v){stop();cv=PREF.cv=v.dataset.cv;cTab='cal';savePref();return render()}
+ const mi=T.closest('[data-cmine]');if(mi){stop();cMine=PREF.cmine=mi.dataset.cmine;savePref();return render()}
+ const sd=T.closest('[data-cstand]');if(sd){stop();standMode=PREF.stand=sd.dataset.cstand;savePref();return render()}
+ const ct=T.closest('[data-ctab]');if(ct){stop();cTab=ct.dataset.ctab;return render()}
+ if(T.closest('[data-cside]')){stop();cSide=PREF.cside=!cSide;savePref();return render()}
+ if(T.closest('[data-ccards]')){stop();cCards=PREF.ccards=!cCards;savePref();return render()}
+ if(T.closest('[data-cclear]')){stop();cTypes.clear();cTeam='';cAtt='';cq='';return render()}
+ const cd=T.closest('[data-cday]');if(cd){stop();cAnchor=cd.dataset.cday;if(cd.closest('.cmg,.cgh2'))cv='day';return render()}
+ const mo=T.closest('[data-cmon]');if(mo){stop();const d=parse(cAnchor||add(0));cAnchor=add(0,new Date(d.getFullYear(),d.getMonth()+(+mo.dataset.cmon),1));return render()}
+ const ad=T.closest('[data-cadd]');if(ad){stop();return cerModal(ad.dataset.cadd||null)}
+ const fo=T.closest('[data-cfocus]');if(fo){stop();const[ds,t,d]=fo.dataset.cfocus.split('|');put('meetings',{id:uid('f'),type:'focus',project_id:null,date:ds,time:t,dur:+d,title:'Focus time'});return toast('Focus time reserved')}
+ if(T.closest('[data-cfocusall]')){stop();const ids=new Set(act().map(p=>p.id)),m0=mondayOf(cAnchor||add(0));let n=0;for(let i=0;i<5;i++){const ds=add(i,parse(m0));if(ds<add(0))continue;const g=freeGaps(ds,cFilter(meetingsOn(ds),ids),90).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];if(g){put('meetings',{id:uid('f'),type:'focus',project_id:null,date:ds,time:tstr(g[0]),dur:Math.min(120,g[1]-g[0]),title:'Focus time'},true);n++}}render();return toast(n?`Reserved ${n} focus block${n>1?'s':''} this week`:'No free blocks of 90 minutes left this week')}
+ const mv=T.closest('[data-cmv]');if(mv){stop();const[id,ds,t,d]=mv.dataset.cmv.split('|'),m=findM(id,ds);closeAll();moveMeeting(m,ds,t,+d);return toast('Moved to '+t)}
+ const dl=T.closest('[data-cdel]');if(dl){stop();const[id,ds]=dl.dataset.cdel.split('|'),own=S.meetings.find(x=>x.id===id);closeAll();if(own)del('meetings',id);else{const m=findM(id,ds);put('meetings',{id:uid('o'),type:m.type,project_id:m.project_id,date:'cancelled',time:m.time,dur:m.dur,ovr:m.id})}return toast('Cancelled')}
+ if(T.closest('[data-cjoin]')){stop();return toast('Meeting links come with the Teams integration in v2.')}
+ const xa=T.closest('[data-xmsall]');if(xa){stop();cTypes.clear();openMs='ctype';return render()}
+},true);
+document.addEventListener('change',e=>{const t=e.target;if(t.matches?.('[data-xmsv]')){e.stopImmediatePropagation();t.checked?cTypes.add(t.value):cTypes.delete(t.value);openMs='ctype';return render()}
+ if(t.id==='cteam'){cTeam=t.value;return render()}if(t.id==='catt'){cAtt=t.value;return render()}
+ if(t.matches?.('[data-cint]')){PREF['int'+t.dataset.cint]=t.checked;savePref();toast(`${t.dataset.cint} sync ${t.checked?'on':'off'}. Simulated until the v2 backend.`)}},true);
+
+/* ===== Round 4: Work, a hierarchy table with a detail panel ===== */
+let wopen=null,wsel=null,wf={st:'',own:'',spr:''};
+const WT={project:'projects',initiative:'initiatives',epic:'epics',story:'stories',task:'tasks'},WN={project:'Project',initiative:'Initiative',epic:'Epic',story:'Story',task:'Task'};
+const WKI={project:ICO.portfolio,initiative:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',epic:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',story:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',task:ICO.work};
+const wget=(t,id)=>S[WT[t]]?.find(x=>x.id===id);
+function wInit2(){if(wopen)return;wopen=new Set();const p=act().sort(byOrd).find(p=>S.initiatives.some(i=>i.project_id===p.id));if(p){wopen.add(p.id);const i=S.initiatives.find(i=>i.project_id===p.id);if(i){wopen.add(i.id);const e=S.epics.find(e=>e.initiative_id===i.id);if(e)wopen.add(e.id)}}}
+const iniStats=iid=>{const es=S.epics.filter(e=>e.initiative_id===iid),st=es.map(e=>epicStats(e.id)),tot=st.reduce((a,x)=>a+x.tot,0),dn=st.reduce((a,x)=>a+x.dn,0),late=es.some(e=>epicStats(e.id).pct<100&&diff(e.target)<0),tg=es.map(e=>e.target).sort().pop();
+ return{es,tot,dn,pct:tot?Math.round(dn/tot*100):0,late,target:tg,ss:es.reduce((a,e)=>a+S.stories.filter(s=>s.epic_id===e.id).length,0),owners:[...new Set(es.map(e=>e.owner_id))],started:es.some(e=>S.stories.some(s=>s.epic_id===e.id&&stOf(s.id)!=='To do'))}};
+const wStat=(pct,late,started)=>pct>=100?'<span class="wst dn">Done</span>':late?'<span class="wst ar">At risk</span>':pct>0||started?'<span class="wst ip">In progress</span>':'<span class="wst td">To do</span>';
+const tStat=s=>`<span class="wst ${s==='Done'?'dn':s==='In progress'||s==='Review'?'ip':s==='Backlog'?'bl':'td'}">${esc(s)}</span>`;
+const wbar=p=>`<span class="wbar"><i style="width:${p}%"></i></span><span class="wpc">${p}%</span>`;
+const wtg=t=>`<span class="wtag t-${t}">${WN[t]}</span>`;
+function vWork(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||wf.spr);
+ const tOk=t=>(!wf.st||t.status===wf.st)&&(!wf.own||t.assignee_id===wf.own)&&(!wf.spr||(wf.spr==='in'?t.in_sprint:!t.in_sprint))&&(!q||t.title.toLowerCase().includes(q));
+ const sOk=s=>tasksOf(s.id).some(tOk)||(!wf.st&&!wf.own&&!wf.spr&&q&&s.title.toLowerCase().includes(q));
+ const eOk=e=>S.stories.filter(s=>s.epic_id===e.id).some(sOk)||(!wf.st&&!wf.spr&&(!wf.own||e.owner_id===wf.own)&&(!q||e.title.toLowerCase().includes(q))&&(q||wf.own));
+ const iOk=i=>S.epics.filter(e=>e.initiative_id===i.id).some(eOk)||(q&&!wf.st&&!wf.own&&!wf.spr&&i.title.toLowerCase().includes(q));
+ const op=id=>act0||wopen.has(id),selC=(t,id)=>wsel&&wsel.t===t&&wsel.id===id?'sel':'';
+ const chev=(id,has)=>has?`<button class="wchev ${op(id)?'o':''}" data-wo="${esc(id)}" aria-label="${op(id)?'Collapse':'Expand'}" aria-expanded="${op(id)}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`:'<span class="wchev"></span>';
+ const taskRow=t=>{const late=t.status!=='Done'&&diff(t.due)<0;return `<div class="wr lv4 ${selC('task',t.id)}" data-ws="task|${esc(t.id)}" tabindex="0"><span class="wchev"></span>${wtg('task')}<span class="wtt">${esc(t.title)}</span>${tStat(t.status)}<span class="wsp"></span><span class="wpts">${est(t.points)}</span><span class="wdt ${late?'late':''}">${esc(fmt(t.due))}</span><span class="wav">${av(t.assignee_id)}</span></div>`};
+ const storyRow=s=>{const ts=tasksOf(s.id).filter(t=>!act0||tOk(t)),all=tasksOf(s.id),dn=all.filter(t=>t.status==='Done').length,ppl=[...new Set(all.map(t=>t.assignee_id))];
+  return `<div class="wr lv3 ${selC('story',s.id)}" data-ws="story|${esc(s.id)}" tabindex="0">${chev(s.id,all.length)}${wtg('story')}<span class="wtt">${esc(s.title)}</span>${tStat(stOf(s.id))}<span class="wcnt"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>${dn}/${all.length}</span><span class="wpts">${ptsOf(s.id)} pts</span><span class="wdt"></span><span class="wav">${ppl.slice(0,3).map(u=>av(u)).join('')}</span></div>${op(s.id)?ts.map(taskRow).join(''):''}`};
+ const epicRow=e=>{const st=epicStats(e.id),late=st.pct<100&&diff(e.target)<0,ss=S.stories.filter(s=>s.epic_id===e.id).filter(s=>!act0||sOk(s));
+  return `<div class="wr lv2 ${selC('epic',e.id)}" data-ws="epic|${esc(e.id)}" tabindex="0">${chev(e.id,st.ss.length)}${wtg('epic')}<span class="wtt">${esc(e.title)}</span>${wStat(st.pct,late,st.ss.some(s=>stOf(s.id)!=='To do'))}<span class="wpw">${wbar(st.pct)}</span><span class="wpts">${st.tot} pts</span><span class="wdt ${late?'late':''}">${esc(fmt(e.target))}</span><span class="wav">${av(e.owner_id)}</span></div>
+  ${op(e.id)?`<div class="wkids">${ss.map(storyRow).join('')||'<p class="sub wem">No stories yet.</p>'}<button class="wqa" data-wnew="story|${esc(e.id)}">+ Quick add story</button></div>`:''}`};
+ const iniRow=i=>{const st=iniStats(i.id),es=st.es.filter(e=>!act0||eOk(e));
+  return `<div class="wr lv1 ${selC('initiative',i.id)}" data-ws="initiative|${esc(i.id)}" tabindex="0">${chev(i.id,st.es.length)}${wtg('initiative')}<span class="wtt">${esc(i.title)}</span>${wStat(st.pct,st.late,st.started)}<span class="wpw">${wbar(st.pct)}</span><span class="wpts">${pl(st.es.length,'epic')} · ${pl(st.ss,'story','stories')}</span><span class="wdt">${st.target?esc(fmt(st.target)):''}</span><span class="wav">${st.owners.slice(0,3).map(u=>av(u)).join('')}</span></div>
+  ${op(i.id)?`<div class="wkids">${es.map(epicRow).join('')||'<p class="sub wem">No epics yet.</p>'}<button class="wqa" data-wnew="epic|${esc(i.id)}">+ Quick add epic</button></div>`:''}`};
+ const prj=p=>{const ins=S.initiatives.filter(i=>i.project_id===p.id).filter(i=>!act0||iOk(i)),loose=S.tasks.filter(t=>t.project_id===p.id&&!t.story_id&&(!act0||tOk(t)));if(act0&&!ins.length&&!loose.length)return '';
+  return `<div class="wp ${selC('project',p.id)}" style="--pc:${esc(p.color)}"><div class="wph" data-ws="project|${esc(p.id)}" tabindex="0">${chev(p.id,1)}${wtg('project')}<b class="wtt">${esc(p.name)}</b>${badge(p.rag,38)}<span class="wpw">${wbar(p.progress)}</span><span class="sub">${pl(S.initiatives.filter(i=>i.project_id===p.id).length,'initiative')}</span></div>
+  ${op(p.id)?`<div class="wkids">${ins.map(iniRow).join('')}${loose.length?`<div class="wr lv1 un"><span class="wchev"></span><span class="wtag t-task">Unplanned</span><span class="wtt">${pl(loose.length,'task')} not linked to a story</span></div>${loose.map(taskRow).join('')}`:''}<button class="wqa" data-wnew="initiative|${esc(p.id)}">+ Quick add initiative</button></div>`:''}</div>`};
+ const ids=new Set(vp.map(p=>p.id)),cnt=t=>S[WT[t]].filter(x=>ids.has(x.project_id)).length,od=S.tasks.filter(t=>ids.has(t.project_id)&&t.status!=='Done'&&diff(t.due)<0).length;
+ const o=(arr,v)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join('');
+ return `<section class="band wk2"><div class="wtb"><input type="search" id="wq" placeholder="Search work items" value="${esc(wq)}" aria-label="Search work">${msel('proj','Project',projOpts(),sel)}
+ <label class="csl"><span class="sub">Status</span><select data-wf="st">${o([['','All'],...COLS.map(c=>[c,c])],wf.st)}</select></label>
+ <label class="csl"><span class="sub">Owner</span><select data-wf="own">${o([['','All'],...S.people.filter(p=>p.team_id!=='t7').map(p=>[p.id,p.name])],wf.own)}</select></label>
+ <label class="csl"><span class="sub">Sprint</span><select data-wf="spr">${o([['','All'],['in','Current sprint'],['out','Not in sprint']],wf.spr)}</select></label>
+ <span style="flex:1"></span><button class="lnk" data-wx="close">Collapse all</button><button class="lnk" data-wx="open">Expand all</button><button class="pri" data-wnew="">+ New item</button></div>
+ <div class="wkpi">${[['project','Projects',vp.length],['initiative','Initiatives',cnt('initiative')],['epic','Epics',cnt('epic')],['story','Stories',cnt('story')],['task','Tasks',cnt('task')]].map(([t,n,v])=>`<div class="wk t-${t}"><i><svg viewBox="0 0 24 24">${WKI[t]}</svg></i><b>${v}</b><span>${n}</span></div>`).join('')}<div class="wk bad"><i><svg viewBox="0 0 24 24">${ICO.raid}</svg></i><b>${od}</b><span>Overdue</span></div></div>
+ <div class="wgrid"><div class="wtree">${vp.sort(byOrd).map(prj).join('')||'<p class="empty">Nothing matches.</p>'}</div><aside class="wdet">${wDetail()}</aside></div></section>`}
+function wDetail(){if(!wsel||!wget(wsel.t,wsel.id))return `<div class="wd0"><h3>Pick any row</h3><p class="sub">Click a project, initiative, epic, story or task to see its breakdown here and edit it.</p><div class="wlg">${Object.keys(WN).map(wtg).join('')}</div><p class="sub" style="margin-top:14px">Project › Initiative › Epic › Story › Task. Story status and points roll up from their tasks.</p></div>`;
+ const {t,id}=wsel,x=wget(t,id),p=proj(x.project_id||x.id);let pct=0,line='',parent=null,kids=[],kidT=null,stat='',ppl=[];
+ if(t==='project'){pct=x.progress;parent=null;kids=S.initiatives.filter(i=>i.project_id===x.id);kidT='initiative';stat=`<span class="wst ${x.rag==='D'?'dn':x.rag==='G'?'ip':'ar'}">${RAGN[x.rag]}</span>`;line=`${pl(kids.length,'initiative')} · ${pl(S.epics.filter(e=>e.project_id===x.id).length,'epic')}`}
+ if(t==='initiative'){const s=iniStats(id);pct=s.pct;parent=['project',x.project_id];kids=s.es;kidT='epic';stat=wStat(s.pct,s.late,s.started);line=`${s.dn} / ${s.tot} pts · ${pl(s.ss,'story','stories')}`}
+ if(t==='epic'){const s=epicStats(id);pct=s.pct;parent=['initiative',x.initiative_id];kids=s.ss;kidT='story';stat=wStat(s.pct,s.pct<100&&diff(x.target)<0,s.ss.some(z=>stOf(z.id)!=='To do'));line=`${s.dn} / ${s.tot} pts · ${s.ss.filter(z=>stOf(z.id)==='Done').length} of ${s.ss.length} stories done`}
+ if(t==='story'){const ts=tasksOf(id);pct=ptsOf(id)?Math.round(donePts(id)/ptsOf(id)*100):0;parent=['epic',x.epic_id];kids=ts;kidT='task';stat=tStat(stOf(id));line=`${donePts(id)} / ${ptsOf(id)} pts · ${ts.filter(z=>z.status==='Done').length} of ${ts.length} tasks done`;ppl=[...new Set(ts.map(z=>z.assignee_id))]}
+ if(t==='task'){pct=x.status==='Done'?100:x.status==='Review'?80:x.status==='In progress'?40:0;parent=x.story_id?['story',x.story_id]:['project',x.project_id];stat=tStat(x.status);line=`${est(x.points)} · due ${fmt(x.due)}`}
+ const par=parent&&wget(parent[0],parent[1]);const C=2*Math.PI*30;
+ const raid=S.raid.filter(r=>r.project_id===p?.id&&r.status==='open').sort((a,b)=>rate(b)-rate(a)).slice(0,2),ms=S.milestones.filter(m=>m.project_id===p?.id&&!m.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,2);
+ const o=(arr,v)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join(''),ppl0=S.people.filter(u=>u.team_id!=='t7').map(u=>[u.id,u.name]);
+ const ownF=t==='epic'?['owner_id','Owner']:t==='task'?['assignee_id','Assignee']:t==='project'?['owner_id','Lead']:null,dateF=t==='epic'?['target','Target date']:t==='task'?['due','Due date']:t==='project'?['end_date','End date']:null;
+ /* suggested next step: rule based */
+ let tip='';const tks=t==='task'?[x]:t==='story'?tasksOf(id):t==='epic'?S.tasks.filter(z=>epicStats(id).ss.some(s=>s.id===z.story_id)):t==='initiative'?S.tasks.filter(z=>iniStats(id).es.some(e=>epicStats(e.id).ss.some(s=>s.id===z.story_id))):S.tasks.filter(z=>z.project_id===x.id);
+ const ovd=tks.filter(z=>z.status!=='Done'&&diff(z.due)<0).sort((a,b)=>a.due.localeCompare(b.due));
+ if(pct>=100)tip='Finished. Confirm acceptance with the client and close it out.';
+ else if(ovd.length)tip=`${pl(ovd.length,'task')} overdue. Start with “${ovd[0].title}” (${first(ovd[0].assignee_id)}, due ${fmt(ovd[0].due)}) and agree a new date or remove the blocker today.`;
+ else if((t==='epic'&&diff(x.target)<0)||(t==='initiative'&&iniStats(id).late))tip='The target date has passed. Re-plan with the owner or cut scope, then update the roadmap.';
+ else if(raid[0]&&rate(raid[0])>=6)tip=`Highest open risk on this project: “${raid[0].title}”. Check it has an owner and a response before the next status.`;
+ else if(kidT&&!kids.length)tip=`No ${WN[kidT].toLowerCase()} items yet. Break this down so the team can plan it.`;
+ else tip='On pace. Keep the next sprint’s items refined and estimated.';
+ return `<div class="wdh">${wtg(t)}<input class="wti" data-wedit="title" value="${esc(x.title||x.name)}" aria-label="Title"><button class="sm" data-wsclose aria-label="Close">✕</button></div>
+ ${par?`<div class="sub wpo">Part of <button class="lnk" data-ws="${parent[0]}|${esc(parent[1])}">${esc(par.title||par.name)}</button></div>`:p&&t!=='project'?`<div class="sub wpo">${esc(p.name)}</div>`:''}
+ <div class="wring"><svg viewBox="0 0 72 72" width="84" height="84"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/><circle cx="36" cy="36" r="30" fill="none" stroke="url(#ng)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${pct}%</text></svg><div>${stat}${t==='project'?' '+badge(x.rag,40):''}<div class="sub" style="margin-top:6px">${esc(line)}</div></div></div>
+ <div class="wfs">${ownF?`<label><span class="sub">${ownF[1]}</span><select data-wedit="${ownF[0]}">${o(ppl0,x[ownF[0]])}</select></label>`:''}${t==='story'?`<div><span class="sub">People</span><div class="avs">${ppl.map(u=>av(u)).join('')||'<span class="sub">None yet</span>'}</div></div>`:''}
+ ${dateF?`<label><span class="sub">${dateF[1]}</span><input type="date" data-wedit="${dateF[0]}" value="${esc(x[dateF[0]]||'')}"></label>`:''}
+ ${t==='task'?`<label><span class="sub">Status</span><select data-wedit="status">${o(COLS.map(c=>[c,c]),x.status)}</select></label><label><span class="sub">Points</span><input type="number" min="0" data-wedit="points" value="${+x.points||0}"></label>`:''}
+ ${['initiative','epic','story'].includes(t)?`<label class="wfull"><span class="sub">Description</span><textarea data-wedit="desc" rows="2" placeholder="What does done look like?">${esc(x.desc||'')}</textarea></label>`:''}</div>
+ ${kidT?`<div class="wds"><h4>${WN[kidT]==='Story'?'Stories':WN[kidT]+'s'} <span class="sub">${kids.length}</span></h4>${kids.slice(0,6).map(k=>`<button class="wkr" data-ws="${kidT}|${esc(k.id)}">${wtg(kidT)}<span>${esc(k.title)}</span>${kidT==='task'?tStat(k.status):kidT==='story'?tStat(stOf(k.id)):''}</button>`).join('')}${kids.length>6?`<span class="sub">+${kids.length-6} more</span>`:''}<button class="wqa" data-wnew="${kidT}|${esc(id)}">+ Add ${WN[kidT].toLowerCase()}</button></div>`:''}
+ ${p?`<div class="wds"><h4>Risks <span class="sub">${raid.length}</span></h4>${raid.map(r=>`<div class="wrk"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</div>`).join('')||'<p class="sub">Nothing open.</p>'}</div>
+ <div class="wds"><h4>Upcoming milestones</h4>${ms.map(m=>`<div class="mi"><span>${esc(m.title)}</span><span class="sub ${diff(m.due)<0?'late':''}">${esc(fmt(m.due))}</span></div>`).join('')||'<p class="sub">None open.</p>'}</div>`:''}
+ <div class="wtip"><b>Suggested next step</b><p>${esc(tip)}</p><span class="sub">Rule-based, from dates, status and RAID.</span></div>
+ ${t!=='project'?`<button class="sm wdel" data-wdel="${t}|${esc(id)}">Delete ${WN[t].toLowerCase()}</button>`:`<a class="sm btnl" href="#project-${esc(id)}">Open project dashboard</a>`}`}
+function wNew(spec){const[t0,pid0]=(spec||'').split('|');const vp=act();
+ const opts={initiative:vp.map(p=>[p.id,p.name]),epic:S.initiatives.filter(i=>vp.some(p=>p.id===i.project_id)).map(i=>[i.id,`${sname(proj(i.project_id))} › ${i.title}`]),story:S.epics.filter(e=>vp.some(p=>p.id===e.project_id)).map(e=>[e.id,`${sname(proj(e.project_id))} › ${e.title}`]),task:S.stories.filter(s=>vp.some(p=>p.id===s.project_id)).map(s=>[s.id,`${sname(proj(s.project_id))} › ${s.title}`])};
+ const t=t0||'story';const pl2={initiative:'Project',epic:'Initiative',story:'Epic',task:'Story'};
+ modal(`<div class="hd"><h2>New work item</h2><button class="sm" data-close>Close</button></div><form class="f" id="wnf"><div class="r"><label>Level<select name="t">${['initiative','epic','story','task'].map(k=>`<option value="${k}" ${k===t?'selected':''}>${WN[k]}</option>`).join('')}</select></label><label><span id="wnpl">${pl2[t]}</span><select name="parent"></select></label></div>
+ <label>Title<input name="title" required placeholder="Short and outcome-focused"></label><div class="r" id="wnx"></div><button class="pri">Create</button></form>`);
+ const f=$('#wnf'),sync=()=>{const k=f.t.value;$('#wnpl').textContent=pl2[k];f.parent.innerHTML=opts[k].map(([v,n])=>`<option value="${esc(v)}" ${v===pid0?'selected':''}>${esc(n)}</option>`).join('');
+  $('#wnx').innerHTML=k==='epic'?`<label>Owner<select name="owner_id">${S.people.filter(u=>u.team_id!=='t7').map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></label><label>Target<input type="date" name="target" value="${add(28)}"></label>`:k==='task'?`<label>Assignee<select name="assignee_id">${S.people.filter(u=>u.team_id!=='t7').map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></label><label>Points<input type="number" name="points" value="2" min="0"></label><label>Due<input type="date" name="due" value="${add(7)}"></label>`:''};
+ f.t.onchange=sync;sync();setTimeout(()=>f.title.focus(),30);
+ f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),k=d.t,par=d.parent;let row;
+  if(k==='initiative')row={id:uid('i'),project_id:par,title:d.title};
+  if(k==='epic'){const i=wget('initiative',par);row={id:uid('e'),project_id:i.project_id,initiative_id:par,title:d.title,target:d.target,owner_id:d.owner_id}}
+  if(k==='story'){const ep=wget('epic',par);row={id:uid('s'),project_id:ep.project_id,epic_id:par,title:d.title}}
+  if(k==='task'){const s=wget('story',par);row={id:uid('t'),project_id:s.project_id,story_id:par,title:d.title,assignee_id:d.assignee_id,status:'To do',points:+d.points||0,due:d.due,in_sprint:false}}
+  closeAll();wInit2();wopen.add(par);if(k!=='initiative')wopen.add(row.project_id);wsel={t:k,id:row.id};put(WT[k],row);toast(WN[k]+' created')}}
+document.addEventListener('click',e=>{if(view!=='work'&&!T0(e).closest('#wnf'))return;const T=e.target,stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+ const wo=T.closest('[data-wo]');if(wo){stop();wInit2();const id=wo.dataset.wo;wopen.has(id)?wopen.delete(id):wopen.add(id);return render()}
+ const wx=T.closest('[data-wx]');if(wx){stop();wInit2();wopen.clear();if(wx.dataset.wx==='open')[...S.projects,...S.initiatives,...S.epics,...S.stories].forEach(x=>wopen.add(x.id));return render()}
+ const nw=T.closest('[data-wnew]');if(nw){stop();return wNew(nw.dataset.wnew)}
+ if(T.closest('[data-wsclose]')){stop();wsel=null;return render()}
+ const dl=T.closest('[data-wdel]');if(dl){stop();const[t,id]=dl.dataset.wdel.split('|'),x=wget(t,id);if(!x)return;const kids=t==='story'?tasksOf(id).length:t==='epic'?S.stories.filter(s=>s.epic_id===id).length:t==='initiative'?S.epics.filter(s=>s.initiative_id===id).length:0;
+  if(kids)return toast(`Move or delete its ${kids} child item${kids>1?'s':''} first`);wsel=null;del(WT[t],id);return toast(WN[t]+' deleted')}
+ const ws=T.closest('[data-ws]');if(ws&&!T.closest('input,select,textarea,a')){stop();const[t,id]=ws.dataset.ws.split('|');wsel={t,id};return render()}
+},true);
+const T0=e=>e.target;
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.matches?.('[data-wf]')){e.stopImmediatePropagation();wf[el.dataset.wf]=el.value;return render()}
+ if(el.matches?.('[data-wedit]')&&wsel){e.stopImmediatePropagation();const x=wget(wsel.t,wsel.id);if(!x)return;const k=el.dataset.wedit;let v=el.value;if(k==='points')v=+v||0;if(k==='title'){v=v.trim();if(!v)return render()}
+  const kk=k==='title'&&wsel.t==='project'?'name':k;put(WT[wsel.t],{...x,[kk]:v});toast('Saved')}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('.wti'))e.target.blur()});
+
+/* ===== Round 4: People (reporting lines) and Staffing (project teams), with a person editor ===== */
+let osel=null,sq2='';
+PT.people=['People','Reporting lines: who each person reports to'];PT.staff=['Staffing','Project teams: who provides work to which project'];
+const orgSeg=k=>`<div class="seg oseg"><a class="sm ${k==='people'?'on':''}" href="#people">Reporting lines</a><a class="sm ${k==='staff'?'on':''}" href="#staff">Project teams</a></div>`;
+const descOf=id=>{const out=new Set(),walk=x=>S.people.filter(p=>p.manager_id===x).forEach(p=>{if(!out.has(p.id)){out.add(p.id);walk(p.id)}});walk(id);return out};
+function personPanel(ctx){const u=osel&&pers(osel);
+ if(!u)return ctx==='staff'?staffPool():`<div class="pe0"><h3>Pick a person</h3><p class="sub">Click anyone on the chart to see and edit who they report to and which projects they work on.</p><p class="sub">Solid lines are the reporting line. Each person has exactly one manager.</p></div>`;
+ const cl=u.team_id==='t7',bad=descOf(u.id);bad.add(u.id);const mgrs=S.people.filter(p=>p.team_id!=='t7'&&!bad.has(p.id));
+ const as=S.assignments.filter(a=>a.person_id===u.id),tot=alloc(u.id),free=act().filter(p=>!as.some(a=>a.project_id===p.id)),reps=S.people.filter(p=>p.manager_id===u.id);
+ return `<div class="peh">${av(u.id,1)}<div class="pen"><input class="wti" data-pe="name" value="${esc(u.name)}" aria-label="Name"><input class="pei" data-pe="role" value="${esc(u.role)}" aria-label="Role"></div><button class="sm" data-pex aria-label="Close">✕</button></div>
+ <div class="pes"><h4><svg viewBox="0 0 24 24"><path d="M12 3v7M5 21v-6h14v6"/><circle cx="12" cy="12" r="2.4"/></svg>Reporting line</h4>
+ ${cl?'<p class="sub">Client contact. Clients sit outside the reporting structure.</p>':`<label><span class="sub">Reports to</span><select data-pe="manager_id"><option value="">No manager (top of the chart)</option>${mgrs.map(p=>`<option value="${p.id}" ${u.manager_id===p.id?'selected':''}>${esc(p.name)}, ${esc(p.role)}</option>`).join('')}</select></label>
+ <label><span class="sub">Team</span><select data-pe="team_id">${S.teams.filter(t=>t.id!=='t7').map(t=>`<option value="${t.id}" ${u.team_id===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
+ <div><span class="sub">Direct reports · ${reps.length}</span><div class="pchips">${reps.map(p=>`<button class="pch" data-op="${p.id}">${av(p.id)}${esc(first(p.id))}</button>`).join('')||'<span class="sub">None</span>'}</div></div>`}</div>
+ <div class="pes"><h4><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><path d="M7 10v4M17 10v4"/><rect x="3" y="14" width="8" height="6" rx="1.5"/><rect x="13" y="14" width="8" height="6" rx="1.5"/></svg>Project work</h4>
+ ${cl?'':`<div class="pal"><span class="sub">Booked across projects</span><b class="${tot>100?'late':''}">${tot}%</b><div class="wlb"><i class="${tot>100?'r':''}" style="width:${Math.min(100,tot)}%"></i></div></div>`}
+ ${as.map(a=>{const p=proj(a.project_id);if(!p)return '';return `<div class="pas" style="--pc:${esc(p.color)}"><div class="pat"><i></i><a href="#project-${esc(p.id)}">${esc(sname(p))}</a><button class="sm" data-pedel="${esc(a.id)}" aria-label="Take off ${esc(p.name)}">✕</button></div><div class="pa2"><select data-pea="${esc(a.id)}" data-k="section_id" aria-label="Role section">${secs(p.id).map(x=>`<option value="${esc(x.id)}" ${secOf(a)===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>${cl?'':`<label class="pnum"><input type="number" min="0" max="100" step="5" value="${+a.alloc||0}" data-pea="${esc(a.id)}" data-k="alloc" aria-label="Allocation">%</label>`}</div></div>`}).join('')||'<p class="sub">Not on any project yet.</p>'}
+ ${free.length?`<div class="padd"><select id="peap" aria-label="Add to project">${free.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select><button class="sm pri" data-peadd>Add</button></div>`:''}</div>
+ <div class="tools" style="margin-top:12px"><a class="sm btnl" href="#person-${esc(u.id)}">Open full profile</a></div>`}
+function staffPool(){const cl=p=>p.team_id==='t7'||p.kind==='Client',q=sq2.toLowerCase();
+ const pool=S.people.filter(p=>!q||(p.name+' '+p.role).toLowerCase().includes(q)).sort((a,b)=>cl(a)-cl(b)||alloc(a.id)-alloc(b.id));
+ return `<div class="pool2 dz" data-accept="person" data-pool><h3>People</h3><input type="search" id="sq2" placeholder="Search people or roles" value="${esc(sq2)}" aria-label="Search people">
+ <p class="sub" style="font-size:12px;margin:6px 0 8px">Drag someone onto a project role. Drag a member back here to take them off. Click anyone to edit.</p>
+ ${pool.map(p=>{const a=alloc(p.id),ov=a>100;return `<div class="spc dg" data-kind="person" data-su="${esc(p.id)}" tabindex="0">${av(p.id)}<div class="pn"><b>${esc(p.name)}</b><div class="sub">${esc(p.role)}</div></div>${cl(p)?'<span class="sub" style="font-size:11px">Client</span>':`<span class="sub ${ov?'late':''}" style="font-size:12px">${a}%</span>`}</div>`}).join('')}</div>`}
+/* People: reporting lines only */
+function vPeople(vp,ids){const L=orgLayout(),{pos,W,H}=L,hl=sel.size?new Set(S.assignments.filter(a=>sel.has(a.project_id)).map(a=>a.person_id)):null;
+ const chain=new Set();if(osel){let x=pers(osel);while(x){chain.add(x.id);x=pers(x.manager_id)}}
+ let svg='';for(const [a,b,stk] of L.links){const p=pos[a],c=pos[b];if(!p||!c)continue;const px=p.x+W/2,py=p.y+H,mid=py+20,cx=c.x+W/2,on=chain.has(b)&&chain.has(a);
+  svg+=stk?`<path d="M${px} ${py}V${mid}H${c.x-12}V${c.y+H/2}H${c.x}" class="ol ${on?'on':''}"/>`:`<path d="M${px} ${py}V${mid}H${cx}V${c.y}" class="ol ${on?'on':''}"/>`}
+ const card=p=>{const v=pos[p.id],a=alloc(p.id),pr=[...new Set(S.assignments.filter(x=>x.person_id===p.id&&+x.alloc>0).map(x=>x.project_id))].map(proj).filter(Boolean),dim=hl&&!hl.has(p.id);
+  return `<div class="oc ${dim?'dim':''} ${a>100?'ov':''} ${osel===p.id?'sel':''} ${chain.has(p.id)&&osel!==p.id?'ch':''}" data-op="${esc(p.id)}" role="button" tabindex="0" style="left:${v.x}px;top:${v.y}px;width:${W}px;height:${H}px">${av(p.id)}<span class="on"><b>${esc(p.name)}</b><span class="sub">${esc(p.role)}</span><span class="opj">${pr.map(x=>`<i style="background:${esc(x.color)}" title="${esc(x.name)}"></i>`).join('')}<em class="${a>100?'late':''}">${a}%</em></span></span></div>`};
+ const cli=S.people.filter(p=>p.team_id==='t7');
+ return `<section class="band"><div class="pgrid"><div class="wrap orgw"><div class="hd"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${orgSeg('people')}<span class="sub">${sel.size?'Highlighting people on the selected projects.':'Colored dots show the projects each person works on.'}</span></div>
+ <div class="tools"><span class="olg"><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="#7b8bb2" stroke-width="2"/></svg>Reports to</span><div class="seg"><button class="sm" data-oz="-1" aria-label="Zoom out">−</button><button class="sm" data-oz="0">Fit</button><button class="sm" data-oz="1" aria-label="Zoom in">+</button></div></div></div>
+ <div class="org" id="org"><div class="orgi" id="orgi" style="width:${L.mx}px;height:${L.my}px"><svg class="osv" width="${L.mx}" height="${L.my}">${svg}</svg>${S.people.filter(p=>pos[p.id]).map(card).join('')}</div></div>
+ <div class="ocl"><span class="sub">Client stakeholders</span>${cli.map(p=>`<button class="plc" data-op="${esc(p.id)}">${av(p.id)}<span><b>${esc(p.name)}</b><span class="sub">${esc(p.role)}</span></span></button>`).join('')}</div></div>
+ <aside class="wrap pedit">${personPanel('people')}</aside></div></section>`}
+/* Staffing: project teams as an org chart */
+function vStaff(vp,ids){const cl=p=>p.team_id==='t7'||p.kind==='Client';
+ const mc=a=>{const p=pers(a.person_id);if(!p)return '';const ov=alloc(p.id)>100;return `<div class="mc2 dg ${ov?'ov':''} ${osel===p.id?'sel':''}" data-kind="person" data-sa="${esc(a.id)}" data-u="${esc(p.id)}" tabindex="0" title="${esc(p.role)}${p.manager_id?' · reports to '+esc(person(p.manager_id)):''}">${av(p.id)}<span class="mcn"><b>${esc(p.name)}</b><span class="sub">${esc(p.role)}</span></span>${cl(p)?'':`<em class="${ov?'late':''}">${+a.alloc||0}%</em>`}</div>`};
+ const col=p=>{const as=S.assignments.filter(a=>a.project_id===p.id),fte=as.reduce((x,a)=>x+(+a.alloc||0),0)/100;
+  return `<div class="tcol"><div class="tcard hasw" style="--sc:${SCOL[p.rag]};--pc:${esc(p.color)}">${wm(p.rag)}<a href="#project-${esc(p.id)}"><i class="pdot2" style="background:${esc(p.color)}"></i>${esc(p.name)}</a><span class="sub">${esc(p.client||'')}</span><span class="sub">${as.length} people · ${fte.toFixed(1)} FTE · lead ${esc(first(p.owner_id))}</span></div>
+  <div class="ttree">${secs(p.id).map(sc=>{const ms=as.filter(a=>secOf(a)===sc.id);return `<div class="tsec dz ${ms.length?'':'empty'}" data-accept="person" data-sec="${esc(sc.id)}" data-pid="${esc(p.id)}"><div class="tsh"><input class="secn" data-secn="${esc(sc.id)}" value="${esc(sc.name)}" aria-label="Section name, click to rename"><span class="sub">${ms.length||''}</span>${ms.length?'':`<button class="sm" data-secdel="${esc(sc.id)}" aria-label="Remove section ${esc(sc.name)}" title="Remove empty section">✕</button>`}</div>${ms.map(mc).join('')}</div>`}).join('')}
+  <form class="addsec" data-addsec="${esc(p.id)}"><input name="n" placeholder="+ Add a role section" aria-label="New section name"></form></div></div>`};
+ return `<section class="band"><div class="pgrid"><div class="wrap stw"><div class="hd"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${orgSeg('staff')}<span class="sub">Drag people between projects and roles. Click anyone to edit their reporting line and project work.</span></div></div>
+ <div class="tgrid">${vp.sort(byOrd).map(col).join('')||'<p class="empty">No projects selected.</p>'}</div></div>
+ <aside class="wrap pedit">${personPanel('staff')}</aside></div></section>`}
+function bindStaff(){const q=$('#sq2');if(q)q.oninput=e=>{sq2=e.target.value;const p=e.target.selectionStart;render();const n=$('#sq2');n.focus();n.setSelectionRange(p,p)};
+ document.querySelectorAll('[data-secn]').forEach(i=>{i.onkeydown=e=>{if(e.key==='Enter')i.blur()};i.onchange=()=>{const sc=S.sections.find(x=>x.id===i.dataset.secn),n=i.value.trim();if(sc&&n&&n!==sc.name){put('sections',{...sc,name:n});toast('Section renamed')}}});
+ document.querySelectorAll('[data-addsec]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const n=new FormData(f).get('n').trim(),pid=f.dataset.addsec;if(!n)return;put('sections',{id:uid('s'),project_id:pid,name:n,ord:secs(pid).length});toast('Section added')})}
+afterR.push(()=>{if(view==='people'||view==='staff'){const q=$('#peap');}});
+document.addEventListener('click',e=>{if(view!=='people'&&view!=='staff')return;const T=e.target,stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+ if(Date.now()-dragT<400&&T.closest('.dg,.dz'))return;
+ const op=T.closest('[data-op]');if(op){stop();osel=osel===op.dataset.op&&!T.closest('.pch')?null:op.dataset.op;return render()}
+ const sa=T.closest('[data-sa]');if(sa&&!T.closest('input,select,button')){stop();osel=pers(sa.dataset.u)?sa.dataset.u:S.assignments.find(a=>a.id===sa.dataset.sa)?.person_id;return render()}
+ const su=T.closest('[data-su]');if(su){stop();osel=su.dataset.su;return render()}
+ if(T.closest('[data-pex]')){stop();osel=null;return render()}
+ const pd=T.closest('[data-pedel]');if(pd){stop();const a=S.assignments.find(x=>x.id===pd.dataset.pedel);if(a){del('assignments',a.id);toast(`${person(a.person_id)} taken off ${sname(proj(a.project_id))}`)}return}
+ if(T.closest('[data-peadd]')){stop();const pid=$('#peap').value,u=pers(osel),c=u.team_id==='t7';put('assignments',{id:uid('a'),person_id:osel,project_id:pid,section_id:(c&&secs(pid).find(x=>/client/i.test(x.name))||secs(pid)[0])?.id,alloc:c?0:20});return toast(`${u.name} added to ${sname(proj(pid))}${c?'':' at 20%'}`)}
+},true);
+document.addEventListener('change',e=>{const el=e.target;if(!osel)return;
+ if(el.matches?.('[data-pe]')){e.stopImmediatePropagation();const u=pers(osel),k=el.dataset.pe,v=el.value.trim();if(!u||(['name','role'].includes(k)&&!v))return render();put('people',{...u,[k]:v});return toast(k==='manager_id'?(v?`${u.name} now reports to ${person(v)}`:`${u.name} is now at the top of the chart`):'Saved')}
+ if(el.matches?.('[data-pea]')){e.stopImmediatePropagation();const a=S.assignments.find(x=>x.id===el.dataset.pea);if(!a)return;const k=el.dataset.k;put('assignments',{...a,[k]:k==='alloc'?Math.max(0,Math.min(100,+el.value||0)):el.value});return toast('Saved')}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('[data-pe]'))e.target.blur();if(e.key==='Enter'&&e.target.matches?.('[data-op]'))e.target.click()});
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}

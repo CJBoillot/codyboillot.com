@@ -11,7 +11,9 @@
 <meta property="og:url" content="https://codyboillot.com/DCC/">
 <meta property="og:image" content="https://codyboillot.com/DCC/shots/home.webp">
 <link rel="canonical" href="https://codyboillot.com/DCC/">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="app/brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="app/brand/icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="app/brand/icon-256.png">
 <script>
   /* Old deep links such as /DCC/#board now live in the app at /DCC/app/#board. */
   if (location.hash && location.hash.length > 1) location.replace("app/" + location.hash);
@@ -42,7 +44,7 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;letter-spacing:-.01
 .top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,17,36,.72);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:62px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px Outfit,sans-serif}
-.logo svg{width:28px;height:28px}
+.logo img{height:40px;width:auto}
 .top nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px}
 .top nav a{text-decoration:none;color:var(--mut)}
 .top nav a:hover{color:var(--ink)}
@@ -60,6 +62,11 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;letter-spacing:-.01
 
 /* hero */
 .hero{padding:72px 0 40px}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.hero-mark{width:clamp(180px,22vw,280px);filter:drop-shadow(0 0 40px rgba(40,170,255,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (max-width:860px){.hero-top{grid-template-columns:1fr}.hero-mark{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-mark{animation:none}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(61,220,132,.18)}
 .hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;max-width:16ch}
@@ -134,8 +141,7 @@ footer a{color:var(--ink)}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="./" aria-label="DCC home">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d3c5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M16 3l11 6.3v13.4L16 29 5 22.7V9.3z" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round"/></svg>
-      DCC
+      <img src="app/brand/lockup.png" width="720" height="238" alt="DCC, Delivery Command Center">
     </a>
     <nav aria-label="Page">
       <a class="hide-sm" href="#features">Features</a>
@@ -148,6 +154,7 @@ footer a{color:var(--ink)}
 
 <main>
   <div class="wrap hero">
+    <div class="hero-top"><div>
     <div class="eyebrow"><span class="dot"></span>Delivery Command Center · live demo</div>
     <h1>Run six projects at once. <span class="grad">Know what needs you.</span></h1>
     <p class="lede">DCC is a command center for a <b>delivery manager</b> who is responsible for several client projects at the same time. It opens on one calm screen that answers the Monday-morning question, <b>"what needs me this week?"</b> Every ceremony, board, person, risk and decision is one click away.</p>
@@ -161,9 +168,12 @@ footer a{color:var(--ink)}
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Changes are saved only in your browser</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No sign-in · works on phone and desktop</span>
     </div>
+    </div>
+    <img class="hero-mark" src="app/brand/icon-256.png" width="256" height="256" alt="" aria-hidden="true">
+    </div>
 
     <div class="stage">
-      <div class="frame"><img src="shots/home.webp" width="1440" height="900" alt="DCC home screen: a briefing, the items that need the delivery manager this week, and the next ceremonies"></div>
+      <div class="frame"><img src="shots/home.webp" width="1440" height="900" alt="DCC home screen: a portfolio pulse chart, status badges for six projects, an approvals inbox, today's calendar and the items that need the delivery manager"></div>
       <div class="phone"><img src="shots/phone.webp" width="780" height="1328" alt="DCC on a phone, with a bottom menu bar" loading="lazy"></div>
     </div>
   </div>
@@ -191,18 +201,18 @@ footer a{color:var(--ink)}
         <p>Organized around how the week actually goes, and mapped to PMI's PMBOK performance domains: stakeholders, team, planning, delivery, measurement and uncertainty.</p>
       </div>
       <div class="features">
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><div><h3>Home briefing</h3><p>A plain-English summary of the portfolio, a "needs you" list ranked by urgency, and today's next ceremonies.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></div><div><h3>Portfolio and earned value</h3><p>Status badges, CPI and SPI, budget versus progress, sprint position and the next milestone for every project.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h3>Ceremonies calendar</h3><p>A week view generated from each project's Scrum, Kanban or hybrid cadence, for one project or all of them.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div><div><h3>Kanban boards</h3><p>Drag-and-drop boards by project, person or team, with workload bars and work-in-progress flags. Drop a card on another person to reassign it.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0"/><rect x="15" y="5" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/></svg></div><div><h3>Staffing</h3><p>Drag people onto projects and into roles. Allocation totals update as you go, so over-allocation shows before it burns someone out.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg></div><div><h3>Work hierarchy</h3><p>Project, initiative, epic, story, task. Each piece of work rolls up to the outcome it serves.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></svg></div><div><h3>RACI</h3><p>Who is responsible, accountable, consulted and informed for each deliverable. Every name links to that person's profile.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div><h3>RAID log</h3><p>Risks, assumptions, issues and dependencies with scores, owners and responses. High risks with no response go straight to Home.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><div><h3>Home: pulse and inbox</h3><p>A portfolio pulse chart, an inbox of approvals (change requests, timesheets, budgets, sign-offs), today's calendar and a "needs you" list ranked by urgency.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></div><div><h3>Projects and earned value</h3><p>Status badges, CPI and SPI, budget versus progress, a milestone timeline and a risk heatmap. Each row opens its project dashboard.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h3>Ceremonies calendar</h3><p>Day, week, month or agenda views generated from each project's Scrum, Kanban or hybrid cadence, with meeting load, conflicts and focus time.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div><div><h3>Kanban boards</h3><p>Drag-and-drop boards with lanes by project, person or team, story points or T-shirt sizes, and sprint and backlog filters.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0"/><rect x="15" y="5" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/></svg></div><div><h3>Staffing and org chart</h3><p>Drag people onto project teams and roles, or edit reporting lines. Allocation totals update as you go, so over-allocation shows before it burns someone out.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg></div><div><h3>Work hierarchy</h3><p>Project, initiative, epic, story, task, with owners, points and dates. Each piece of work rolls up to the outcome it serves.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></svg></div><div><h3>RACI</h3><p>Who is responsible, accountable, consulted and informed for each activity, by project or by person, with a check that every activity has exactly one owner.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div><h3>RAID log</h3><p>Risks, assumptions, issues and dependencies for each project, with scores, owners and responses. High risks with no response go straight to Home.</p></div></div>
         <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><h3>People and access</h3><p>Profiles for the delivery team, leadership and client contacts, plus who has or still needs access to which system, and who rolled off but still has it.</p></div></div>
         <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><h3>Meeting notes to actions</h3><p>Paste a transcript and DCC builds a ready-made prompt for whichever AI tool your company allows. Paste the reply back to get decisions, board tasks and RAID items.</p></div></div>
         <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><h3>Project dashboards</h3><p>One page per project with status, team, roadmap, the current sprint and the backlog.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>Weekly status report</h3><p>A summary ready for executives, written from the live data in one click, so status updates stop eating Friday afternoons.</p></div></div>
+        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>Reports</h3><p>A written status summary or an infographic, tuned for executives, client sponsors or the delivery team. Copy it, download Markdown or save a PDF.</p></div></div>
       </div>
     </div>
   </section>
@@ -218,7 +228,7 @@ footer a{color:var(--ink)}
         <div class="txt">
           <h3>Portfolio health at a glance</h3>
           <p>Each project carries a status badge (planning, on track, at risk, off track or delivered), plus earned value numbers and its next milestone.</p>
-          <ul><li>CPI and SPI with budget versus progress</li><li>Late milestones flagged in red</li><li>Click a project to post status or manage milestones</li></ul>
+          <ul><li>CPI and SPI with budget versus progress</li><li>Late milestones flagged in red</li><li>Click a row to open that project's dashboard</li></ul>
         </div>
         <div class="frame"><img src="shots/portfolio.webp" width="1440" height="900" alt="Portfolio view with status badges, CPI and SPI for six projects" loading="lazy"></div>
       </div>
@@ -226,24 +236,24 @@ footer a{color:var(--ink)}
       <div class="show flip reveal">
         <div class="txt">
           <h3>Boards you can actually work in</h3>
-          <p>View work by project, person or team. Drag a card across columns, or onto a different person to reassign it. On a phone, long-press to drag.</p>
-          <ul><li>Each person's workload against capacity</li><li>Filter to the current sprint, or show the backlog</li></ul>
+          <p>Swim lanes by project, person or team. Drag a card across columns, or into another lane to move it. On a phone, long-press to drag.</p>
+          <ul><li>Story points or T-shirt sizes, with a quick guide</li><li>Filter to the current sprint, or show the backlog</li></ul>
         </div>
-        <div class="frame"><img src="shots/board.webp" width="1440" height="900" alt="Kanban board grouped by person, with workload bars" loading="lazy"></div>
+        <div class="frame"><img src="shots/board.webp" width="1440" height="900" alt="Kanban board with a swim lane per project" loading="lazy"></div>
       </div>
 
       <div class="show reveal">
         <div class="txt">
           <h3>Staffing by drag and drop</h3>
-          <p>See who is over or under allocated, then drag people into each project's roles. You can rename or add role sections to fit how each client engagement is set up.</p>
+          <p>See who is over or under allocated, then drag people into each project's roles. Switch to reporting lines to see and edit the org chart.</p>
         </div>
-        <div class="frame"><img src="shots/staff.webp" width="1440" height="900" alt="Staffing view: people list with allocation and projects with role sections" loading="lazy"></div>
+        <div class="frame"><img src="shots/staff.webp" width="1440" height="900" alt="Staffing view: project teams with role sections and a people list with allocation" loading="lazy"></div>
       </div>
 
       <div class="show flip reveal">
         <div class="txt">
           <h3>Every ceremony, every project</h3>
-          <p>DCC builds the week's sprint planning, refinement, reviews, retros, client syncs and portfolio reviews from each project's cadence. Standups are folded away until you want them.</p>
+          <p>DCC builds the week's sprint planning, refinement, reviews, retros, client syncs and portfolio reviews from each project's cadence. It shows meeting load, calendar conflicts and focus time, and folds standups away until you want them.</p>
         </div>
         <div class="frame"><img src="shots/meetings.webp" width="1440" height="900" alt="Ceremonies calendar for the week across all projects" loading="lazy"></div>
       </div>
@@ -265,7 +275,7 @@ footer a{color:var(--ink)}
 
       <div class="final reveal">
         <h2>See it for yourself.</h2>
-        <p>Start on Home, then open Projects, Boards and Staffing. Try dragging a card, or press "Weekly status report".</p>
+        <p>Start on Home, then open Projects, Boards and Staffing. Try dragging a card, or open Reports.</p>
         <a class="btn btn-primary" href="app/">Enter the demo
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
