@@ -1015,6 +1015,8 @@ a.btnl{text-decoration:none;display:inline-flex;align-items:center;color:var(--i
  #ivpage .ivrel{display:grid!important;grid-template-columns:1fr!important;gap:14px}
  #ivpage .ivg{grid-template-columns:1fr!important}
 }
+#wdrw .ivpgb{flex:none}#wdrw .ivpgb .sm{white-space:nowrap}#wdrw .ivh{gap:10px;align-items:flex-start}
+#wdrw a.pri.btnl{padding:6px 12px;border-radius:10px;color:#04121c;font-weight:600;background:linear-gradient(90deg,var(--teal),#8b5cf6);border:0}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -2939,10 +2941,10 @@ document.addEventListener('click',async e=>{const T=e.target;if(view!=='work'&&!
  if(b=d('[data-xren]')){stop();unpop();wEdit={key:b.dataset.xren,f:'title'};return paintWork()}
  if(b=d('[data-xadd]')){stop();unpop();const k=b.dataset.xadd;wAdd={key:k};WO.add(k);if(WS.depth<=LV[kidT(k.split('|')[0])])WS.depth=LV[kidT(k.split('|')[0])]+1;wSave();return render()}
  if(b=d('[data-xmenu]')){stop();return pop(b,rowMenu(b.dataset.xmenu),'wrowm')}
- if(b=d('[data-xopen]')){stop();unpop();const[t,id]=b.dataset.xopen.split('|');wFocus=b.dataset.xopen;return issueView(t,id)}
+ if(b=d('[data-xopen]')){stop();unpop();const[t,id]=b.dataset.xopen.split('|');wDr=1;wFocus=b.dataset.xopen;ivCur={t,id};return render()}
  if(b=d('[data-xmv]')){stop();unpop();const p=b.dataset.xmv.split('|');return moveRank(p[0]+'|'+p[1],+p[2])}
  if(b=d('[data-xdel]')){stop();unpop();const[t,id]=b.dataset.xdel.split('|'),x=wget(t,id);return batch(`${x.key||WN[t]} deleted`,()=>{wdel(t,id);wSelSet.delete(b.dataset.xdel);if(ivCur&&ivCur.id===id){wDr=null;ivCur=null}})}
- if(b=d('[data-xr]')){if(d('input,button,select,a'))return;stop();const k=b.dataset.xr,[t,id]=k.split('|');clearTimeout(wClickT);if(e.detail>1)return;wClickT=setTimeout(()=>{wFocus=k;issueView(t,id)},d('.wnm')?230:0);return}
+ if(b=d('[data-xr]')){if(d('input,button,select,a'))return;stop();const k=b.dataset.xr,[t,id]=k.split('|');clearTimeout(wClickT);if(e.detail>1)return;wClickT=setTimeout(()=>{wFocus=k;wDr=1;ivCur={t,id};render()},d('.wnm')?230:0);return}
 },true);
 document.addEventListener('dblclick',e=>{const r=e.target.closest?.('[data-xr] .wnm');if(!r||view!=='work')return;e.preventDefault();clearTimeout(wClickT);wEdit={key:r.closest('[data-xr]').dataset.xr,f:'title'};paintWork()},true);
 document.addEventListener('change',async e=>{const el=e.target;if(view!=='work')return;let a;
@@ -2966,7 +2968,7 @@ document.addEventListener('keydown',async e=>{if(view!=='work')return;const el=e
  if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')&&t!=='project'){e.preventDefault();return moveRank(k,e.key==='ArrowUp'?-1:1)}
  if(e.key==='ArrowRight'){e.preventDefault();if(!WO.has(k)){WO.add(k);wSave();render();$(`[data-xr="${k}"]`)?.focus()}else go(i+1);return}
  if(e.key==='ArrowLeft'){e.preventDefault();if(WO.has(k)&&!fOn()){WO.delete(k);wSave();render();$(`[data-xr="${k}"]`)?.focus()}else{const pk=parentKey(t,x);const j=wRows.findIndex(r=>r.key===pk);if(j>=0)go(j)}return}
- if(e.key==='Enter'){e.preventDefault();wFocus=k;issueView(t,x.id);return}
+ if(e.key==='Enter'){e.preventDefault();wDr=1;ivCur={t,id:x.id};wFocus=k;render();return}
  if(e.key===' '){e.preventDefault();wSelSet.has(k)?wSelSet.delete(k):wSelSet.add(k);render();$(`[data-xr="${k}"]`)?.focus();return}
  if(e.key==='F2'){e.preventDefault();wEdit={key:k,f:'title'};return paintWork()}
  if(e.key==='Delete'&&t!=='project'&&!kidsRaw(t,x.id).length){e.preventDefault();return batch(`${x.key} deleted`,()=>wdel(t,x.id))}},true);
@@ -3229,8 +3231,8 @@ const render0l=render;let itemRetry=0;render=function(){if(S&&view!=='item'&&loc
 function vItem(){return `<section class="band ivpw"><div id="ivpage" class="ivpage"></div></section>`}
 afterR.push(()=>{if(view!=='item'||!curItem)return;ivCur=null;issueView(curItem.t,curItem.id);const w=$('#tabs a[href="#work"]');if(w)w.classList.add('on');document.title=(wget(curItem.t,curItem.id)?.key||'Work item')+' · DCC'});
 afterR.push(()=>{if(view!=='item')document.title='Delivery Command Center'});
-const issueView1=issueView;issueView=function(t,id){if(view==='item'&&curItem&&curItem.t===t&&curItem.id===id)return issueView1(t,id);const h=itemHash(t,id);if(!h)return;if(location.hash==='#'+h)return issueView1(t,id);location.hash=h};
-const ivShow1=ivShow;ivShow=function(h){const pg=view==='item'&&$('#ivpage');if(pg){pg.innerHTML=h.replace('<button class="sm" data-close>Close</button>','<span class="ivpgb"><button class="sm" data-ivcopy title="Copy link to this item">Copy link</button><a class="sm btnl" href="#work">Back to Work</a></span>');return}ivShow1(h)};
+const issueView1=issueView;issueView=function(t,id){if(view==='item'&&curItem&&curItem.t===t&&curItem.id===id)return issueView1(t,id);if(view==='work'&&wDr&&t!=='project'){if(!ivCur||ivCur.t!==t||ivCur.id!==id){ivCur={t,id};wFocus=t+'|'+id;return render()}return issueView1(t,id)}const h=itemHash(t,id);if(!h)return;if(location.hash==='#'+h)return issueView1(t,id);location.hash=h};
+const ivShow1=ivShow;ivShow=function(h){if(view==='work'&&wDr&&ivCur&&$('#wdrw'))h=h.replace('<button class="sm" data-close>Close</button>',`<span class="ivpgb"><a class="pri sm btnl" href="#${itemHash(ivCur.t,ivCur.id)}">Full view</a><button class="sm" data-close>Close</button></span>`);const pg=view==='item'&&$('#ivpage');if(pg){pg.innerHTML=h.replace('<button class="sm" data-close>Close</button>','<span class="ivpgb"><button class="sm" data-ivcopy title="Copy link to this item">Copy link</button><a class="sm btnl" href="#work">Back to Work</a></span>');return}ivShow1(h)};
 function ivRefresh(){const c=(view==='item'&&$('#ivpage'))||(typeof wDr!=='undefined'&&wDr&&view==='work'&&$('#wdrw'))||($('#modal').classList.contains('on')&&$('#modal'));if(!ivCur||!c||!c.querySelector('.iv'))return;const sy=scrollY,sc=c.scrollTop,ae=document.activeElement?.id;issueView1(ivCur.t,ivCur.id);c.scrollTop=sc;if(view==='item')scrollTo(0,sy);if(ae)$('#'+ae)?.focus()}
 document.addEventListener('click',async e=>{if(view!=='item')return;const T=e.target;
  if(T.closest('#ivpage [data-close]')){e.preventDefault();e.stopImmediatePropagation();location.hash='work';return}
