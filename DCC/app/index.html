@@ -1064,6 +1064,20 @@ html.light img.lgl{filter:none}
 }
 @media(max-width:900px){.wtbar.mcol .wsearch{flex:1 1 120px}.wtbar.mcol{gap:6px}}
 
+@media(min-width:901px){
+ .app.sc #tabs .ngk,.app.sc #tabs .ng.c .ngk{display:none!important}
+ .app.sc #tabs .ngl{border-top:0;margin-top:0;padding:9px 0;border-radius:10px}
+ .app.sc #tabs .ngl.has{background:var(--soft);color:var(--ink);box-shadow:inset 3px 0 0 var(--teal)}
+ .app.sc #tabs{gap:4px}
+}
+#wpop.nflyp{min-width:220px;max-height:80vh;overflow:auto}
+.nfly{display:flex;flex-direction:column;gap:2px}
+.nfly a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.nfly a:hover,.nfly a.on{background:var(--soft)}.nfly a.on{box-shadow:inset 3px 0 0 var(--teal)}
+.nfly a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+.nfly a span{display:inline!important}.nfly a i{width:9px;height:9px;border-radius:50%;flex:none}.nfly .bdg{margin-left:auto}
+.nfly .nspk{display:flex;flex-direction:column;margin-left:18px;padding-left:8px;border-left:1px solid var(--line)}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3350,6 +3364,12 @@ afterR.push(()=>{const c=MCOL[view];document.body.classList.toggle('mph',innerWi
  (c.box2||[]).forEach(s=>document.querySelectorAll(s).forEach(b=>{b.classList.add('mcol2');b.classList.toggle('mopen',open)}));
  const b0=boxes[0];if(!b0.querySelector('.mfbtn'))b0.insertAdjacentHTML('beforeend',`<button class="sm mfbtn ${open?'on':''}" data-mfilt aria-expanded="${open}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg>${open?'Hide options':['reports','work'].includes(view)?'Options':'Filters'}</button>`)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mfilt]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();mOpen.has(view)?mOpen.delete(view):mOpen.add(view);render()},true);
+
+/* ===== r4q: minimized sidebar shows only main icons; a click opens that section as a flyout ===== */
+window.addEventListener('click',e=>{const b=e.target.closest('#tabs [data-navg]');if(!b||!$('.app')?.classList.contains('sc')||innerWidth<=900)return;e.preventDefault();e.stopImmediatePropagation();
+ const g=b.closest('.ng'),k=g&&g.querySelector('.ngk');if(!k)return;const lab=b.querySelector('span')?.textContent||'';
+ pop(b,`<div class="wph">${esc(lab)}</div><div class="nfly">${k.innerHTML}</div>`,'nflyp');const p=$('#wpop'),r=b.getBoundingClientRect();if(p){p.style.left=(r.right+10)+'px';p.style.top=Math.max(8,Math.min(r.top-8,innerHeight-p.offsetHeight-8))+'px'}},true);
+document.addEventListener('click',e=>{if(e.target.closest('#wpop.nflyp a'))unpop()},true);
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
