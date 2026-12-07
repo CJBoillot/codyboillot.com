@@ -1078,6 +1078,113 @@ html.light img.lgl{filter:none}
 .nfly a span{display:inline!important}.nfly a i{width:9px;height:9px;border-radius:50%;flex:none}.nfly .bdg{margin-left:auto}
 .nfly .nspk{display:flex;flex-direction:column;margin-left:18px;padding-left:8px;border-left:1px solid var(--line)}
 
+/* ===== r4r: Messages ===== */
+.dsv{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-2px}
+#tabs a.nmsg{position:relative}
+.dmn{font-style:normal;margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--acc);color:#1a0d02;font:700 11.5px/20px Inter,sans-serif;text-align:center}
+.dmn[hidden]{display:none}
+@media(min-width:901px){.app.sc #tabs a.nmsg .dmn{position:absolute;top:2px;right:8px;min-width:16px;height:16px;line-height:16px;font-size:10px;padding:0 4px}}
+.dmw{padding-bottom:0!important}
+.wrap.dm{display:grid;grid-template-columns:330px minmax(0,1fr);padding:0;overflow:hidden;height:calc(100vh - 170px);min-height:380px}
+.dml{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;padding:16px 12px 10px}
+.dmlh{display:flex;align-items:center;gap:8px;padding:0 2px 10px}.dmlh .dmq{flex:1;margin:0}
+.dmlh .pri{display:inline-flex;gap:5px;align-items:center}
+.dmfs{display:flex;gap:4px;padding:0 2px 10px;flex-wrap:wrap}
+.dmf{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:13px;min-height:0;cursor:pointer}
+.dmf.on{background:rgba(25,211,197,.14);border-color:rgba(25,211,197,.45);color:var(--ink)}
+.dmf em{font-style:normal;font-weight:700;color:var(--acc);margin-left:2px}
+.dmq{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--ink);font:inherit;font-size:14px}
+.dmcs{overflow:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
+.dmcv{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.dmcv:hover{background:var(--soft)}.dmcv.on{background:rgba(139,92,246,.14);border-color:rgba(139,92,246,.4)}
+.dmcm{display:flex;flex-direction:column;min-width:0;flex:1}
+.dmct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.dmct b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dmct .sub{font-size:12px;flex:none}
+.dmcp{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmcv.un .dmct b{color:#fff}.dmcv.un .dmcp{color:var(--ink)}
+.dmpk{font-weight:600}.dmpk.k-mention{color:#7dd3fc}.dmpk.k-approve{color:var(--a)}.dmpk.k-share{color:#a7f3d0}
+.dmud{min-width:20px;height:20px;border-radius:999px;background:var(--teal);color:#04201d;font:700 11.5px/20px Inter;text-align:center;padding:0 6px;flex:none}
+.dmap{width:20px;height:20px;border-radius:50%;background:var(--a);color:#2a1a00;font:800 13px/20px Inter;text-align:center;flex:none}
+.dmt{display:flex;flex-direction:column;min-height:0;min-width:0}
+.dmth{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.dmtn{display:flex;flex-direction:column;flex:1;min-width:0}.dmtn b{font-size:16px}.dmtn .sub{font-size:13px}
+.dmth .dmbk{display:none}
+.dmms{flex:1;min-height:0;overflow:auto;padding:14px 20px 8px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.dmday{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:4px 0}.dmday::before,.dmday::after{content:"";flex:1;height:1px;background:var(--line)}
+.dmm{display:flex;gap:10px;align-items:flex-end;max-width:min(640px,82%)}
+.dmm.me{align-self:flex-end;flex-direction:row-reverse}
+.dmbw{display:flex;flex-direction:column;gap:3px;min-width:0}.dmm.me .dmbw{align-items:flex-end}
+.dmb{background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.dmm.me .dmb{background:linear-gradient(135deg,rgba(25,211,197,.16),rgba(139,92,246,.16));border-color:rgba(25,211,197,.3);border-radius:14px 14px 4px 14px}
+.dmm.k-approve:not(.me) .dmb{border-color:rgba(255,193,77,.45)}.dmm.k-mention:not(.me) .dmb{border-color:rgba(125,211,252,.4)}
+.dmk{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--mut);text-transform:none}
+.k-mention .dmk{color:#7dd3fc}.k-approve .dmk{color:var(--a)}.k-share .dmk{color:#a7f3d0}
+.dmx{font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.dmtm{font-size:11.5px;color:var(--mut);padding:0 4px}
+.mn{color:#7dd3fc;background:rgba(125,211,252,.12);border-radius:5px;padding:0 3px;font-weight:600}
+.dmref{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;row-gap:1px;align-items:center;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);text-decoration:none;min-width:240px;max-width:460px}
+.dmref:hover{border-color:rgba(25,211,197,.55)}
+.dmref .ti,.dmref>.dsv{width:16px;height:16px;grid-row:1}
+.dmrk{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.02em;white-space:nowrap}
+.dmref b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmrm{grid-column:1/-1;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:5px}.dmrm i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dmref.static{max-width:none;margin:4px 0 12px;pointer-events:none}
+.dmref.mini{min-width:0;flex:1;padding:6px 10px}
+.dmst{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;align-self:flex-start}
+.dmst.w{background:var(--ab);color:var(--a)}.dmst.g{background:var(--gb);color:var(--g)}.dmst.r{background:var(--rb);color:var(--r)}
+.dmab2{display:flex;gap:8px}.dmab2 .pri{display:inline-flex;gap:5px;align-items:center}
+.dmty{flex-direction:row;gap:4px;padding:12px 14px}.dmty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dmty 1s infinite}.dmty i:nth-child(2){animation-delay:.15s}.dmty i:nth-child(3){animation-delay:.3s}
+@keyframes dmty{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.dmc{border-top:1px solid var(--line);padding:10px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.dmatt{display:flex;align-items:center;gap:10px}
+.dmask{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;font-size:13.5px;white-space:nowrap;cursor:pointer}
+.dmask input{width:16px;height:16px;accent-color:#19d3c5;margin:0}
+.dmax{padding:5px;min-height:0}
+.dmcr{display:flex;gap:8px;align-items:flex-end}
+.dmcr textarea{flex:1;resize:none;min-height:40px;max-height:140px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.45}
+.dmcr textarea:focus{outline:none;border-color:rgba(25,211,197,.55)}
+.dmcr .pri,.dmshb,.tmdm .sm,.dmsf .pri{display:inline-flex;gap:6px;align-items:center}
+.dmattb{height:40px;width:40px;display:inline-flex;align-items:center;justify-content:center;padding:0}.dmattb .dsv{width:18px;height:18px}
+.dmem{margin:auto;text-align:center;max-width:340px;padding:30px}.dmem.sm{padding:10px}.dmem h3{margin:10px 0 4px}
+.dmei{display:inline-flex;width:52px;height:52px;border-radius:16px;align-items:center;justify-content:center;background:rgba(25,211,197,.12);color:var(--teal)}.dmei .dsv{width:24px;height:24px}
+/* popovers */
+#wpop.dmpp,#wpop.dmnp2{width:380px;max-width:calc(100vw - 16px)}
+#wpop.dmpp input,#wpop.dmnp2 input{width:calc(100% - 12px);margin:4px 6px 6px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-size:14px}
+.dmpi{display:grid!important;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left}
+.dmpi .ti,.dmpi .dsv{width:15px;height:15px}.dmpt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmnp{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none}.dmnp:hover{background:var(--soft)}
+.dmnp>span:last-child,#wpop.mnp button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wpop.mnp{width:320px}#wpop.mnp button{display:flex;gap:9px;align-items:center;width:100%;text-align:left}#wpop.mnp button.on{background:rgba(25,211,197,.14)}
+.mnh{padding:6px 10px 2px;font-size:11.5px}
+/* home strip */
+.dmstrip{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:0 0 12px;border-radius:12px;border:1px solid rgba(125,211,252,.35);background:rgba(125,211,252,.07);color:var(--ink);text-decoration:none}
+.dmstrip:hover{border-color:rgba(125,211,252,.7)}.dmstrip.quiet{border-color:var(--line);background:transparent}
+.dmsi{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:rgba(125,211,252,.15);color:#7dd3fc;flex:none}
+.dmsx{display:flex;flex-direction:column;flex:1 1 0;width:0;min-width:0;line-height:1.3}.dmsx b{font-size:14px}.dmsx .sub{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmstrip .avs{display:flex}.dmstrip .avs .av{margin-left:-6px;border:2px solid #0f1830}
+.dmsc{width:16px;height:16px;fill:none;stroke:var(--mut);stroke-width:2;flex:none}
+.apk.k-request{background:rgba(125,211,252,.15);color:#7dd3fc}
+.tmdm{margin-bottom:6px}.tmdm .sm{width:100%;justify-content:center}
+.dmsf label{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+/* phone */
+.mdm{display:none}
+@media(max-width:900px){
+ body.vmsg .app{align-content:start}
+ .mdm{display:inline-flex;position:relative;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);margin-right:8px;flex:none}
+ .mdm.on{border-color:rgba(25,211,197,.6)}
+ .mdm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+ .mdm .dmn{position:absolute;top:-4px;right:-5px;min-width:17px;height:17px;line-height:17px;font-size:10px;padding:0 4px;margin:0}
+ .mmdm .dmn{margin-left:6px;display:inline-block;min-width:18px;height:18px;line-height:18px;font-size:10.5px}
+ .wrap.dm{grid-template-columns:1fr;border-radius:14px}
+ .wrap.dm .dmt{display:none}.wrap.dm.th .dmt{display:flex}.wrap.dm.th .dml{display:none}
+ .dml{border-right:0;padding:14px 10px 8px}
+ .dmth .dmbk{display:inline-flex;padding:6px;min-height:0}.dmth{padding:10px 12px;gap:10px}
+ .dmms{padding:12px 12px 6px}.dmm{max-width:92%}.dmref{min-width:0;max-width:100%}
+ .dmc{padding:8px 10px 10px}.dmatt{flex-wrap:wrap}
+ .dmcr .pri{padding:0 12px;height:40px}
+}
+
+#wdrw .dmshb{font-size:0;gap:0;padding:6px 9px}#wdrw .dmshb .dsv{width:17px;height:17px}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1351,7 +1458,7 @@ function render(){
  const BN=['home','portfolio','board','meetings'],ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`,inMore=!BN.includes(tv);
  $('#bnav').innerHTML=BN.map(k=>`<a href="#${k}" class="${tv===k?'on':''}">${ic(k)}<span>${k==='portfolio'?'Projects':k==='meetings'?'Meetings':VIEWS[k]}</span></a>`).join('')+`<button type="button" class="${inMore?'on':''}" data-more aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${inMore?esc(tv==='notes'?'Notes':VIEWS[tv]||'More'):'More'}</span></button>`;
  $('#moreg').innerHTML=Object.keys(VIEWS).filter(k=>!BN.includes(k)).map(k=>`<a href="#${k}" class="${tv===k?'on':''}" data-more-close>${ic(k)}${VIEWS[k]}</a>`).join('');
- $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,archive:vArchive,item:vItem,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
+ $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,archive:vArchive,item:vItem,messages:vMessages,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
  if(view==='portfolio')drawTL(vp);if(view==='board')bindBoard();if(view==='people')bindOrg();if(view==='work'){const w=$('#wq');if(w)w.oninput=e=>{wq=e.target.value;const p=e.target.selectionStart;render();const n=$('#wq');n.focus();n.setSelectionRange(p,p)}}if(view==='staff')bindStaff();if(view==='notes')bindNotes();if(view==='reports')bindReports(vp,ids);
  $('#src').textContent='Data source: '+store.name+'. All names, clients and figures are fictional sample data.';
  if(openPid)drawer(openPid);
@@ -3370,6 +3477,174 @@ window.addEventListener('click',e=>{const b=e.target.closest('#tabs [data-navg]'
  const g=b.closest('.ng'),k=g&&g.querySelector('.ngk');if(!k)return;const lab=b.querySelector('span')?.textContent||'';
  pop(b,`<div class="wph">${esc(lab)}</div><div class="nfly">${k.innerHTML}</div>`,'nflyp');const p=$('#wpop'),r=b.getBoundingClientRect();if(p){p.style.left=(r.right+10)+'px';p.style.top=Math.max(8,Math.min(r.top-8,innerHeight-p.offsetHeight-8))+'px'}},true);
 document.addEventListener('click',e=>{if(e.target.closest('#wpop.nflyp a'))unpop()},true);
+
+/* ===== r4r: Messages: mentions, shared work items and approval requests (not a chat app) ===== */
+VIEWS.messages='Messages';PT.messages=['Messages','Mentions, shared work and approval requests. For quick nudges, not a Slack replacement'];
+ICO.messages='<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>';
+const DMI={plane:'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
+ at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',check:'<path d="M5 12l5 5 9-10"/>',back:'<path d="M15 6l-6 6 6 6"/>',ticket:'<path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a3 3 0 0 0 0-6z"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const dsv=k=>`<svg class="dsv" viewBox="0 0 24 24" aria-hidden="true">${DMI[k]}</svg>`;
+let dmWith=null,dmF='all',dmQ='',dmDraft='',dmAtt=null,dmAsk=false,dmTyping=null,mnEl=null;
+const dmMe=()=>ME().id;
+function dmSeed(){if(!S)return;if(!S.tickets)try{seedTickets()}catch(e){}try{supMig()}catch(e){}if(S.dms)return;
+ const M=60000,now=Date.now(),find=(t,f)=>S[WT[t]].find(f),pr=id=>S.projects.find(p=>p.id===id&&p.phase!=='Closed');
+ const ep=find('epic',x=>x.key==='EPIC-107')||find('epic',x=>pr(x.project_id)),st=find('story',x=>pr(x.project_id)&&x.project_id!==ep?.project_id)||find('story',()=>true),
+  ini=find('initiative',x=>pr(x.project_id)&&x.project_id!==ep?.project_id)||find('initiative',()=>true),tk=find('task',x=>pr(x.project_id)&&x.status!=='Done')||find('task',()=>true),
+  sup=(S.tickets||[])[0],R=(t,x)=>x?{t,id:t==='ticket'?x.key:x.id}:null;let n=0;
+ const D=(from,to,mins,text,kind='msg',ref=null,x={})=>({id:'dm'+(++n),from,to,at:now-mins*M,text,kind,ref,read:to!=='u0'||!!x.read,...x});
+ S.dms=[
+  D('u5','u0',60*26,'Can we move the data quality review to Thursday? Two stewards are out Wednesday.','msg',null,{read:true}),
+  D('u0','u5',60*25.6,'Thursday works. I moved it on the calendar.','msg'),
+  D('u5','u0',60*25.5,'Thanks!','msg',null,{read:true}),
+  D('u4','u0',60*20,'This is the initiative the sponsor asked about on Friday. Scope notes are on the card.','share',R('initiative',ini),{read:true}),
+  D('u0','u4',60*19.5,'Perfect, I will walk them through it at the check-in.','msg'),
+  D('u2','u0',95,'Hey, look at this. The phone drag bug came up again in the Exec KPIs demo.','share',R('ticket',sup)),
+  D('u3','u0',42,'Can you approve this for the next sprint? Estimates are in and the client signed off on the scope.','approve',R('story',st),{st:'pending'}),
+  D('u1','u0',18,'@You the dedupe rule for customer IDs needs your call before Thursday. Options are in the description.','mention',R('epic',ep)),
+  D('u0','u1',60*48,'Can you take a look at this before stand-up?','share',R('task',tk)),
+  D('u1','u0',60*47.8,'Done. Left two notes on it.','msg',null,{read:true})].filter(d=>d.kind==='msg'||d.ref);
+ if(ep&&!(ep.comments||[]).some(c=>/@You\b/.test(c.text)))ep.comments=[...(ep.comments||[]),{by:'u1',at:iso(today()),text:'@You the dedupe rule for customer IDs needs your call before Thursday. Options are in the description.'}];
+ if(store===Local)Local.save()}
+const dmAll=()=>(S&&S.dms)||[];
+const dmUnread=()=>{const me=dmMe();return dmAll().filter(d=>d.to===me&&!d.read).length};
+function dmConvs(){const me=dmMe(),m=new Map();for(const d of dmAll()){if(d.from!==me&&d.to!==me)continue;const o=d.from===me?d.to:d.from;if(!pers(o))continue;if(!m.has(o))m.set(o,[]);m.get(o).push(d)}
+ return [...m].map(([o,ms])=>({o,ms:ms.sort((a,b)=>a.at-b.at)})).sort((a,b)=>b.ms[b.ms.length-1].at-a.ms[a.ms.length-1].at)}
+function dmRef(r){if(!r)return null;if(r.t==='ticket'){const k=(S.tickets||[]).find(x=>x.key===r.id);return k?{t:'ticket',key:k.key,title:k.title,st:k.status==='New'?'Open':k.status,href:'#support/browse/'+k.key,kind:k.kind==='bug'?'Bug':'Suggestion'}:null}
+ const x=wget(r.t,r.id);if(!x)return null;let st='';try{st=wfOf(r.t,x)||hlOf(r.t,x)||''}catch(e){}return{t:r.t,key:x.key||WN[r.t],title:wName(r.t,x),st,href:'#'+itemHash(r.t,r.id),pid:x.project_id,kind:WN[r.t]}}
+const dmT=ts=>{const d=new Date(ts),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===n.toDateString())return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(d.toDateString()===y.toDateString())return'Yesterday';return fmt(iso(d))};
+const dmDay=ts=>{const d=new Date(ts),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);return d.toDateString()===n.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':fmtD(iso(d))};
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function mnRe(){const ns=[...new Set(S.people.map(p=>p.name))].sort((a,b)=>b.length-a.length);const f=[...new Set(S.people.map(p=>p.name.split(' ')[0]))];return new RegExp('@('+[...ns,...f].map(reEsc).join('|')+')(?![A-Za-z])','g')}
+const mnHL=h=>S?h.replace(mnRe(),'<span class="mn">@$1</span>'):h;
+function mnWho(text){if(!text||!text.includes('@'))return[];const me=dmMe(),hit=new Set();for(const p of S.people){if(p.id===me||p.team_id==='t7')continue;const f=p.name.split(' ')[0];
+ if(new RegExp('@'+reEsc(p.name)+'(?![A-Za-z])','i').test(text))hit.add(p.id);else if(new RegExp('@'+reEsc(f)+'(?![A-Za-z])','i').test(text)&&S.people.filter(q=>q.name.split(' ')[0]===f).length===1)hit.add(p.id)}return[...hit]}
+const refIcon=r=>r.t==='ticket'?dsv('ticket'):ticon(r.t);
+const refCard=(r,cls='')=>{const p=r.pid&&proj(r.pid);return `<a class="dmref ${cls}" href="${esc(r.href)}">${refIcon(r)}<span class="dmrk">${esc(r.key)}</span><b>${esc(r.title)}</b><span class="dmrm">${p?`<i style="background:${esc(p.color)}"></i>${esc(sname(p))} · `:''}${esc(r.st||r.kind)}</span></a>`};
+function dmAdd(row){row={id:uid('dm'),at:Date.now(),read:false,...row};S.dms.push(row);if(store===Local)Local.save();return row}
+function dmBadges(){const n=dmUnread();document.querySelectorAll('.dmn').forEach(e=>{e.textContent=n;e.hidden=!n})}
+const DMREP={msg:['Got it, thanks.','Sounds good. I will pick it up after stand-up.','On it.','Thanks for the heads-up.'],share:['Thanks, taking a look now.','Seen it. I will add notes on the card.'],mention:['Saw your mention. Replying on the card.','Thanks for the tag, looking now.']};
+function dmAuto(o,d){if(!pers(o)||pers(o).id===dmMe())return;const me=dmMe();setTimeout(()=>{dmTyping=o;if(view==='messages'&&dmWith===o)dmRender()},700);
+ setTimeout(()=>{dmTyping=null;let row;if(d.kind==='approve'){const q=dmAll().find(x=>x.id===d.id);if(q){q.st='approved';q.by=o;q.dec=Date.now()}row=dmAdd({from:o,to:me,text:`Approved ${dmRef(d.ref)?.key||''}. Good to go.`.replace(' .','.'),kind:'msg'})}
+  else{const L=DMREP[d.kind]||DMREP.msg;row=dmAdd({from:o,to:me,text:L[Math.floor(Math.random()*L.length)],kind:'msg'})}
+  if(view==='messages'&&dmWith===o){row.read=true;if(store===Local)Local.save();dmRender()}else{dmBadges();toast(`New message from ${first(o)}`)}},2600)}
+/* ---- page ---- */
+function vMessages(){dmSeed();return `<section class="band dmw"><div class="wrap dm" id="dmbox"></div></section>`}
+function dmList(){const me=dmMe(),cs=dmConvs(),q=dmQ.toLowerCase();
+ const has={all:()=>true,unread:c=>c.ms.some(d=>d.to===me&&!d.read),mention:c=>c.ms.some(d=>d.kind==='mention'),approve:c=>c.ms.some(d=>d.kind==='approve')};
+ const cnt=k=>cs.filter(has[k]).length,F=[['all','All'],['unread','Unread'],['mention','Mentions'],['approve','Approvals']];
+ const rows=cs.filter(has[dmF]).filter(c=>!q||person(c.o).toLowerCase().includes(q)||c.ms.some(d=>(d.text||'').toLowerCase().includes(q)||(dmRef(d.ref)?.key||'').toLowerCase().includes(q)));
+ const prev=c=>{const pick=dmF==='mention'||dmF==='approve'?[...c.ms].reverse().find(d=>d.kind===dmF):c.ms[c.ms.length-1],d=pick||c.ms[c.ms.length-1],r=dmRef(d.ref),mine=d.from===me;
+  const k=d.kind==='mention'?`${mine?'You mentioned them':'Mentioned you'}${r?' on '+r.key:''}`:d.kind==='approve'?`${d.st==='pending'?'Approval needed':d.st==='approved'?'Approved':'Declined'}${r?': '+r.key:''}`:d.kind==='share'&&r?`${mine?'You shared':'Shared'} ${r.key}`:'';
+  return `${k?`<span class="dmpk k-${d.kind}">${esc(k)}</span> `:''}${mine&&!k?'You: ':''}${esc(d.text||'')}`};
+ return `<div class="dmlh"><input class="dmq" id="dmq" placeholder="Search people, messages, keys" value="${esc(dmQ)}" aria-label="Search messages"><button class="pri sm" data-dmnew>${dsv('plus')}New</button></div>
+ <div class="dmfs" role="tablist">${F.map(([k,l])=>`<button class="dmf ${dmF===k?'on':''}" data-dmf="${k}" role="tab" aria-selected="${dmF===k}">${l}${k!=='all'&&cnt(k)?` <em>${cnt(k)}</em>`:''}</button>`).join('')}</div>
+ <div class="dmcs">${rows.map(c=>{const un=c.ms.filter(d=>d.to===me&&!d.read).length,p=pers(c.o),ap=c.ms.some(d=>d.kind==='approve'&&d.to===me&&d.st==='pending');
+  return `<a class="dmcv ${c.o===dmWith?'on':''} ${un?'un':''}" href="#messages/${esc(c.o)}">${av(c.o,1)}<span class="dmcm"><span class="dmct"><b>${esc(p.name)}</b><span class="sub">${esc(dmT(c.ms[c.ms.length-1].at))}</span></span><span class="dmcp">${prev(c)}</span></span>${ap?'<span class="dmap" title="Waiting on your approval">!</span>':un?`<span class="dmud">${un}</span>`:''}</a>`}).join('')||`<p class="empty">${dmF==='all'&&!q?'No messages yet.':'Nothing here.'}</p>`}</div>`}
+function dmMsg(d,me){const mine=d.from===me,r=dmRef(d.ref),o=mine?d.to:d.from;
+ const lab=d.kind==='mention'?(mine?`You mentioned ${esc(first(d.to))} in a comment`:'Mentioned you in a comment'):d.kind==='approve'?(mine?`You asked ${esc(first(d.to))} to approve`:'Asks for your approval'):d.kind==='share'&&r?(mine?`You shared a ${esc(r.kind.toLowerCase())}`:`Shared a ${esc(r.kind.toLowerCase())}`):'';
+ let ap='';if(d.kind==='approve'&&r){if(d.st==='pending')ap=mine?`<span class="dmst w">Waiting on ${esc(first(d.to))}</span>`:`<span class="dmab2"><button class="pri sm" data-dmok="${esc(d.id)}" data-ok="1">${dsv('check')}Approve</button><button class="sm" data-dmok="${esc(d.id)}" data-ok="0">Decline</button></span>`;
+  else ap=`<span class="dmst ${d.st==='approved'?'g':'r'}">${d.st==='approved'?'Approved':'Declined'} by ${esc(d.by===me?'you':first(d.by))}${d.dec?' · '+esc(dmT(d.dec)):''}</span>`}
+ return `<div class="dmm ${mine?'me':''} k-${d.kind}">${mine?'':av(d.from)}<div class="dmbw"><div class="dmb">${lab?`<span class="dmk">${d.kind==='mention'?dsv('at'):d.kind==='approve'?dsv('check'):dsv('link')}${lab}</span>`:''}${d.text?`<div class="dmx">${mnHL(esc(d.text))}</div>`:''}${r?refCard(r):d.ref?'<span class="sub">This item was deleted.</span>':''}${ap}</div><span class="dmtm">${esc(dmT(d.at))}</span></div></div>`}
+function dmThread(){const me=dmMe(),o=dmWith,p=pers(o);if(!p)return `<div class="dmem"><span class="dmei">${dsv('plane')}</span><h3>Pick a conversation</h3><p class="sub">Or start one with New. Share a work item, tag someone, or ask for an approval.</p></div>`;
+ const ms=dmAll().filter(d=>(d.from===me&&d.to===o)||(d.from===o&&d.to===me)).sort((a,b)=>a.at-b.at);let last='',body='';
+ for(const d of ms){const dy=dmDay(d.at);if(dy!==last){body+=`<div class="dmday"><span>${esc(dy)}</span></div>`;last=dy}body+=dmMsg(d,me)}
+ if(dmTyping===o)body+=`<div class="dmm k-typing">${av(o)}<div class="dmbw"><div class="dmb dmty"><i></i><i></i><i></i></div><span class="dmtm">${esc(first(o))} is typing…</span></div></div>`;
+ const ar=dmAtt&&dmRef(dmAtt);
+ return `<div class="dmth"><a class="sm dmbk btnl" href="#messages" aria-label="Back to messages">${dsv('back')}</a>${av(o,1)}<div class="dmtn"><b>${esc(p.name)}</b><span class="sub">${esc(p.role)}</span></div><a class="sm btnl" href="#person-${esc(o)}">Profile</a></div>
+ <div class="dmms" id="dmms">${body||`<div class="dmem sm"><p class="sub">No messages with ${esc(first(o))} yet. Share a work item, tag them, or ask for an approval.</p></div>`}</div>
+ <div class="dmc">${ar?`<div class="dmatt">${refCard(ar,'mini')}<label class="dmask"><input type="checkbox" id="dmask" ${dmAsk?'checked':''}> Ask ${esc(first(o))} to approve</label><button class="sm dmax" data-dmattx aria-label="Remove attachment">${dsv('x')}</button></div>`:''}
+  <div class="dmcr"><button class="sm dmattb" data-dmattach title="Attach a work item or ticket" aria-label="Attach a work item or ticket">${dsv('link')}</button><textarea id="dmin" rows="1" placeholder="Message ${esc(first(o))}…${innerWidth>900?'  @ to mention, Enter to send':''}" aria-label="Message">${esc(dmDraft)}</textarea><button class="pri sm" data-dmsend>${dsv('plane')}Send</button></div></div>`}
+function dmRender(){const b=$('#dmbox');if(!b)return;const me=dmMe();
+ const[,w]=decodeURIComponent(location.hash.slice(1)).split('/');const phone=innerWidth<=900;
+ if(w&&pers(w)&&w!==me)dmWith=w;else if(!w){if(phone)dmWith=null;else if(!dmWith||!pers(dmWith)||dmWith===me)dmWith=(dmConvs()[0]||{}).o||null}
+ let ch=false;for(const d of dmAll())if(d.to===me&&d.from===dmWith&&!d.read){d.read=true;ch=true}if(ch&&store===Local)Local.save();
+ const ae=document.activeElement?.id,qs=$('#dmq')?.selectionStart;
+ b.classList.toggle('th',!!(phone&&dmWith));b.innerHTML=`<aside class="dml">${dmList()}</aside><div class="dmt">${dmThread()}</div>`;
+ const ms=$('#dmms');if(ms)ms.scrollTop=ms.scrollHeight;dmBadges();dmFit();
+ const q=$('#dmq');if(q)q.oninput=()=>{dmQ=q.value;const l=$('.dmcs');if(l){const t=document.createElement('div');t.innerHTML=dmList();l.replaceWith(t.querySelector('.dmcs'))}};
+ const i=$('#dmin');if(i){const g=()=>{i.style.height='auto';i.style.height=Math.min(140,i.scrollHeight)+'px'};g();i.oninput=()=>{dmDraft=i.value;g()};
+  i.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();dmSend()}};if(ae==='dmin'||(!phone&&ae!=='dmq'))i.focus()}
+ if(ae==='dmq'&&q){q.focus();q.setSelectionRange(qs||0,qs||0)}
+ const k=$('#dmask');if(k)k.onchange=()=>{dmAsk=k.checked}}
+function dmFit(){const b=$('#dmbox');if(!b)return;const top=b.getBoundingClientRect().top+scrollY,bn=innerWidth<=900?($('#bnav')?.offsetHeight||0):0;b.style.height=Math.max(380,innerHeight-top-bn-(innerWidth<=900?10:16))+'px'}
+addEventListener('resize',()=>{if(view==='messages')dmFit()});
+function dmSend(){const o=dmWith;if(!o)return;const v=($('#dmin')?.value||'').trim();if(!v&&!dmAtt){toast('Write a message or attach an item');return}
+ const kind=dmAtt?(dmAsk?'approve':'share'):'msg',d=dmAdd({from:dmMe(),to:o,text:v,kind,ref:dmAtt,read:true,...(kind==='approve'?{st:'pending'}:{})});
+ dmDraft='';dmAtt=null;dmAsk=false;dmRender();dmAuto(o,d)}
+function dmDecide(id,ok){const d=dmAll().find(x=>x.id===id);if(!d)return;d.st=ok?'approved':'declined';d.by=dmMe();d.dec=Date.now();if(store===Local)Local.save();toast(`${ok?'Approved':'Declined'}. ${first(d.from)} is notified.`)}
+/* attach picker */
+function dmPickList(q){q=(q||'').toLowerCase();const out=[];for(const t of ['initiative','epic','story','task'])for(const x of S[WT[t]]){const p=proj(x.project_id);if(!p||p.phase==='Closed')continue;if(q&&!((x.title||'').toLowerCase().includes(q)||(x.key||'').toLowerCase().includes(q)))continue;out.push({t,id:x.id})}
+ for(const k of S.tickets||[])if(!q||k.title.toLowerCase().includes(q)||k.key.toLowerCase().includes(q))out.push({t:'ticket',id:k.key});
+ const sp=out.filter(r=>r.t==='ticket'||wget(r.t,r.id).project_id===space);const rest=out.filter(r=>!sp.includes(r));
+ return [...sp,...rest].slice(0,8).map(r=>{const c=dmRef(r);return c?`<button class="dmpi" data-dmpick="${r.t}|${esc(r.id)}">${refIcon(c)}<span class="dmrk">${esc(c.key)}</span><span class="dmpt">${esc(c.title)}</span></button>`:''}).join('')||'<p class="sub" style="padding:6px 10px">No matches</p>'}
+function dmPicker(a){const p=pop(a,`<div class="wph">Attach a work item or ticket</div><input id="dmpq" placeholder="Search by key or title" autocomplete="off"><div class="dmpl">${dmPickList('')}</div>`,'dmpp');const q=$('#dmpq');if(q)q.oninput=()=>{$('#wpop .dmpl').innerHTML=dmPickList(q.value)};
+ const r=a.getBoundingClientRect();if(p){p.style.top=Math.max(8,r.top-p.offsetHeight-6)+'px'}}
+/* share modal from an item or ticket */
+function dmShareModal(ref){dmSeed();const r=dmRef(ref);if(!r)return;const me=dmMe(),ps=S.people.filter(p=>p.id!==me&&p.team_id!=='t7').sort((a,b)=>a.name.localeCompare(b.name));
+ modal(`<div class="hd"><h2>Send ${esc(r.key)}</h2><button class="sm" data-close>Close</button></div>${refCard(r,'static')}
+ <form class="f dmsf" id="dmsf" autocomplete="off"><label>To *<select name="to" required><option value="">Choose a person…</option>${ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}, ${esc(p.role)}</option>`).join('')}</select></label>
+ <label><span>Note <span class="sub">(optional)</span></span><textarea name="note" id="dmsnote" rows="3" placeholder="Hey, look at this…"></textarea></label>
+ <label class="dmask"><input type="checkbox" name="ask"> Ask them to approve it</label><p class="sub" id="dmserr" style="color:#f87171;margin:0"></p>
+ <div class="tools"><button class="pri">${dsv('plane')}Send</button><button type="button" class="sm" data-close>Cancel</button></div></form>`);
+ const f=$('#dmsf');f.querySelector('select').focus();f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));if(!v.to){$('#dmserr').textContent='Choose who to send it to.';return}
+  const d=dmAdd({from:me,to:v.to,text:(v.note||'').trim(),kind:v.ask?'approve':'share',ref,read:true,...(v.ask?{st:'pending'}:{})});closeAll();toast(`Sent to ${person(v.to)}${v.ask?' for approval':''}`);dmAuto(v.to,d)}}
+/* @mention autocomplete in comments and messages */
+const MNI=['dmin','icmnew','scm','tcmnew','dmsnote'];
+function mnMatch(el){const v=el.value.slice(0,el.selectionStart),m=/(^|\s)@([A-Za-z]*)$/.exec(v);return m?m[2].toLowerCase():null}
+function mnCheck(el){const q=mnMatch(el);if(q===null){if($('#wpop.on.mnp'))unpop();return}const me=dmMe();
+ const ps=S.people.filter(p=>p.id!==me&&p.team_id!=='t7'&&(!q||p.name.toLowerCase().split(' ').some(w=>w.startsWith(q)))).slice(0,6);if(!ps.length){unpop();return}
+ mnEl=el;const s=el.selectionStart;pop(el,`<div class="wph">Mention someone</div>${ps.map((p,i)=>`<button data-mnp="${esc(p.id)}" class="${i?'':'on'}">${av(p.id)}<span><b>${esc(p.name)}</b> <span class="sub">${esc(p.role)}</span></span></button>`).join('')}<div class="sub mnh">Tab or Enter to pick. They get a message.</div>`,'mnp');el.focus();el.setSelectionRange(s,s)}
+function mnPick(id){const el=mnEl,p=pers(id);if(!el||!p)return;const s=el.selectionStart,v=el.value,b=v.slice(0,s).replace(/@([A-Za-z]*)$/,'@'+p.name+' ');el.value=b+v.slice(s);el.focus();el.setSelectionRange(b.length,b.length);el.dispatchEvent(new Event('input',{bubbles:true}));unpop()}
+document.addEventListener('input',e=>{if(S&&MNI.includes(e.target.id))mnCheck(e.target)},true);
+/* comments that mention people send them a message */
+function mnFire(text,ref){if(!S||!ref)return;dmSeed();const who=mnWho(text);if(!who.length)return;const me=dmMe();
+ for(const o of who){const d=dmAdd({from:me,to:o,text,kind:'mention',ref,read:true});if(Math.random()<.7||who.length===1)dmAuto(o,d)}
+ setTimeout(()=>toast(`${who.map(first).join(', ')} ${who.length>1?'were':'was'} notified in Messages`),50)}
+const curRef=()=>{const c=ivCur||curItem;return c?{t:c.t,id:c.id}:null};
+addEventListener('keydown',e=>{const t=e.target;
+ if($('#wpop.on.mnp')&&MNI.includes(t.id)){const bs=[...document.querySelectorAll('#wpop [data-mnp]')];let i=bs.findIndex(b=>b.classList.contains('on'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();bs[i]?.classList.remove('on');i=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[i].classList.add('on');return}
+  if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();mnPick(bs[Math.max(0,i)].dataset.mnp);return}
+  if(e.key==='Escape'){e.stopImmediatePropagation();unpop();return}}
+ if(e.key==='Enter'&&!e.shiftKey&&t.id==='scm'&&t.value.trim()&&typeof supOpen!=='undefined'&&supOpen)mnFire(t.value.trim(),{t:'ticket',id:supOpen});
+ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&t.id==='icmnew'&&t.value.trim())t.dataset.mnq=1},true);
+addEventListener('click',e=>{const T=e.target;if(!S)return;
+ const ic=T.closest('[data-icmadd]');if(ic){const v=$('#icmnew')?.value.trim();if(v)mnFire(v,curRef());return}
+ if(T.closest('[data-tcm]')){const v=$('#tcmnew')?.value.trim();if(v&&typeof tOpen!=='undefined')mnFire(v,{t:'ticket',id:tOpen})}
+ const mp=T.closest('[data-mnp]');if(mp){e.preventDefault();e.stopImmediatePropagation();return mnPick(mp.dataset.mnp)}
+ const sh=T.closest('[data-dmshare]');if(sh){e.preventDefault();e.stopImmediatePropagation();const[t,...r]=sh.dataset.dmshare.split('|');return dmShareModal({t,id:r.join('|')})}
+ const apv=T.closest('[data-apv^="dm:"]');if(apv){e.preventDefault();e.stopImmediatePropagation();dmDecide(apv.dataset.apv.slice(3),apv.dataset.ok==='1');return render()}
+ if(view!=='messages')return;
+ const f=T.closest('[data-dmf]');if(f){e.preventDefault();dmF=f.dataset.dmf;return dmRender()}
+ const ok=T.closest('[data-dmok]');if(ok){e.preventDefault();e.stopImmediatePropagation();dmDecide(ok.dataset.dmok,ok.dataset.ok==='1');return dmRender()}
+ if(T.closest('[data-dmsend]')){e.preventDefault();return dmSend()}
+ if(T.closest('[data-dmattach]')){e.preventDefault();e.stopImmediatePropagation();return dmPicker(T.closest('[data-dmattach]'))}
+ if(T.closest('[data-dmattx]')){e.preventDefault();dmAtt=null;dmAsk=false;return dmRender()}
+ const pk=T.closest('[data-dmpick]');if(pk){e.preventDefault();e.stopImmediatePropagation();const[t,...r]=pk.dataset.dmpick.split('|');dmAtt={t,id:r.join('|')};unpop();dmDraft=$('#dmin')?.value||dmDraft;return dmRender()}
+ const nw=T.closest('[data-dmnew]');if(nw){e.preventDefault();e.stopImmediatePropagation();const me=dmMe(),L=q=>S.people.filter(p=>p.id!==me&&p.team_id!=='t7'&&(!q||p.name.toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,9).map(p=>`<a href="#messages/${esc(p.id)}" class="dmnp">${av(p.id)}<span><b>${esc(p.name)}</b> <span class="sub">${esc(p.role)}</span></span></a>`).join('');
+  pop(nw,`<div class="wph">New message to…</div><input id="dmnq" placeholder="Search people" autocomplete="off"><div class="dmnl">${L('')}</div>`,'dmnp2');const q=$('#dmnq');if(q)q.oninput=()=>{$('#wpop .dmnl').innerHTML=L(q.value)};return}
+ if(T.closest('#wpop .dmnp'))unpop()},true);
+/* wire into the app */
+afterR.push(()=>{document.body.classList.toggle('vmsg',view==='messages');if(view==='messages'){dmRender();document.title='Messages · DCC'}});
+const spaceNavR=spaceNav;spaceNav=function(tv){const h=spaceNavR(tv),i=h.indexOf('</a>')+4,n=S?(dmSeed(),dmUnread()):0;
+ return h.slice(0,i)+`<a href="#messages" class="nmsg ${tv==='messages'?'on':''}" title="Messages"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO.messages}</svg><span>Messages</span><em class="dmn" ${n?'':'hidden'}>${n}</em></a>`+h.slice(i)};
+afterR.push(()=>{const m=$('.mspace');if(m&&!m.querySelector('.mdm')){const n=dmUnread();m.insertAdjacentHTML('afterbegin',`<a class="mdm ${view==='messages'?'on':''}" href="#messages" aria-label="Messages"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO.messages}</svg><em class="dmn" ${n?'':'hidden'}>${n}</em></a>`)}
+ const g=$('#moreg .mmea');if(g&&!g.querySelector('.mmdm')){const n=dmUnread();g.insertAdjacentHTML('afterbegin',`<a href="#messages" class="mmdm" data-more-close>Messages${n?` <em class="dmn">${n}</em>`:''}</a>`)}
+ if(view!=='messages'&&S)document.querySelectorAll('.ivcm p:not([data-mn]),.ivcm .tmd:not([data-mn])').forEach(el=>{el.dataset.mn=1;if(el.textContent.includes('@'))el.innerHTML=mnHL(el.innerHTML)})});
+/* Home inbox: a quiet messages line + approval requests sent by message */
+APK.request='Approval request';
+const approvalsR=approvals;approvals=function(ids){const me=dmMe();dmSeed();const dm=dmAll().filter(d=>d.kind==='approve'&&d.to===me&&d.st==='pending').map(d=>{const r=dmRef(d.ref);return r?{id:'dm:'+d.id,kind:'request',title:`${r.key}: ${r.title}`,detail:`From ${person(d.from)}${d.text?' · '+d.text:''}`,pid:r.pid}:null}).filter(Boolean);return [...dm,...approvalsR(ids)]};
+const inboxR=inbox;inbox=function(ids){const h=inboxR(ids),me=dmMe(),un=dmAll().filter(d=>d.to===me&&!d.read),mn=un.filter(d=>d.kind==='mention').length,ap=dmAll().filter(d=>d.kind==='approve'&&d.to===me&&d.st==='pending').length;
+ const who=[...new Set(un.map(d=>d.from))].slice(0,3);
+ const strip=`<a class="dmstrip ${un.length?'':'quiet'}" href="#messages"><span class="dmsi">${dsv('at')}</span><span class="dmsx"><b>Messages</b><span class="sub">${un.length?`${un.length} unread${mn?` · ${mn} mention${mn>1?'s':''}`:''}${ap?` · ${ap} to approve`:''}`:'All caught up'}</span></span><span class="avs">${who.map(id=>av(id)).join('')}</span><svg class="dmsc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`;
+ return h.replace('<h3 class="ih">Needs your approval',strip+'<h3 class="ih">Needs your approval')};
+/* Send buttons on item pages, the quick view and support tickets */
+const ivShowR=ivShow;ivShow=function(h){ivShowR(h);const c=curRef();if(!c||c.t==='project')return;
+ for(const box of [$('#ivpage'),$('#wdrw'),$('#modal.on')]){const cl=box&&box.querySelector('.iv [data-ivcopy], .iv [data-close]');if(!cl||box.querySelector('[data-dmshare]'))continue;cl.insertAdjacentHTML('beforebegin',`<button class="sm dmshb" data-dmshare="${c.t}|${esc(c.id)}" title="Send this to someone, or ask them to approve it">${dsv('plane')}Send</button>`)}
+ if(S)document.querySelectorAll('.ivcm p:not([data-mn])').forEach(el=>{el.dataset.mn=1;if(el.textContent.includes('@'))el.innerHTML=mnHL(el.innerHTML)})};
+if(typeof tkBody==='function'){const tkBodyR=tkBody;tkBody=function(k){return tkBodyR(k).replace('<aside class="tmeta">',`<aside class="tmeta"><div class="tmdm"><button class="sm" data-dmshare="ticket|${esc(k.key)}">${dsv('plane')}Send to someone</button></div>`)}}
+afterR.push(()=>{if(view!=='messages')return;const c=$('#chips');if(c){c.className='chips';c.innerHTML='';c.style.display='none'}});
+const fitChipsR=fitChips;fitChips=function(){if(S&&view==='messages')return;fitChipsR()};
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
