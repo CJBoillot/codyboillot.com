@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Delivery Command Center (DCC) · Cody J. Boillot</title>
-<meta name="description" content="DCC is a command center for a delivery manager running several projects at once: what needs you this week, Scrum ceremonies, kanban boards, staffing, RACI, RAID and more. Live demo with sample data.">
+<meta name="description" content="DCC is one calm place for a delivery manager to run every project: portfolio pulse, project spaces, work breakdown, boards, ceremonies, RACI, RAID, people, messages and reports. Live demo with sample data.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Delivery Command Center (DCC)">
-<meta property="og:description" content="One calm screen for a delivery manager running six projects at once. Live demo with sample data.">
+<meta property="og:description" content="One calm place to run every project. Live demo with sample data.">
 <meta property="og:url" content="https://codyboillot.com/DCC/">
 <meta property="og:image" content="https://codyboillot.com/DCC/shots/home.webp">
 <link rel="canonical" href="https://codyboillot.com/DCC/">
@@ -23,27 +23,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a1124;--ink:#e9f0fa;--mut:#98a6c2;--line:rgba(255,255,255,.09);
-  --glass:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  --gl:rgba(255,255,255,.11);--teal:#19d3c5;--vio:#8b5cf6;
-  --grad:linear-gradient(90deg,#19d3c5,#8b5cf6);
-  --g:#3ddc84;--a:#ffc14d;--r:#ff5d5d;
+  --bg:#0a1124;--ink:#e9f0fa;--mut:#98a6c2;--line:rgba(255,255,255,.09);--gl:rgba(255,255,255,.12);
+  --teal:#19d3c5;--vio:#8b5cf6;--grad:linear-gradient(90deg,#19d3c5,#8b5cf6);
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(900px 520px at 85% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(25,211,197,.14),transparent 60%);
+  background-image:radial-gradient(900px 520px at 85% -10%,rgba(139,92,246,.20),transparent 60%),radial-gradient(800px 500px at -10% 8%,rgba(25,211,197,.13),transparent 60%);
   background-repeat:no-repeat}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
+figure{margin:0}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;letter-spacing:-.01em}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,17,36,.72);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,17,36,.75);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:62px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px Outfit,sans-serif}
+.logo{display:flex;align-items:center;text-decoration:none}
 .logo img{height:40px;width:auto}
 .top nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px}
 .top nav a{text-decoration:none;color:var(--mut)}
@@ -51,84 +48,55 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;letter-spacing:-.01
 .top nav a.btn{color:#fff}
 @media (max-width:700px){.top nav .hide-sm{display:none}}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,box-shadow .2s ease}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,box-shadow .2s ease}
 .btn svg{width:18px;height:18px}
 .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(139,92,246,.7)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(139,92,246,.85)}
-.btn-ghost{border-color:var(--gl);background:rgba(255,255,255,.04)}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-.btn-sm{padding:9px 16px;font-size:14px;border-radius:11px}
+.btn-ghost{border-color:var(--gl)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-sm{padding:9px 16px;font-size:14px;border-radius:10px}
 
-/* hero */
-.hero{padding:72px 0 40px}
-.hero-top{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
-.hero-mark{width:clamp(180px,22vw,280px);filter:drop-shadow(0 0 40px rgba(40,170,255,.45));animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media (max-width:860px){.hero-top{grid-template-columns:1fr}.hero-mark{display:none}}
-@media (prefers-reduced-motion:reduce){.hero-mark{animation:none}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
-.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(61,220,132,.18)}
-.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;max-width:16ch}
-.hero .lede{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:60ch;margin:22px 0 30px}
-.hero .lede b{color:var(--ink);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.fine{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:13.5px;color:var(--mut)}
-.fine span{display:inline-flex;align-items:center;gap:7px}
-.fine svg{width:15px;height:15px;color:var(--teal)}
+.hero{padding:70px 0 0;text-align:center}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+.hero h1{font-size:clamp(38px,6vw,70px);font-weight:800;max-width:17ch;margin:0 auto}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:62ch;margin:22px auto 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.note{margin-top:18px;font-size:14px;color:var(--mut)}
+.shot{border-radius:14px;border:1px solid var(--gl);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}
+.hero .shot{margin:52px auto 0}
 
-.stage{position:relative;margin-top:54px}
-.frame{border-radius:18px;padding:8px;background:var(--glass);border:1px solid var(--gl);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02)}
-.frame img{border-radius:12px}
-.phone{position:absolute;right:-14px;bottom:-40px;width:clamp(120px,19%,220px);border-radius:28px;padding:7px;background:#0d1530;border:1px solid var(--gl);box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
-.phone img{border-radius:22px}
-@media (max-width:760px){.phone{right:4px;bottom:-30px}}
+.features{margin-top:90px}
+.row{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+.row.flip{grid-template-columns:7fr 5fr}
+.row.flip .txt{order:2}
+.row .num{font:600 13px Inter,sans-serif;letter-spacing:.08em;color:var(--teal);margin-bottom:10px}
+.row h2{font-size:clamp(26px,3vw,36px);font-weight:700;margin-bottom:12px}
+.row p{color:var(--mut);font-size:17px;max-width:46ch}
+.pair{display:grid;gap:16px}
+@media (max-width:880px){.row,.row.flip{grid-template-columns:1fr;gap:24px;padding:48px 0}.row.flip .txt{order:0}}
 
-/* sections */
-section{padding:84px 0 0}
-.sec-tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
-.sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:700;max-width:22ch}
-.sec-head p{color:var(--mut);max-width:62ch;margin-top:12px;font-size:17px}
+.phone-sec{padding-top:64px;border-top:1px solid var(--line)}
+.phone-sec h2{font-size:clamp(26px,3vw,36px)}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:860px;margin:36px auto 0}
+.phones img{border-radius:26px;border:1px solid var(--gl);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.phones figcaption{text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
+@media (max-width:640px){.phones{gap:10px}.phones img{border-radius:14px}.phones figcaption{font-size:12px}}
+.center{text-align:center}
+.center p{color:var(--mut);font-size:17px;max-width:56ch;margin:12px auto 0}
 
-.problems{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
-@media (max-width:860px){.problems{grid-template-columns:1fr}}
-.card{border-radius:18px;padding:24px;background:var(--glass);border:1px solid var(--gl)}
-.card h3{font-size:19px;margin-bottom:8px}
-.card p{color:var(--mut);font-size:15px}
-.problems .card b{display:block;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-.problems .card:nth-child(1) b{color:var(--r)}
-.problems .card:nth-child(2) b{color:var(--a)}
-.problems .card:nth-child(3) b{color:var(--g)}
+.about-sec{padding-top:90px}
+.about{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;border-top:1px solid var(--line)}
+.about div{padding:24px 24px 0 0}
+.about div + div{padding-left:24px;border-left:1px solid var(--line)}
+.about h3{font-size:16px;margin-bottom:6px}
+.about p{color:var(--mut);font-size:14.5px}
+@media (max-width:880px){.about{grid-template-columns:1fr 1fr}.about div:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:520px){.about{grid-template-columns:1fr}.about div,.about div + div{border-left:0;padding-left:0}}
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
-@media (max-width:960px){.features{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.features{grid-template-columns:1fr}}
-.feat{display:flex;gap:16px;align-items:flex-start}
-.feat .ic{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(25,211,197,.18),rgba(139,92,246,.22));border:1px solid var(--gl)}
-.feat .ic svg{width:21px;height:21px;color:#cfe9ff}
-.feat h3{font-size:17px;margin-bottom:4px}
-.feat p{font-size:14.5px}
-
-.show{display:grid;grid-template-columns:1fr 1.35fr;gap:44px;align-items:center;margin-top:56px}
-.show.flip{grid-template-columns:1.35fr 1fr}
-.show.flip .txt{order:2}
-@media (max-width:860px){.show,.show.flip{grid-template-columns:1fr;gap:20px}.show.flip .txt{order:0}}
-.show h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
-.show p{color:var(--mut)}
-.show ul{margin:14px 0 0;padding-left:20px;color:var(--mut)}
-.show li{margin:4px 0}
-.show li::marker{color:var(--teal)}
-
-.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
-@media (max-width:960px){.how{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.how{grid-template-columns:1fr}}
-.how .card h3{font-size:16px}
-
-.final{margin:96px 0 0;padding:52px 32px;border-radius:24px;text-align:center;background:linear-gradient(135deg,rgba(25,211,197,.14),rgba(139,92,246,.2));border:1px solid var(--gl)}
-.final h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.final{padding:80px 0 20px;text-align:center}
+.final h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
 .final p{color:var(--mut);max-width:56ch;margin:0 auto 26px}
-
-footer{padding:48px 0 56px;color:var(--mut);font-size:14px;text-align:center}
+footer{padding:40px 0 56px;color:var(--mut);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:60px}
 footer a{color:var(--ink)}
 
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -140,12 +108,10 @@ footer a{color:var(--ink)}
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="DCC home">
-      <img src="app/brand/lockup.png" width="720" height="238" alt="DCC, Delivery Command Center">
-    </a>
+    <a class="logo" href="./" aria-label="DCC home"><img src="app/brand/lockup.png" width="720" height="238" alt="DCC, Delivery Command Center"></a>
     <nav aria-label="Page">
       <a class="hide-sm" href="#features">Features</a>
-      <a class="hide-sm" href="#tour">Tour</a>
+      <a class="hide-sm" href="#phone">On a phone</a>
       <a class="hide-sm" href="../">Cody Boillot</a>
       <a class="btn btn-primary btn-sm" href="app/">Enter the demo</a>
     </nav>
@@ -153,136 +119,119 @@ footer a{color:var(--ink)}
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div class="hero-top"><div>
-    <div class="eyebrow"><span class="dot"></span>Delivery Command Center · live demo</div>
-    <h1>Run six projects at once. <span class="grad">Know what needs you.</span></h1>
-    <p class="lede">DCC is a command center for a <b>delivery manager</b> who is responsible for several client projects at the same time. It opens on one calm screen that answers the Monday-morning question, <b>"what needs me this week?"</b> Each project gets its own space, and every ceremony, board, person, risk and decision is one click away.</p>
+  <section class="wrap hero">
+    <div class="eyebrow">Delivery Command Center · live demo</div>
+    <h1>One calm place to run <span class="grad">every project.</span></h1>
+    <p class="lede">DCC is built for a delivery manager running several client projects at once. Home shows the whole portfolio and what needs you today. Each project has its own space for work, boards, ceremonies, RACI and RAID.</p>
     <div class="cta">
       <a class="btn btn-primary" href="app/">Enter the demo
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <a class="btn btn-ghost" href="#features">See what it does</a>
+      <a class="btn btn-ghost" href="#features">See the features</a>
     </div>
-    <div class="fine">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sample data for six fictional projects</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Changes are saved only in your browser</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No sign-in · works on phone and desktop</span>
-    </div>
-    </div>
-    <img class="hero-mark" src="app/brand/icon-256.png" width="256" height="256" alt="" aria-hidden="true">
+    <p class="note">Sample data for six fictional projects. Changes stay in your browser. No sign-in.</p>
+    <img class="shot" src="shots/home.webp" width="1600" height="1000" alt="DCC Home: portfolio pulse chart, project list, Needs you, To-do, inbox and today's calendar">
+  </section>
+
+  <section id="features" class="wrap features">
+
+    <div class="row reveal">
+      <div class="txt"><div class="num">01</div><h2>Portfolio pulse</h2><p>Every active project's burndown on one chart, plus status, progress and pace in one list.</p></div>
+      <img class="shot" src="shots/pulse.webp" width="845" height="593" loading="lazy" alt="Portfolio pulse chart with each project's status, progress and pace">
     </div>
 
-    <div class="stage">
-      <div class="frame"><img src="shots/home.webp" width="1440" height="900" alt="DCC home screen: a portfolio pulse chart, status badges for six projects, an approvals inbox, today's calendar and the items that need the delivery manager"></div>
-      <div class="phone"><img src="shots/phone.webp" width="780" height="1328" alt="DCC on a phone, with a bottom menu bar" loading="lazy"></div>
+    <div class="row flip reveal">
+      <div class="txt"><div class="num">02</div><h2>Needs you</h2><p>Flags people booked over 100%, plus anything off track, waiting on a reply or over budget. Each item links to where you fix it.</p></div>
+      <img class="shot" src="shots/needs.webp" width="820" height="320" loading="lazy" alt="Needs you list beside the To-do list">
     </div>
-  </div>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag">The problem</div>
-        <h2>A delivery manager's week is spread across too many tools.</h2>
-        <p>Status sits in one place, the sprint board in another, risks in a spreadsheet, and who is working on what in someone's head. DCC brings it together and puts the exceptions first.</p>
+    <div class="row reveal">
+      <div class="txt"><div class="num">03</div><h2>Project spaces</h2><p>Each project is its own space. The overview has a roadmap by quarter, month and sprint, with milestones, events and key dates you can add.</p></div>
+      <img class="shot" src="shots/project.webp" width="1600" height="1000" loading="lazy" alt="Project space overview with a roadmap by quarter, month and sprint">
+    </div>
+
+    <div class="row flip reveal">
+      <div class="txt"><div class="num">04</div><h2>Work breakdown</h2><p>Initiative, epic, story and task in one aligned list, with rollups and an editable quick view.</p></div>
+      <img class="shot" src="shots/work.webp" width="1600" height="1000" loading="lazy" alt="Work list of initiatives, epics, stories and tasks">
+    </div>
+
+    <div class="row reveal">
+      <div class="txt"><div class="num">05</div><h2>Full item pages</h2><p>Every item has its own page with parent and children, acceptance criteria, Definition of Done and an activity history.</p></div>
+      <img class="shot" src="shots/item.webp" width="1600" height="1000" loading="lazy" alt="Work item page with parent, children, acceptance criteria and Definition of Done">
+    </div>
+
+    <div class="row flip reveal">
+      <div class="txt"><div class="num">06</div><h2>Boards and backlogs</h2><p>Drag-and-drop kanban by project, person or team, sized in points or T-shirt sizes. A ranked backlog has a Ready check.</p></div>
+      <div class="pair">
+        <img class="shot" src="shots/board.webp" width="1600" height="1000" loading="lazy" alt="Kanban board">
+        <img class="shot" src="shots/backlog.webp" width="1600" height="1000" loading="lazy" alt="Ranked backlog with a Ready check">
       </div>
-      <div class="problems">
-        <div class="card reveal"><b>Before</b><h3>Things slip quietly</h3><p>An overdue milestone, a high risk nobody owns, or budget burning ahead of progress only shows up once the client notices.</p></div>
-        <div class="card reveal"><b>The cost</b><h3>Ceremonies pile up</h3><p>Six projects running Scrum, Kanban or hybrid add up to dozens of meetings a week. Each one needs the right people and the right agenda.</p></div>
-        <div class="card reveal"><b>With DCC</b><h3>One screen, exceptions first</h3><p>The home screen lists only what needs action, the next three meetings and the health of each project. Everything else sits behind the menu.</p></div>
+    </div>
+
+    <div class="row reveal">
+      <div class="txt"><div class="num">07</div><h2>Ceremonies</h2><p>A calendar of every standup, planning, review and retro, with a guide to each ceremony and insights on meeting load.</p></div>
+      <img class="shot" src="shots/ceremonies.webp" width="1600" height="1000" loading="lazy" alt="Ceremonies calendar">
+    </div>
+
+    <div class="row flip reveal">
+      <div class="txt"><div class="num">08</div><h2>RACI and RAID</h2><p>RACI shows who owns what, with one accountable owner per activity. RAID tracks risks, assumptions, issues and dependencies for each project.</p></div>
+      <div class="pair">
+        <img class="shot" src="shots/raci.webp" width="1600" height="1000" loading="lazy" alt="RACI matrix">
+        <img class="shot" src="shots/raid.webp" width="1600" height="1000" loading="lazy" alt="RAID log">
       </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="txt"><div class="num">09</div><h2>People</h2><p>A reporting-lines org chart that opens profiles (other people's are limited), plus project teams you staff by drag and drop.</p></div>
+      <div class="pair">
+        <img class="shot" src="shots/reporting-lines.webp" width="1600" height="1000" loading="lazy" alt="Reporting lines org chart">
+        <img class="shot" src="shots/project-teams.webp" width="1600" height="1000" loading="lazy" alt="Project teams staffed by drag and drop">
+      </div>
+    </div>
+
+    <div class="row flip reveal">
+      <div class="txt"><div class="num">10</div><h2>Messages</h2><p>Mentions, shared links to items and approval requests in one place. It's for quick nudges, not a Slack replacement.</p></div>
+      <img class="shot" src="shots/messages.webp" width="1600" height="1000" loading="lazy" alt="Messages with mentions, shared items and approval requests">
+    </div>
+
+    <div class="row reveal">
+      <div class="txt"><div class="num">11</div><h2>To-do</h2><p>A personal list with priorities, due dates and project tags, grouped into Overdue, Today, This week and Later.</p></div>
+      <img class="shot" src="shots/todo.webp" width="1600" height="1000" loading="lazy" alt="Personal To-do list grouped by due date">
+    </div>
+
+    <div class="row flip reveal">
+      <div class="txt"><div class="num">12</div><h2>Reports</h2><p>A written status summary for executives, the client or the team, plus an infographic. Copy it, export Markdown or print.</p></div>
+      <img class="shot" src="shots/reports.webp" width="1600" height="1000" loading="lazy" alt="Reports: written status summary and infographic">
     </div>
   </section>
 
-  <section id="features">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag">Features</div>
-        <h2>Everything a delivery manager runs, in one place.</h2>
-        <p>Organized around how the week actually goes, and mapped to PMI's PMBOK performance domains: stakeholders, team, planning, delivery, measurement and uncertainty.</p>
-      </div>
-      <div class="features">
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><div><h3>Home: pulse and inbox</h3><p>A portfolio pulse chart, an inbox of approvals (change requests, timesheets, budgets, sign-offs), today's calendar and a "needs you" list ranked by urgency.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><div><h3>Project spaces</h3><p>Each project is its own space in the sidebar with its work, backlog, board, ceremonies, RACI and RAID. Home stays cross-project, and people are shared across spaces.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></div><div><h3>Projects and earned value</h3><p>Status badges, CPI and SPI, budget versus progress, a milestone timeline and a risk heatmap. Each row opens its project dashboard.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h3>Ceremonies calendar</h3><p>Day, week, month or agenda views generated from each project's Scrum, Kanban or hybrid cadence, with meeting load, conflicts and focus time.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div><div><h3>Kanban boards</h3><p>Drag-and-drop boards with lanes by project, person or team, story points or T-shirt sizes, and sprint and backlog filters.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0"/><rect x="15" y="5" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/></svg></div><div><h3>Staffing and org chart</h3><p>Drag people onto project teams and roles, or edit reporting lines. Allocation totals update as you go, so over-allocation shows before it burns someone out.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg></div><div><h3>Work hierarchy</h3><p>Project, initiative, epic, story, task, with owners, points and dates. Each piece of work rolls up to the outcome it serves.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><div><h3>Backlogs</h3><p>A ranked backlog per project with priority, size and a Definition of Ready check. Move ready stories into the sprint in one click.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><h3>Support</h3><p>Bug reports and suggestions in one queue, with severity, votes and an owner for each ticket, so nothing raised by the team gets lost.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></svg></div><div><h3>RACI</h3><p>Who is responsible, accountable, consulted and informed for each activity, by project or by person, with a check that every activity has exactly one owner.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div><h3>RAID log</h3><p>Risks, assumptions, issues and dependencies for each project, with scores, owners and responses. High risks with no response go straight to Home.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><h3>People and access</h3><p>Profiles for the delivery team, leadership and client contacts, plus who has or still needs access to which system, and who rolled off but still has it.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><h3>Meeting notes to actions</h3><p>Paste a transcript and DCC builds a ready-made prompt for whichever AI tool your company allows. Paste the reply back to get decisions, board tasks and RAID items.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><h3>Project dashboards</h3><p>One page per project with status, team, roadmap, the current sprint and the backlog.</p></div></div>
-        <div class="card feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>Reports</h3><p>A written status summary or an infographic, tuned for executives, client sponsors or the delivery team. Copy it, download Markdown or save a PDF.</p></div></div>
-      </div>
+  <section id="phone" class="wrap phone-sec">
+    <div class="center reveal">
+      <div class="eyebrow">13</div>
+      <h2>Works on a phone</h2>
+      <p>A bottom menu, a space switcher at the top and a kanban board you can swipe.</p>
+    </div>
+    <div class="phones reveal">
+      <figure><img src="shots/m-home.webp" width="520" height="1125" loading="lazy" alt="DCC Home on a phone"><figcaption>Home</figcaption></figure>
+      <figure><img src="shots/m-board.webp" width="520" height="1125" loading="lazy" alt="Kanban board on a phone"><figcaption>Boards</figcaption></figure>
+      <figure><img src="shots/m-todo.webp" width="520" height="1125" loading="lazy" alt="To-do on a phone"><figcaption>To-do</figcaption></figure>
     </div>
   </section>
 
-  <section id="tour">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag">A quick tour</div>
-        <h2>What you will see in the demo.</h2>
-      </div>
-
-      <div class="show reveal">
-        <div class="txt">
-          <h3>Portfolio health at a glance</h3>
-          <p>Each project carries a status badge (planning, on track, at risk, off track or delivered), plus earned value numbers and its next milestone.</p>
-          <ul><li>CPI and SPI with budget versus progress</li><li>Late milestones flagged in red</li><li>Click a row to open that project's dashboard</li></ul>
-        </div>
-        <div class="frame"><img src="shots/portfolio.webp" width="1440" height="900" alt="Portfolio view with status badges, CPI and SPI for six projects" loading="lazy"></div>
-      </div>
-
-      <div class="show flip reveal">
-        <div class="txt">
-          <h3>Boards you can actually work in</h3>
-          <p>Swim lanes by project, person or team. Drag a card across columns, or into another lane to move it. On a phone, long-press to drag.</p>
-          <ul><li>Story points or T-shirt sizes, with a quick guide</li><li>Filter to the current sprint, or show the backlog</li></ul>
-        </div>
-        <div class="frame"><img src="shots/board.webp" width="1440" height="900" alt="Kanban board with a swim lane per project" loading="lazy"></div>
-      </div>
-
-      <div class="show reveal">
-        <div class="txt">
-          <h3>Staffing by drag and drop</h3>
-          <p>See who is over or under allocated, then drag people into each project's roles. Switch to reporting lines to see and edit the org chart.</p>
-        </div>
-        <div class="frame"><img src="shots/staff.webp" width="1440" height="900" alt="Staffing view: project teams with role sections and a people list with allocation" loading="lazy"></div>
-      </div>
-
-      <div class="show flip reveal">
-        <div class="txt">
-          <h3>Every ceremony, in one calendar</h3>
-          <p>DCC builds the week's sprint planning, refinement, reviews, retros, client syncs and portfolio reviews from each project's cadence, for one project space or the whole portfolio. It shows meeting load, calendar conflicts and focus time, and folds standups away until you want them.</p>
-        </div>
-        <div class="frame"><img src="shots/meetings.webp" width="1440" height="900" alt="Ceremonies calendar for the week across all projects" loading="lazy"></div>
-      </div>
+  <section class="wrap about-sec">
+    <div class="eyebrow">About this demo</div>
+    <div class="about">
+      <div><h3>Sample data</h3><p>Six fictional client projects. Dates move with today, so the demo never goes stale.</p></div>
+      <div><h3>Your browser only</h3><p>What you change is saved in your browser and nowhere else. Reset brings the sample data back.</p></div>
+      <div><h3>No real logins</h3><p>There are no integrations and no AI keys. Meeting notes write a prompt you can run in the AI tool you already use.</p></div>
+      <div><h3>Next: a real database</h3><p>The data layer is one component, so a shared database with sign-in can replace browser storage in v2.</p></div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag">About this demo</div>
-        <h2>Built to be tried, not installed.</h2>
-      </div>
-      <div class="how">
-        <div class="card reveal"><h3>Sample data</h3><p>Six fictional client projects in data engineering, BI, AI, governance and finance automation. Dates move with today, so the demo never goes stale.</p></div>
-        <div class="card reveal"><h3>Your browser only</h3><p>Anything you change is saved in your own browser and nowhere else. The Reset button brings back the sample data.</p></div>
-        <div class="card reveal"><h3>No AI keys needed</h3><p>DCC never sends your notes anywhere. It writes the prompt, and you choose the AI tool to run it in.</p></div>
-        <div class="card reveal"><h3>Next: a real database</h3><p>The data layer is a single component, so a shared database with sign-in can replace browser storage in a v2.</p></div>
-      </div>
-
-      <div class="final reveal">
-        <h2>See it for yourself.</h2>
-        <p>Start on Home, then open Projects, Boards and Staffing. Try dragging a card, or open Reports.</p>
-        <a class="btn btn-primary" href="app/">Enter the demo
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
+  <section class="wrap final">
+    <h2>See it for yourself.</h2>
+    <p>Start on Home, open a project space, drag a card on the board, then try Reports.</p>
+    <a class="btn btn-primary" href="app/">Enter the demo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </section>
 </main>
 
