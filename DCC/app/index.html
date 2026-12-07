@@ -368,6 +368,8 @@ button.ag:hover{border-color:var(--line);background:var(--soft)}.ag .tm{font-wei
 .rsl{color:var(--ink);font-weight:700;text-decoration:none}.rsl:hover{color:var(--teal);text-decoration:underline}.rsl span{color:var(--teal)}
 .pr2>.wmt{display:none}
 @media(min-width:901px){.kbx{grid-template-columns:200px repeat(var(--n),minmax(165px,1fr));min-width:calc(200px + var(--n) * 175px)}.btools #addT{margin-left:auto}.btools #bq{width:150px}}
+@media(min-width:901px){.chips.csm{gap:5px}.chips.csm .chip{min-height:28px;padding:0 8px;font-size:11.5px;gap:5px;border-radius:8px}.chips.csm .chip i{width:7px;height:7px}
+.chips.cxs{gap:4px}.chips.cxs .chip{padding:0 6px;font-size:10.5px}}
 
 /* round 4: ceremonies calendar */
 .cer{--hh:clamp(34px,calc((100vh - 440px) / 10),70px)}
@@ -517,6 +519,30 @@ body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11p
 .oseg{padding:3px}.oseg a{display:inline-flex;align-items:center;padding:0 12px;min-height:30px;border-radius:9px;font-size:14px;color:var(--mut)}.oseg a.on{background:var(--grad);color:#fff;font-weight:600}
 .ocl button.plc{all:unset;cursor:pointer;display:flex;flex-direction:row;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:13px}.ocl button.plc:hover{border-color:var(--teal)}.ocl button.plc>span{display:flex;flex-direction:column}
 .pa2 select{min-width:0}.pnum{flex:none;white-space:nowrap}.pnum input{width:52px}
+
+/* round 4: issue view */
+.modal.xl{width:min(1180px,96vw);max-height:92vh;padding:18px 22px}
+.wchip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;background:rgba(152,166,194,.12);color:#b9c5de;white-space:nowrap}.wchip.ok{background:rgba(61,220,132,.14);color:#3ddc84}.wchip.nr{background:rgba(255,193,77,.14);color:#ffc14d}
+.wchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.wstr .wtt>span{display:flex;flex-direction:column}
+.wrd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.wrd .pri{margin-left:auto;min-height:30px;font-size:13px}
+.wus{font-size:13px;margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--teal);background:rgba(25,211,197,.06);border-radius:6px;line-height:1.4}
+.iv .ivh{display:flex;justify-content:space-between;align-items:center;gap:10px}.ivbc{font-size:13px}.ivbc a{color:var(--mut)}.ivbc .lnk{font-size:13px}
+.ivt{display:flex;align-items:center;gap:10px;margin:8px 0 12px}.ivt .wti{font-size:22px}
+.ivg{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.ivs{margin-bottom:14px}.ivs h4{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:8px}.ivs h4 .sub{font-weight:400;font-size:12px}.ivs h5{margin:10px 0 4px;font-size:12.5px}
+.ivs textarea{width:100%;font-size:14px;min-height:48px}.ivhint{font-size:12px;margin:0 0 6px}
+.ivus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ivus label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}.ivus input{min-height:34px;font-size:14px;color:var(--ink)}
+.ivq{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--teal);background:rgba(25,211,197,.06);border-radius:6px;font-size:14px}
+.ivck{display:flex;flex-direction:column;gap:4px}.ivc{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.025);border:1px solid var(--line);font-size:13.5px;cursor:pointer}.ivc input{margin-top:2px;accent-color:#19d3c5;flex:none;width:16px;height:16px}.ivc span{flex:1}.ivc.on span{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}.ivc .sm{min-height:22px;padding:0 6px;font-size:11px}
+.ivadd{display:flex;gap:6px;margin-top:6px}.ivadd input{flex:1;min-height:32px;font-size:13px}
+.ivkid{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:13.5px;width:100%;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.04)}.ivkid>span:nth-child(2){flex:1;min-width:0}.ivkid:hover{background:rgba(255,255,255,.05)}
+.ivdd{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ivpb{display:inline-block;width:70px;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-left:4px}.ivpb i{display:block;height:100%;background:var(--grad)}
+.ivr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}.ivr .ivs{padding-bottom:10px;border-bottom:1px solid var(--line)}.ivr .ivs:last-child{border-bottom:0;margin-bottom:0}
+.ivf{display:flex;flex-direction:column;gap:3px;font-size:13px;margin-bottom:8px}.ivf select,.ivf input{min-height:32px;font-size:13px;padding:0 8px}.ivf2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ivtm{display:flex;align-items:center;gap:6px}
+.ivmt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;align-items:center}.ivmt input{min-height:32px;font-size:13px}.ivmt .sm{min-height:26px;padding:0 6px}
+.ivdep{display:flex;gap:6px;align-items:center;font-size:13px;margin-bottom:4px}.ivdep span{flex:1}.ivdep .sm{min-height:22px;padding:0 6px;font-size:11px}
+@media(max-width:900px){.ivg,.ivdd,.ivus{grid-template-columns:1fr}.modal.xl{padding:14px}}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1055,7 +1081,7 @@ function drawer(pid){const p=proj(pid);if(!p)return closeAll();openPid=pid;const
  $('#drawer').querySelectorAll('[data-ms]').forEach(c=>c.onchange=()=>{const m=S.milestones.find(x=>x.id===c.dataset.ms);put('milestones',{...m,done:c.checked})});
  }
 function closeAll(){openPid=null;$('#more').classList.remove('on');$('#drawer').classList.remove('on');$('#modal').classList.remove('on');$('#scrim').classList.remove('on')}
-function modal(html){$('#modal').innerHTML=html;$('#modal').classList.add('on');$('#scrim').classList.add('on')}
+function modal0(html){$('#modal').innerHTML=html;$('#modal').classList.add('on');$('#scrim').classList.add('on')}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
 async function copy(text,ta){try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){if(ta){ta.focus();ta.select()}toast('Select the text and copy it')}}
 
@@ -1410,11 +1436,13 @@ let ptab='overview',sideC=!!PREF.side,chipDrop=false;
 function route(){const h=decodeURIComponent(location.hash.slice(1));const [a,b]=h.split('/');
  if(a.startsWith('project-')&&proj(a.slice(8))){view='project';curId=a.slice(8);ptab=['raci','raid','team'].includes(b)?b:'overview'}
  else if(a.startsWith('person-')&&pers(a.slice(7))){view='person';curId=a.slice(7)}else view=VIEWS[a]?a:'home'}
-function chipsHTML(){const ps=S.projects.filter(p=>p.phase!=='Closed').sort(byOrd);
- if(chipDrop)return `<button class="chip ${sel.size?'':'on'}" data-chip="">All projects</button>${msel('proj','Projects',ps.map(p=>[p.id,p.name,p.color]),sel)}<span class="chsel">${[...sel].map(proj).filter(Boolean).map(p=>`<span class="ptag"><i style="background:${esc(p.color)}"></i>${esc(sname(p))}</span>`).join('')}</span>`;
- return `<button class="chip ${sel.size?'':'on'}" data-chip="">All projects</button>`+ps.map(p=>`<button class="chip ${sel.has(p.id)?'on':''}" data-chip="${esc(p.id)}" title="${esc(p.name)}" aria-pressed="${sel.has(p.id)}"><i style="background:${esc(p.color)};flex:none"></i><span>${esc(sname(p))}</span></button>`).join('')}
-function fitChips(){const c=$('#chips');if(!c)return;chipDrop=false;c.classList.remove('drop');c.innerHTML=chipsHTML();
- if(innerWidth>900&&c.scrollWidth>c.clientWidth+2){chipDrop=true;c.classList.add('drop');c.innerHTML=chipsHTML()}}
+const TINYN={p1:'Claims',p2:'Exec KPIs',p3:'AI forecast',p4:'Strategy',p5:'Close',p6:'Governance',p7:'C360'};
+let chipTiny=false;
+function chipsHTML(){const ps=S.projects.filter(p=>p.phase!=='Closed').sort(byOrd),nm=p=>chipTiny?(TINYN[p.id]||sname(p)):sname(p);
+ return `<button class="chip ${sel.size?'':'on'}" data-chip="">${chipTiny?'All':'All projects'}</button>`+ps.map(p=>`<button class="chip ${sel.has(p.id)?'on':''}" data-chip="${esc(p.id)}" title="${esc(p.name)}" aria-pressed="${sel.has(p.id)}"><i style="background:${esc(p.color)};flex:none"></i><span>${esc(nm(p))}</span></button>`).join('')}
+function fitChips(){const c=$('#chips');if(!c)return;chipTiny=false;c.className='chips';c.innerHTML=chipsHTML();if(innerWidth<=900)return;
+ const over=()=>c.scrollWidth>c.clientWidth+2;
+ if(over()){c.classList.add('csm');if(over()){c.classList.add('cxs');if(over()){chipTiny=true;c.innerHTML=chipsHTML()}}}}
 const render0b=render;
 render=function(){render0b();fitChips();document.querySelector('.app').classList.toggle('sc',sideC);const t=$('#sideT');if(t){t.setAttribute('aria-label',sideC?'Show menu':'Hide menu');t.title=sideC?'Show menu':'Hide menu'}afterR.forEach(f=>f())};
 const afterR=[];
@@ -1667,7 +1695,7 @@ function vWork(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||w
  /* story table: rows are stories, tasks fold out underneath */
  const storyTable=(ss,eid)=>`<div class="wstb"><div class="wsth"><span></span><span>Story</span><span>Status</span><span>Points</span><span>Tasks</span><span>Assignee</span></div>
   ${ss.map(s=>{const all=tasksOf(s.id),ts=all.filter(t=>!act0||tOk(t)),dn=all.filter(t=>t.status==='Done').length,ppl=[...new Set(all.map(t=>t.assignee_id))];
-   return `<div class="wstr ${selC('story',s.id)}" data-ws="story|${esc(s.id)}" tabindex="0">${chev(s.id,all.length)}<span class="wtt">${IDOC}${esc(s.title)}</span>${tStat(stOf(s.id))}<span class="wnum">${estMode==='tee'?TEE(ptsOf(s.id)):ptsOf(s.id)}</span><span class="wnum ${dn===all.length&&all.length?'ok':''}">${ICHK}${dn}/${all.length}</span>${avs(ppl)}</div>
+   return `<div class="wstr ${selC('story',s.id)}" data-ws="story|${esc(s.id)}" tabindex="0">${chev(s.id,all.length)}<span class="wtt">${IDOC}<span>${esc(s.title)}<span class="wchips">${wReady(s)}</span></span></span>${tStat(stOf(s.id))}<span class="wnum">${estMode==='tee'?TEE(ptsOf(s.id)):ptsOf(s.id)}</span><span class="wnum ${dn===all.length&&all.length?'ok':''}">${ICHK}${dn}/${all.length}</span>${avs(ppl)}</div>
    ${op(s.id)?ts.map(t=>{const late=t.status!=='Done'&&diff(t.due)<0;return `<div class="wtr ${selC('task',t.id)}" data-ws="task|${esc(t.id)}" tabindex="0"><span></span><span class="wtt"><span class="wtag t-task">Task</span>${esc(t.title)}</span>${tStat(t.status)}<span class="wnum">${est(t.points)}</span><span class="wnum ${late?'late':''}">${esc(fmt(t.due))}</span>${avs([t.assignee_id])}</div>`}).join(''):''}`}).join('')||'<p class="sub wem">No stories yet.</p>'}
   <button class="wqa" data-wnew="story|${esc(eid)}">+ Quick add story</button></div>`;
  const epicRow=e=>{const st=epicStats(e.id),late=st.pct<100&&diff(e.target)<0,ss=S.stories.filter(s=>s.epic_id===e.id).filter(s=>!act0||sOk(s)),started=st.ss.some(s=>stOf(s.id)!=='To do');
@@ -1685,7 +1713,7 @@ function vWork(vp){wInit2();const q=wq.toLowerCase(),act0=!!(q||wf.st||wf.own||w
  <label class="csl"><span class="sub">Status</span><select data-wf="st">${o([['','All'],...COLS.map(c=>[c,c])],wf.st)}</select></label>
  <label class="csl"><span class="sub">Owner</span><select data-wf="own">${o([['','All'],...S.people.filter(p=>p.team_id!=='t7').map(p=>[p.id,p.name])],wf.own)}</select></label>
  <label class="csl"><span class="sub">Sprint</span><select data-wf="spr">${o([['','All'],['in','Current sprint'],['out','Not in sprint']],wf.spr)}</select></label>
- <span style="flex:1"></span><button class="lnk" data-wx="close">Collapse all</button><button class="lnk" data-wx="open">Expand all</button><button class="pri" data-wnew="">+ New item</button></div>
+ <span style="flex:1"></span><button class="lnk" data-stdopen>Standards</button><button class="lnk" data-wx="close">Collapse all</button><button class="lnk" data-wx="open">Expand all</button><button class="pri" data-wnew="">+ New item</button></div>
  <div class="wkpi">${[['project','Projects',vp.length],['initiative','Initiatives',cnt('initiative')],['epic','Epics',cnt('epic')],['story','Stories',cnt('story')],['task','Tasks',cnt('task')]].map(([t,n,v])=>`<div class="wk t-${t}"><i><svg viewBox="0 0 24 24">${WKI[t]}</svg></i><b>${v}</b><span>${n}</span></div>`).join('')}<div class="wk bad"><i><svg viewBox="0 0 24 24">${ICO.raid}</svg></i><b>${od}</b><span>Overdue</span></div></div>
  <div class="wgrid ${has?'':'nodet'}"><div class="wtree">${vp.sort(byOrd).map(prj).join('')||'<p class="empty">Nothing matches.</p>'}</div>${has?`<aside class="wdet">${wDetail()}</aside>`:''}</div>
  ${has?'':'<p class="note">Click any row to open its breakdown on the right and edit it. Story status and points roll up from their tasks.</p>'}</section>`}
@@ -1713,6 +1741,8 @@ function wDetail(){if(!wsel||!wget(wsel.t,wsel.id))return `<div class="wd0"><h3>
  return `<div class="wdh">${wtg(t)}<input class="wti" data-wedit="title" value="${esc(x.title||x.name)}" aria-label="Title"><button class="sm" data-wsclose aria-label="Close">✕</button></div>
  ${par?`<div class="sub wpo">Part of <button class="lnk" data-ws="${parent[0]}|${esc(parent[1])}">${esc(par.title||par.name)}</button></div>`:p&&t!=='project'?`<div class="sub wpo">${esc(p.name)}</div>`:''}
  <div class="wring"><svg viewBox="0 0 72 72" width="84" height="84"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/><circle cx="36" cy="36" r="30" fill="none" stroke="url(#ng)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${pct}%</text></svg><div>${stat}${t==='project'?' '+badge(x.rag,40):''}<div class="sub" style="margin-top:6px">${esc(line)}</div></div></div>
+ ${t!=='project'?`<div class="wrd">${x.ac&&x.ac.length?`<span class="wchip">AC ${tally(x.ac.map(a=>a.d))}/${x.ac.length}</span>`:''}<span class="wchip">Ready ${tally(x.dor)}/${STD.dor[t].length}</span><span class="wchip ${tally(x.dod)>=STD.dod[t].length?'ok':''}">Done ${tally(x.dod)}/${STD.dod[t].length}</span><button class="pri sm" data-iv="${t}|${esc(id)}">Open full view</button></div>
+ ${t==='story'&&x.as?`<p class="wus">As a <b>${esc(x.as)}</b>, I want <b>${esc(x.want)}</b>, so that <b>${esc(x.so)}</b>.</p>`:''}${t==='epic'&&x.value?`<p class="wus">${esc(x.value)}</p>`:''}${t==='initiative'&&x.objective?`<p class="wus">${esc(x.objective)}</p>`:''}`:''}
  <div class="wfs">${ownF?`<label><span class="sub">${ownF[1]}</span><select data-wedit="${ownF[0]}">${o(ppl0,x[ownF[0]])}</select></label>`:''}${t==='story'?`<div><span class="sub">People</span><div class="avs">${ppl.map(u=>av(u)).join('')||'<span class="sub">None yet</span>'}</div></div>`:''}
  ${dateF?`<label><span class="sub">${dateF[1]}</span><input type="date" data-wedit="${dateF[0]}" value="${esc(x[dateF[0]]||'')}"></label>`:''}
  ${t==='task'?`<label><span class="sub">Status</span><select data-wedit="status">${o(COLS.map(c=>[c,c]),x.status)}</select></label><label><span class="sub">Points</span><input type="number" min="0" data-wedit="points" value="${+x.points||0}"></label>`:''}
@@ -1816,6 +1846,168 @@ document.addEventListener('change',e=>{const el=e.target;if(!osel)return;
  if(el.matches?.('[data-pe]')){e.stopImmediatePropagation();const u=pers(osel),k=el.dataset.pe,v=el.value.trim();if(!u||(['name','role'].includes(k)&&!v))return render();put('people',{...u,[k]:v});return toast(k==='manager_id'?(v?`${u.name} now reports to ${person(v)}`:`${u.name} is now at the top of the chart`):'Saved')}
  if(el.matches?.('[data-pea]')){e.stopImmediatePropagation();const a=S.assignments.find(x=>x.id===el.dataset.pea);if(!a)return;const k=el.dataset.k;put('assignments',{...a,[k]:k==='alloc'?Math.max(0,Math.min(100,+el.value||0)):el.value});return toast('Saved')}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('[data-pe]'))e.target.blur();if(e.key==='Enter'&&e.target.matches?.('[data-op]'))e.target.click()});
+
+/* ===== Round 4: Jira-grade work item fields. Standards and sample content ===== */
+const STD0={
+ dor:{initiative:['Business objective and sponsor named','Success metrics with a baseline and target','Budget and timeline envelope agreed','Epics outlined and sized roughly'],
+  epic:['Problem and business value stated','Epic owner and lead named','High-level acceptance criteria written','Rough size and target date','Dependencies and risks logged in RAID'],
+  story:['Written as role, goal and benefit','Acceptance criteria agreed with the product owner','Estimated by the team','Dependencies identified and unblocked','Small enough to finish in one sprint','Test data and system access in place'],
+  task:['Clear outcome and owner','Estimate added']},
+ dod:{initiative:['All epics delivered and accepted','Success metrics measured against the baseline','Benefits reviewed with the sponsor','Handover to run and support complete','Lessons learned captured'],
+  epic:['All stories done and accepted','Epic acceptance criteria met','Performance, security and access checks passed','Runbook and release notes updated','Stakeholder sign-off recorded'],
+  story:['Code or model peer reviewed','Automated tests written and passing','Data reconciled to source within tolerance','Acceptance criteria met and demoed','Data dictionary and docs updated','Deployed to test with no open critical defects','Product owner accepted'],
+  task:['Work done and peer checked','Parent story updated','Time logged']}};
+const PRIO=['Highest','High','Medium','Low','Lowest'];
+const WC={
+ /* initiatives: [objective, [[metric,baseline,target]...], priority] */
+ 'Modernize the claims data platform':['Retire the on-prem claims warehouse and run all claims analytics on Snowflake.',[['Claims history on Snowflake','0 years','12 years'],['Nightly load time','6 h','Under 1 h'],['On-prem licence cost','$210k / yr','$0']],'Highest'],
+ 'Trusted claims reporting':['Give finance and claims leaders one reconciled version of paid and reserved amounts.',[['Paid amount variance vs ledger','2.4%','Under 0.1%'],['Manual recon hours / month','60 h','Under 5 h']],'High'],
+ 'Executive insight suite':['Put governed KPIs in front of the Northwind leadership team every Monday morning.',[['Exec dashboard weekly users','0','25'],['KPI definitions signed off','0 of 18','18 of 18']],'High'],
+ 'Forecast-driven replenishment':['Cut stock-outs and overstock by planning replenishment from a demand forecast.',[['Forecast accuracy (WAPE)','38%','Under 22%'],['Stock-outs per month','140','Under 70']],'Highest'],
+ 'Planner adoption':['Planners use the forecast in their daily tool instead of spreadsheets.',[['Planners using forecast weekly','0 of 14','12 of 14']],'Medium'],
+ 'Data strategy and roadmap':['Agree a three-year data strategy and a funded roadmap with the county health leadership.',[['Programs interviewed','0 of 9','9 of 9'],['Roadmap approved by leadership','No','Yes']],'High'],
+ 'Close automation run state':['Run month-end close automation reliably without the delivery team.',[['Close duration','9 days','5 days'],['Manual journal entries','420','Under 100']],'Medium'],
+ 'Governed data catalog':['Make every critical data asset findable, owned and described in the catalog.',[['Critical assets cataloged','0%','90%'],['Assets with a named steward','12%','100%']],'High'],
+ 'Steward operating model':['Stand up a working data steward network across the business.',[['Trained stewards','0','20'],['Quality issues closed in SLA','n/a','85%']],'Medium'],
+ /* epics: [business value, [acceptance criteria], priority, release] */
+ 'Historical claims load':['Twelve years of claims history in one governed place unlocks loss trend analysis.',['All 2014–2023 claims loaded with row counts matching source','Load is repeatable from dbt in under one hour','Data quality tests pass on keys, dates and amounts'],'Highest','Release 1'],
+ 'Legacy code decoding':['Undocumented claim codes are the main source of reporting errors today.',['Every legacy status and cause code mapped to the new model','Client SMEs sign off the mapping','Unmapped codes flagged, not dropped'],'High','Release 1'],
+ 'Reconciliation and cutover':['Finance will only switch reports once totals match the ledger.',['Paid amounts reconcile to the GL within 0.1% for 12 months','Cutover runbook rehearsed once','Rollback plan approved'],'Highest','Release 2'],
+ 'Platform cost control':['Keeps Snowflake spend inside the agreed $6k a month envelope.',['Daily spend by warehouse visible to the client','Alerts fire at 80% of monthly budget','Idle warehouses suspend after 5 minutes'],'Medium','Release 2'],
+ 'UAT and sign-off':['Leadership trusts the numbers only after they test them.',['All critical and high UAT defects closed','Sign-off pack approved by the CFO'],'Highest','Release 1'],
+ 'Secure rollout':['Regional leaders see only their own data, which is a compliance requirement.',['Row-level security enforced for every region','Access reviewed by client security','Leaders trained before go-live'],'High','Release 1'],
+ 'Data foundation':['The model is only as good as the sales, stock and promo data under it.',['ERP sales and stock feed lands daily by 6 AM','Promo calendar and weather joined at store and day level','Feature tables documented'],'Highest','Phase 1'],
+ 'Forecast model v1':['A credible first model earns planner trust for the next phase.',['Backtest over 52 weeks beats the naive baseline by 15%','Accuracy baseline agreed with the client','Model card written'],'Highest','Phase 1'],
+ 'Planner integration':['Forecasts must appear where planners already work.',['Forecast visible in the planner tool by SKU and store','Overrides captured for model learning'],'Medium','Phase 2'],
+ 'Discovery interviews':['Strategy grounded in what each program actually needs.',['All 9 programs interviewed','Findings synthesized and played back'],'High','Discovery'],
+ 'Current-state assessment':['A scored baseline shows where investment matters most.',['Maturity scored across 13 domains','Data access constraints documented'],'High','Discovery'],
+ 'Hypercare':['Protects the first closes after go-live.',['Two clean month-end closes','Client ops run the process alone'],'Medium','Go-live'],
+ 'Catalog connections':['Automated harvesting keeps the catalog current without manual effort.',['Snowflake and SAP BW metadata harvested nightly','Lineage visible for critical reports'],'High','Wave 1'],
+ 'Glossary and quality':['Shared definitions and rules stop teams arguing about numbers.',['Top 150 business terms defined and approved','Quality rules running on meter reads'],'High','Wave 1'],
+ 'Steward enablement':['Stewards need the skills and time to own their data.',['20 stewards trained','Steward RACI published'],'Medium','Wave 2'],
+ /* stories: [as a, I want, so that, [AC], priority] */
+ 'Load claims history 2014–2018':['claims analyst','2014–2018 claims history in Snowflake','I can analyze loss trends across the full period',['Given the 2014–2018 source tables, when the dbt load runs, then row counts match source for every year','Given a loaded claim, when I compare paid amount to source, then it matches to the cent','Given a failed load, when it reruns, then no duplicate rows are created'],'Highest'],
+ 'Load claims history 2019–2023':['claims analyst','2019–2023 claims history in Snowflake','recent trends sit alongside the older history',['Given the 2019–2023 source tables, when the load runs, then row counts match source','Given both loads are complete, when I query by year, then there are no gaps'],'High'],
+ 'Map legacy codes to the new model':['claims reporting lead','every legacy status code mapped to a standard status','reports group claims consistently',['Given any legacy code, when it is loaded, then it maps to one standard status','Given an unknown code, when it appears, then it is flagged as Unmapped and alerted','Given the mapping table, when SMEs review it, then they sign it off'],'High'],
+ 'Reconcile paid amounts':['finance controller','paid amounts that reconcile to the general ledger','I can retire the manual monthly reconciliation',['Given a month, when the recon runs, then total paid matches the GL within 0.1%','Given a variance, when it exceeds tolerance, then the recon report lists the claims involved'],'Highest'],
+ 'Plan the cutover':['IT manager','a rehearsed cutover runbook','the switch to Snowflake happens with no reporting outage',['Given the runbook, when we rehearse it, then every step has an owner and timing','Given a failed step, when we roll back, then users keep the old reports'],'High'],
+ 'Track Snowflake spend':['client IT manager','daily Snowflake spend by warehouse','I can keep the platform inside budget',['Given yesterday’s usage, when I open the dashboard, then I see spend by warehouse','Given spend reaches 80% of the month’s budget, when the check runs, then the owner gets an alert'],'Medium'],
+ 'Resolve UAT defects':['CFO','all critical UAT defects fixed','I can trust the numbers before sign-off',['Given the UAT log, when we review it, then no critical or high defects are open','Given a fixed defect, when the tester retests it, then it passes'],'Highest'],
+ 'Get executive sign-off':['CFO','a sign-off pack with test evidence','I can approve go-live with confidence',['Given the pack, when the CFO reviews it, then it shows test results for every KPI','Given approval, when it is recorded, then the date and approver are stored'],'High'],
+ 'Regional row-level security':['regional VP','to see only my region’s data','we meet our data access policy',['Given a regional VP, when they open a dashboard, then only their region’s rows show','Given a new region, when it is added, then security applies without code changes'],'Highest'],
+ 'Executive enablement':['executive','a short training session and a one-page guide','I can use the dashboards on day one',['Given the session, when it ends, then each executive has opened their dashboard','Given the guide, when a leader reads it, then it fits on one page'],'Medium'],
+ 'Pipeline insights':['sales leader','to drill from pipeline totals to deals','I can see what is driving the number',['Given the pipeline page, when I click a stage, then I see the deals behind it','Given a drill-through, when it loads, then it takes under 3 seconds'],'Medium'],
+ 'ERP data feed':['data scientist','daily sales and stock from the ERP','the model trains on current data',['Given the ERP extract, when it lands, then it arrives by 6 AM daily','Given a missing store, when the feed lands, then an alert fires'],'Highest'],
+ 'Feature engineering':['data scientist','weather and promo features at store and day level','the model can learn their effect on demand',['Given a store and day, when features build, then weather and promo flags are present','Given the feature table, when I read the docs, then every column is described'],'High'],
+ 'Backtest and accuracy':['supply chain director','a backtest against a naive baseline','I know whether the forecast is worth using',['Given 52 weeks of history, when we backtest, then WAPE is reported by category','Given the baseline, when we compare, then the model improves on it by at least 15%'],'Highest'],
+ 'Integration design':['planner','the forecast inside my planning tool','I stop copying numbers from spreadsheets',['Given the design, when planners review it, then they agree the screens and fields','Given an override, when a planner saves it, then it is captured for the model'],'Medium'],
+ 'Program stakeholder interviews':['county health director','every program interviewed with the same guide','the strategy reflects all programs fairly',['Given the guide, when an interview ends, then notes are filed within two days','Given all interviews, when we synthesize, then themes are traced to programs'],'High'],
+ 'Maturity scoring and data access':['strategy lead','a scored maturity baseline across 13 domains','we invest where the gaps are largest',['Given the model, when we score a domain, then evidence is cited for the score','Given restricted data, when we request access, then the request is logged with an owner'],'High'],
+ 'Stabilize month-end':['finance controller','month-end automation monitored daily','close finishes on time',['Given a failed job, when it fails, then the on-call analyst is alerted in 10 minutes','Given two closes, when we review them, then both finished in 5 days or less'],'Medium'],
+ 'Hand over to client operations':['client operations lead','a runbook and training for the close automation','my team can run it without the vendor',['Given the runbook, when my team runs close, then no vendor help is needed','Given the exit checklist, when we review it, then every item is signed'],'Medium'],
+ 'Connect core sources':['data steward','Snowflake and SAP BW harvested into the catalog','I can find assets without asking IT',['Given a nightly run, when it completes, then new tables appear in the catalog','Given a critical report, when I open it, then I see its lineage to source'],'High'],
+ 'Business glossary':['business analyst','approved definitions for our top business terms','teams stop arguing about what a number means',['Given a term, when it is approved, then it shows an owner and a definition','Given a report column, when it is linked, then its glossary term shows'],'High'],
+ 'Meter read quality rules':['operations manager','quality rules on meter reads','bad reads are caught before billing',['Given a meter read, when it is outside the expected range, then it is flagged','Given the rules, when they run daily, then a scorecard shows pass rates'],'Medium'],
+ 'Steward training':['data steward','practical training on my responsibilities','I can own my domain with confidence',['Given the course, when a steward completes it, then they pass a short check','Given trained stewards, when we publish the RACI, then each domain has an owner'],'Medium']};
+
+function modal(html,cls){modal0(html);$('#modal').className='modal on'+(cls?' '+cls:'')}
+
+let STD=PREF.std||STD0;
+const tally=a=>(a||[]).filter(Boolean).length;
+const memberLike=(pid,rx)=>S.assignments.filter(a=>a.project_id===pid).map(a=>pers(a.person_id)).find(p=>p&&rx.test(p.role))?.id;
+const topAssignee=ts=>{const c={};ts.forEach(t=>c[t.assignee_id]=(c[t.assignee_id]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
+function enrichWork(){let ch=false;const n=(k,len,v)=>Array.from({length:STD[k[0]][k[1]].length},(_,i)=>typeof v==='function'?v(i):v);
+ for(const i of S.initiatives){if(i.metrics!==undefined)continue;ch=true;const c=WC[i.title]||['',[],'Medium'],p=proj(i.project_id),s=iniStats(i.id);
+  Object.assign(i,{objective:c[0],metrics:c[1].map(([m,b,t])=>({m,b,t})),priority:c[2],owner_id:p?.owner_id,sponsor_id:S.assignments.filter(a=>a.project_id===i.project_id).map(a=>pers(a.person_id)).find(u=>u?.kind==='Client')?.id||'u11',start:p?.start_date,desc:'',deps:[],
+   dor:n(['dor','initiative'],0,true),dod:n(['dod','initiative'],0,k=>s.pct>=100||(p?.rag==='D'&&k<4))})}
+ for(const e of S.epics){if(e.ac!==undefined)continue;ch=true;const c=WC[e.title]||['',[],'Medium',''],st=epicStats(e.id),ts=S.tasks.filter(t=>st.ss.some(s=>s.id===t.story_id)),lead=topAssignee(ts)||e.owner_id;
+  Object.assign(e,{value:c[0],ac:c[1].map((t,k)=>({t,d:st.pct>=100||(st.pct>=50&&k===0)})),priority:c[2],release:c[3],lead_id:lead,team_id:pers(lead)?.team_id,start:add(-21,parse(e.target)),desc:'',deps:e.title==='Secure rollout'?['Blocked by: UAT and sign-off']:e.title==='Planner integration'?['Blocked by: Forecast model v1']:[],labels:'',
+   dor:n(['dor','epic'],0,true),dod:n(['dod','epic'],0,k=>st.pct>=100||(st.pct>=50&&k<1))})}
+ for(const s of S.stories){if(s.ac!==undefined)continue;ch=true;const c=WC[s.title]||['user','this','it helps',[],'Medium'],st=stOf(s.id),ts=tasksOf(s.id),p=proj(s.project_id),ep=S.epics.find(e=>e.id===s.epic_id),ready=st!=='To do'||ts.some(t=>t.in_sprint),dz={Done:7,Review:5,'In progress':2}[st]||0;
+  Object.assign(s,{as:c[0],want:c[1],so:c[2],ac:c[3].map((t,k)=>({t,d:st==='Done'||(st==='Review'&&k<c[3].length-1)||(st==='In progress'&&k===0)})),priority:c[4],assignee_id:topAssignee(ts)||ep?.owner_id,owner_id:ep?.owner_id||p?.owner_id,reporter_id:p?.owner_id,reviewer_id:memberLike(s.project_id,/QA|quality/i)||p?.owner_id,desc:'',deps:[],labels:'',
+   dor:n(['dor','story'],0,k=>ready||k<4),dod:n(['dod','story'],0,k=>k<dz)})}
+ for(const t of S.tasks){if(t.reporter_id!==undefined)continue;ch=true;const p=proj(t.project_id),s=S.stories.find(x=>x.id===t.story_id);
+  Object.assign(t,{reporter_id:p?.owner_id,reviewer_id:s?.reviewer_id||p?.owner_id,priority:s?.priority||'Medium',est_h:(+t.points||1)*4,log_h:t.status==='Done'?(+t.points||1)*4:t.status==='Review'?(+t.points||1)*3:t.status==='In progress'?(+t.points||1)*2:0,desc:'',ac:[],deps:[],blocked:'',
+   dor:n(['dor','task'],0,true),dod:n(['dod','task'],0,t.status==='Done')})}
+ if(ch&&store===Local)Local.save()}
+const render0c=render;render=function(){if(S)enrichWork();render0c()};
+/* small indicators */
+function wReady(s){const ac=s.ac||[],dr=tally(s.dor),dd=tally(s.dod),nr=dr<(STD.dor.story.length);return `${nr&&stOf(s.id)!=='Done'?'<span class="wchip nr" title="Definition of Ready not met">Not ready</span>':''}${ac.length?`<span class="wchip" title="Acceptance criteria met">AC ${tally(ac.map(a=>a.d))}/${ac.length}</span>`:''}<span class="wchip ${dd>=STD.dod.story.length?'ok':''}" title="Definition of Done">DoD ${dd}/${STD.dod.story.length}</span>`}
+const pSel=(k,v,lab,cl)=>`<label class="ivf"><span class="sub">${lab}</span><select data-ie="${k}"><option value="">Unassigned</option>${S.people.filter(u=>cl||u.team_id!=='t7').map(u=>`<option value="${u.id}" ${u.id===v?'selected':''}>${esc(u.name)}${u.kind==='Client'?' (client)':''}</option>`).join('')}</select></label>`;
+const chkList=(arr,vals,attr)=>`<div class="ivck">${arr.map((x,i)=>`<label class="ivc ${vals&&vals[i]?'on':''}"><input type="checkbox" data-${attr}="${i}" ${vals&&vals[i]?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>`;
+const pbar=(a,b)=>`<span class="ivpb"><i style="width:${b?a/b*100:0}%"></i></span><span class="sub">${a}/${b}</span>`;
+let ivCur=null;
+function issueView(t,id){const x=wget(t,id);if(!x)return;ivCur={t,id};const p=proj(x.project_id);
+ const crumbs=[];let cur=t==='task'?(x.story_id?['story',x.story_id]:null):t==='story'?['epic',x.epic_id]:t==='epic'?['initiative',x.initiative_id]:null;while(cur){const y=wget(cur[0],cur[1]);if(!y)break;crumbs.unshift(`<button class="lnk" data-iv="${cur[0]}|${esc(y.id)}">${esc(y.title)}</button>`);cur=cur[0]==='story'?['epic',y.epic_id]:cur[0]==='epic'?['initiative',y.initiative_id]:null}
+ let stat,kids=[],kidT=null,pts='';
+ if(t==='initiative'){const s=iniStats(id);stat=health(s.pct,s.late,s.started);kids=s.es;kidT='epic';pts=`${s.dn} / ${s.tot} pts done`}
+ if(t==='epic'){const s=epicStats(id);stat=wStat(s.pct,s.pct<100&&diff(x.target)<0,s.ss.some(z=>stOf(z.id)!=='To do'));kids=s.ss;kidT='story';pts=`${s.dn} / ${s.tot} pts done`}
+ if(t==='story'){stat=tStat(stOf(id));kids=tasksOf(id);kidT='task';pts=`${donePts(id)} / ${ptsOf(id)} pts done`}
+ const ac=x.ac||[],dor=STD.dor[t],dod=STD.dod[t],team=t==='story'?[...new Set(kids.map(k=>k.assignee_id))]:[];
+ const kidRow=k=>`<button class="ivkid" data-iv="${kidT}|${esc(k.id)}">${wtg(kidT)}<span>${esc(k.title)}</span>${kidT==='task'?tStat(k.status)+av(k.assignee_id):kidT==='story'?tStat(stOf(k.id))+`<span class="sub">${ptsOf(k.id)} pts</span>`:wStat(epicStats(k.id).pct,epicStats(k.id).pct<100&&diff(k.target)<0,epicStats(k.id).ss.some(z=>stOf(z.id)!=='To do'))}</button>`;
+ const raid=p?S.raid.filter(r=>r.project_id===p.id&&r.status==='open').sort((a,b)=>rate(b)-rate(a)).slice(0,3):[];
+ modal(`<div class="iv"><div class="ivh"><div class="ivbc sub"><a href="#project-${esc(p?.id)}" data-close>${esc(p?.name||'')}</a>${crumbs.map(c=>' › '+c).join('')}</div><button class="sm" data-close>Close</button></div>
+ <div class="ivt">${wtg(t)}<input class="wti" data-ie="title" value="${esc(x.title)}" aria-label="Title">${stat}</div>
+ <div class="ivg"><div class="ivm">
+ ${t==='story'?`<section class="ivs"><h4>User story</h4><div class="ivus"><label>As a<input data-ie="as" value="${esc(x.as||'')}" placeholder="role"></label><label>I want<input data-ie="want" value="${esc(x.want||'')}" placeholder="goal"></label><label>so that<input data-ie="so" value="${esc(x.so||'')}" placeholder="benefit"></label></div><p class="ivq">“As a <b>${esc(x.as||'…')}</b>, I want <b>${esc(x.want||'…')}</b>, so that <b>${esc(x.so||'…')}</b>.”</p></section>`:''}
+ ${t==='initiative'?`<section class="ivs"><h4>Business objective</h4><textarea data-ie="objective" rows="2">${esc(x.objective||'')}</textarea></section>
+  <section class="ivs"><h4>Success metrics <span class="sub">how we will know it worked</span></h4><div class="ivmt"><span class="sub">Metric</span><span class="sub">Baseline</span><span class="sub">Target</span><span></span>${(x.metrics||[]).map((m,i)=>`<input data-im="${i}|m" value="${esc(m.m)}"><input data-im="${i}|b" value="${esc(m.b)}"><input data-im="${i}|t" value="${esc(m.t)}"><button class="sm" data-imx="${i}" aria-label="Remove metric">✕</button>`).join('')}</div><button class="lnk" data-imadd>+ Add metric</button></section>`:''}
+ ${t==='epic'?`<section class="ivs"><h4>Business value</h4><textarea data-ie="value" rows="2" placeholder="Why this matters, in one or two sentences">${esc(x.value||'')}</textarea></section>`:''}
+ <section class="ivs"><h4>Description</h4><textarea data-ie="desc" rows="3" placeholder="${t==='task'?'What needs doing, and any notes':'Context, scope and anything out of scope'}">${esc(x.desc||'')}</textarea></section>
+ ${t!=='initiative'?`<section class="ivs"><h4>${t==='task'?'Checklist':'Acceptance criteria'} <span class="sub">${tally(ac.map(a=>a.d))} of ${ac.length} met</span></h4>${t==='story'?'<p class="sub ivhint">Write each one as Given, When, Then. The product owner checks them off at the review.</p>':''}
+  <div class="ivck">${ac.map((a,i)=>`<div class="ivc ${a.d?'on':''}"><input type="checkbox" data-iac="${i}" ${a.d?'checked':''} aria-label="Met"><span>${esc(a.t)}</span><button class="sm" data-iacx="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="sub">None yet.</p>'}</div>
+  <div class="ivadd"><input id="iacnew" placeholder="${t==='story'?'Given …, when …, then …':'Add an item'}"><button class="sm" data-iacadd>Add</button></div></section>`:''}
+ ${kidT?`<section class="ivs"><h4>${kidT==='story'?'Stories':WN[kidT]+'s'} <span class="sub">${kids.length} · ${pts}</span></h4>${kids.map(kidRow).join('')||'<p class="sub">None yet.</p>'}<button class="lnk" data-wnew="${kidT}|${esc(id)}">+ Add ${WN[kidT].toLowerCase()}</button></section>`:''}
+ <div class="ivdd"><section class="ivs"><h4>Definition of Ready ${pbar(tally(x.dor),dor.length)}</h4>${chkList(dor,x.dor,'idor')}</section>
+ <section class="ivs"><h4>Definition of Done ${pbar(tally(x.dod),dod.length)}</h4>${chkList(dod,x.dod,'idod')}</section></div>
+ <p class="sub ivhint">Ready and Done lists are the team standard for every ${WN[t].toLowerCase()}. Edit them under Standards on the Work page.</p>
+ </div><aside class="ivr">
+ <section class="ivs"><h4>Details</h4>
+  ${t==='task'?`<label class="ivf"><span class="sub">Status</span><select data-ie="status">${COLS.map(c=>`<option ${c===x.status?'selected':''}>${c}</option>`).join('')}</select></label>`:`<div class="ivf"><span class="sub">Status</span><span>${stat} <span class="sub">${t==='story'?'from its tasks':'rolled up'}</span></span></div>`}
+  <label class="ivf"><span class="sub">Priority</span><select data-ie="priority">${PRIO.map(c=>`<option ${c===x.priority?'selected':''}>${c}</option>`).join('')}</select></label>
+  ${t==='epic'?`<label class="ivf"><span class="sub">Release</span><input data-ie="release" value="${esc(x.release||'')}"></label>`:''}
+  ${t==='story'||t==='task'?`<div class="ivf"><span class="sub">Sprint</span><span>${(t==='task'?x.in_sprint:inSprint(id))?`Sprint ${sprint(p)?.no||'—'} (current)`:'Backlog'}</span></div>`:''}
+  <label class="ivf"><span class="sub">Labels</span><input data-ie="labels" value="${esc(x.labels||'')}" placeholder="comma separated"></label></section>
+ <section class="ivs"><h4>People</h4>
+  ${t==='initiative'?pSel('owner_id',x.owner_id,'Accountable · initiative owner')+pSel('sponsor_id',x.sponsor_id,'Sponsor',1):''}
+  ${t==='epic'?pSel('owner_id',x.owner_id,'Accountable · epic owner')+pSel('lead_id',x.lead_id,'Responsible · delivery lead')+`<label class="ivf"><span class="sub">Team</span><select data-ie="team_id">${S.teams.filter(z=>z.id!=='t7').map(z=>`<option value="${z.id}" ${z.id===x.team_id?'selected':''}>${esc(z.name)}</option>`).join('')}</select></label>`:''}
+  ${t==='story'?pSel('owner_id',x.owner_id,'Accountable · product owner')+pSel('assignee_id',x.assignee_id,'Responsible · assignee')+pSel('reviewer_id',x.reviewer_id,'Reviewer · QA')+pSel('reporter_id',x.reporter_id,'Reporter',1)+`<div class="ivf"><span class="sub">Working on it</span><div class="avs">${team.map(u=>av(u)).join('')||'<span class="sub">Nobody yet</span>'}</div></div>`:''}
+  ${t==='task'?pSel('assignee_id',x.assignee_id,'Responsible · assignee')+pSel('reviewer_id',x.reviewer_id,'Reviewer')+pSel('reporter_id',x.reporter_id,'Reporter',1):''}</section>
+ <section class="ivs"><h4>Dates and effort</h4>
+  ${t==='initiative'||t==='epic'?`<label class="ivf"><span class="sub">Start</span><input type="date" data-ie="start" value="${esc(x.start||'')}"></label>`:''}
+  ${t==='epic'?`<label class="ivf"><span class="sub">Target</span><input type="date" data-ie="target" value="${esc(x.target||'')}"></label>`:t==='initiative'?`<div class="ivf"><span class="sub">Target</span><span>${esc(fmt(iniStats(id).target||p?.end_date))} <span class="sub">latest epic</span></span></div>`:''}
+  ${t==='task'?`<label class="ivf"><span class="sub">Due</span><input type="date" data-ie="due" value="${esc(x.due||'')}"></label><label class="ivf"><span class="sub">Story points</span><input type="number" min="0" data-ie="points" value="${+x.points||0}"></label>
+   <div class="ivf2"><label class="ivf"><span class="sub">Estimate (h)</span><input type="number" min="0" data-ie="est_h" value="${+x.est_h||0}"></label><label class="ivf"><span class="sub">Logged (h)</span><input type="number" min="0" data-ie="log_h" value="${+x.log_h||0}"></label></div>
+   <div class="ivf"><span class="sub">Time</span><span class="ivtm">${pbar(Math.min(+x.log_h||0,+x.est_h||0),+x.est_h||0)}<span class="sub">${Math.max(0,(+x.est_h||0)-(+x.log_h||0))}h left</span></span></div>
+   <label class="ivf"><span class="sub">Blocked by</span><input data-ie="blocked" value="${esc(x.blocked||'')}" placeholder="Leave empty if not blocked"></label>`:''}
+  ${t==='story'?`<div class="ivf"><span class="sub">Story points</span><span>${ptsOf(id)} <span class="sub">sum of its tasks</span></span></div>`:''}</section>
+ <section class="ivs"><h4>Dependencies</h4>${(x.deps||[]).map((d,i)=>`<div class="ivdep"><span>${esc(d)}</span><button class="sm" data-idepx="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="sub">None.</p>'}<div class="ivadd"><input id="idepnew" placeholder="Blocked by …"><button class="sm" data-idepadd>Add</button></div>
+  ${raid.length?`<h5>Open RAID on this project</h5>${raid.map(r=>`<div class="wrk"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</div>`).join('')}`:''}</section>
+ </aside></div></div>`,'xl')}
+function ivRefresh(){if(!ivCur||!$('#modal').classList.contains('on')||!$('.iv'))return;const sc=$('#modal').scrollTop,ae=document.activeElement?.id;issueView(ivCur.t,ivCur.id);$('#modal').scrollTop=sc;if(ae)$('#'+ae)?.focus()}
+function ivPut(patch){const x=wget(ivCur.t,ivCur.id);if(!x)return;put(WT[ivCur.t],{...x,...patch});ivRefresh()}
+function stdModal(){modal(`<div class="hd"><h2>Team standards</h2><button class="sm" data-close>Close</button></div><p class="sub">Definition of Ready says when work can start. Definition of Done says when it is finished. One item per line. They apply to every item at that level.</p>
+ <form class="f" id="stdf">${['story','epic','initiative','task'].map(l=>`<div class="r"><label>${WN[l]}: Definition of Ready<textarea name="dor_${l}" rows="5">${esc(STD.dor[l].join('\n'))}</textarea></label><label>${WN[l]}: Definition of Done<textarea name="dod_${l}" rows="5">${esc(STD.dod[l].join('\n'))}</textarea></label></div>`).join('')}
+ <div class="tools"><button class="pri">Save standards</button><button type="button" class="sm" id="stdreset">Reset to defaults</button></div></form>`,'xl');
+ $('#stdf').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),n={dor:{},dod:{}};for(const l of ['story','epic','initiative','task'])for(const k of ['dor','dod'])n[k][l]=f[k+'_'+l].split('\n').map(s=>s.trim()).filter(Boolean);STD=PREF.std=n;savePref();closeAll();render();toast('Standards saved')};
+ $('#stdreset').onclick=()=>{STD=STD0;delete PREF.std;savePref();closeAll();render();toast('Standards reset')}}
+document.addEventListener('click',e=>{const T=e.target,stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+ const iv=T.closest('[data-iv]');if(iv){stop();const[t,id]=iv.dataset.iv.split('|');return issueView(t,id)}
+ if(T.closest('[data-stdopen]')){stop();return stdModal()}
+ if(!ivCur||!T.closest('.iv'))return;const x=wget(ivCur.t,ivCur.id);if(!x)return;
+ const acx=T.closest('[data-iacx]');if(acx){stop();return ivPut({ac:x.ac.filter((_,i)=>i!==+acx.dataset.iacx)})}
+ if(T.closest('[data-iacadd]')){stop();const v=$('#iacnew').value.trim();if(v)ivPut({ac:[...(x.ac||[]),{t:v,d:false}]});return}
+ const dx=T.closest('[data-idepx]');if(dx){stop();return ivPut({deps:x.deps.filter((_,i)=>i!==+dx.dataset.idepx)})}
+ if(T.closest('[data-idepadd]')){stop();const v=$('#idepnew').value.trim();if(v)ivPut({deps:[...(x.deps||[]),v]});return}
+ const mx=T.closest('[data-imx]');if(mx){stop();return ivPut({metrics:x.metrics.filter((_,i)=>i!==+mx.dataset.imx)})}
+ if(T.closest('[data-imadd]')){stop();return ivPut({metrics:[...(x.metrics||[]),{m:'New metric',b:'',t:''}]})}
+},true);
+document.addEventListener('change',e=>{const el=e.target;if(!ivCur||!el.closest?.('.iv'))return;const x=wget(ivCur.t,ivCur.id);if(!x)return;e.stopImmediatePropagation();
+ if(el.matches('[data-ie]')){const k=el.dataset.ie;let v=el.value;if(['points','est_h','log_h'].includes(k))v=+v||0;if(k==='title'){v=v.trim();if(!v)return ivRefresh()}return ivPut({[k]:v})}
+ if(el.matches('[data-iac]')){const ac=x.ac.map((a,i)=>i===+el.dataset.iac?{...a,d:el.checked}:a);return ivPut({ac})}
+ for(const k of ['idor','idod'])if(el.matches(`[data-${k}]`)){const key=k.slice(1),arr=[...(x[key]||[])];arr[+el.dataset[k]]=el.checked;return ivPut({[key]:arr})}
+ if(el.matches('[data-im]')){const[i,f]=el.dataset.im.split('|'),metrics=x.metrics.map((m,j)=>j===+i?{...m,[f]:el.value}:m);return ivPut({metrics})}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='iacnew'||e.target.id==='idepnew')){e.preventDefault();$(e.target.id==='iacnew'?'[data-iacadd]':'[data-idepadd]')?.click()}});
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
