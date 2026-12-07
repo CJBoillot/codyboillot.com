@@ -1441,6 +1441,124 @@ h3.ih .h2l svg{width:13px;height:13px}
 .ocl button.plc>span:not(.av) .sub{display:block;overflow:hidden;text-overflow:ellipsis;font-size:11px}
 @media (max-width:900px){.ocl{flex-wrap:wrap;overflow:visible}.ocl>.sub{width:100%}.ocl button.plc{box-shadow:none;padding:4px 6px}}
 
+.oc{position:absolute}
+.ocedit{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:#0b1328;color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:0;transition:opacity .12s}
+.ocedit svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
+.oc:hover .ocedit,.oc:focus-within .ocedit,.oc.sel .ocedit{opacity:1}.ocedit:hover{color:#fff;border-color:var(--teal)}
+.oc[data-op]{cursor:pointer}
+.pfact{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pflim{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.pfrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* r5d: site-wide de-pill sweep. Content sits flat on the page; thin lines separate sections; filters are slim text controls. */
+/* Space switcher: plain title, no box */
+.spsw{border:0!important;background:none!important;padding:0 4px!important;height:32px!important;border-radius:6px!important}
+.spsw:hover,.spsw:focus-visible{background:rgba(255,255,255,.05)!important}
+/* Segmented controls become text tabs with an underline */
+.seg{border:0!important;border-radius:0!important;gap:2px;overflow:visible!important;background:none!important;padding:0!important}
+.seg button{padding:6px 8px!important;border-radius:0!important;background:none!important;color:var(--mut)!important;box-shadow:inset 0 -2px 0 transparent;font-size:13px!important}
+.seg button:hover{color:var(--ink)!important}
+.seg button.on{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)}
+.seg>span,.seg>.sub,.seg>small{padding:6px 6px 6px 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);align-self:center}
+/* Dropdown filters: text with a caret, no box */
+.msel summary{border:0!important;background:none!important;min-height:30px!important;padding:0 6px!important;font-size:13px!important;border-radius:6px!important}
+.msel summary:hover{background:rgba(255,255,255,.05)!important}
+.msel[open] summary{background:rgba(255,255,255,.06)!important}
+/* Slim filter rows: one line, small gaps */
+#main .band>.tools,#main .tools.btools,#main .wtb{gap:6px 10px!important;row-gap:4px!important;align-items:center}
+#main .tools input[type=search],#main .tools input:not([type=checkbox]):not([type=radio]),#main .wtb input:not([type=checkbox]){height:30px!important;min-height:30px!important;padding:0 10px!important;font-size:13px!important;border-radius:7px!important;background:rgba(255,255,255,.03)!important}
+#main .tools select,#main .wtb select,#main .csl{height:30px;min-height:30px;padding:0 8px;font-size:13px;border-radius:7px}
+#main .tools .chk,#main .tools label{font-size:13px}
+#main .tools .pri,#main .wtb .pri{height:30px;min-height:30px;padding:0 12px!important;font-size:13px!important;border-radius:7px!important}
+/* Project section wrappers on single-space pages: no panel, no colored side bar */
+details.wrap.rsec,.rsec,.blp-sec,#main .band>.wrap:has(>.kbx),#main .band>.wrap:has(.kbx),.wrap.rcfg,.sed,.wrap.archx,.wrap.arch{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;backdrop-filter:none!important}
+.rsec{border-top:1px solid var(--line)!important;padding-top:8px!important;margin-top:6px!important}
+.blp-sec{border-top:1px solid var(--line)!important;padding-top:6px!important}
+/* Small counts and summary chips: plain text */
+.cnt,.rtc>span,span.rtc span{background:none!important;border:0!important;padding:0 2px!important;color:var(--mut)!important;font-weight:600}
+.rsec .pill,.wchip,.pts,.kc .pts,span.pill.G,span.pill.R,span.pill.A,span.pill.N{background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.wchip.ok,.pill.G{color:var(--g)!important}.wchip.nr,.pill.A{color:var(--a)!important}.pill.R{color:var(--r)!important}
+.kc .pts{color:var(--mut)!important;font-size:12px}
+/* Work keys: small muted text, no badge */
+.wkey{background:none!important;border:0!important;padding:0!important;border-radius:0!important;font-size:11px!important;letter-spacing:.02em;opacity:.85}
+.wkey.t-epic{color:#a78bfa!important}.wkey.t-story{color:#60a5fa!important}.wkey.t-task{color:#94a3b8!important}.wkey.t-initiative{color:#fbbf24!important}
+/* Backlog: sprint group as a lined row, actions as quiet text buttons */
+details.blsp{border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important}
+.bla button.sm{border:0!important;background:none!important;box-shadow:none!important;color:var(--mut)!important;padding:4px 6px!important;height:auto!important;min-height:0!important}
+.bla button.sm:hover{color:var(--ink)!important;background:rgba(255,255,255,.05)!important}
+.bla button.sm.pri{color:var(--teal,#2dd4bf)!important;font-weight:600}
+/* RAID: close and log actions as text links, score as colored text */
+.ri .ric,button.sm.ric{border:0!important;background:none!important;color:var(--mut)!important;padding:2px 0!important;font-size:12px!important;text-decoration:underline;text-underline-offset:2px}
+.rsec summary button.sm.pri,.rsec .sm.pri{background:none!important;border:0!important;box-shadow:none!important;color:var(--teal,#2dd4bf)!important;padding:2px 4px!important;font-weight:600}
+/* RACI matrix: letters, not boxes */
+#main .rsec button.sm.rR,#main .rsec button.sm.rA,#main .rsec button.sm.rC,#main .rsec button.sm.rI{border:0!important;box-shadow:none!important;background:none!important;min-width:26px;font-weight:700}
+#main .rsec button.sm.rI{color:rgba(255,255,255,.25)!important;font-weight:500}
+#main .rsec button.sm.rR{color:#60a5fa!important}#main .rsec button.sm.rA{color:#fff!important}#main .rsec button.sm.rC{color:#fbbf24!important}
+#main .rsec button.sm:hover{background:rgba(255,255,255,.06)!important}
+b.rk{background:none!important;border:0!important;padding:0 2px!important}
+b.rk.rR{color:#60a5fa!important}b.rk.rA{color:#fff!important}b.rk.rC{color:#fbbf24!important}b.rk.rI{color:var(--mut)!important}
+/* Boards: lanes flat, columns separated by lines, key behind a button */
+.kbx{gap:0 12px!important}
+.kbx .lane{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:8px 0!important}
+.kbx .cell.dz{background:none!important;border:0!important;border-radius:0!important;box-shadow:-1px 0 0 var(--line)!important;padding:0 0 0 12px!important}
+.kbx .cell.dz:first-of-type{box-shadow:none!important}
+.kbx .lh{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.kbx .lh.hasw::before,.kbx .lh.hasw::after{display:none!important}
+body:not(.showkey) .ekey{display:none!important}
+.ekey{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:6px 0!important}
+.keyb{font-size:13px;color:var(--mut);background:none;border:0;cursor:pointer;padding:4px 6px;border-radius:6px}.keyb:hover,.keyb.on{color:var(--ink);background:rgba(255,255,255,.05)}
+/* Access and others: filter groups flat */
+.fg{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.wtbar{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 0 6px!important;border-bottom:1px solid var(--line)!important}
+.mopts{border-radius:10px}
+@media (min-width:1101px){body.vboard #main .band>.tools,#main .band>.tools:has(.keyb){flex-wrap:nowrap!important}#main .band>.tools:has(.keyb)>input{width:130px!important;min-width:130px!important;flex:0 0 130px!important}#main .band>.tools:has(.keyb)>*{flex-shrink:0;white-space:nowrap}#main .band>.tools:has(.keyb) .pri{margin-left:auto}}
+
+.seg{flex-wrap:nowrap!important;flex-shrink:0}.seg button{white-space:nowrap}
+.msel summary{gap:6px!important}.msel summary>*{white-space:nowrap}
+@media (min-width:1101px){#main .band>.tools:has(.keyb) .seg>:not(button){display:none}#main .band>.tools:has(.keyb){gap:4px 8px!important}}
+/* Flatten page panels everywhere except Home and the project overview (one panel each, approved) */
+body:not([data-view=home]):not([data-view=project]) #main .wrap:not(.phx):not(.ekey):not(.rdoc),
+body[data-view=project] #main .wrap.rsec,.ivpage,.wl-scroll,aside.csidex,aside.cside,.wrap.dm,.dm{background:none!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body:not([data-view=home]):not([data-view=project]) #main .wrap:not(.phx):not(.rdoc){padding-left:0!important;padding-right:0!important}
+body:not([data-view=home]):not([data-view=project]) #main .wrap+.wrap,body:not([data-view=home]):not([data-view=project]) #main .band+.band>.wrap{border-top:1px solid var(--line)!important;border-radius:0!important}
+body:not([data-view=home]):not([data-view=project]) #main .band{background:none!important}
+.ivpage{padding-left:0!important;padding-right:0!important}
+.wl-scroll{border-top:1px solid var(--line)!important}
+.tpage{max-width:none!important}
+aside.cside{border-left:1px solid var(--line)!important;padding-left:14px!important}
+/* Project filter chips: colored dot + text, active underlined */
+#chips .chip{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:6px 8px!important;color:var(--mut)!important}
+#chips .chip:hover{color:var(--ink)!important}
+#chips .chip.on{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)!important}
+/* Secondary small buttons: quiet text buttons */
+#main button.sm:not(.pri):not(.on):not(.tdc):not(.ic):not([class*=" r"]):not(.rR):not(.rA):not(.rC):not(.rI),#main a.sm.btnl,#main .ctb button.sm,.dmf{border:0!important;background:none!important;box-shadow:none!important;color:var(--mut)!important}
+#main button.sm:not(.pri):hover,#main a.sm.btnl:hover,.dmf:hover{color:var(--ink)!important;background:rgba(255,255,255,.05)!important}
+.dmf.on{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)!important;border-radius:0!important}
+.dmf .dmn,.dmf span{background:none!important}
+/* Work list statuses: icon + colored text, no pill */
+.wh,.wf,.wflag{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+.wh.ar,.wflag.od{color:var(--a)!important}.wh.ok{color:var(--g)!important}.wh.off,.wh.R,.wflag.bl{color:var(--r)!important}
+.wf.wf-inprogress{color:#60a5fa!important}.wf.wf-backlog,.wf.wf-todo{color:var(--mut)!important}.wf.wf-done{color:var(--g)!important}.wf.wf-review{color:#a78bfa!important}
+/* Support: type tags as colored text, votes as plain counters */
+.tpl.idea,.tpl.bug{background:none!important;border:0!important;padding:0!important}
+.tpl.idea{color:#2dd4bf!important}.tpl.bug{color:var(--r)!important}
+.tvote{border:0!important;background:none!important;box-shadow:none!important}.tvote:hover{background:rgba(255,255,255,.05)!important}
+.scnt{background:none!important;border:0!important;padding:0 2px!important;color:var(--mut)!important}
+/* Generic tag pills inside pages: text only (status report document keeps its tags) */
+#main .pill:not(.rdoc .pill):not(.phx .pill){background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+#main .pill.N{color:var(--mut)!important}
+/* To-do page uses the full width */
+.tpage .tpl,.tpage .tdrw,.tpage .tpg{max-width:none!important;width:auto}
+.seg a.sm{background:none!important;border-radius:0!important;color:var(--mut)!important;box-shadow:inset 0 -2px 0 transparent;padding:6px 8px!important}
+.seg a.sm.on{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)!important}
+.ptabs a{background:none!important;border:0!important;border-radius:0!important;box-shadow:inset 0 -2px 0 transparent!important}
+.ptabs a.on{box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)!important;color:var(--ink)!important}
+.pgrid{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+.apk{background:none!important;border:0!important;padding:0!important;letter-spacing:.06em}
+.apk.k-request{color:#60a5fa!important}.apk.k-change{color:#fbbf24!important}.apk.k-time{color:#a78bfa!important}.apk.k-budget{color:#f97316!important}
+@media (min-width:901px){#org{max-height:calc(100vh - 300px)!important}}
+@media (max-width:900px){.seg{flex-wrap:wrap!important;flex-shrink:1;max-width:100%}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2688,7 +2806,7 @@ PT.people=['People','Reporting lines: who each person reports to'];PT.staff=['St
 const orgSeg=k=>`<div class="seg oseg"><a class="sm ${k==='people'?'on':''}" href="#people">Reporting lines</a><a class="sm ${k==='staff'?'on':''}" href="#staff">Project teams</a></div>`;
 const descOf=id=>{const out=new Set(),walk=x=>S.people.filter(p=>p.manager_id===x).forEach(p=>{if(!out.has(p.id)){out.add(p.id);walk(p.id)}});walk(id);return out};
 function personPanel(ctx){const u=osel&&pers(osel);
- if(!u)return ctx==='staff'?staffPool():`<div class="pe0"><h3>Pick a person</h3><p class="sub">Click anyone on the chart to see and edit who they report to and which projects they work on.</p><p class="sub">Solid lines are the reporting line. Each person has exactly one manager.</p></div>`;
+ if(!u)return ctx==='staff'?staffPool():`<div class="pe0"><h3>Pick a person</h3><p class="sub">Click anyone on the chart to open their profile. Use the pencil on a card to edit who they report to and which projects they work on.</p><p class="sub">Solid lines are the reporting line. Each person has exactly one manager.</p></div>`;
  const cl=u.team_id==='t7',bad=descOf(u.id);bad.add(u.id);const mgrs=S.people.filter(p=>p.team_id!=='t7'&&!bad.has(p.id));
  const as=S.assignments.filter(a=>a.person_id===u.id),tot=alloc(u.id),free=act().filter(p=>!as.some(a=>a.project_id===p.id)),reps=S.people.filter(p=>p.manager_id===u.id);
  return `<div class="peh">${av(u.id,1)}<div class="pen"><input class="wti" data-pe="name" value="${esc(u.name)}" aria-label="Name"><input class="pei" data-pe="role" value="${esc(u.role)}" aria-label="Role"></div><button class="sm" data-pex aria-label="Close">✕</button></div>
@@ -2988,7 +3106,7 @@ document.addEventListener('keydown',e=>{const id=e.target.id,map={iacnew:'[data-
 
 /* ===== Round 4g: grouped sidebar, Backlogs, Support hub ===== */
 Object.assign(VIEWS,{backlog:'Backlogs',support:'Support'});
-Object.assign(PT,{backlog:['Backlogs','Ranked work waiting for a sprint, by project'],support:['Support','Suggestions and bugs, triaged and assigned to people'],people:['Reporting lines','Who reports to whom. Click a person to edit'],staff:['Project teams','Who works on which project, in which role']});
+Object.assign(PT,{backlog:['Backlogs','Ranked work waiting for a sprint, by project'],support:['Support','Suggestions and bugs, triaged and assigned to people'],people:['Reporting lines','Who reports to whom. Click a person for their profile, or the pencil to edit'],staff:['Project teams','Who works on which project, in which role']});
 Object.assign(ICO,{backlog:'<path d="M4 6h16M4 12h10M4 18h6"/><path d="M18 14v6M15 17l3 3 3-3"/>',support:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>'});
 const NLAB={people:'Reporting lines',staff:'Project teams',backlog:'Backlogs',meetings:'Ceremonies',notes:'Meeting notes'};
 const NAVG=[{k:'home'},{k:'portfolio',kids:['work','raci','raid','backlog','board','meetings']},{g:'people',lab:'People',ic:'people',kids:['people','staff','access']},{g:'rep',lab:'Reports',ic:'reports',kids:['notes','reports']},{k:'support'}];
@@ -4097,6 +4215,32 @@ document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closes
  if(id){const x=S.milestones.find(m=>m.id===id);if(x){x.title=v.title.trim();x.due=v.due;x.kind=v.kind;x.note=v.note.trim();x.done=!!v.done}toast('Saved')}
  else{S.milestones.push({id:uid('m'),project_id:f.dataset.pid,title:v.title.trim(),due:v.due,kind:v.kind,note:v.note.trim(),done:false,owner_id:(PREF&&PREF.me)||''});toast(RMK[v.kind]+' added')}
  Local.save();unpop();rmRedraw()},true);
+
+/* r5c: org chart card opens the profile page; other people's profiles are limited */
+window.addEventListener('click',e=>{if(view!=='people')return;const T=e.target;
+ const ed=T.closest('[data-opedit]');if(ed){e.preventDefault();e.stopImmediatePropagation();osel=ed.dataset.opedit;return render()}
+ if(Date.now()-dragT<400)return;
+ const op=T.closest('#orgi [data-op], .ocl [data-op]');if(op&&!T.closest('.pch')){e.preventDefault();e.stopImmediatePropagation();location.hash='#person-'+op.dataset.op}
+},true);
+afterR.push(()=>{if(view!=='people')return;document.querySelectorAll('#orgi .oc[data-op]').forEach(c=>{if(c.querySelector('.ocedit'))return;const b=document.createElement('button');b.className='ocedit';b.dataset.opedit=c.dataset.op;b.title='Edit reporting line and projects';b.setAttribute('aria-label','Edit '+(pers(c.dataset.op)?.name||''));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';c.appendChild(b)});
+ const hp=$('.orgside, #main .hd p');});
+const vPersonFull=vPerson;
+vPerson=function(id){const p=pers(id),me=ME();if(!p||(me&&me.id===id))return vPersonFull(id);
+ const as=S.assignments.filter(a=>a.person_id===id&&proj(a.project_id)&&proj(a.project_id).phase!=='Closed'),reports=S.people.filter(x=>x.manager_id===id);
+ const roleIn=pid=>{const r=S.raci.filter(r=>r.project_id===pid&&r.roles[id]);const k=[...new Set(r.map(x=>x.roles[id]))];return k.length?k.map(x=>({R:'Responsible',A:'Accountable',C:'Consulted',I:'Informed'})[x]).filter(Boolean).join(', '):''};
+ return `<section class="band"><div class="wrap"><p class="sub" style="margin:0 0 10px"><a href="#people">All people</a></p>
+ <div class="phd"><div style="display:flex;gap:18px;align-items:center">${av(id,1).replace('av lg','av xl')}<div><div class="sub">${esc(S.teams.find(t=>t.id===p.team_id)?.name||'')}${p.kind?' · '+esc(p.kind):''}${p.location?' · '+esc(p.location):''}</div>
+ <h1 style="font-size:clamp(28px,3.6vw,40px);margin:4px 0">${esc(p.name)}</h1><div>${esc(p.role)}${p.manager_id?` · reports to ${plink(p.manager_id)}`:''}</div>
+ ${p.bio?`<p style="max-width:62ch">${esc(p.bio)}</p>`:''}${p.skills?`<div class="tools">${p.skills.split(',').map(x=>`<span class="pill N">${esc(x.trim())}</span>`).join('')}</div>`:''}
+ <div class="pfact"><a class="btn pri sm" href="#messages/${esc(id)}">Send a message</a>${p.email?`<span class="sub">${esc(p.email)}</span>`:''}</div></div></div></div>
+ <p class="pflim">You're seeing ${esc(p.name.split(' ')[0])}'s public profile. Workload, access, tasks and calendar show only on their own page.</p></div></section>
+ <section class="band"><div class="wrap grid2"><div><div class="hd"><h2>Projects</h2></div>
+ ${as.map(a=>`<div class="pfrow"><a href="#project-${esc(a.project_id)}">${ptag(a.project_id)}</a><span class="sub">${esc(roleIn(a.project_id)||(a.alloc?'Team member':'Stakeholder'))}</span></div>`).join('')||'<p class="empty">Not on a current project.</p>'}</div>
+ <div><div class="hd"><h2>Direct reports</h2></div>${reports.length?`<div class="tools">${reports.map(r=>plink(r.id)).join('')}</div>`:'<p class="empty">None.</p>'}</div></div></section>`};
+
+/* r5d: points key behind a button on Boards */
+afterR.push(()=>{if(view!=='board')return;const k=$('.ekey');if(!k)return;const t=$('#main .band .tools');if(t&&!t.querySelector('.keyb')){const b=document.createElement('button');b.className='keyb'+(document.body.classList.contains('showkey')?' on':'');b.type='button';b.textContent='Estimate key';b.onclick=()=>{document.body.classList.toggle('showkey');b.classList.toggle('on')};const add=t.querySelector('.pri');add?t.insertBefore(b,add):t.appendChild(b)}});
+afterR.push(()=>{document.body.dataset.view=view});
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
