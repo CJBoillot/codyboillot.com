@@ -1077,9 +1077,6 @@ html.light img.lgl{filter:none}
 .nfly a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
 .nfly a span{display:inline!important}.nfly a i{width:9px;height:9px;border-radius:50%;flex:none}.nfly .bdg{margin-left:auto}
 .nfly .nspk{display:flex;flex-direction:column;margin-left:18px;padding-left:8px;border-left:1px solid var(--line)}
-/* sidebar hide arrow sits inside the sidebar (it was clipped by the sidebar edge) */
-@media(min-width:901px){.sidet{right:6px;top:34px;width:26px;height:26px}.logo .lgl{max-width:calc(100% - 30px)}
- .app.sc .sidet{right:3px;top:38px;width:22px;height:22px}.app.sc .sidet svg{width:12px;height:12px}.app.sc .logo .lgi{width:36px;height:36px;margin:0 0 0 2px}}
 
 /* ===== r4r: Messages ===== */
 .dsv{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-2px}
@@ -1256,6 +1253,335 @@ html.light img.lgl{filter:none}
 .homeg .apl{gap:0}
 .homeg .dmstrip{border:0;border-radius:0;background:none;border-bottom:1px solid var(--line);padding:6px 2px 10px;margin-bottom:8px}
 .homeg .dmstrip:hover{background:var(--soft)}
+
+/* ===== r4v: sidebar arrow on the edge line, visible only while the sidebar is hovered ===== */
+@media(min-width:901px){
+.app{position:relative;--sw:232px}.app.sc{--sw:72px}
+.app>.sidet{position:absolute;top:34px;left:calc(var(--sw) - 13px);right:auto;width:26px;height:26px;z-index:30;opacity:0;pointer-events:none;transition:opacity .15s,left .2s}
+.app:has(.side:hover)>.sidet,.app>.sidet:hover,.app>.sidet:focus-visible{opacity:1;pointer-events:auto}
+.app.sc>.sidet{top:40px}
+}
+
+/* ===== r4w: roadmap timetable ===== */
+.rmap{--lw:230px;--rw:52px;position:relative;font-size:13px}
+.rmr{display:grid;grid-template-columns:var(--lw) minmax(0,1fr) var(--rw);align-items:center;min-height:34px;position:relative}
+.rml{display:flex;flex-direction:column;min-width:0;padding-right:12px;line-height:1.3}
+.rml b,.rml .rmk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rmk{color:var(--ink);text-decoration:none;font-weight:500}.rmk:hover{color:var(--teal)}
+.rml .sub{font-size:11.5px;display:flex;align-items:center;gap:4px}.rml .av{width:18px;height:18px;font-size:8px}
+.rmt{position:relative;height:30px}
+.rmn{text-align:right;font-size:12.5px}
+.rmh{min-height:24px}.rmh .rmt{height:24px}.rmh .rml{font-size:11px;text-transform:uppercase;letter-spacing:.06em;flex-direction:row;align-items:center;gap:6px}
+.rmcs{text-transform:none;letter-spacing:0;color:var(--teal);font-weight:600}
+.rmb{position:absolute;top:2px;bottom:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11.5px;color:var(--mut);border-left:1px solid var(--line);white-space:nowrap}
+.rmb>span{overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.rmb.rbq{color:var(--ink);font-weight:600;background:rgba(255,255,255,.03)}
+.rmb.rbm{color:var(--ink)}
+.rmb.rbs{background:rgba(139,92,246,.08);border-radius:4px;border:1px solid rgba(139,92,246,.18);margin:0 1px}.rmb.rbs.rbalt{background:rgba(139,92,246,.04)}
+.rmb.rbs.rbon{background:rgba(25,211,197,.2);border-color:rgba(25,211,197,.6);color:var(--ink);font-weight:700}
+.rmh+.rmh{border-top:0}.rmh:last-of-type{border-bottom:1px solid var(--line)}
+.rmg{position:absolute;top:0;bottom:0;left:var(--lw);right:var(--rw);pointer-events:none;z-index:0}
+.rmg i{position:absolute;top:0;bottom:0;width:1px}
+.rmg .gw{background:rgba(255,255,255,.035)}.rmg .gm{background:rgba(255,255,255,.09)}.rmg .gq{background:rgba(255,255,255,.18)}
+.rmg .gt0{width:2px;background:var(--teal);z-index:2;box-shadow:0 0 8px rgba(25,211,197,.6)}
+.rmg .gt0 span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--teal);font-style:normal;white-space:nowrap;font-weight:600}
+.rmr>*{position:relative;z-index:1}
+.rmi{min-height:30px;margin-top:6px}.rmi .rml b{font-size:13px;color:#ffc14d;font-weight:600}
+.rmspan{position:absolute;top:13px;height:4px;border-radius:2px;background:rgba(255,193,77,.55)}
+.rmbar{position:absolute;top:7px;height:16px;border-radius:8px;background:rgba(139,92,246,.28);border:1px solid rgba(139,92,246,.55);overflow:hidden;display:block;min-width:6px}
+.rmbar>span{display:block;height:100%;background:var(--grad)}
+.rmbar.done{background:rgba(77,163,255,.25);border-color:#4da3ff}.rmbar.done>span{background:#4da3ff}
+.rmbar.late{border-color:var(--r)}
+.rmbar:hover{filter:brightness(1.25)}
+.rmd{position:absolute;top:7px;font-size:11.5px;color:var(--mut);white-space:nowrap;line-height:16px}.rmd.late{color:var(--r)}
+.rmms{min-height:44px;border-top:1px solid var(--line);margin-top:6px;padding-top:4px}.rmms .rmt{height:40px}
+.rmm{position:absolute;top:2px;transform:translateX(-7px);display:flex;align-items:flex-start;gap:5px;white-space:nowrap;font-size:11.5px}
+.rmm i{width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--a);background:#0a1124;margin-top:3px;flex:none}
+.rmm.dn i{background:var(--g);border-color:var(--g)}.rmm.late i{border-color:var(--r)}
+.rmm span{display:flex;flex-direction:column;line-height:1.25}.rmm em{font-style:normal;color:var(--mut);font-size:11px}
+.rmap>.rmr:last-child{margin-bottom:16px}
+@media(max-width:900px){.rmap{--lw:120px;--rw:40px}.rmd{display:none}}
+.rmr{min-height:40px}.rmt{height:34px}.rmbar{top:9px}.rmd{top:9px}.rmspan{top:15px}
+.rmr:not(.rmh):not(.rmms)+.rmr:not(.rmi):not(.rmms){border-top:1px solid rgba(255,255,255,.04)}
+.rmms .rmt{height:calc(var(--ml) * 34px + 6px)}
+.rmm.rt{transform:translateX(calc(-100% + 7px));flex-direction:row-reverse}.rmm.rt span{text-align:right}
+
+.rmh{min-height:26px!important}.rmh .rmt{height:26px}
+.rmm span{max-width:170px}.rmm span>*{overflow:hidden;text-overflow:ellipsis}
+@media(min-width:1101px){
+.pdg{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+.pdg>.pd-road{grid-column:1/-1!important;order:1}
+.pdg>.pd-risk{grid-column:span 6!important;order:2}.pdg>.pd-team{grid-column:span 6!important;order:3}
+.pdg>.pd-sprint{grid-column:span 6!important;order:4}.pdg>.pd-back{grid-column:span 6!important;order:5}}
+
+/* ===== r4x: no boxed subsections, no scrolling inside sections ===== */
+/* Home: Needs you removed (Cody); To-do takes the row */
+
+/* panel-with-lines pattern for multi-section grids */
+.pdg,.pgrid{gap:0!important;background:var(--glass);border:1px solid var(--gl);border-radius:18px;overflow:hidden;align-items:stretch}
+.pdg>.wrap,.pgrid>.wrap{background:none;border:0;border-radius:0;box-shadow:-1px 0 0 var(--line),0 -1px 0 var(--line);backdrop-filter:none;padding:16px 20px;max-height:none!important;overflow:visible!important;align-self:stretch}
+/* inner boxed rows become lined rows */
+details.story{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:7px 2px;margin:0}
+details.story:last-of-type{border-bottom:0}
+/* no scrolling inside sections: content shows in full and the page grows instead */
+.tdl{overflow:visible!important;height:auto!important;flex:none!important;min-height:0!important}
+.blwrap,.slist,.snotes,.tkl,.cag,.tgrid,.wtree{max-height:none!important;overflow:visible!important}
+@media(min-width:901px){.supg{height:auto!important}.supl{height:auto!important}}
+/* boxed rows become lined rows, boxed sub-panels become plain sections (Cody: no subsection pills, site-wide) */
+.ivc,.ri,.trow,.archr,.cup,.srel,.ap{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important}
+.ivck{gap:0!important}.ivc{padding:7px 4px!important}
+.ri{padding:10px 2px!important;margin:0!important}
+.rcols{gap:0!important}.rcol{background:none!important;border:0!important;border-radius:0!important;box-shadow:-1px 0 0 var(--line);padding:4px 14px!important}
+.rcols{overflow:hidden}
+.trow{margin:0!important}
+.archr{margin:0!important;padding:12px 4px!important}
+.cup{margin:0!important;padding:8px 4px!important}
+.srel{padding:14px 2px!important;margin:0!important}
+.ivdone,.sroute{background:none!important;border:0!important;border-radius:0!important;padding:4px 0!important}
+.ivr{background:none!important;border:0!important;border-radius:0!important;box-shadow:-1px 0 0 var(--line)!important}
+.ssub{background:none!important;border:0!important;box-shadow:none!important}
+/* notes: the output side was a box inside the section */
+.grid2>div{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.grid2.even>div+div{box-shadow:-1px 0 0 var(--line)!important;padding-left:24px!important}
+.rep{background:none!important;border:0!important;border-radius:0!important}
+/* meetings: insight tiles become one strip with lines; side panels become one panel with lines */
+.ccards{gap:0!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ccd{background:none!important;border:0!important;border-radius:0!important;box-shadow:-1px 0 0 var(--line)!important}
+.ccards>.ccd:first-child{box-shadow:none!important}
+.cside{gap:0!important;background:var(--glass);border:1px solid var(--gl);border-radius:18px;overflow:hidden;align-self:start}
+.cside>.wrap{background:none!important;border:0!important;border-radius:0!important;box-shadow:0 -1px 0 var(--line)!important;backdrop-filter:none}
+.cside>.wrap:first-child{box-shadow:none!important}
+.wrap.grid2{background:var(--glass)!important;border:1px solid var(--gl)!important;border-radius:18px!important}
+@media(max-width:900px){.grid2.even>div+div{box-shadow:0 -1px 0 var(--line)!important;padding-left:0!important;padding-top:14px!important}
+ .pdg>.wrap,.pgrid>.wrap{padding:14px 14px}.rcol{box-shadow:0 -1px 0 var(--line)!important}.ivr{box-shadow:0 -1px 0 var(--line)!important}}
+
+/* ===== r4y: title links, Needs you, To-do page ===== */
+.h2l{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.h2l svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;opacity:.45;transition:transform .15s,opacity .15s}
+.h2l:hover{color:var(--teal)}.h2l:hover svg{opacity:1;transform:translateX(2px)}
+h3.ih .h2l svg{width:13px;height:13px}
+.homeg .hrow2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.homeg .hrow2 .nyou .hd{display:block}
+.nlist{display:flex;flex-direction:column}
+.nrow{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.nrow:last-child{border-bottom:0}.nrow:hover{background:var(--soft)}
+.ndot{width:8px;height:8px;border-radius:50%;flex:none}
+.npc{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.nrow .av{width:24px;height:24px;font-size:10px;flex:none}
+.nx{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.3}.nx b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nx .sub{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nch{width:14px;height:14px;fill:none;stroke:var(--mut);stroke-width:2;flex:none}
+.nall{display:inline-block;margin-top:6px;font-size:13px}
+.npage .ngrp{padding:10px 0 14px;border-top:1px solid var(--line)}
+.npage .ngrp h3{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:16px}.npage .ngrp h3 .sub{font-size:12.5px;font-weight:400}
+.npage .nx b,.npage .nx .sub{white-space:normal}
+.nok{margin:4px 0}
+.tdpj{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);white-space:nowrap;flex:none}.tdpj i{width:7px;height:7px;border-radius:2px}
+.tdhi{width:16px;height:16px;border-radius:50%;background:var(--rb);color:var(--r);font:800 11px/16px Inter;text-align:center;flex:none}
+/* to-do page */
+.tpage .hd{display:flex;align-items:center;gap:12px}.tpage .hd h2{margin:0}.tpage .hd p{margin:0;flex:1}
+.tpbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.tpbar input{flex:1 1 220px;min-width:180px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);font:inherit;font-size:14px}
+.tpbar select{width:auto}
+.tpg{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 2px;display:flex;gap:6px;align-items:center}.tpg.late{color:var(--r)}
+.tdrw{display:grid;grid-template-columns:22px minmax(0,1fr) 70px 150px 90px 64px;gap:12px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.tpt{cursor:text;display:flex;flex-direction:column;font-size:14.5px;min-width:0}.tpt .sub{font-size:12.5px}
+.tdrw.dn .tpt{text-decoration:line-through;color:var(--mut)}
+.tpp{font-size:12.5px;font-weight:600}
+.tpj{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tpj i{width:8px;height:8px;border-radius:2px;flex:none}
+.tdrw .tdd{text-align:right}
+.tpa{display:flex;gap:2px;justify-content:flex-end}.tpa .sm{padding:4px;min-height:0;background:transparent;border-color:transparent}.tpa .sm:hover{border-color:var(--line)}
+.tpf{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:12px 0;border-bottom:1px solid var(--line)}
+.tpf .tdin{flex:1 1 100%}.tpf .tpn{flex:1 1 100%}.tpf label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+.tpf select{min-width:130px}
+@media(max-width:1100px){.homeg .hrow2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.tdrw{grid-template-columns:22px minmax(0,1fr) auto;row-gap:2px}.tpp,.tpj{grid-column:2}.tdrw .tdd{grid-column:3;grid-row:1}.tpa{grid-column:3;grid-row:2}}
+.tdrw,.tdrw *{text-transform:none;letter-spacing:normal}
+
+.tpft{display:none}@media(max-width:900px){.tpft{display:inline-flex;margin-left:auto}.hd .tdab{margin-left:6px}.tpbar:not(.open)>:not(input){display:none}.tpbar select{flex:1 1 140px}}
+
+/* r4z: item page Parent/Children section spacing */
+@media (min-width:901px){#ivpage .ivr{padding-top:0}}
+#ivpage .ivrel{gap:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#ivpage .ivrel .ivpc{gap:0}
+#ivpage .ivrel h4{margin:0 0 6px;min-height:22px;display:flex;align-items:center;gap:6px}
+#ivpage .ivrel .ivkid{min-height:40px;padding:7px 8px;border-radius:0;border-bottom:1px solid var(--line);align-items:center}
+#ivpage .ivrel .ivkid:hover{border-radius:6px}
+#ivpage .ivrel .ivkid>span:first-child{flex:0 0 auto}
+#ivpage .ivrel .ivkid>span:nth-of-type(2){line-height:1.35}
+#ivpage .ivrel .ivkid>span:nth-of-type(3){flex:0 0 auto;margin-left:auto}
+#ivpage .ivrel .ivpc>.lnk{font-size:13px;margin-top:8px;text-decoration:none}
+
+.rmms .rml{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.rmadd{font-size:12.5px;text-decoration:none;padding:0}
+.rmm{cursor:pointer;z-index:2}.rmm:hover span{color:#fff}.rmm:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
+.rmm.k-event i,.rmk3 i.k-event{transform:none;border-radius:50%;border-color:#f472b6}
+.rmm.k-date i,.rmk3 i.k-date{transform:none;border-radius:2px;width:4px;height:14px;margin-top:2px;border:0;background:#fbbf24}
+.rmk3 i.k-milestone{transform:rotate(45deg);border:2px solid var(--a);background:#0a1124}
+.rmk3 i{width:10px;height:10px;display:inline-block;margin-right:7px;flex:none}
+#wpop.rmpop{width:320px;padding:14px}
+.rmf{display:flex;flex-direction:column;gap:10px}.rmf h4{margin:0;font-size:15px}
+.rmf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}
+.rmf input:not([type=radio]):not([type=checkbox]){padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-size:14px;color-scheme:dark}
+.rmk3{display:flex;gap:4px;border:1px solid var(--line);border-radius:9px;padding:3px}
+.rmk3 label{flex:1;flex-direction:row!important;align-items:center;justify-content:center;padding:6px 4px;border-radius:7px;cursor:pointer;color:var(--ink)!important;font-size:12.5px}
+.rmk3 label.on{background:var(--soft)}.rmk3 input{position:absolute;opacity:0;pointer-events:none}
+.rmf .rmdn{flex-direction:row!important;align-items:center;gap:8px;color:var(--ink)}
+.rmfb{display:flex;gap:6px;align-items:center}.rmdel{color:var(--r)}
+.rmk3 i.k-event{border:2px solid #f472b6;background:transparent}
+
+/* r5b: centered avatar initials everywhere; client stakeholders as one slim row */
+.av{justify-content:center;text-align:center}
+.ocl button.plc>span.av,.ocl .plc span.av{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;flex:none}
+.ocl{flex-wrap:nowrap;gap:0;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);min-width:0;overflow:hidden}
+.ocl>.sub{flex:none;margin-right:6px;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.ocl button.plc{background:none;border:0;border-radius:6px;padding:3px 12px;gap:7px;min-width:0;flex:0 1 auto;box-shadow:-1px 0 0 var(--line)}
+.ocl button.plc:hover{background:var(--soft)}
+.ocl button.plc .av{width:22px;height:22px;font-size:9.5px}
+.ocl button.plc>span:not(.av){display:flex;flex-direction:column;gap:0;min-width:0;white-space:nowrap;line-height:1.25}
+.ocl button.plc>span:not(.av) b{font-size:12.5px;font-weight:600;display:block}
+.ocl button.plc>span:not(.av) .sub{display:block;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+@media (max-width:900px){.ocl{flex-wrap:wrap;overflow:visible}.ocl>.sub{width:100%}.ocl button.plc{box-shadow:none;padding:4px 6px}}
+
+.oc{position:absolute}
+.ocedit{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:#0b1328;color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:0;transition:opacity .12s}
+.ocedit svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
+.oc:hover .ocedit,.oc:focus-within .ocedit,.oc.sel .ocedit{opacity:1}.ocedit:hover{color:#fff;border-color:var(--teal)}
+.oc[data-op]{cursor:pointer}
+.pfact{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pflim{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.pfrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* r5d: site-wide de-pill sweep. Content sits flat on the page; thin lines separate sections; filters are slim text controls. */
+/* Space switcher: plain title, no box */
+.spsw{border:0!important;background:none!important;padding:0 4px!important;height:32px!important;border-radius:6px!important}
+.spsw:hover,.spsw:focus-visible{background:rgba(255,255,255,.05)!important}
+/* Segmented controls become text tabs with an underline */
+.seg{border:0!important;border-radius:0!important;gap:2px;overflow:visible!important;background:none!important;padding:0!important}
+.seg button{padding:6px 8px!important;border-radius:0!important;background:none!important;color:var(--mut)!important;box-shadow:inset 0 -2px 0 transparent;font-size:13px!important}
+.seg button:hover{color:var(--ink)!important}
+.seg button.on{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)}
+.seg>span,.seg>.sub,.seg>small{padding:6px 6px 6px 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);align-self:center}
+/* Dropdown filters: text with a caret, no box */
+.msel summary{border:0!important;background:none!important;min-height:30px!important;padding:0 6px!important;font-size:13px!important;border-radius:6px!important}
+.msel summary:hover{background:rgba(255,255,255,.05)!important}
+.msel[open] summary{background:rgba(255,255,255,.06)!important}
+/* Slim filter rows: one line, small gaps */
+#main .band>.tools,#main .tools.btools,#main .wtb{gap:6px 10px!important;row-gap:4px!important;align-items:center}
+#main .tools input[type=search],#main .tools input:not([type=checkbox]):not([type=radio]),#main .wtb input:not([type=checkbox]){height:30px!important;min-height:30px!important;padding:0 10px!important;font-size:13px!important;border-radius:7px!important;background:rgba(255,255,255,.03)!important}
+#main .tools select,#main .wtb select,#main .csl{height:30px;min-height:30px;padding:0 8px;font-size:13px;border-radius:7px}
+#main .tools .chk,#main .tools label{font-size:13px}
+#main .tools .pri,#main .wtb .pri{height:30px;min-height:30px;padding:0 12px!important;font-size:13px!important;border-radius:7px!important}
+/* Project section wrappers on single-space pages: no panel, no colored side bar */
+details.wrap.rsec,.rsec,.blp-sec,#main .band>.wrap:has(>.kbx),#main .band>.wrap:has(.kbx),.wrap.rcfg,.sed,.wrap.archx,.wrap.arch{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;backdrop-filter:none!important}
+.rsec{border-top:1px solid var(--line)!important;padding-top:8px!important;margin-top:6px!important}
+.blp-sec{border-top:1px solid var(--line)!important;padding-top:6px!important}
+/* Small counts and summary chips: plain text */
+.cnt,.rtc>span,span.rtc span{background:none!important;border:0!important;padding:0 2px!important;color:var(--mut)!important;font-weight:600}
+.rsec .pill,.wchip,.pts,.kc .pts,span.pill.G,span.pill.R,span.pill.A,span.pill.N{background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.wchip.ok,.pill.G{color:var(--g)!important}.wchip.nr,.pill.A{color:var(--a)!important}.pill.R{color:var(--r)!important}
+.kc .pts{color:var(--mut)!important;font-size:12px}
+/* Work keys: small muted text, no badge */
+.wkey{background:none!important;border:0!important;padding:0!important;border-radius:0!important;font-size:11px!important;letter-spacing:.02em;opacity:.85}
+.wkey.t-epic{color:#a78bfa!important}.wkey.t-story{color:#60a5fa!important}.wkey.t-task{color:#94a3b8!important}.wkey.t-initiative{color:#fbbf24!important}
+/* Backlog: sprint group as a lined row, actions as quiet text buttons */
+details.blsp{border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important}
+.bla button.sm{border:0!important;background:none!important;box-shadow:none!important;color:var(--mut)!important;padding:4px 6px!important;height:auto!important;min-height:0!important}
+.bla button.sm:hover{color:var(--ink)!important;background:rgba(255,255,255,.05)!important}
+.bla button.sm.pri{color:var(--teal,#2dd4bf)!important;font-weight:600}
+/* RAID: close and log actions as text links, score as colored text */
+.ri .ric,button.sm.ric{border:0!important;background:none!important;color:var(--mut)!important;padding:2px 0!important;font-size:12px!important;text-decoration:underline;text-underline-offset:2px}
+.rsec summary button.sm.pri,.rsec .sm.pri{background:none!important;border:0!important;box-shadow:none!important;color:var(--teal,#2dd4bf)!important;padding:2px 4px!important;font-weight:600}
+/* RACI matrix: letters, not boxes */
+#main .rsec button.sm.rR,#main .rsec button.sm.rA,#main .rsec button.sm.rC,#main .rsec button.sm.rI{border:0!important;box-shadow:none!important;background:none!important;min-width:26px;font-weight:700}
+#main .rsec button.sm.rI{color:rgba(255,255,255,.25)!important;font-weight:500}
+#main .rsec button.sm.rR{color:#60a5fa!important}#main .rsec button.sm.rA{color:#fff!important}#main .rsec button.sm.rC{color:#fbbf24!important}
+#main .rsec button.sm:hover{background:rgba(255,255,255,.06)!important}
+b.rk{background:none!important;border:0!important;padding:0 2px!important}
+b.rk.rR{color:#60a5fa!important}b.rk.rA{color:#fff!important}b.rk.rC{color:#fbbf24!important}b.rk.rI{color:var(--mut)!important}
+/* Boards: lanes flat, columns separated by lines, key behind a button */
+.kbx{gap:0 12px!important}
+.kbx .lane{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:8px 0!important}
+.kbx .cell.dz{background:none!important;border:0!important;border-radius:0!important;box-shadow:-1px 0 0 var(--line)!important;padding:0 0 0 12px!important}
+.kbx .cell.dz:first-of-type{box-shadow:none!important}
+.kbx .lh{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.kbx .lh.hasw::before,.kbx .lh.hasw::after{display:none!important}
+body:not(.showkey) .ekey{display:none!important}
+.ekey{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:6px 0!important}
+.keyb{font-size:13px;color:var(--mut);background:none;border:0;cursor:pointer;padding:4px 6px;border-radius:6px}.keyb:hover,.keyb.on{color:var(--ink);background:rgba(255,255,255,.05)}
+/* Access and others: filter groups flat */
+.fg{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.wtbar{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 0 6px!important;border-bottom:1px solid var(--line)!important}
+.mopts{border-radius:10px}
+@media (min-width:1101px){body.vboard #main .band>.tools,#main .band>.tools:has(.keyb){flex-wrap:nowrap!important}#main .band>.tools:has(.keyb)>input{width:130px!important;min-width:130px!important;flex:0 0 130px!important}#main .band>.tools:has(.keyb)>*{flex-shrink:0;white-space:nowrap}#main .band>.tools:has(.keyb) .pri{margin-left:auto}}
+
+.seg{flex-wrap:nowrap!important;flex-shrink:0}.seg button{white-space:nowrap}
+.msel summary{gap:6px!important}.msel summary>*{white-space:nowrap}
+@media (min-width:1101px){#main .band>.tools:has(.keyb) .seg>:not(button){display:none}#main .band>.tools:has(.keyb){gap:4px 8px!important}}
+/* Flatten page panels everywhere except Home and the project overview (one panel each, approved) */
+body:not([data-view=home]):not([data-view=project]) #main .wrap:not(.phx):not(.ekey):not(.rdoc),
+body[data-view=project] #main .wrap.rsec,.ivpage,.wl-scroll,aside.csidex,aside.cside,.wrap.dm,.dm{background:none!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body:not([data-view=home]):not([data-view=project]) #main .wrap:not(.phx):not(.rdoc){padding-left:0!important;padding-right:0!important}
+body:not([data-view=home]):not([data-view=project]) #main .wrap+.wrap,body:not([data-view=home]):not([data-view=project]) #main .band+.band>.wrap{border-top:1px solid var(--line)!important;border-radius:0!important}
+body:not([data-view=home]):not([data-view=project]) #main .band{background:none!important}
+.ivpage{padding-left:0!important;padding-right:0!important}
+.wl-scroll{border-top:1px solid var(--line)!important}
+.tpage{max-width:none!important}
+aside.cside{border-left:1px solid var(--line)!important;padding-left:14px!important}
+/* Project filter chips: colored dot + text, active underlined */
+#chips .chip{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:6px 8px!important;color:var(--mut)!important}
+#chips .chip:hover{color:var(--ink)!important}
+#chips .chip.on{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)!important}
+/* Secondary small buttons: quiet text buttons */
+#main button.sm:not(.pri):not(.on):not(.tdc):not(.ic):not([class*=" r"]):not(.rR):not(.rA):not(.rC):not(.rI),#main a.sm.btnl,#main .ctb button.sm,.dmf{border:0!important;background:none!important;box-shadow:none!important;color:var(--mut)!important}
+#main button.sm:not(.pri):hover,#main a.sm.btnl:hover,.dmf:hover{color:var(--ink)!important;background:rgba(255,255,255,.05)!important}
+.dmf.on{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)!important;border-radius:0!important}
+.dmf .dmn,.dmf span{background:none!important}
+/* Work list statuses: icon + colored text, no pill */
+.wh,.wf,.wflag{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+.wh.ar,.wflag.od{color:var(--a)!important}.wh.ok{color:var(--g)!important}.wh.off,.wh.R,.wflag.bl{color:var(--r)!important}
+.wf.wf-inprogress{color:#60a5fa!important}.wf.wf-backlog,.wf.wf-todo{color:var(--mut)!important}.wf.wf-done{color:var(--g)!important}.wf.wf-review{color:#a78bfa!important}
+/* Support: type tags as colored text, votes as plain counters */
+.tpl.idea,.tpl.bug{background:none!important;border:0!important;padding:0!important}
+.tpl.idea{color:#2dd4bf!important}.tpl.bug{color:var(--r)!important}
+.tvote{border:0!important;background:none!important;box-shadow:none!important}.tvote:hover{background:rgba(255,255,255,.05)!important}
+.scnt{background:none!important;border:0!important;padding:0 2px!important;color:var(--mut)!important}
+/* Generic tag pills inside pages: text only (status report document keeps its tags) */
+#main .pill:not(.rdoc .pill):not(.phx .pill){background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+#main .pill.N{color:var(--mut)!important}
+/* To-do page uses the full width */
+.tpage .tpl,.tpage .tdrw,.tpage .tpg{max-width:none!important;width:auto}
+.seg a.sm{background:none!important;border-radius:0!important;color:var(--mut)!important;box-shadow:inset 0 -2px 0 transparent;padding:6px 8px!important}
+.seg a.sm.on{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)!important}
+.ptabs a{background:none!important;border:0!important;border-radius:0!important;box-shadow:inset 0 -2px 0 transparent!important}
+.ptabs a.on{box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)!important;color:var(--ink)!important}
+.pgrid{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+.apk{background:none!important;border:0!important;padding:0!important;letter-spacing:.06em}
+.apk.k-request{color:#60a5fa!important}.apk.k-change{color:#fbbf24!important}.apk.k-time{color:#a78bfa!important}.apk.k-budget{color:#f97316!important}
+@media (min-width:901px){#org{max-height:calc(100vh - 300px)!important}}
+@media (max-width:900px){.seg{flex-wrap:wrap!important;flex-shrink:1;max-width:100%}}
+
+/* r5e: Home and project overview flat too; Messages modernised */
+.homeg,.pdg{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.homeg{border-top:1px solid var(--line)!important}
+.pdg{border-top:1px solid var(--line)!important}
+/* Primary buttons: squarer, not pill shaped */
+#main .pri,#main button.pri,#main a.pri,.tdab{border-radius:7px!important}
+/* Messages */
+.dmfs{display:flex!important;flex-wrap:nowrap!important;gap:2px!important;overflow:hidden}
+.dmf{white-space:nowrap;padding:6px 7px!important;font-size:13px!important}
+.dmlh .pri{background:none!important;color:var(--teal,#2dd4bf)!important;box-shadow:none!important;border:0!important;padding:0 6px!important}
+.dmq{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding-left:0!important}
+a.dmcv{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.05)!important}
+a.dmcv.on{background:rgba(45,212,191,.06)!important;box-shadow:inset 3px 0 0 var(--teal,#2dd4bf)!important}
+a.dmcv:hover{background:rgba(255,255,255,.04)!important}
+.dmb{border:0!important;border-radius:14px!important;background:rgba(255,255,255,.055)!important;box-shadow:none!important}
+.dmbw.me .dmb,.dmm.me .dmb,.me>.dmb{background:rgba(45,212,191,.12)!important}
+a.dmref{border:0!important;border-radius:0!important;background:none!important;box-shadow:inset 2px 0 0 rgba(255,255,255,.18)!important;padding:2px 0 2px 10px!important}
+.dmcr{border-top:1px solid var(--line)!important;background:none!important;align-items:center!important;gap:8px!important}
+.dmcr textarea{border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important;padding:10px 4px!important;resize:none}
+.dmcr textarea:focus{box-shadow:none!important}
+.dmcr .pri{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;font-size:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+.dmcr .pri svg{width:16px!important;height:16px!important;margin:0!important}
+.dmcr .dmattb{border:0!important;background:none!important}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1530,7 +1856,7 @@ function render(){
  const BN=['home','portfolio','board','meetings'],ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`,inMore=!BN.includes(tv);
  $('#bnav').innerHTML=BN.map(k=>`<a href="#${k}" class="${tv===k?'on':''}">${ic(k)}<span>${k==='portfolio'?'Projects':k==='meetings'?'Meetings':VIEWS[k]}</span></a>`).join('')+`<button type="button" class="${inMore?'on':''}" data-more aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${inMore?esc(tv==='notes'?'Notes':VIEWS[tv]||'More'):'More'}</span></button>`;
  $('#moreg').innerHTML=Object.keys(VIEWS).filter(k=>!BN.includes(k)).map(k=>`<a href="#${k}" class="${tv===k?'on':''}" data-more-close>${ic(k)}${VIEWS[k]}</a>`).join('');
- $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,archive:vArchive,item:vItem,messages:vMessages,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
+ $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,backlog:vBacklog,support:vSupport,archive:vArchive,item:vItem,messages:vMessages,todo:vTodo,needs:vNeeds,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
  if(view==='portfolio')drawTL(vp);if(view==='board')bindBoard();if(view==='people')bindOrg();if(view==='work'){const w=$('#wq');if(w)w.oninput=e=>{wq=e.target.value;const p=e.target.selectionStart;render();const n=$('#wq');n.focus();n.setSelectionRange(p,p)}}if(view==='staff')bindStaff();if(view==='notes')bindNotes();if(view==='reports')bindReports(vp,ids);
  $('#src').textContent='Data source: '+store.name+'. All names, clients and figures are fictional sample data.';
  if(openPid)drawer(openPid);
@@ -2504,7 +2830,7 @@ PT.people=['People','Reporting lines: who each person reports to'];PT.staff=['St
 const orgSeg=k=>`<div class="seg oseg"><a class="sm ${k==='people'?'on':''}" href="#people">Reporting lines</a><a class="sm ${k==='staff'?'on':''}" href="#staff">Project teams</a></div>`;
 const descOf=id=>{const out=new Set(),walk=x=>S.people.filter(p=>p.manager_id===x).forEach(p=>{if(!out.has(p.id)){out.add(p.id);walk(p.id)}});walk(id);return out};
 function personPanel(ctx){const u=osel&&pers(osel);
- if(!u)return ctx==='staff'?staffPool():`<div class="pe0"><h3>Pick a person</h3><p class="sub">Click anyone on the chart to see and edit who they report to and which projects they work on.</p><p class="sub">Solid lines are the reporting line. Each person has exactly one manager.</p></div>`;
+ if(!u)return ctx==='staff'?staffPool():`<div class="pe0"><h3>Pick a person</h3><p class="sub">Click anyone on the chart to open their profile. Use the pencil on a card to edit who they report to and which projects they work on.</p><p class="sub">Solid lines are the reporting line. Each person has exactly one manager.</p></div>`;
  const cl=u.team_id==='t7',bad=descOf(u.id);bad.add(u.id);const mgrs=S.people.filter(p=>p.team_id!=='t7'&&!bad.has(p.id));
  const as=S.assignments.filter(a=>a.person_id===u.id),tot=alloc(u.id),free=act().filter(p=>!as.some(a=>a.project_id===p.id)),reps=S.people.filter(p=>p.manager_id===u.id);
  return `<div class="peh">${av(u.id,1)}<div class="pen"><input class="wti" data-pe="name" value="${esc(u.name)}" aria-label="Name"><input class="pei" data-pe="role" value="${esc(u.role)}" aria-label="Role"></div><button class="sm" data-pex aria-label="Close">✕</button></div>
@@ -2804,7 +3130,7 @@ document.addEventListener('keydown',e=>{const id=e.target.id,map={iacnew:'[data-
 
 /* ===== Round 4g: grouped sidebar, Backlogs, Support hub ===== */
 Object.assign(VIEWS,{backlog:'Backlogs',support:'Support'});
-Object.assign(PT,{backlog:['Backlogs','Ranked work waiting for a sprint, by project'],support:['Support','Suggestions and bugs, triaged and assigned to people'],people:['Reporting lines','Who reports to whom. Click a person to edit'],staff:['Project teams','Who works on which project, in which role']});
+Object.assign(PT,{backlog:['Backlogs','Ranked work waiting for a sprint, by project'],support:['Support','Suggestions and bugs, triaged and assigned to people'],people:['Reporting lines','Who reports to whom. Click a person for their profile, or the pencil to edit'],staff:['Project teams','Who works on which project, in which role']});
 Object.assign(ICO,{backlog:'<path d="M4 6h16M4 12h10M4 18h6"/><path d="M18 14v6M15 17l3 3 3-3"/>',support:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>'});
 const NLAB={people:'Reporting lines',staff:'Project teams',backlog:'Backlogs',meetings:'Ceremonies',notes:'Meeting notes'};
 const NAVG=[{k:'home'},{k:'portfolio',kids:['work','raci','raid','backlog','board','meetings']},{g:'people',lab:'People',ic:'people',kids:['people','staff','access']},{g:'rep',lab:'Reports',ic:'reports',kids:['notes','reports']},{k:'support'}];
@@ -3758,6 +4084,187 @@ afterR.push(()=>{if(view!=='home')return;const tl=$('.homeg .tiles');if(!tl||tl.
   const pct=p.rag==='D'||p.rag==='X'?100:p.rag==='P'?0:p.progress;
   const note=p.rag==='P'?'Starts '+esc(fmt(p.start_date)):p.rag==='D'?'Delivered '+esc(fmt(p.end_date)):p.rag==='X'?'All work done':z?`<span class="${late?'late':''}">${late?'Late ~'+(z.fin-z.e)+'d':'On pace'}</span> · ends ${esc(fmt(p.end_date))}`:'';
   return `<button class="plr" data-p="${esc(p.id)}" style="--pc:${esc(p.color)}">${badge(p.rag,26)}<span class="pln"><b>${esc(p.name)}</b><span class="sub">${esc(p.client)}</span></span><span class="pls" style="color:${SCOL[p.rag]||'var(--mut)'}">${esc(RAGN[p.rag]||'')}</span><span class="plm"><span class="meter"><i style="width:${pct}%;background:${esc(p.color)}"></i></span><b>${pct}%</b></span><span class="plnote sub">${note}</span></button>`}).join('')});
+
+/* ===== r4v: sidebar arrow sits centered on the sidebar edge line, shown on hover ===== */
+(()=>{const b=$('#sideT'),a=$('.app');if(b&&a)a.appendChild(b)})();
+
+/* ===== r4w: project roadmap with a quarter / month / sprint scale, dates on every bar ===== */
+function roadmapHTML(pid){const p=proj(pid);if(!p)return '';const eps=S.epics.filter(x=>x.project_id===pid),ms=S.milestones.filter(m=>m.project_id===pid);
+ const ds=[p.start_date,p.end_date,...eps.map(e=>e.start||p.start_date),...eps.map(e=>e.target),...ms.map(m=>m.due)].filter(Boolean).map(diff);
+ const s0=Math.min(...ds,0)-5,s1=Math.max(...ds,0)+7,X=d=>((d-s0)/(s1-s0)*100).toFixed(3),W=(a,b)=>((b-a)/(s1-s0)*100).toFixed(3),D=d=>parse(add(d));
+ const band=(a,b,cls,lab,title)=>`<span class="rmb ${cls}" style="left:${X(a)}%;width:${W(a,b)}%" title="${esc(title||lab)}"><span>${lab}</span></span>`;
+ // quarters and months
+ let qs='',mo='',grid='';{let d=D(s0);d=new Date(d.getFullYear(),d.getMonth(),1);while(true){const a=Math.round((d-today())/864e5),n=new Date(d.getFullYear(),d.getMonth()+1,1),b=Math.round((n-today())/864e5);if(a>s1)break;
+  const ca=Math.max(a,s0),cb=Math.min(b,s1);if(cb>ca){mo+=band(ca,cb,'rbm',d.toLocaleDateString(undefined,{month:'short'})+(d.getMonth()===0||ca===s0?` ’${String(d.getFullYear()).slice(2)}`:''),d.toLocaleDateString(undefined,{month:'long',year:'numeric'}));if(a>s0)grid+=`<i class="gm" style="left:${X(a)}%"></i>`}
+  if(d.getMonth()%3===0||ca===s0){const q=Math.floor(d.getMonth()/3),qe=new Date(d.getFullYear(),q*3+3,1),qb=Math.min(Math.round((qe-today())/864e5),s1);if(d.getMonth()%3===0||ca===s0){qs+=band(ca,qb,'rbq',`Q${q+1} ${d.getFullYear()}`);if(a>s0&&d.getMonth()%3===0)grid+=`<i class="gq" style="left:${X(a)}%"></i>`}}
+  d=n}}
+ // sprints
+ let sp='';const scrum=p.method==='Scrum'&&p.sprint_start&&p.sprint_len,cs=sprint(p);
+ if(scrum){const L=p.sprint_len,b0=diff(p.sprint_start),base=p.sprint_base||1;let k=Math.floor((s0-b0)/L);for(;;k++){const a=b0+k*L,b=a+L;if(a>s1)break;const no=base+k;if(no<1||b<diff(p.start_date))continue;const ca=Math.max(a,s0),cb=Math.min(b,s1);if(cb<=ca)continue;
+  const on=a<=0&&b>0;sp+=band(ca,cb,'rbs'+(on?' rbon':'')+(k%2?' rbalt':''),+W(ca,cb)<3?'':`S${no}`,`Sprint ${no}: ${fmt(add(a))} – ${fmt(add(b-1))}${on?' (current)':''}`)}}
+ // weeks
+ for(let d=s0;d<=s1;d++){const dt=D(d);if(dt.getDay()===1)grid+=`<i class="gw" style="left:${X(d)}%"></i>`}
+ const rows=S.initiatives.filter(i=>i.project_id===pid).map(i=>{const es=eps.filter(x=>x.initiative_id===i.id).sort((a,b)=>(a.start||'').localeCompare(b.start||'')||a.target.localeCompare(b.target));if(!es.length)return'';
+  const ia=Math.min(...es.map(e=>diff(e.start||p.start_date))),ib=Math.max(...es.map(e=>diff(e.target)));
+  return `<div class="rmr rmi"><div class="rml"><b>${esc(i.title)}</b><span class="sub">${esc(i.key||'Initiative')} · ${esc(fmt(add(ia)))} – ${esc(fmt(add(ib)))}</span></div><div class="rmt"><span class="rmspan" style="left:${X(ia)}%;width:${W(ia,ib)}%"></span></div><div class="rmn"></div></div>`+
+  es.map(x=>{const st=epicStats(x.id),a=diff(x.start||p.start_date),b=diff(x.target),late=st.pct<100&&b<0,done=st.pct>=100,h='#'+itemHash('epic',x.id);
+   return `<div class="rmr"><div class="rml"><a href="${h}" class="rmk">${esc(x.title)}</a><span class="sub">${plink(x.owner_id,false)} ${esc(x.key||'')} · ${st.dn}/${st.tot} pts</span></div>
+   <div class="rmt"><a href="${h}" class="rmbar ${done?'done':''} ${late?'late':''}" style="left:${X(a)}%;width:${W(a,Math.max(b,a+1))}%" title="${esc(x.title)}: ${esc(fmt(add(a)))} – ${esc(fmt(add(b)))}, ${st.pct}% of points done"><span style="width:${st.pct}%"></span></a><span class="rmd ${late?'late':''} ${+X(Math.max(b,a+1))>70?'lft':''}" style="${+X(Math.max(b,a+1))>70?`right:calc(${(100-+X(a)).toFixed(3)}% + 6px)`:`left:calc(${X(Math.max(b,a+1))}% + 6px)`}">${esc(fmt(add(a)))} – ${esc(fmt(add(b)))}${late?' · late':''}</span></div>
+   <b class="rmn ${late?'late':''}">${done?'Done':st.pct+'%'}</b></div>`}).join('')}).join('');
+ const lanes=[];const msl=[...ms].sort((a,b)=>a.due.localeCompare(b.due)).map(m=>{const x=+X(diff(m.due));let l=lanes.findIndex(v=>x-v>30);if(l<0){l=lanes.length;lanes.push(x)}else lanes[l]=x;return{m,l}});
+ const mrow=true?`<div class="rmr rmms" style="--ml:${Math.max(1,lanes.length)}"><div class="rml"><b>Milestones and dates</b><button class="lnk rmadd" data-rmadd="${esc(pid)}">+ Add date</button></div><div class="rmt">${msl.map(({m,l})=>{const d=diff(m.due),late=!m.done&&d<0&&(m.kind||'milestone')==='milestone';return `<span role="button" tabindex="0" data-rmm="${esc(m.id)}" class="rmm k-${m.kind||'milestone'} ${m.done?'dn':''} ${late?'late':''} ${+X(d)>80?'rt':''}" style="left:${X(d)}%;top:${2+l*34}px" title="${esc(RMK[m.kind||'milestone'])}: ${esc(m.title)}, ${esc(fmt(m.due))}${m.done?' (done)':''}${m.note?' · '+esc(m.note):''}. Click to edit"><i></i><span>${esc(m.title)}<em>${esc(fmt(m.due))}</em></span></span>`}).join('')}</div><div class="rmn"></div></div>`:'';
+ return `<div class="rmap"><div class="rmg" aria-hidden="true">${grid}<i class="gt0" style="left:${X(0)}%"><span>Today ${esc(fmt(add(0)))}</span></i></div>
+ <div class="rmr rmh"><div class="rml sub">Quarter</div><div class="rmt">${qs}</div><div class="rmn"></div></div>
+ <div class="rmr rmh"><div class="rml sub">Month</div><div class="rmt">${mo}</div><div class="rmn"></div></div>
+ ${scrum?`<div class="rmr rmh"><div class="rml sub">Sprint${cs?` <span class="rmcs">now S${cs.no}</span>`:''}</div><div class="rmt">${sp}</div><div class="rmn"></div></div>`:''}
+ ${rows||'<p class="empty">No epics yet.</p>'}${mrow}</div>`}
+afterR.push(()=>{if(view!=='project'||!curId)return;document.querySelectorAll('.pdg>.wrap.pd-c').forEach(w=>{const t=w.querySelector('h2')?.textContent||'';w.classList.add(t==='Team'?'pd-team':t==='Backlog'?'pd-back':'pd-sprint')});const g=$('.pd-road .gantt');if(!g||g.dataset.rm)return;g.dataset.rm=1;g.innerHTML=roadmapHTML(curId);
+ const hp=$('.pd-road .hd p');if(hp)hp.innerHTML='Bars run from each epic’s start to its target; the fill is points done';});
+
+let tdFO=false;
+/* ===== r4y: section titles open their own pages; full To-do page; Needs you (capacity + off track) with its own page ===== */
+VIEWS.todo='To-do';PT.todo=['To-do','Your own list. Add, edit, prioritise and tick things off'];
+VIEWS.needs='Needs you';PT.needs=['Needs you','People over capacity, work that is off track, and anything waiting on a response'];
+ICO.todo='<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>';
+ICO.needs='<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>';
+const PRI={H:['High','#ff5d5d'],M:['Medium','#ffc14d'],L:['Low','#7dd3fc']};
+/* ---------- Needs you model ---------- */
+function needsModel(){const live=S.projects.filter(p=>p.phase!=='Closed'),ids=new Set(live.map(p=>p.id));const G={cap:[],off:[],resp:[],health:[]};
+ for(const p of S.people){if(p.kind==='Client'||p.team_id==='t7')continue;const a=alloc(p.id);if(a>100){const parts=S.assignments.filter(x=>x.person_id===p.id&&x.alloc).map(x=>({pid:x.project_id,a:+x.alloc})).sort((x,y)=>y.a-x.a);
+  G.cap.push({sev:3,href:'#person-'+p.id,who:p.id,t:`${p.name} is booked at ${a}%`,w:parts.map(x=>`${sname(proj(x.pid))||x.pid} ${x.a}%`).join(' · '),n:a})}}
+ G.cap.sort((a,b)=>b.n-a.n);
+ for(const p of live){if(p.rag==='R')G.off.push({sev:3,href:'#project-'+p.id,pid:p.id,t:`${p.name} is off track`,w:'Needs a recovery plan and a sponsor conversation'});
+  else if(p.rag==='A')G.off.push({sev:2,href:'#project-'+p.id,pid:p.id,t:`${p.name} is at risk`,w:'Watch the schedule and the open risks'})}
+ for(const e of S.epics){if(!ids.has(e.project_id))continue;const st=epicStats(e.id);if(st.pct<100&&diff(e.target)<0)G.off.push({sev:3,href:'#'+itemHash('epic',e.id),pid:e.project_id,t:`${e.key||'Epic'} ${e.title} is past its target`,w:`Target ${fmt(e.target)} · ${st.pct}% of points done`,d:e.target})}
+ for(const m of S.milestones){if(!ids.has(m.project_id)||m.done||(m.kind&&m.kind!=='milestone'))continue;if(diff(m.due)<0)G.off.push({sev:3,href:'#project-'+m.project_id,pid:m.project_id,t:`Overdue milestone: ${m.title}`,w:`Was due ${fmt(m.due)} · owner ${person(m.owner_id)}`,d:m.due})}
+ const od={};for(const t of S.tasks){if(!ids.has(t.project_id)||t.status==='Done'||!t.due)continue;if(diff(t.due)<0)(od[t.project_id]=od[t.project_id]||[]).push(t)}
+ for(const pid in od){const ts=od[pid];G.off.push({sev:2,href:'#board',space:pid,pid,t:`${ts.length} overdue task${ts.length>1?'s':''} in ${sname(proj(pid))}`,w:ts.slice(0,3).map(t=>t.title).join(' · ')+(ts.length>3?' …':'')})}
+ for(const r of S.raid){if(!ids.has(r.project_id)||r.status!=='open')continue;
+  if(r.type==='R'&&score(r)>=6&&!r.notes)G.resp.push({sev:3,href:'#project-'+r.project_id+'/raid',pid:r.project_id,t:`High risk with no response: ${r.title}`,w:`Score ${score(r)} of 9 · owner ${person(r.owner_id)}`});
+  else if(r.type==='I'&&r.severity>=3)G.resp.push({sev:3,href:'#project-'+r.project_id+'/raid',pid:r.project_id,t:`Critical issue: ${r.title}`,w:`Owner ${person(r.owner_id)}`});
+  else if(r.type==='D'&&diff(r.due)<0)G.resp.push({sev:2,href:'#project-'+r.project_id+'/raid',pid:r.project_id,t:`Dependency overdue: ${r.title}`,w:`Owner ${person(r.owner_id)}`})}
+ for(const p of live){if(['P','D','X'].includes(p.rag))continue;const e=evm(p),st=-diff(p.last_update);
+  if(st>7)G.health.push({sev:2,href:'#project-'+p.id,pid:p.id,t:`No status update for ${st} days: ${sname(p)}`,w:`Ask ${person(p.owner_id)} for an update`});
+  if(e.cpi<.9)G.health.push({sev:2,href:'#project-'+p.id,pid:p.id,t:`${sname(p)} over budget: CPI ${e.cpi.toFixed(2)}`,w:`Forecast ${money(e.eac)} against ${money(e.bac)}`});
+  if(e.spi<.9)G.health.push({sev:2,href:'#project-'+p.id,pid:p.id,t:`${sname(p)} behind schedule: SPI ${e.spi.toFixed(2)}`,w:'Re-baseline or add capacity'})}
+ return G}
+const NG=[['cap','Over capacity','People booked above 100% across projects'],['off','Off track','Projects, epics, milestones and tasks that are late or at risk'],['resp','Waiting on a response','Risks, issues and dependencies nobody has answered'],['health','Project health','Stale status, budget and schedule signals']];
+const nRow=x=>{const p=x.pid&&proj(x.pid);return `<a class="nrow" href="${esc(x.href)}" ${x.space?`data-space="${esc(x.space)}"`:''}><span class="ndot" style="background:${x.sev>=3?'var(--r)':'var(--a)'}"></span>${x.who?av(x.who):''}<span class="nx"><b>${esc(x.t)}</b><span class="sub">${esc(x.w||'')}</span></span><svg class="nch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`};
+function vNeeds(){const G=needsModel(),n=Object.values(G).reduce((a,g)=>a+g.length,0);
+ return `<section class="band"><div class="wrap npage"><div class="hd"><h2>${n} thing${n===1?'':'s'} need${n===1?'s':''} you</h2><p>Every item links to where you fix it</p></div>
+ ${NG.map(([k,l,d])=>`<div class="ngrp"><h3>${l} <span class="cnt">${G[k].length}</span><span class="sub">${d}</span></h3>${G[k].map(nRow).join('')||'<p class="sub nok">Nothing here. Good.</p>'}</div>`).join('')}</div></section>`}
+/* Home widget: capacity first, then off track */
+function needsWidget(){const G=needsModel(),items=[...G.cap,...G.off.filter(x=>x.sev>=3),...G.off.filter(x=>x.sev<3),...G.resp],n=items.length+G.health.length;
+ return `<div class="hd"><h2><a class="h2l" href="#needs">Needs you<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></h2><p>${G.cap.length} over capacity · ${G.off.length} off track</p></div>
+ <div class="nlist">${items.slice(0,4).map(nRow).join('')||'<p class="sub">Nothing needs you right now.</p>'}</div>${n>4?`<a class="lnk nall" href="#needs">See all ${n}</a>`:''}`}
+afterR.push(()=>{if(view!=='home')return;const ny=$('.homeg .hrow2 .nyou');if(!ny||ny.dataset.nw)return;ny.dataset.nw=1;ny.innerHTML=needsWidget();$('.homeg')?.classList.add('hasneeds')});
+/* ---------- To-do page ---------- */
+let tdF='open',tdQ='',tdP='',tdSort='due',tdPE=null;
+function tdNorm(t){if(!t.pri)t.pri='M';if(t.pid===undefined)t.pid='';return t}
+function tdGroups(list){const g=[['Overdue',[]],['Today',[]],['This week',[]],['Later',[]],['No date',[]]];for(const t of list){if(!t.due){g[4][1].push(t);continue}const d=diff(t.due);g[d<0?0:d===0?1:d<=7?2:3][1].push(t)}return g.filter(x=>x[1].length)}
+function tdRowP(t){if(tdPE===t.id)return tdForm(t);const p=t.pid&&proj(t.pid),pr=PRI[t.pri||'M'];
+ return `<div class="tdrw ${t.done?'dn':''}"><button class="tdc" data-tptog="${esc(t.id)}" role="checkbox" aria-checked="${t.done}" aria-label="${t.done?'Mark not done':'Mark done'}: ${esc(t.text)}">${tsv('chk')}</button>
+ <span class="tpt" data-tpedit="${esc(t.id)}">${esc(t.text)}${t.note?`<span class="sub">${esc(t.note)}</span>`:''}</span>
+ <span class="tpp" style="color:${pr[1]}">${pr[0]}</span><span class="tpj">${p?`<i style="background:${esc(p.color)}"></i>${esc(sname(p))}`:'<span class="sub">Personal</span>'}</span>${tdDue(t)||'<span class="tdd">No date</span>'}
+ <span class="tpa"><button class="sm" data-tpedit="${esc(t.id)}" title="Edit">${tsv('pen')}</button><button class="sm" data-tpdel="${esc(t.id)}" title="Delete">${tsv('bin')}</button></span></div>`}
+function tdForm(t){const n=!t;t=t||{text:'',note:'',due:'',pri:'M',pid:''};return `<form class="tpf" data-tpform="${n?'':esc(t.id)}"><input name="text" class="tdin" placeholder="What needs doing?" value="${esc(t.text)}" maxlength="140" required aria-label="To-do">
+ <input name="note" class="tdin tpn" placeholder="Notes (optional)" value="${esc(t.note||'')}" maxlength="300" aria-label="Notes">
+ <label>Due<input type="date" name="due" class="tddt" value="${esc(t.due||'')}"></label>
+ <label>Priority<select name="pri">${Object.entries(PRI).map(([k,[l]])=>`<option value="${k}" ${t.pri===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label>Project<select name="pid"><option value="">Personal</option>${spaces().map(p=>`<option value="${esc(p.id)}" ${t.pid===p.id?'selected':''}>${esc(sname(p))}</option>`).join('')}</select></label>
+ <button class="pri sm">${n?'Add':'Save'}</button><button type="button" class="sm" data-tpcancel>Cancel</button></form>`}
+function vTodo(){tdMine().forEach(tdNorm);return `<section class="band"><div class="wrap tpage" id="tpage"></div></section>`}
+function tpRender(){const w=$('#tpage');if(!w)return;const all=tdMine().map(tdNorm),q=tdQ.toLowerCase();
+ let L=all.filter(t=>(tdF==='all'||(tdF==='done'?t.done:!t.done))&&(!tdP||t.pid===tdP||(tdP==='-'&&!t.pid))&&(!q||(t.text+' '+(t.note||'')).toLowerCase().includes(q)));
+ const po={H:0,M:1,L:2};L.sort(tdSort==='pri'?(a,b)=>po[a.pri]-po[b.pri]||(a.due||'9').localeCompare(b.due||'9'):tdSort==='new'?(a,b)=>b.at-a.at:(a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||po[a.pri]-po[b.pri]);
+ const open=all.filter(t=>!t.done).length,dn=all.length-open,od=all.filter(t=>!t.done&&t.due&&diff(t.due)<0).length;
+ const body=tdF==='open'&&tdSort==='due'?tdGroups(L).map(([h,ts])=>`<h3 class="tpg ${h==='Overdue'?'late':''}">${h} <span class="cnt">${ts.length}</span></h3>${ts.map(tdRowP).join('')}`).join(''):L.map(tdRowP).join('');
+ w.innerHTML=`<div class="hd"><h2>My to-do</h2><p>${open} open · ${dn} done${od?` · <span class="late">${od} overdue</span>`:''}</p><button class="sm tpft" data-tpft>Filters</button><button class="pri sm tdab" data-tpadd>${tsv('plus')}Add</button></div>
+ <div class="tpbar ${tdFO?'open':''}"><input id="tpq" placeholder="Search to-dos" value="${esc(tdQ)}" aria-label="Search to-dos">
+ <div class="seg">${[['open','Open'],['done','Done'],['all','All']].map(([k,l])=>`<button class="sm ${tdF===k?'on':''}" data-tpf="${k}">${l}</button>`).join('')}</div>
+ <select id="tpp" aria-label="Project"><option value="">All projects</option><option value="-" ${tdP==='-'?'selected':''}>Personal</option>${spaces().map(p=>`<option value="${esc(p.id)}" ${tdP===p.id?'selected':''}>${esc(sname(p))}</option>`).join('')}</select>
+ <select id="tps" aria-label="Sort"><option value="due" ${tdSort==='due'?'selected':''}>Sort by due date</option><option value="pri" ${tdSort==='pri'?'selected':''}>Sort by priority</option><option value="new" ${tdSort==='new'?'selected':''}>Newest first</option></select>
+ ${dn?'<button class="sm" data-tpclr>Clear done</button>':''}</div>
+ ${tdPE==='new'?tdForm(null):''}<div class="tpl">${body||'<p class="empty">Nothing here. Add a to-do with Add.</p>'}</div>`;
+ const q2=$('#tpq');q2.oninput=()=>{tdQ=q2.value;const s=q2.selectionStart;tpRender();const n=$('#tpq');n.focus();n.setSelectionRange(s,s)};
+ $('#tpp').onchange=e=>{tdP=e.target.value;tpRender()};$('#tps').onchange=e=>{tdSort=e.target.value;tpRender()};
+ const f=$('#tpage form.tpf');if(f){f.querySelector('[name=text]').focus();f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));if(!v.text.trim())return;const id=f.dataset.tpform;
+  if(id){const t=S.todos.find(x=>x.id===id);Object.assign(t,{text:v.text.trim(),note:v.note.trim(),due:v.due,pri:v.pri,pid:v.pid})}else{S.todos.push({id:uid('td'),owner:ME().id,text:v.text.trim(),note:v.note.trim(),due:v.due,pri:v.pri,pid:v.pid,done:false,at:Date.now()});toast('To-do added')}
+  tdPE=null;tdSave();tpRender()};f.onkeydown=e=>{if(e.key==='Escape'){tdPE=null;tpRender()}}}}
+afterR.push(()=>{if(view==='todo'){tpRender();document.title='To-do · DCC'}if(view==='needs')document.title='Needs you · DCC'});
+document.addEventListener('click',e=>{const T=e.target;if(!T.closest||!T.closest('#tpage'))return;const q=s=>T.closest(s),st=()=>{e.preventDefault();e.stopImmediatePropagation()};
+ if(q('[data-tpadd]')){st();tdPE=tdPE==='new'?null:'new';return tpRender()}
+ if(q('[data-tpcancel]')){st();tdPE=null;return tpRender()}
+ if(q('[data-tpft]')){st();tdFO=!tdFO;return tpRender()}const f=q('[data-tpf]');if(f){st();tdF=f.dataset.tpf;return tpRender()}
+ const tg=q('[data-tptog]');if(tg){st();const t=S.todos.find(x=>x.id===tg.dataset.tptog);t.done=!t.done;t.doneAt=t.done?Date.now():0;tdSave();tpRender();if(t.done)toast('Done: '+t.text);return}
+ const ed=q('[data-tpedit]');if(ed){st();tdPE=ed.dataset.tpedit;return tpRender()}
+ const dl=q('[data-tpdel]');if(dl){st();const t=S.todos.find(x=>x.id===dl.dataset.tpdel);S.todos=S.todos.filter(x=>x!==t);tdSave();tpRender();return toast('Deleted: '+(t?.text||''))}
+ if(q('[data-tpclr]')){st();const me=ME().id;S.todos=S.todos.filter(x=>!(x.owner===me&&x.done));tdSave();tpRender();return toast('Cleared done')}},true);
+/* widget extras: priority dot + project, and title link */
+const tdItemY=tdItem;tdItem=function(t){tdNorm(t);let h=tdItemY(t);if(tdEdit===t.id)return h;const p=t.pid&&proj(t.pid);return h.replace('<span class="tda">',`${p?`<span class="tdpj" title="${esc(p.name)}"><i style="background:${esc(p.color)}"></i>${esc(sname(p))}</span>`:''}${t.pri==='H'?'<span class="tdhi" title="High priority">!</span>':''}<span class="tda">`)};
+const tdHTMLY=tdHTML;tdHTML=function(){return tdHTMLY().replace('<h2>To-do</h2>','<h2><a class="h2l" href="#todo">To-do<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></h2>')};
+/* ---------- section titles open their own page ---------- */
+const H2L={home:{'Today':'#meetings','Your inbox':'#messages'},project:{'Roadmap':'#work','Risks and issues':()=>'#project-'+curId+'/raid','This sprint':'#board','In flight':'#board','Backlog':'#backlog','Team':'#staff'}};
+afterR.push(()=>{const m=H2L[view];if(!m)return;document.querySelectorAll('main h2, main h3.ih').forEach(h=>{if(h.querySelector('a.h2l'))return;const t=[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();const to=m[t];if(!to)return;const href=typeof to==='function'?to():to;
+ const tn=[...h.childNodes].find(n=>n.nodeType===3&&n.textContent.trim()===t);if(!tn)return;const a=document.createElement('a');a.className='h2l';a.href=href;if(view==='project')a.dataset.space=curId;a.innerHTML=esc(t)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';tn.replaceWith(a)})});
+/* sidebar: To-do and Needs you live under Home */
+const spaceNavY=spaceNav;spaceNav=function(tv){const h=spaceNavY(tv),i=h.indexOf('<a href="#messages"');if(i<0)return h;const n=S?(()=>{const G=needsModel();return G.cap.length+G.off.length})():0,td=S?tdMine().filter(t=>!t.done).length:0;
+ const a=(k,l,c)=>`<a href="#${k}" class="nmsg ${tv===k?'on':''}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${l}</span>${c?`<em class="dmn nnc">${c}</em>`:''}</a>`;
+ return h.slice(0,i)+a('todo','To-do',td)+h.slice(i)};
+afterR.push(()=>{if(view!=='todo'&&view!=='needs')return;const c=$('#chips');if(c){c.className='chips';c.innerHTML='';c.style.display='none'}});
+const fitChipsY=fitChips;fitChips=function(){if(S&&(view==='todo'||view==='needs'))return;fitChipsY()};
+
+
+/* r5a: add/edit milestones, events and key dates on the roadmap */
+const RMK={milestone:'Milestone',event:'Event',date:'Key date'};
+function rmForm(m,pid){const n=!m;m=m||{title:'',due:iso(new Date()),kind:'milestone',note:'',done:false};
+ return `<form class="rmf" data-rmf="${n?'':esc(m.id)}" data-pid="${esc(pid)}"><h4>${n?'Add to the roadmap':'Edit '+esc(RMK[m.kind||'milestone']).toLowerCase()}</h4>
+ <div class="rmk3">${Object.entries(RMK).map(([k,l])=>`<label class="${(m.kind||'milestone')===k?'on':''}"><input type="radio" name="kind" value="${k}" ${(m.kind||'milestone')===k?'checked':''}><i class="k-${k}"></i>${l}</label>`).join('')}</div>
+ <label>Name<input name="title" required maxlength="80" value="${esc(m.title)}" placeholder="e.g. Steering committee, UAT starts, Go-live"></label>
+ <label>Date<input name="due" type="date" required value="${esc(m.due)}"></label>
+ <label>Note (optional)<input name="note" maxlength="140" value="${esc(m.note||'')}" placeholder="Why this date matters"></label>
+ ${!n&&(m.kind||'milestone')==='milestone'?`<label class="rmdn"><input type="checkbox" name="done" ${m.done?'checked':''}> Reached</label>`:''}
+ <div class="rmfb">${n?'':`<button type="button" class="sm rmdel" data-rmdel="${esc(m.id)}">Delete</button>`}<span style="flex:1"></span><button type="button" class="sm" data-rmx>Cancel</button><button class="pri sm">${n?'Add':'Save'}</button></div></form>`}
+function rmRedraw(){const g=$('.pd-road .gantt');if(g&&curId)g.innerHTML=roadmapHTML(curId)}
+document.addEventListener('click',e=>{const t=e.target;
+ const a=t.closest('[data-rmadd]');if(a){e.preventDefault();e.stopImmediatePropagation();pop(a,rmForm(null,a.dataset.rmadd),'rmpop');return}
+ const m=t.closest('[data-rmm]');if(m){e.preventDefault();e.stopImmediatePropagation();const x=S.milestones.find(v=>v.id===m.dataset.rmm);if(x)pop(m,rmForm(x,x.project_id),'rmpop');return}
+ if(t.closest('[data-rmx]')){e.preventDefault();unpop();return}
+ const d=t.closest('[data-rmdel]');if(d){e.preventDefault();e.stopImmediatePropagation();const i=S.milestones.findIndex(v=>v.id===d.dataset.rmdel);if(i>=0){const x=S.milestones.splice(i,1)[0];Local.save();unpop();rmRedraw();toast('Removed: '+x.title)}return}
+ const k=t.closest('.rmk3 label');if(k){k.parentElement.querySelectorAll('label').forEach(l=>l.classList.toggle('on',l===k))}
+},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-rmm]')){e.preventDefault();e.target.click()}});
+document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('form.rmf');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
+ const v=Object.fromEntries(new FormData(f));if(!v.title.trim()||!v.due)return;const id=f.dataset.rmf;
+ if(id){const x=S.milestones.find(m=>m.id===id);if(x){x.title=v.title.trim();x.due=v.due;x.kind=v.kind;x.note=v.note.trim();x.done=!!v.done}toast('Saved')}
+ else{S.milestones.push({id:uid('m'),project_id:f.dataset.pid,title:v.title.trim(),due:v.due,kind:v.kind,note:v.note.trim(),done:false,owner_id:(PREF&&PREF.me)||''});toast(RMK[v.kind]+' added')}
+ Local.save();unpop();rmRedraw()},true);
+
+/* r5c: org chart card opens the profile page; other people's profiles are limited */
+window.addEventListener('click',e=>{if(view!=='people')return;const T=e.target;
+ const ed=T.closest('[data-opedit]');if(ed){e.preventDefault();e.stopImmediatePropagation();osel=ed.dataset.opedit;return render()}
+ if(Date.now()-dragT<400)return;
+ const op=T.closest('#orgi [data-op], .ocl [data-op]');if(op&&!T.closest('.pch')){e.preventDefault();e.stopImmediatePropagation();location.hash='#person-'+op.dataset.op}
+},true);
+afterR.push(()=>{if(view!=='people')return;document.querySelectorAll('#orgi .oc[data-op]').forEach(c=>{if(c.querySelector('.ocedit'))return;const b=document.createElement('button');b.className='ocedit';b.dataset.opedit=c.dataset.op;b.title='Edit reporting line and projects';b.setAttribute('aria-label','Edit '+(pers(c.dataset.op)?.name||''));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';c.appendChild(b)});
+ const hp=$('.orgside, #main .hd p');});
+const vPersonFull=vPerson;
+vPerson=function(id){const p=pers(id),me=ME();if(!p||(me&&me.id===id))return vPersonFull(id);
+ const as=S.assignments.filter(a=>a.person_id===id&&proj(a.project_id)&&proj(a.project_id).phase!=='Closed'),reports=S.people.filter(x=>x.manager_id===id);
+ const roleIn=pid=>{const r=S.raci.filter(r=>r.project_id===pid&&r.roles[id]);const k=[...new Set(r.map(x=>x.roles[id]))];return k.length?k.map(x=>({R:'Responsible',A:'Accountable',C:'Consulted',I:'Informed'})[x]).filter(Boolean).join(', '):''};
+ return `<section class="band"><div class="wrap"><p class="sub" style="margin:0 0 10px"><a href="#people">All people</a></p>
+ <div class="phd"><div style="display:flex;gap:18px;align-items:center">${av(id,1).replace('av lg','av xl')}<div><div class="sub">${esc(S.teams.find(t=>t.id===p.team_id)?.name||'')}${p.kind?' · '+esc(p.kind):''}${p.location?' · '+esc(p.location):''}</div>
+ <h1 style="font-size:clamp(28px,3.6vw,40px);margin:4px 0">${esc(p.name)}</h1><div>${esc(p.role)}${p.manager_id?` · reports to ${plink(p.manager_id)}`:''}</div>
+ ${p.bio?`<p style="max-width:62ch">${esc(p.bio)}</p>`:''}${p.skills?`<div class="tools">${p.skills.split(',').map(x=>`<span class="pill N">${esc(x.trim())}</span>`).join('')}</div>`:''}
+ <div class="pfact"><a class="btn pri sm" href="#messages/${esc(id)}">Send a message</a>${p.email?`<span class="sub">${esc(p.email)}</span>`:''}</div></div></div></div>
+ <p class="pflim">You're seeing ${esc(p.name.split(' ')[0])}'s public profile. Workload, access, tasks and calendar show only on their own page.</p></div></section>
+ <section class="band"><div class="wrap grid2"><div><div class="hd"><h2>Projects</h2></div>
+ ${as.map(a=>`<div class="pfrow"><a href="#project-${esc(a.project_id)}">${ptag(a.project_id)}</a><span class="sub">${esc(roleIn(a.project_id)||(a.alloc?'Team member':'Stakeholder'))}</span></div>`).join('')||'<p class="empty">Not on a current project.</p>'}</div>
+ <div><div class="hd"><h2>Direct reports</h2></div>${reports.length?`<div class="tools">${reports.map(r=>plink(r.id)).join('')}</div>`:'<p class="empty">None.</p>'}</div></div></section>`};
+
+/* r5d: points key behind a button on Boards */
+afterR.push(()=>{if(view!=='board')return;const k=$('.ekey');if(!k)return;const t=$('#main .band .tools');if(t&&!t.querySelector('.keyb')){const b=document.createElement('button');b.className='keyb'+(document.body.classList.contains('showkey')?' on':'');b.type='button';b.textContent='Estimate key';b.onclick=()=>{document.body.classList.toggle('showkey');b.classList.toggle('on')};const add=t.querySelector('.pri');add?t.insertBefore(b,add):t.appendChild(b)}});
+afterR.push(()=>{document.body.dataset.view=view});
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
