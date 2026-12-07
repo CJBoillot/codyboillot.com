@@ -1410,6 +1410,24 @@ h3.ih .h2l svg{width:13px;height:13px}
 #ivpage .ivrel .ivkid>span:nth-of-type(3){flex:0 0 auto;margin-left:auto}
 #ivpage .ivrel .ivpc>.lnk{font-size:13px;margin-top:8px;text-decoration:none}
 
+.rmms .rml{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.rmadd{font-size:12.5px;text-decoration:none;padding:0}
+.rmm{cursor:pointer;z-index:2}.rmm:hover span{color:#fff}.rmm:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
+.rmm.k-event i,.rmk3 i.k-event{transform:none;border-radius:50%;border-color:#f472b6}
+.rmm.k-date i,.rmk3 i.k-date{transform:none;border-radius:2px;width:4px;height:14px;margin-top:2px;border:0;background:#fbbf24}
+.rmk3 i.k-milestone{transform:rotate(45deg);border:2px solid var(--a);background:#0a1124}
+.rmk3 i{width:10px;height:10px;display:inline-block;margin-right:7px;flex:none}
+#wpop.rmpop{width:320px;padding:14px}
+.rmf{display:flex;flex-direction:column;gap:10px}.rmf h4{margin:0;font-size:15px}
+.rmf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}
+.rmf input:not([type=radio]):not([type=checkbox]){padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-size:14px;color-scheme:dark}
+.rmk3{display:flex;gap:4px;border:1px solid var(--line);border-radius:9px;padding:3px}
+.rmk3 label{flex:1;flex-direction:row!important;align-items:center;justify-content:center;padding:6px 4px;border-radius:7px;cursor:pointer;color:var(--ink)!important;font-size:12.5px}
+.rmk3 label.on{background:var(--soft)}.rmk3 input{position:absolute;opacity:0;pointer-events:none}
+.rmf .rmdn{flex-direction:row!important;align-items:center;gap:8px;color:var(--ink)}
+.rmfb{display:flex;gap:6px;align-items:center}.rmdel{color:var(--r)}
+.rmk3 i.k-event{border:2px solid #f472b6;background:transparent}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3939,7 +3957,7 @@ function roadmapHTML(pid){const p=proj(pid);if(!p)return '';const eps=S.epics.fi
    <div class="rmt"><a href="${h}" class="rmbar ${done?'done':''} ${late?'late':''}" style="left:${X(a)}%;width:${W(a,Math.max(b,a+1))}%" title="${esc(x.title)}: ${esc(fmt(add(a)))} – ${esc(fmt(add(b)))}, ${st.pct}% of points done"><span style="width:${st.pct}%"></span></a><span class="rmd ${late?'late':''} ${+X(Math.max(b,a+1))>70?'lft':''}" style="${+X(Math.max(b,a+1))>70?`right:calc(${(100-+X(a)).toFixed(3)}% + 6px)`:`left:calc(${X(Math.max(b,a+1))}% + 6px)`}">${esc(fmt(add(a)))} – ${esc(fmt(add(b)))}${late?' · late':''}</span></div>
    <b class="rmn ${late?'late':''}">${done?'Done':st.pct+'%'}</b></div>`}).join('')}).join('');
  const lanes=[];const msl=[...ms].sort((a,b)=>a.due.localeCompare(b.due)).map(m=>{const x=+X(diff(m.due));let l=lanes.findIndex(v=>x-v>30);if(l<0){l=lanes.length;lanes.push(x)}else lanes[l]=x;return{m,l}});
- const mrow=ms.length?`<div class="rmr rmms" style="--ml:${Math.max(1,lanes.length)}"><div class="rml"><b>Milestones</b></div><div class="rmt">${msl.map(({m,l})=>{const d=diff(m.due),late=!m.done&&d<0;return `<span class="rmm ${m.done?'dn':''} ${late?'late':''} ${+X(d)>80?'rt':''}" style="left:${X(d)}%;top:${2+l*34}px" title="${esc(m.title)}: ${esc(fmt(m.due))}${m.done?' (done)':''}"><i></i><span>${esc(m.title)}<em>${esc(fmt(m.due))}</em></span></span>`}).join('')}</div><div class="rmn"></div></div>`:'';
+ const mrow=true?`<div class="rmr rmms" style="--ml:${Math.max(1,lanes.length)}"><div class="rml"><b>Milestones and dates</b><button class="lnk rmadd" data-rmadd="${esc(pid)}">+ Add date</button></div><div class="rmt">${msl.map(({m,l})=>{const d=diff(m.due),late=!m.done&&d<0&&(m.kind||'milestone')==='milestone';return `<span role="button" tabindex="0" data-rmm="${esc(m.id)}" class="rmm k-${m.kind||'milestone'} ${m.done?'dn':''} ${late?'late':''} ${+X(d)>80?'rt':''}" style="left:${X(d)}%;top:${2+l*34}px" title="${esc(RMK[m.kind||'milestone'])}: ${esc(m.title)}, ${esc(fmt(m.due))}${m.done?' (done)':''}${m.note?' · '+esc(m.note):''}. Click to edit"><i></i><span>${esc(m.title)}<em>${esc(fmt(m.due))}</em></span></span>`}).join('')}</div><div class="rmn"></div></div>`:'';
  return `<div class="rmap"><div class="rmg" aria-hidden="true">${grid}<i class="gt0" style="left:${X(0)}%"><span>Today ${esc(fmt(add(0)))}</span></i></div>
  <div class="rmr rmh"><div class="rml sub">Quarter</div><div class="rmt">${qs}</div><div class="rmn"></div></div>
  <div class="rmr rmh"><div class="rml sub">Month</div><div class="rmt">${mo}</div><div class="rmn"></div></div>
@@ -3963,7 +3981,7 @@ function needsModel(){const live=S.projects.filter(p=>p.phase!=='Closed'),ids=ne
  for(const p of live){if(p.rag==='R')G.off.push({sev:3,href:'#project-'+p.id,pid:p.id,t:`${p.name} is off track`,w:'Needs a recovery plan and a sponsor conversation'});
   else if(p.rag==='A')G.off.push({sev:2,href:'#project-'+p.id,pid:p.id,t:`${p.name} is at risk`,w:'Watch the schedule and the open risks'})}
  for(const e of S.epics){if(!ids.has(e.project_id))continue;const st=epicStats(e.id);if(st.pct<100&&diff(e.target)<0)G.off.push({sev:3,href:'#'+itemHash('epic',e.id),pid:e.project_id,t:`${e.key||'Epic'} ${e.title} is past its target`,w:`Target ${fmt(e.target)} · ${st.pct}% of points done`,d:e.target})}
- for(const m of S.milestones){if(!ids.has(m.project_id)||m.done)continue;if(diff(m.due)<0)G.off.push({sev:3,href:'#project-'+m.project_id,pid:m.project_id,t:`Overdue milestone: ${m.title}`,w:`Was due ${fmt(m.due)} · owner ${person(m.owner_id)}`,d:m.due})}
+ for(const m of S.milestones){if(!ids.has(m.project_id)||m.done||(m.kind&&m.kind!=='milestone'))continue;if(diff(m.due)<0)G.off.push({sev:3,href:'#project-'+m.project_id,pid:m.project_id,t:`Overdue milestone: ${m.title}`,w:`Was due ${fmt(m.due)} · owner ${person(m.owner_id)}`,d:m.due})}
  const od={};for(const t of S.tasks){if(!ids.has(t.project_id)||t.status==='Done'||!t.due)continue;if(diff(t.due)<0)(od[t.project_id]=od[t.project_id]||[]).push(t)}
  for(const pid in od){const ts=od[pid];G.off.push({sev:2,href:'#board',space:pid,pid,t:`${ts.length} overdue task${ts.length>1?'s':''} in ${sname(proj(pid))}`,w:ts.slice(0,3).map(t=>t.title).join(' · ')+(ts.length>3?' …':'')})}
  for(const r of S.raid){if(!ids.has(r.project_id)||r.status!=='open')continue;
@@ -4041,6 +4059,31 @@ const spaceNavY=spaceNav;spaceNav=function(tv){const h=spaceNavY(tv),i=h.indexOf
 afterR.push(()=>{if(view!=='todo'&&view!=='needs')return;const c=$('#chips');if(c){c.className='chips';c.innerHTML='';c.style.display='none'}});
 const fitChipsY=fitChips;fitChips=function(){if(S&&(view==='todo'||view==='needs'))return;fitChipsY()};
 
+
+/* r5a: add/edit milestones, events and key dates on the roadmap */
+const RMK={milestone:'Milestone',event:'Event',date:'Key date'};
+function rmForm(m,pid){const n=!m;m=m||{title:'',due:iso(new Date()),kind:'milestone',note:'',done:false};
+ return `<form class="rmf" data-rmf="${n?'':esc(m.id)}" data-pid="${esc(pid)}"><h4>${n?'Add to the roadmap':'Edit '+esc(RMK[m.kind||'milestone']).toLowerCase()}</h4>
+ <div class="rmk3">${Object.entries(RMK).map(([k,l])=>`<label class="${(m.kind||'milestone')===k?'on':''}"><input type="radio" name="kind" value="${k}" ${(m.kind||'milestone')===k?'checked':''}><i class="k-${k}"></i>${l}</label>`).join('')}</div>
+ <label>Name<input name="title" required maxlength="80" value="${esc(m.title)}" placeholder="e.g. Steering committee, UAT starts, Go-live"></label>
+ <label>Date<input name="due" type="date" required value="${esc(m.due)}"></label>
+ <label>Note (optional)<input name="note" maxlength="140" value="${esc(m.note||'')}" placeholder="Why this date matters"></label>
+ ${!n&&(m.kind||'milestone')==='milestone'?`<label class="rmdn"><input type="checkbox" name="done" ${m.done?'checked':''}> Reached</label>`:''}
+ <div class="rmfb">${n?'':`<button type="button" class="sm rmdel" data-rmdel="${esc(m.id)}">Delete</button>`}<span style="flex:1"></span><button type="button" class="sm" data-rmx>Cancel</button><button class="pri sm">${n?'Add':'Save'}</button></div></form>`}
+function rmRedraw(){const g=$('.pd-road .gantt');if(g&&curId)g.innerHTML=roadmapHTML(curId)}
+document.addEventListener('click',e=>{const t=e.target;
+ const a=t.closest('[data-rmadd]');if(a){e.preventDefault();e.stopImmediatePropagation();pop(a,rmForm(null,a.dataset.rmadd),'rmpop');return}
+ const m=t.closest('[data-rmm]');if(m){e.preventDefault();e.stopImmediatePropagation();const x=S.milestones.find(v=>v.id===m.dataset.rmm);if(x)pop(m,rmForm(x,x.project_id),'rmpop');return}
+ if(t.closest('[data-rmx]')){e.preventDefault();unpop();return}
+ const d=t.closest('[data-rmdel]');if(d){e.preventDefault();e.stopImmediatePropagation();const i=S.milestones.findIndex(v=>v.id===d.dataset.rmdel);if(i>=0){const x=S.milestones.splice(i,1)[0];Local.save();unpop();rmRedraw();toast('Removed: '+x.title)}return}
+ const k=t.closest('.rmk3 label');if(k){k.parentElement.querySelectorAll('label').forEach(l=>l.classList.toggle('on',l===k))}
+},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-rmm]')){e.preventDefault();e.target.click()}});
+document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('form.rmf');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
+ const v=Object.fromEntries(new FormData(f));if(!v.title.trim()||!v.due)return;const id=f.dataset.rmf;
+ if(id){const x=S.milestones.find(m=>m.id===id);if(x){x.title=v.title.trim();x.due=v.due;x.kind=v.kind;x.note=v.note.trim();x.done=!!v.done}toast('Saved')}
+ else{S.milestones.push({id:uid('m'),project_id:f.dataset.pid,title:v.title.trim(),due:v.due,kind:v.kind,note:v.note.trim(),done:false,owner_id:(PREF&&PREF.me)||''});toast(RMK[v.kind]+' added')}
+ Local.save();unpop();rmRedraw()},true);
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
