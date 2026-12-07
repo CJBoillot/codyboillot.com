@@ -207,13 +207,142 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none;-webkit
 .sp>.wmt{position:absolute;right:16px;top:14px}.sp .sph{padding-right:90px}
 .sp .sec,.sp .addsec,.sp .sph{position:relative}
 @media(max-width:700px){.kbx .lh.hasw .wm{width:120px;bottom:-24px}}
+/* round 3: density and new widgets */
+@media(min-width:901px){.mainw{padding:12px 22px 0}.ptitle{margin:10px 0 10px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.ptitle h1{font-size:28px}.ptitle p{font-size:14px;margin:0}
+ .wrap{padding:16px 18px}.band{padding-bottom:12px}h2{font-size:19px}.hd{margin-bottom:8px}}
+.chips{overflow:hidden;flex-wrap:nowrap}.chip{flex:1 1 0;min-width:0;justify-content:center;white-space:nowrap}.chip span{overflow:hidden;text-overflow:ellipsis}.chip[data-chip=""]{flex:none}
+.chip.on::after{content:"✓";font-weight:700;color:var(--teal);margin-left:2px}
+@media(max-width:900px){.chips{overflow-x:auto}.chip{flex:none}}
+.lnk{background:none;border:0;padding:0;min-height:0;color:var(--teal);font-size:inherit;text-decoration:underline;cursor:pointer}
+.homeg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);grid-template-rows:auto 1fr;gap:12px;align-items:start}.homeg .hero{grid-column:1;grid-row:1}.homeg .ibx{grid-column:2;grid-row:1/span 2;align-self:stretch}.homeg .nyou{grid-column:1;grid-row:2}
+@media(max-width:1100px){.homeg .hero,.homeg .ibx,.homeg .nyou{grid-column:1;grid-row:auto}}
+.hero .hd{align-items:flex-start}.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);align-items:center;justify-content:flex-end;max-width:60%}.lgd span{display:inline-flex;align-items:center;gap:5px}.lgd i{width:14px;height:3px;border-radius:2px;display:block}
+.burnw{margin:2px 0 6px}.burn{width:100%;height:auto;display:block;max-height:230px}.burn text{font:11px Inter,sans-serif;fill:var(--mut)}.burn .gl{stroke:rgba(255,255,255,.07)}.burn .today{stroke:var(--teal);stroke-width:1.5;stroke-dasharray:3 4}.burn .bl{cursor:pointer}.burn .bl:hover polyline{stroke-width:4.5}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px 9px;border-radius:14px;border:1px solid var(--line);background:var(--soft);min-height:0;text-align:center;border-top:3px solid var(--pc)}
+.tile:hover{border-color:var(--gl);background:var(--card)}.tile .tn{font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px}.tile .sub{font-size:12px}
+.inbox .ih{font-size:14px;display:flex;align-items:center;gap:8px;margin:0 0 6px;color:var(--ink)}.cnt{font-size:12px;color:var(--mut);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 8px}
+.apl,.agl{display:flex;flex-direction:column;gap:6px}
+.ap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:7px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}.ap .x{min-width:0}.ap .x b,.ap .x .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ap .x b{font-size:13px;font-weight:600}.ap .x .sub{font-size:12px}
+.apk{grid-column:1/-1;justify-self:start;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px;border-radius:6px;background:rgba(139,92,246,.18);color:#d2c2ff;white-space:nowrap}
+.apk.k-access{background:rgba(25,211,197,.15);color:#7ff0e6}.apk.k-change{background:rgba(255,193,77,.15);color:var(--a)}.apk.k-budget{background:rgba(255,93,93,.14);color:#ffb3b3}
+.apb{display:flex;gap:4px}.apb .sm{min-height:26px;padding:0 8px;font-size:12px}
+.srcs{margin-left:auto;display:flex;gap:4px}.src{min-height:24px!important;padding:0 8px!important;font-size:11px!important;border-radius:99px}.src.o::before,.src.gg::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#2f80ed}.src.gg::before{background:#ea4335}
+.ag{display:grid;grid-template-columns:44px 3px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px;line-height:1.3;border-radius:10px;background:none;border:1px solid transparent;text-align:left;min-height:0;width:100%;font-size:13px}
+button.ag:hover{border-color:var(--line);background:var(--soft)}.ag .tm{font-weight:600;font-variant-numeric:tabular-nums}.ag .bar{height:28px;border-radius:2px}.ag .x b{display:block;font-weight:600;font-size:13px}.ag .x .sub{font-size:11px}.ag.past{opacity:.5}
+.att2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;border-top:0}.att2 li{padding:7px 4px}.att2 .w{font-size:12px}.att2 .t{font-size:14px}.att2 .d{font-size:12px}
+@media(max-width:1100px){.homeg{grid-template-columns:minmax(0,1fr)}.att2{grid-template-columns:minmax(0,1fr)}.lgd{max-width:none;justify-content:flex-start}}
+/* projects */
+.prs{display:flex;flex-direction:column;gap:8px}
+.pr{border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:14px;background:var(--soft);overflow:hidden}.pr.open{background:var(--card)}
+.prh{display:grid;grid-template-columns:36px minmax(200px,2.2fr) 74px minmax(90px,1fr) minmax(80px,.9fr) minmax(130px,1.4fr) minmax(80px,.8fr) minmax(150px,1.6fr) 70px;gap:12px;align-items:center;padding:6px 12px;cursor:pointer;font-size:14px}
+.prh:hover{background:rgba(255,255,255,.03)}.prh .pn b{display:block;font-size:15px}.prh .pn .sub{font-size:12px}
+.pc2{display:block;min-width:0;line-height:1.35}.pc2>.sub:first-child{display:block;margin-bottom:2px}.pc2 .av{width:22px;height:22px;font-size:9px}.pc2 .sub{font-size:11px;text-transform:uppercase;letter-spacing:.04em}.pc2.n{text-align:right}.pc2 .el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.exp{width:32px;padding:0!important;display:grid;place-items:center}.exp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}.pr.open .exp svg{transform:rotate(90deg)}
+.prx{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr;gap:18px;padding:12px 16px 14px 60px;border-top:1px solid var(--line);font-size:14px}.prx h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.prx p{margin:0 0 6px}
+.mi{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:13px}.btnl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:34px;color:var(--ink);text-decoration:none;font-size:14px}
+.pfg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px;margin-bottom:12px}.pfg .fig{min-height:0}.heat div{min-height:44px}
+.hw summary{cursor:pointer}.hw ul{margin:10px 0 0;padding-left:18px;font-size:14px;columns:2}
+@media(max-width:1180px){.prh{grid-template-columns:36px minmax(0,1fr) 74px minmax(120px,1fr);row-gap:4px}.prh .pc2:not(.wide){display:none}.prx{grid-template-columns:1fr 1fr;padding-left:16px}.pfg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.prh{grid-template-columns:32px minmax(0,1fr) 64px}.prh .pc2{display:none}.prx{grid-template-columns:1fr}.hw ul{columns:1}}
+/* ceremonies */
+.msel{position:relative}.msel summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--gl);border-radius:10px;background:var(--soft);cursor:pointer;font-size:14px;white-space:nowrap}.msel summary::-webkit-details-marker{display:none}
+.msel summary svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}.msel[open] summary{border-color:var(--teal)}
+.mopts{position:absolute;z-index:12;top:calc(100% + 6px);left:0;min-width:260px;max-height:360px;overflow:auto;background:#101a36;border:1px solid var(--gl);border-radius:12px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+@media(max-width:900px){.mopts{position:fixed;left:16px;right:16px;top:auto;min-width:0;max-width:none;max-height:60vh}}
+.mopts .chk{padding:5px 6px;border-radius:8px;font-size:14px}.mopts .chk:hover{background:var(--soft)}.mrow{display:flex;justify-content:space-between;align-items:center;padding:0 4px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}.mdot{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+.cal .day{min-height:150px;padding:8px}.ev{padding:6px 8px;font-size:13px;margin-bottom:5px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cgc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);font-size:13px}.cgc p{margin:6px 0}.cgh{display:flex;justify-content:space-between;align-items:center;gap:8px}.cgh b{font-size:14px}
+.cgf{display:flex;flex-direction:column;gap:3px}.cgf i{font-style:normal;font-weight:600;color:var(--teal);margin-right:6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.N{background:var(--soft);color:var(--mut)}
+/* boards */
+.btools{margin-bottom:8px;gap:8px}.btools .chk{font-size:13px;gap:6px}.btools .chk input{width:16px;height:16px}.btools .seg button{min-height:30px}.btools input[type=search]{min-height:36px;width:150px;font-size:14px;padding:6px 10px}.btools .pri{min-height:36px;margin-left:auto}
+.segl{font-size:11px;color:var(--mut);padding:0 6px;align-self:center;text-transform:uppercase;letter-spacing:.05em}.seg button:disabled{opacity:.35;cursor:not-allowed}
+.ekey{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12px;color:var(--mut);margin:0 0 8px;padding:6px 10px;border:1px dashed var(--line);border-radius:10px}.ekey b{color:var(--ink);font-size:12px}.ekey i{font-style:normal;font-weight:700;color:#d2c2ff;margin-right:5px}.ekey em{font-style:normal;margin-left:auto}
+.pts.tee{min-width:30px;text-align:center;background:rgba(25,211,197,.14);color:#86f1e7;border-color:rgba(25,211,197,.35)}
+/* project dashboard */
+.pd-c .story summary b{font-size:14px}.pd-c .story summary{font-size:13px;padding:8px 10px}.pd-c .story .pill{font-size:11px}
+.phx>.wmt{display:none}.phx{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center}.phx h1{font-size:26px;margin:2px 0 4px}.sm2{font-size:14px;margin:0 0 8px;max-width:70ch}
+.phk{grid-template-columns:repeat(3,minmax(88px,1fr));margin:0;gap:8px 14px}.phk b{font-size:17px}
+.pdg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.pd-road{grid-column:span 4}.pd-risk{grid-column:span 2}.pd-c{grid-column:span 2;max-height:330px;overflow:auto}
+.pd-road,.pd-risk{max-height:360px;overflow:auto}
+.gantt{font-size:13px}.gi{margin:8px 0 2px;font-weight:600;font-size:13px}.gr{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,2fr) 42px;gap:10px;align-items:center;padding:3px 0}
+.gl2{display:flex;flex-direction:column;min-width:0}.gl2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.gl2 .sub{font-size:11px;display:flex;align-items:center;gap:4px}.gl2 .av{width:18px;height:18px;font-size:8px}
+.gt{position:relative;height:18px;background:rgba(255,255,255,.04);border-radius:9px}.gb{position:absolute;left:0;top:3px;height:12px;border-radius:6px;background:rgba(139,92,246,.25);overflow:hidden}.gb>span{display:block;height:100%;background:var(--grad)}.gb.done>span{background:#4da3ff}
+.gt i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--teal)}.gt em{position:absolute;top:-1px;font-style:normal;font-size:10px;color:var(--mut);transform:translateX(4px);white-space:nowrap}
+.h3s{font-size:13px;margin:12px 0 4px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.pd-c .li,.pd-risk .li{font-size:13px}
+@media(max-width:1180px){.pdg{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-road{grid-column:span 2}.pd-risk,.pd-c{grid-column:span 1}.phx{grid-template-columns:minmax(0,1fr) auto}.phk{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){.pdg{grid-template-columns:minmax(0,1fr)}.pd-road,.pd-risk,.pd-c{grid-column:auto;max-height:none}.phx{grid-template-columns:minmax(0,1fr)}.phx .bdg{display:none}.phk{grid-template-columns:repeat(3,minmax(0,1fr))}.gr{grid-template-columns:minmax(0,1fr) 40px}.gr .gt{grid-column:1/-1;grid-row:2}}
+/* work threads */
+.thr{display:flex;flex-direction:column;gap:6px}
+.tn{position:relative}.tnh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 8px;border-radius:10px;font-size:14px;min-height:36px}.tnh:hover{background:var(--soft)}
+.tn>.tnh .tt{font-weight:600}.tn .tt{color:var(--ink);text-decoration:none}
+.tg{width:22px;height:22px;min-height:0;padding:0;border-radius:6px;font-size:14px;line-height:1;display:grid;place-items:center;border:1px solid var(--gl);background:var(--soft);color:var(--lc)}
+.tnc{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px;margin-left:8px}
+.rail{min-height:0;padding:0;border:0;background:none;position:relative;cursor:pointer;width:22px}.rail::before{content:"";position:absolute;left:10px;top:0;bottom:6px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--lc) 45%,transparent)}.rail:hover::before{background:var(--lc);width:3px}
+.tnk{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wl2{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;color:var(--lc);background:color-mix(in srgb,var(--lc) 15%,transparent);border:1px solid color-mix(in srgb,var(--lc) 35%,transparent)}
+.hid{font-size:12px;color:var(--mut);font-style:italic}
+.mbar{width:70px;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;display:inline-block}.mbar i{display:block;height:100%;background:var(--grad)}
+.tk2{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;font-size:13px;cursor:pointer;flex-wrap:wrap}.tk2:hover{background:var(--soft)}.tk2 .tt{flex:1;min-width:160px}.tk2.dn .tt{text-decoration:line-through;color:var(--mut)}.tk2 .pill{font-size:11px}.tk2 .av{width:22px;height:22px;font-size:9px}
+.tnh .pill{font-size:11px}.tnh .av{width:24px;height:24px;font-size:9px}.wlgd{display:flex;gap:4px}
+/* org chart */
+.org{position:relative;height:calc(100vh - 300px);min-height:420px;overflow:hidden;border-radius:14px;background:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/22px 22px,rgba(0,0,0,.18);border:1px solid var(--line);cursor:grab;touch-action:none}.org.pan{cursor:grabbing}
+.orgi{position:absolute;left:0;top:0;transform-origin:0 0}.osv{position:absolute;left:0;top:0;overflow:visible}.ol{fill:none;stroke:#5d6b8e;stroke-width:2}.od{fill:none;stroke:#b18cff;stroke-width:2;stroke-dasharray:6 5;opacity:.85}
+.oc{position:absolute;display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:linear-gradient(180deg,#1a2650,#141d3d);border:1px solid var(--gl);color:var(--ink);text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:opacity .2s,border-color .2s}
+.oc:hover{border-color:var(--teal)}.oc.dim{opacity:.25}.oc.ov{border-color:rgba(255,93,93,.55)}.oc .on{display:flex;flex-direction:column;min-width:0;flex:1}.oc b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oc .sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opj{display:flex;gap:3px;align-items:center;margin-top:5px}.opj i{width:10px;height:10px;border-radius:3px;display:block}.opj em{font-style:normal;font-size:11px;color:var(--mut);margin-left:auto}
+.odt{position:absolute;right:8px;top:-9px;font-size:10px;padding:1px 6px;border-radius:99px;background:#2a1f4d;color:#cdb8ff;border:1px dashed #b18cff}
+.olg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.ocl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ocl .plc{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px}.ocl .plc span{display:flex;flex-direction:column}.ocl .sub{font-size:11px}
+/* raci */
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.raci td:first-child{white-space:nowrap;min-width:190px}.raci td:first-child b{font-weight:500}
+.rsec{border-left:4px solid var(--pc)!important}.rsec>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;flex-wrap:wrap}.rsec>summary::-webkit-details-marker{display:none}.rsec>summary b{font-size:16px}.rsec[open]>summary{margin-bottom:10px}
+.rsec>summary::after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .2s}.rsec:not([open])>summary::after{transform:rotate(-90deg)}
+.raci th,.raci td{padding:3px 4px;font-size:13px}.raci button{min-width:34px;min-height:26px;padding:0;font-size:12px}.raci thead .sub{font-size:11px}.raci .av{width:24px;height:24px;font-size:9px}
+.rk{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid transparent}
+.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}.rph{display:flex;gap:10px;align-items:center;margin-bottom:8px}.rph a{color:var(--ink);text-decoration:none}.rcnt{margin-left:auto;display:flex;gap:4px}
+.rpp{padding:6px 0;border-top:1px solid var(--line)}.rpa{display:flex;gap:8px;align-items:center;font-size:13px;padding:2px 0 2px 4px}
+/* raid */
+.rsec+.rsec{margin-top:10px}.rtc{display:flex;gap:6px;margin-left:8px}.rtc span{font-size:11px;color:var(--mut);padding:1px 7px;border:1px solid var(--line);border-radius:99px}.rsec>summary .pri{min-height:30px;font-size:13px}
+.rcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}.rcol{background:rgba(255,255,255,.02);border-radius:12px;padding:8px}.rcol h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);display:flex;gap:6px;align-items:center}
+.ri{position:relative;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);margin-bottom:6px;font-size:13px}.ri.done{opacity:.5}.rit{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.rit b{font-weight:600}.ri .sub{font-size:12px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ri .av{width:18px;height:18px;font-size:8px}.rin{margin-top:2px}
+.ric{min-height:24px!important;padding:0 8px!important;font-size:11px!important;margin-top:6px}
+@media(max-width:1000px){.rcols{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.rcols{grid-template-columns:minmax(0,1fr)}.org{height:65vh}}
+/* staffing: canvas frames */
+.spg{padding:14px;border-radius:16px;background:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1.2px) 0 0/22px 22px,rgba(0,0,0,.15);border:1px solid var(--line)}
+/* reports */
+.rcfg{margin-bottom:12px}
+.rdoc{max-width:860px;margin:0 auto;background:#f8f9fc;color:#1b2340;border-radius:16px;padding:44px 56px;box-shadow:0 20px 60px rgba(0,0,0,.4);font-size:15px;line-height:1.6}
+.rdoc header{border-bottom:3px solid;border-image:linear-gradient(90deg,#19d3c5,#8b5cf6) 1;padding-bottom:14px;margin-bottom:10px}.rdoc h1{font-size:30px;color:#0d1530;margin:4px 0}.rdoc .sub{color:#5b6580;font-size:13px}
+.rdk{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#0fb5a8,#7a48e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rdoc h2{font-size:17px;color:#0d1530;margin:22px 0 6px}.rdoc p{margin:0 0 6px}.rdoc table{font-size:13px;margin-top:6px}.rdoc th{color:#5b6580;border-bottom:2px solid #dfe3ee}.rdoc td{border-bottom:1px solid #e7eaf2;padding:6px 8px}
+.rst{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;background:#eef0f6}.r-Offtrack{background:#ffe1e1;color:#c0262d}.r-Atrisk{background:#fff1d1;color:#9a6a00}.r-Ontrack{background:#dcf7e6;color:#167a3e}.r-Delivered{background:#fff3cf;color:#8a6400}.r-Planning{background:#efe6ff;color:#6a3fc8}
+.info{max-width:1080px;margin:0 auto;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#0f1838,#0b1128 60%,#140f30);border:1px solid var(--gl);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ih1{display:flex;justify-content:space-between;align-items:center;padding:26px 32px;background:radial-gradient(600px 200px at 0 0,rgba(25,211,197,.25),transparent),radial-gradient(500px 220px at 100% 0,rgba(139,92,246,.3),transparent)}.ih1 h1{font-size:34px;margin:4px 0}.ih1 p{margin:0;color:var(--mut)}
+.ring{position:relative;width:120px;height:120px;display:grid;place-items:center;text-align:center}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring .rt{fill:none;stroke:rgba(255,255,255,.1);stroke-width:10}.ring .rv{fill:none;stroke:url(#ng);stroke-width:10;stroke-linecap:round}.ring b{font:700 34px/1 Outfit,sans-serif}.rgl{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;margin-left:-6px;writing-mode:vertical-rl;transform:rotate(180deg)}.tm2 b{font-size:12px}
+.ibadges{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;padding:6px 28px 10px}.ibadges>div{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.ibadges b{font-size:13px}.ibadges span{font-size:12px;color:var(--mut)}
+.inums{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}.inums>div{background:#0d1532;padding:16px 18px}.inums b{display:block;font:700 34px/1 Outfit,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.inums b.hot{background:linear-gradient(90deg,#ff5d5d,#ffc14d);-webkit-background-clip:text;background-clip:text}.inums small{font-size:18px}.inums span{font-size:12px;color:var(--mut)}
+.igrid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding:18px 24px}.ib{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}.ib h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:0 0 10px}
+.race{display:grid;grid-template-columns:120px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin-bottom:7px}.race div{height:10px;border-radius:9px;background:rgba(255,255,255,.06);overflow:hidden}.race i{display:block;height:100%;border-radius:9px}.race b{text-align:right}
+.tline{position:relative;height:120px;margin:0 6px}.tline::before{content:"";position:absolute;left:0;right:0;top:60px;height:2px;background:var(--grad);border-radius:2px}
+.tm2{position:absolute;top:0;width:110px;margin-left:-55px;text-align:center;font-size:11px}.tm2 i{position:absolute;left:50%;top:55px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}.tm2 b{display:block;color:var(--ink)}.tm2 span{color:var(--mut);display:block;line-height:1.2}.tm2[data-up="0"]{top:0}.tm2[data-up="1"]{top:74px}
+.tnow{position:absolute;top:64px;font-size:10px;font-style:normal;color:var(--teal);transform:translateX(-50%)}
+.iheat{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.iheat i{height:36px;border-radius:8px;display:grid;place-items:center;font:700 16px Outfit,sans-serif;font-style:normal}
+.ib.win{background:linear-gradient(135deg,rgba(61,220,132,.12),rgba(25,211,197,.06))}.ib.ask{background:linear-gradient(135deg,rgba(255,193,77,.12),rgba(139,92,246,.08))}.ib p{margin:0 0 4px}
+.info footer{padding:10px 28px 18px;font-size:11px;color:var(--mut)}
+@media(max-width:900px){.igrid{grid-template-columns:1fr}.inums{grid-template-columns:repeat(2,1fr)}.rdoc{padding:24px 20px}.ih1{flex-direction:column;gap:12px;align-items:flex-start}}
+@media print{body.printing .side,body.printing .topbar,body.printing .demo,body.printing #bnav,body.printing .rcfg,body.printing .ptitle,body.printing .band~.band,body.printing #more,body.printing .toast,body.printing .mainw>.band{display:none!important}
+ body.printing{background:#fff!important;padding:0!important}body.printing .app{display:block}body.printing .mainw{padding:0}body.printing .rdoc,body.printing .info{box-shadow:none;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="demo"><span>Demo data<span class="lgx">. Changes are saved only in this browser.</span><span class="smx">, saved in this browser only</span></span><button class="sm" id="btnReset2">Reset</button></div>
 <div class="app"><aside class="side"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d3c5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M17 2l13 7.5v15L17 32 4 24.5v-15z" fill="none" stroke="url(#lg)" stroke-width="4"/></svg><div><b>DCC</b><span>Delivery Command Center</span></div></div>
-<nav id="tabs" aria-label="Sections"></nav><div class="sidebtns"><button class="sm" id="btnTx">Paste transcript</button><button class="sm pri" id="btnReport"><span class="lgx">Weekly status report</span><span class="smx">Report</span></button></div></aside>
+<nav id="tabs" aria-label="Sections"></nav><div class="sidebtns"><button class="sm" id="btnTx">Paste transcript</button><button class="sm pri" id="btnReport"><span class="lgx">Generate a report</span><span class="smx">Report</span></button></div></aside>
 <div class="mainw"><div class="topbar"><div class="chips" id="chips" aria-label="Projects shown"></div></div>
 <main id="main"></main>
 
@@ -236,7 +365,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none;-webkit
 <script src="config.js" onerror="0"></script>
 <script>
 {
-const TABLES=['teams','people','assignments','projects','initiatives','epics','stories','milestones','tasks','raid','raci','meetings','updates','reports','systems','access','sections'];
+const TABLES=['teams','people','assignments','projects','initiatives','epics','stories','milestones','tasks','raid','raci','meetings','updates','reports','systems','access','sections','approvals'];
 const DATEF={projects:['start_date','end_date','last_update','sprint_start'],milestones:['due'],epics:['target'],access:['since'],tasks:['due'],raid:['due'],meetings:['date'],updates:['date'],reports:['date']};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -283,6 +412,7 @@ function seed(){
  u16:['Remote','Test automation, data validation','QA analyst for data loads and dashboards.','u5'],u14:['Cobalt Freight','Executive sponsor','Sponsor for the demand forecasting program.',''],
  u15:['Harbor Mutual Insurance','IT infrastructure','Owns client environments, access and change windows.',''],u17:['Northwind Outfitters','Finance leadership','Signs off the executive dashboards.','']};
  people.forEach(p=>{const f=PROF[p.id]||[];Object.assign(p,{location:f[0]||'',skills:f[1]||'',bio:f[2]||'',manager_id:f[3]||'',kind:p.team_id==='t7'?'Client':'Internal'})});
+ const DOT={u10:['u6'],u8:['u3'],u12:['u2'],u16:['u1'],u13:['u0'],u7:['u0']};people.forEach(p=>p.dotted=DOT[p.id]||[]);
  const NOTDOER=['u0','u11','u14','u15','u17','u13'];
  const pr=(id,color,name,client,owner_id,method,phase,rag,s,e,budget,spent,progress,lu,summary,sp)=>({id,color,name,client,owner_id,method,phase,rag,start_date:add(s),end_date:add(e),budget,spent,progress,last_update:add(lu),summary,sprint_len:14,sprint_start:add(MON+(sp?sp[0]:0)),sprint_base:sp?sp[1]:1,standup:sp?sp[2]:'10:00',sprint_goal:sp?sp[3]:''});
  const projects=[
@@ -361,11 +491,11 @@ function seed(){
  for(const t of tasks)if(projects.find(p=>p.id===t.project_id)?.rag==='D'){t.status='Done';t.in_sprint=false}
  const sections=[];for(const p of six(projects))SECN.forEach((n,i)=>sections.push({id:'s'+p.id+'_'+i,project_id:p.id,name:n,ord:i}));
  for(const a of assignments)a.section_id='s'+a.project_id+'_'+(TEAMSEC[people.find(p=>p.id===a.person_id)?.team_id]??0);
- return {teams,people,assignments:six(assignments),projects:six(projects),initiatives,epics,stories,milestones:six(milestones),tasks:six(tasks),raid:six(raid),raci:six(raci),meetings:six(meetings),updates:six(updates),reports:[],systems,access:six(access),sections};
+ return {teams,people,assignments:six(assignments),projects:six(projects),initiatives,epics,stories,milestones:six(milestones),tasks:six(tasks),raid:six(raid),raci:six(raci),meetings:six(meetings),updates:six(updates),reports:[],systems,access:six(access),sections,approvals:[{id:'ap1',kind:'change',project_id:'p3',title:'CR-014: add promo-calendar features',detail:'+$18k and +2 weeks · raised by Elena Ruiz',status:'pending'},{id:'ap2',kind:'time',project_id:null,title:'Timesheets for last week',detail:'9 people · 312 hours',status:'pending'},{id:'ap3',kind:'budget',project_id:'p1',title:'Reforecast Snowflake credits',detail:'+$6k compute through go-live',status:'pending'},{id:'ap4',kind:'report',project_id:'p2',title:'UAT sign-off pack for the sponsor',detail:'Ready to send to Northwind',status:'pending'},{id:'ap5',kind:'invoice',project_id:'p5',title:'Final milestone invoice',detail:'$14,400 · hypercare complete',status:'pending'}]};
 }
 
 /* Storage: localStorage for the standalone demo; a Supabase adapter switches on only if config.js provides keys. */
-const KEY='dcc-v8';let S,store;
+const KEY='dcc-v9';let S,store;
 const Local={name:'Sample data, saved in this browser only',
  async load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!saved||!saved.data||!TABLES.every(t=>Array.isArray(saved.data[t])))return seed();
@@ -463,72 +593,28 @@ function attention(ids){const out=[],ok=id=>ids.has(id);
 const nextM=pid=>S.milestones.filter(m=>m.project_id===pid&&!m.done).sort((a,b)=>a.due.localeCompare(b.due))[0];
 
 /* Shell */
-const VIEWS={home:'Home',portfolio:'Projects',meetings:'Ceremonies',board:'Boards',work:'Work',people:'People',staff:'Staffing',raci:'RACI',raid:'RAID',access:'Access',notes:'Meeting notes'};
-const PT={portfolio:['Projects','Health, earned value and milestones across the portfolio'],meetings:['Ceremonies','Every meeting your projects run, by week'],board:['Boards','Work in motion across people and projects'],work:['Work','Project › Initiative › Epic › Story › Task'],people:['People','Who works on what, and how loaded they are'],staff:['Staffing','Drag people onto projects and into roles. Totals update as you go'],raci:['RACI','Who is responsible, accountable, consulted and informed'],raid:['RAID','Risks, assumptions, issues and dependencies'],access:['Access','Who has, or still needs, which systems'],notes:['Meeting notes','Turn a transcript into decisions, actions and RAID items']};
-const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',portfolio:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/>',meetings:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',board:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',work:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3 3 0 0 1 0 6M17.5 14c2.5.5 4 2.6 4 5"/>',staff:'<circle cx="7" cy="7" r="3"/><path d="M2 16c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M9 19h3"/>',raci:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',raid:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',access:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'};
+const VIEWS={home:'Home',portfolio:'Projects',meetings:'Ceremonies',board:'Boards',work:'Work',people:'People',staff:'Staffing',raci:'RACI',raid:'RAID',access:'Access',notes:'Meeting notes',reports:'Reports'};
+const PT={portfolio:['Projects','Health, earned value and milestones across the portfolio'],meetings:['Ceremonies','Every meeting your projects run, by week'],board:['Boards','Work in motion across people and projects'],work:['Work','Project › Initiative › Epic › Story › Task'],people:['People','Who works on what, and how loaded they are'],staff:['Staffing','Drag people onto projects and into roles. Totals update as you go'],raci:['RACI','Who is responsible, accountable, consulted and informed'],raid:['RAID','Risks, assumptions, issues and dependencies'],access:['Access','Who has, or still needs, which systems'],notes:['Meeting notes','Turn a transcript into decisions, actions and RAID items'],reports:['Reports','A written status summary and an infographic, built from live data']};
+const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',portfolio:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/>',meetings:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',board:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',work:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3 3 0 0 1 0 6M17.5 14c2.5.5 4 2.6 4 5"/>',staff:'<circle cx="7" cy="7" r="3"/><path d="M2 16c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M9 19h3"/>',raci:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',raid:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',access:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
 let curId=null;
 function route(){const h=location.hash.slice(1);if(h.startsWith('project-')&&proj(h.slice(8))){view='project';curId=h.slice(8)}else if(h.startsWith('person-')&&pers(h.slice(7))){view='person';curId=h.slice(7)}else view=VIEWS[h]?h:'home'}
-let view='home',weekOff=0,showStand=false,groupBy='person',sprintOnly=false,bq='',showBl=false,sq='',raciPid=null,raidType='',heatSel=null,openPid=null,lastReport=null,notesPre=null,attAll=false;
+let view='home',weekOff=0,showStand=false,groupBy='project',sprintOnly=false,bq='',showBl=false,sq='',raciPid=null,raidType='',heatSel=null,openPid=null,lastReport=null,notesPre=null,attAll=false;
 const SEVC={3:'var(--r)',2:'var(--acc)',1:'var(--a)'};
 function render(){
  const vp=act(),ids=new Set(vp.map(p=>p.id)),att=attention(ids);
  const needP=new Set(att.filter(a=>a.sev>=2&&a.pid).map(a=>a.pid)).size;
- const head=view==='home'?`<div class="ptitle"><h1>${vp.length?`<span class="gnum">${needP} of ${vp.length}</span> projects need you this week`:'No projects selected'}</h1><p>Week of ${esc(fmt(add(MON)))}</p></div>`:PT[view]?`<div class="ptitle"><h1>${PT[view][0]}</h1><p>${PT[view][1]}</p></div>`:'<div style="height:14px"></div>';
- $('#chips').innerHTML=`<button class="chip ${sel.size?'':'on'}" data-chip="">All projects</button>`+S.projects.filter(p=>p.phase!=='Closed').map(p=>`<button class="chip ${sel.has(p.id)?'on':''}" data-chip="${esc(p.id)}"><i style="background:${esc(p.color)}"></i>${esc(p.name)}</button>`).join('');
+ const head=view==='home'?'<div style="height:12px"></div>':PT[view]?`<div class="ptitle"><h1>${PT[view][0]}</h1><p>${PT[view][1]}</p></div>`:'<div style="height:14px"></div>';
+ $('#chips').innerHTML=`<button class="chip ${sel.size?'':'on'}" data-chip="">All projects</button>`+S.projects.filter(p=>p.phase!=='Closed').map(p=>`<button class="chip ${sel.has(p.id)?'on':''}" data-chip="${esc(p.id)}" title="${esc(p.name)}" aria-pressed="${sel.has(p.id)}"><i style="background:${esc(p.color)};flex:none"></i><span>${esc(sname(p))}</span></button>`).join('');
  const tv=view==='project'?'portfolio':view==='person'?'people':view;$('#tabs').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<a href="#${k}" class="${tv===k?'on':''}" aria-label="${v}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${v}</span></a>`).join('');
  const BN=['home','portfolio','board','meetings'],ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`,inMore=!BN.includes(tv);
  $('#bnav').innerHTML=BN.map(k=>`<a href="#${k}" class="${tv===k?'on':''}">${ic(k)}<span>${k==='portfolio'?'Projects':k==='meetings'?'Meetings':VIEWS[k]}</span></a>`).join('')+`<button type="button" class="${inMore?'on':''}" data-more aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${inMore?esc(tv==='notes'?'Notes':VIEWS[tv]||'More'):'More'}</span></button>`;
  $('#moreg').innerHTML=Object.keys(VIEWS).filter(k=>!BN.includes(k)).map(k=>`<a href="#${k}" class="${tv===k?'on':''}" data-more-close>${ic(k)}${VIEWS[k]}</a>`).join('');
- $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
- if(view==='portfolio')drawTL(vp);if(view==='board')bindBoard();if(view==='staff')bindStaff();if(view==='notes')bindNotes();
+ $('#main').innerHTML=head+({home:vHome,portfolio:vPortfolio,work:vWork,meetings:vMeetings,board:vBoard,people:vPeople,staff:vStaff,access:vAccess,raci:vRaci,raid:vRaid,notes:vNotes,reports:vReports,project:()=>vProject(curId),person:()=>vPerson(curId)})[view](vp,ids,att);
+ if(view==='portfolio')drawTL(vp);if(view==='board')bindBoard();if(view==='people')bindOrg();if(view==='work'){const w=$('#wq');if(w)w.oninput=e=>{wq=e.target.value;const p=e.target.selectionStart;render();const n=$('#wq');n.focus();n.setSelectionRange(p,p)}}if(view==='staff')bindStaff();if(view==='notes')bindNotes();if(view==='reports')bindReports(vp,ids);
  $('#src').textContent='Data source: '+store.name+'. All names, clients and figures are fictional sample data.';
  if(openPid)drawer(openPid);
 }
 
-/* Home: calm. Four numbers, what needs you, and today's ceremonies. Everything else is one tab away. */
-function vHome(vp,ids,att){
- const c={G:0,A:0,R:0,D:0,P:0};vp.forEach(p=>c[p.rag]++);
- const note=pid=>S.updates.filter(x=>x.project_id===pid).sort((a,b)=>b.date.localeCompare(a.date))[0]?.note||'no update yet';
- const accN=S.access.filter(a=>ids.has(a.project_id)&&a.status!=='Granted').length,msW=S.milestones.filter(m=>ids.has(m.project_id)&&!m.done&&diff(m.due)>=0&&diff(m.due)<=7).length,keyW=weekMeetings(0,ids).flatMap(d=>d.list).filter(m=>m.type!=='standup').length;
- const worst=[...vp].filter(p=>p.rag!=='D').sort((a,b)=>evm(a).cpi-evm(b).cpi)[0],we=worst&&evm(worst);
- const brief=[`<b>${c.G+c.A+c.R} active (${c.G} on track, ${c.A} at risk, ${c.R} off track)${c.P?`, ${c.P} in planning`:''}${c.D?`, ${c.D} delivered`:''}.</b>`,...vp.filter(p=>p.rag==='R').map(p=>`<a href="#project-${esc(p.id)}">${esc(p.name)}</a> is off track: ${esc(note(p.id))}`),
-  we&&we.cpi<.95?`<a href="#project-${esc(worst.id)}">${esc(worst.name)}</a> is furthest over budget: CPI ${we.cpi.toFixed(2)}, forecast ${money(we.eac)} against ${money(we.bac)}.`:'Every project is within budget.',
-  `This week: ${msW} milestones due, ${keyW} key ceremonies, ${accN} access items open.`];
- const now=new Date(),hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
- let up=[];for(let i=0;i<14&&up.length<3;i++)up=up.concat(meetingsOn(add(i)).filter(m=>m.type!=='standup'&&(!m.project_id||ids.has(m.project_id))&&(i>0||m.time>=hm)));up=up.slice(0,3);
- const shown=attAll?att:att.slice(0,5);
- const list=[...vp].sort((a,b)=>'RAGPD'.indexOf(a.rag)-'RAGPD'.indexOf(b.rag)).map(p=>{const nm=nextM(p.id);return `<div class="row" data-p="${esc(p.id)}" tabindex="0"><div><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b> <span class="sub">${esc(p.client)}</span></div>${badge(p.rag,112)}<div class="sub">${nm?`Next: ${esc(nm.title)}, <span class="${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}</span>`:'No open milestones'}</div></div>`}).join('');
- return `<section class="band"><div class="wrap"><div class="brief"><h2>Briefing</h2><ul>${brief.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="grid2"><div><div class="hd"><h2>Needs you</h2><p>${att.filter(a=>a.sev>=2).length} need action · ${att.filter(a=>a.sev<2).length} more to keep an eye on</p></div>
- <ul class="att">${shown.length?shown.map(a=>`<li ${a.go?`data-go="${a.go}" data-gp="${esc(a.pid||'')}"`:`data-p="${esc(a.pid)}"`} tabindex="0"><span class="dot" style="background:${SEVC[a.sev]}"></span><div><div class="t">${esc(a.t)}</div><div class="w">${a.pid&&!a.go?esc(proj(a.pid)?.name)+' · ':''}${esc(a.w)}</div></div><span class="d ${a.late?'late':''}">${esc(fmt(a.d))}</span></li>`).join(''):'<li class="empty">Nothing needs you this week.</li>'}</ul>
- ${att.length>5?`<div style="margin-top:12px"><button class="sm" id="attMore">${attAll?'Show the top 5':'Show all '+att.length}</button></div>`:''}</div>
- <div><div class="hd"><h2>Next up</h2><p><a href="#meetings">All ceremonies</a></p></div>
- ${up.map(m=>evBtn(m).replace('<b>',`<b>${m.date===add(0)?'Today':esc(fmtD(m.date))}, `)).join('')||'<p class="empty">Nothing scheduled.</p>'}
- <p class="note">Daily standups are left out here. They are on the Ceremonies tab.</p></div></div>
- <div class="hd" style="margin-top:36px"><h2>Projects</h2><p><a href="#portfolio">Full portfolio</a></p></div><div class="cl">${list}</div></div></section>`}
-
-/* Portfolio */
-function vPortfolio(vp,ids){
- const rows=[...vp].sort((a,b)=>'RAGPD'.indexOf(a.rag)-'RAGPD'.indexOf(b.rag)||a.end_date.localeCompare(b.end_date)).map(p=>{const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.round(p.spent/p.budget*100)):0,st=-diff(p.last_update),sp=sprint(p);
-  return `<tr data-p="${esc(p.id)}" tabindex="0"><td><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b><div class="sub">${esc(p.client)}</div></td><td>${av(p.owner_id)} <span class="sub">${esc(first(p.owner_id))}</span></td><td>${esc(p.method)}<div class="sub">${esc(p.phase)}</div></td><td>${badge(p.rag,104)}</td>
-  <td><span class="sub">${p.progress}% done · ${burn}% spent</span><div class="meter"><i style="width:${p.progress}%"></i><u style="left:${burn}%"></u></div></td>
-  <td class="n">${p.rag==='P'?'<span class="sub">Not started</span>':`<span class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</span> / <span class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</span>`}</td>
-  <td>${sp?`Sprint ${sp.no} · day ${sp.day}/${sp.len}<div class="sub">${sp.dn}/${sp.tot} pts done</div>`:'<span class="sub">'+(p.method==='Kanban'?'Continuous flow':'Phase based')+'</span>'}</td>
-  <td>${nm?`${esc(nm.title)}<div class="sub ${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}, ${esc(rel(nm.due))}</div>`:'<span class="sub">None open</span>'}</td>
-  <td class="n ${st>7?'late':''}">${st<=0?'Today':st+'d ago'}</td></tr>`}).join('')||'<tr><td colspan="9" class="empty">No projects selected.</td></tr>';
- const open=S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open'&&r.type==='R');let h='<div></div><div class="lab">Low impact</div><div class="lab">Medium</div><div class="lab">High</div>';
- for(const l of [3,2,1]){h+=`<div class="lab">${['','Unlikely','Possible','Likely'][l]}</div>`;for(const i of [1,2,3]){const n=open.filter(r=>r.likelihood===l&&r.impact===i).length,s=l*i,k=s>=6?'R':s>=3?'A':'G';h+=`<div class="c ${k} ${heatSel===l+'-'+i?'on':''}" data-h="${l}-${i}" role="button" tabindex="0" aria-label="${n} risks">${n||''}</div>`}}
- const hs=heatSel?open.filter(r=>r.likelihood+'-'+r.impact===heatSel):open.filter(r=>score(r)>=6);
- return `<section class="band"><div class="wrap"><div class="hd"><h2>Portfolio</h2><div class="tools"><p>Click a project to post status and manage milestones</p><button class="sm" id="btnNew">New project</button></div></div>
- <div class="scroll"><table class="stack click"><thead><tr><th>Project</th><th>Lead</th><th>Method</th><th>Status</th><th>Progress vs budget</th><th class="n">CPI / SPI</th><th>Sprint</th><th>Next milestone</th><th class="n">Updated</th></tr></thead><tbody>${rows}</tbody></table></div>
- <p class="note">CPI and SPI are PMBOK earned-value indexes: below 1.00 means over budget or behind schedule. Earned value is percent complete times budget; planned value assumes even progress from start to end date. The orange tick on each meter is budget spent.</p></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap"><div class="hd"><h2>Milestones across projects</h2><p>Two weeks back, twelve ahead</p></div><div class="fig" id="tl"><svg id="tls" role="img" aria-label="Milestone timeline"></svg></div>
- <p class="note">Bars run from start to end date. Diamonds are milestones: hollow is done, red is overdue. The orange line is today.</p></div></section>
- <section class="band"><div class="wrap cols3"><div><div class="hd"><h2>Risk heatmap</h2><p>Open risks, likelihood by impact</p></div><div class="heat">${h}</div>
- <div style="margin-top:12px">${heatSel?'':'<div class="sub">High risks (score 6+). Click a cell for others.</div>'}${hs.map(r=>`<div class="li" data-p="${esc(r.project_id)}" style="cursor:pointer"><div class="x"><b>${esc(r.title)}</b><div class="sub">${esc(proj(r.project_id)?.name)} · ${esc(person(r.owner_id))} · ${r.notes?esc(r.notes):'<span class="late">No response yet</span>'}</div></div></div>`).join('')||'<div class="empty">No risks here.</div>'}</div></div>
- <div><div class="hd"><h2>How the flags work</h2></div><p style="margin-top:0">Every item in “Needs you this week” comes from a rule, so nothing depends on someone remembering to raise it:</p>
- <ul style="padding-left:18px;margin:0;font-size:15px"><li>Milestone or task overdue; milestone due in 7 days</li><li>Project off track, or CPI / SPI below 0.90</li><li>High risk with no response; critical issue; overdue dependency or risk review</li><li>No status update for 7+ days</li><li>Anyone booked over 100% across projects</li><li>RACI activity with no single Accountable or no Responsible</li><li>Access needed but not requested, waiting 5+ days, or still active after roll-off</li></ul></div>
- <div><div class="hd"><h2>Methods in play</h2></div>${['Scrum','Kanban','Hybrid'].map(k=>{const ps=vp.filter(p=>p.method===k);return ps.length?`<p style="margin:0 0 10px"><b>${k}</b> · ${ps.map(p=>esc(p.name)).join(', ')}</p>`:''}).join('')}
- <p class="note">Ceremonies and boards follow each project’s method: Scrum runs two-week sprints, Kanban runs continuous flow, hybrid projects run phase gates with a weekly sync.</p></div></div></section>`}
 let lastVP=[];
 function drawTL(vp){lastVP=[...vp].sort((a,b)=>a.end_date.localeCompare(b.end_date));$('#tl').style.height=(lastVP.length*36+44)+'px';tlro.disconnect();tlro.observe($('#tls'));paint()}
 function paint(){const tls=$('#tls');if(!tls)return;const W=tls.clientWidth,narrow=W<520,L=narrow?92:178,R=12,H=lastVP.length*36+44,d0=-14,d1=84,x=d=>L+(d-d0)/(d1-d0)*(W-L-R);if(W<50)return;
@@ -544,18 +630,6 @@ function paint(){const tls=$('#tls');if(!tls)return;const W=tls.clientWidth,narr
  tls.innerHTML=s}
 const tlro=new ResizeObserver(paint);
 
-/* Ceremonies */
-function vMeetings(vp,ids){const wk=weekMeetings(weekOff,ids);
- const all=wk.flatMap(d=>d.list),hrs=all.reduce((a,m)=>a+m.dur,0)/60,stand=all.filter(m=>m.type==='standup').length;
- const cad=vp.map(p=>{const sp=sprint(p);let nx=null;for(let i=0;i<28&&!nx;i++)nx=meetingsOn(add(i)).find(m=>m.project_id===p.id&&['planning','review','retro','sdr','phase','steer'].includes(m.type))||null;
-  return `<tr data-p="${esc(p.id)}" tabindex="0"><td><span class="ptag"><i style="background:${esc(p.color)}"></i></span> <b>${esc(p.name)}</b></td><td>${esc(p.method)}</td><td>${sp?`Sprint ${sp.no}, day ${sp.day} of ${sp.len}<div class="sub">Ends ${esc(fmt(sp.end))}</div>`:'<span class="sub">No sprints</span>'}</td><td>${esc(p.sprint_goal||'')}${sp?`<div class="meter"><i style="width:${sp.tot?sp.dn/sp.tot*100:0}%"></i></div><div class="sub">${sp.dn} of ${sp.tot} points done</div>`:''}</td><td>${nx?`${esc(mtitle(nx))}<div class="sub">${esc(fmtD(nx.date))}, ${esc(nx.time)}</div>`:'<span class="sub">None in 4 weeks</span>'}</td></tr>`}).join('');
- return `<section class="band"><div class="wrap"><div class="hd"><h2>Ceremonies, week of ${esc(fmt(add(MON+weekOff*7)))}</h2><p>${all.length} meetings · ${hrs.toFixed(1)} hours · ${sel.size?sel.size+' selected project'+(sel.size>1?'s':''):'all projects'}</p></div>
- <div class="tools" style="margin-bottom:14px"><button class="sm" data-wk="-1">Previous week</button><button class="sm" data-wk="0">This week</button><button class="sm" data-wk="1">Next week</button>
- <label class="chk"><input type="checkbox" id="stand" ${showStand?'checked':''}> Show daily standups (${stand})</label></div>
- <div class="cal">${wk.map(d=>{const l=d.list.filter(m=>showStand||m.type!=='standup'),ns=d.list.filter(m=>m.type==='standup').length;return `<div class="day ${d.ds===add(0)?'today':''}"><h3>${esc(fmtD(d.ds))}</h3>${l.map(evBtn).join('')||'<p class="sub">No key ceremonies</p>'}${!showStand&&ns?`<p class="sub">+ ${ns} standups</p>`:''}</div>`}).join('')}</div>
- <p class="note">Use the project chips at the top to see one, several or all projects. Click a meeting for its purpose, attendees and a place to turn its transcript into notes.</p></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap"><div class="hd"><h2>Cadence and sprint health</h2><p>Where each project is in its cycle</p></div>
- <div class="scroll"><table class="stack click"><thead><tr><th>Project</th><th>Method</th><th>Sprint</th><th>Sprint goal</th><th>Next key ceremony</th></tr></thead><tbody>${cad}</tbody></table></div></div></section>`}
 function findMeeting(id){if(!id)return null;const[a,b,c]=id.split('~');if(c&&CER[b])return meetingsOn(c).find(m=>m.id===id);if(a==='pf')return meetingsOn(b).find(m=>m.id===id);return S.meetings.find(m=>m.id===id)}
 function meetingModal(id){const m=findMeeting(id);if(!m)return;const p=proj(m.project_id),c=CER[m.type];
  modal(`<div class="hd"><div><div class="sub">${esc(fmtD(m.date))} · ${esc(m.time)} · ${m.dur} min</div><h2>${esc(mtitle(m))}</h2></div><button class="sm" data-close>Close</button></div>
@@ -567,27 +641,6 @@ function meetingModal(id){const m=findMeeting(id);if(!m)return;const p=proj(m.pr
 /* Boards */
 const COLS=['Backlog','To do','In progress','Review','Done'];
 const BCOLS=['To do','In progress','Review','Done'],CCOL={Backlog:'#6b7896','To do':'#98a6c2','In progress':'#19d3c5',Review:'#8b5cf6',Done:'#3ddc84'};
-const capOf=u=>Math.max(3,Math.round(alloc(u)/100*13));
-function vBoard(vp,ids){
- const cols=showBl?['Backlog',...BCOLS]:BCOLS;
- const ts=S.tasks.filter(t=>ids.has(t.project_id)&&cols.includes(t.status)&&(!sprintOnly||t.in_sprint)&&(!bq||(t.title+' '+person(t.assignee_id)).toLowerCase().includes(bq)));
- const open=l=>l.filter(t=>t.status!=='Done'),pts=l=>l.reduce((a,t)=>a+(+t.points||0),0),wip=l=>l.filter(t=>t.status==='In progress').length;
- const bar=(load,cap,unit)=>{const ov=load>cap;return `<div class="wl"><div class="wlb"><i class="${ov?'r':''}" style="width:${Math.min(100,cap?load/cap*100:0)}%"></i></div><span class="sub ${ov?'late':''}" style="white-space:nowrap">${load} / ${cap} ${unit}</span></div>`};
- let lanes;
- if(groupBy==='project')lanes=vp.map(p=>{const l=ts.filter(t=>t.project_id===p.id);return {k:p.id,l,h:`<div class="lt"><span class="pdot" style="background:${esc(p.color)};color:${esc(p.color)};margin:0"></span><div style="min-width:0"><a href="#project-${esc(p.id)}">${esc(p.name)}</a><div class="sub">${esc(p.client||'')}</div></div></div><div class="sub">${l.length} tasks · ${pts(open(l))} open pts</div>${wm(p.rag)}`,cls:'hasw',st:`--sc:${SCOL[p.rag]}`}});
- else if(groupBy==='person')lanes=S.people.filter(p=>p.kind!=='Client'&&p.team_id!=='t7').map(p=>{const l=ts.filter(t=>t.assignee_id===p.id),w=wip(l),allT=S.tasks.filter(t=>t.assignee_id===p.id&&t.status!=='Done'&&t.status!=='Backlog'&&ids.has(t.project_id)),cap=capOf(p.id);return {k:p.id,l,has:l.length||S.assignments.some(a=>a.person_id===p.id&&ids.has(a.project_id)&&+a.alloc>0),h:`<div class="lt">${av(p.id,1)}<div style="min-width:0"><a href="#person-${esc(p.id)}">${esc(p.name)}</a><div class="sub">${esc(p.role)}</div></div></div>${w>3?`<span class="wipf">Over WIP limit · ${w} in progress</span>`:''}${bar(pts(allT),cap,'pts')}`}}).filter(x=>x.has);
- else lanes=S.teams.filter(t=>t.id!=='t7').map(tm=>{const ps=S.people.filter(p=>p.team_id===tm.id),l=ts.filter(x=>pers(x.assignee_id)?.team_id===tm.id),cap=ps.reduce((a,p)=>a+capOf(p.id),0);return {k:tm.id,l,h:`<div class="lt"><span class="av lg" style="background:${TEAMC[tm.id]}">${esc(ini(tm.name))}</span><div style="min-width:0"><b>${esc(tm.name)}</b><div class="sub">${ps.length} people</div></div></div><div class="avs">${ps.slice(0,6).map(p=>av(p.id)).join('')}</div>${bar(pts(open(l)),cap,'pts')}`}}).filter(x=>x.l.length);
- const card=t=>{const late=t.status!=='Done'&&diff(t.due)<0,p=proj(t.project_id);return `<div class="kc dg ${late?'late':''}" data-kind="task" data-t="${esc(t.id)}" tabindex="0" aria-label="${esc(t.title)}, ${esc(t.status)}"><div class="kt"><span class="pdot" style="background:${esc(p?.color)};color:${esc(p?.color)}"></span><span>${esc(t.title)}</span></div>${groupBy==='project'?'':`<div class="kp">${esc(p?.name)}</div>`}<div class="km"><span class="pts">${+t.points||0} pts</span>${late?`<span class="sub late" style="font-size:12px">Due ${esc(fmt(t.due))}</span>`:''}${groupBy==='person'?'':av(t.assignee_id)}</div></div>`};
- const tot=c=>ts.filter(t=>t.status===c).length;
- return `<section class="band"><div class="tools" style="margin-bottom:14px"><div class="seg">${[['project','By project'],['person','By person'],['team','By team']].map(([k,v])=>`<button class="sm ${groupBy===k?'on':''}" data-grp="${k}">${v}</button>`).join('')}</div>
- <input type="search" id="bq" placeholder="Search tasks or people" value="${esc(bq)}" aria-label="Search tasks"><label class="chk"><input type="checkbox" id="spo" ${sprintOnly?'checked':''}> Current sprint only</label><label class="chk"><input type="checkbox" id="sbl" ${showBl?'checked':''}> Show backlog</label><button class="pri" id="addT">Add task</button></div>
- <div class="wrap" style="padding:14px"><div class="kscroll"><div class="kbx" style="--n:${cols.length}"><div class="corner sub" style="align-self:end;padding:4px 6px">${lanes.length} ${groupBy==='person'?'people':groupBy==='team'?'teams':'projects'}</div>${cols.map(c=>`<div class="ch">${c==='Done'?`<img src="status/done.png" alt="" width="22" height="22" style="margin:-4px 0">`:`<span class="cd" style="background:${CCOL[c]}"></span>`}${c}<span class="cnt">${tot(c)}</span></div>`).join('')}
- ${lanes.map(l=>`<div class="lh ${l.cls||''}" style="${l.st||''}">${l.h}</div>`+cols.map(c=>`<div class="cell dz" data-accept="task" data-col="${c}" data-lane="${esc(l.k)}">${l.l.filter(t=>t.status===c).map(card).join('')}</div>`).join('')).join('')}</div></div>
- ${lanes.length?'':'<p class="empty">No tasks match.</p>'}</div>
- <p class="note">Drag a card to change its status${groupBy==='person'?', or drop it in another person’s row to reassign it':''}. On a phone, press and hold a card, then drag. Click a card to edit it. Red cards are past due. The workload bar compares open points with each person’s capacity from their allocation.</p></section>`}
-function bindBoard(){
- $('#bq').oninput=e=>{bq=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const n=$('#bq');n.focus();n.setSelectionRange(p,p)};
- $('#spo').onchange=e=>{sprintOnly=e.target.checked;render()};$('#sbl').onchange=e=>{showBl=e.target.checked;render()};$('#addT').onclick=()=>taskModal()}
 /* Staffing */
 const secs=pid=>S.sections.filter(x=>x.project_id===pid).sort((a,b)=>(a.ord||0)-(b.ord||0));
 const secOf=a=>{const l=secs(a.project_id);return l.some(x=>x.id===a.section_id)?a.section_id:l[0]?.id};
@@ -595,7 +648,7 @@ function vStaff(vp,ids){
  const cl=p=>p.team_id==='t7'||p.kind==='Client';
  const pool=S.people.filter(p=>!sq||(p.name+' '+p.role).toLowerCase().includes(sq)).sort((a,b)=>cl(a)-cl(b)||S.teams.findIndex(t=>t.id===a.team_id)-S.teams.findIndex(t=>t.id===b.team_id));
  const pc=p=>{const a=alloc(p.id),ov=a>100;return `<div class="spc dg" data-kind="person" data-su="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}, ${a}% booked">${av(p.id)}<div class="pn"><b>${esc(p.name)}</b><div class="sub">${esc(p.role)}</div></div>${cl(p)?'<span class="sub" style="font-size:12px">Client</span>':`<div class="pl"><span class="sub ${ov?'late':''}" style="font-size:12px">${a}%</span><div class="wlb"><i class="${ov?'r':''}" style="width:${Math.min(100,a)}%"></i></div></div>`}</div>`};
- const mc=a=>{const p=pers(a.person_id);if(!p)return '';const ov=alloc(p.id)>100;return `<div class="mc dg ${ov?'ov':''}" data-kind="person" data-sa="${esc(a.id)}" data-u="${esc(p.id)}" tabindex="0" title="${esc(p.role)}${ov?' · booked '+alloc(p.id)+'% in total':''}">${av(p.id)}<span>${esc(p.name)}</span>${cl(p)?'':`<span class="al ${ov?'late':''}">${+a.alloc||0}%</span>`}</div>`};
+ const mc=a=>{const p=pers(a.person_id);if(!p)return '';const ov=alloc(p.id)>100;return `<div class="mc dg ${ov?'ov':''}" data-kind="person" data-sa="${esc(a.id)}" data-u="${esc(p.id)}" tabindex="0" title="${esc(p.role)}${p.manager_id?' · reports to '+esc(person(p.manager_id)):''}${(p.dotted||[]).length?' · dotted line to '+esc(p.dotted.map(person).join(', ')):''}${ov?' · booked '+alloc(p.id)+'% in total':''}">${av(p.id)}<span>${esc(p.name)}</span>${cl(p)?'':`<span class="al ${ov?'late':''}">${+a.alloc||0}%</span>`}</div>`};
  const panel=p=>{const as=S.assignments.filter(a=>a.project_id===p.id),fte=as.reduce((x,a)=>x+(+a.alloc||0),0);
   return `<div class="wrap sp hasw" style="--sc:${SCOL[p.rag]}">${wm(p.rag)}<div class="sph"><span class="pdot" style="background:${esc(p.color)};color:${esc(p.color)};margin:0"></span><div style="flex:1;min-width:0"><a href="#project-${esc(p.id)}"><b>${esc(p.name)}</b></a><div class="sub">${esc(p.client||'')} · ${as.length} people · ${(fte/100).toFixed(1)} FTE</div></div></div>
   ${secs(p.id).map(sc=>{const ms=as.filter(a=>secOf(a)===sc.id);return `<div class="sec dz" data-accept="person" data-sec="${esc(sc.id)}" data-pid="${esc(p.id)}"><div class="sech"><input class="secn" data-secn="${esc(sc.id)}" value="${esc(sc.name)}" aria-label="Section name, click to rename"><span class="sub" style="font-size:12px">${ms.length}</span>${ms.length?'':`<button class="sm" data-secdel="${esc(sc.id)}" aria-label="Remove section ${esc(sc.name)}" title="Remove empty section">✕</button>`}</div>${ms.length?`<div class="secb">${ms.map(mc).join('')}</div>`:'<div class="dzh">Drop people here</div>'}</div>`}).join('')}
@@ -662,44 +715,10 @@ function taskModal(id){const t=S.tasks.find(x=>x.id===id)||{id:uid('t'),project_
  if(id)$('#tdel').onclick=()=>{closeAll();del('tasks',id);toast('Task deleted')}}
 
 /* Team */
-function vPeople(vp,ids){const wk=weekMeetings(0,ids).flatMap(d=>d.list);
- const teamRows=S.teams.map(t=>{const ps=S.people.filter(p=>p.team_id===t.id),ts=S.tasks.filter(x=>ids.has(x.project_id)&&x.status!=='Done'&&ps.some(p=>p.id===x.assignee_id));const avg=ps.length?Math.round(ps.reduce((a,p)=>a+alloc(p.id),0)/ps.length):0;
-  return `<tr><td><span class="av" style="background:${TEAMC[t.id]}">${esc(ini(t.name))}</span> <b>${esc(t.name)}</b></td><td class="n">${ps.length}</td><td class="n">${ts.length}</td><td class="n">${ts.reduce((a,x)=>a+(+x.points||0),0)}</td><td class="n ${avg>100?'late':''}">${avg}%</td></tr>`}).join('');
- const cards=S.people.filter(p=>p.kind!=='Client').filter(p=>!sel.size||S.assignments.some(a=>a.person_id===p.id&&ids.has(a.project_id))).map(p=>{const as=S.assignments.filter(a=>a.person_id===p.id),tot=alloc(p.id),ts=S.tasks.filter(t=>t.assignee_id===p.id&&t.status!=='Done'&&ids.has(t.project_id)),
-  mh=wk.filter(m=>attendees(m).includes(p.id)).reduce((a,m)=>a+m.dur,0)/60,ip=ts.filter(t=>t.status==='In progress').length,ro=S.raid.filter(r=>r.owner_id===p.id&&r.status==='open'&&ids.has(r.project_id)).length;
-  return `<div class="pc"><div class="h">${av(p.id,1)}<div><a href="#person-${esc(p.id)}"><b>${esc(p.name)}</b></a><div class="sub">${esc(p.role)} · ${esc(S.teams.find(t=>t.id===p.team_id)?.name)}</div></div></div>
-  <div class="sub" style="display:flex;justify-content:space-between"><span>Allocation</span><span class="${tot>100?'late':''}">${tot}%</span></div><div class="meter"><i style="width:${Math.min(100,tot)}%;background:${tot>100?'var(--r)':'var(--ink)'}"></i></div>
-  <div style="margin-top:10px">${as.map(a=>`<div style="display:flex;justify-content:space-between;font-size:14px">${ptag(a.project_id)}<span class="sub">${a.alloc}%</span></div>`).join('')}</div>
-  <div class="kv"><div><b>${ts.length}</b>Open tasks</div><div><b class="${ip>3?'late':''}">${ip}</b>In progress</div><div><b>${ro}</b>RAID owned</div><div><b>${mh.toFixed(1)}h</b>Ceremonies</div></div>
-  ${ts.length?`<details style="margin-top:10px"><summary class="sub">Their tasks</summary>${ts.map(t=>`<div class="li" style="font-size:14px"><div class="x">${esc(t.title)}<div class="sub">${esc(t.status)} · ${esc(fmt(t.due))} · ${esc(proj(t.project_id)?.name)}</div></div></div>`).join('')}</details>`:''}</div>`}).join('');
- return `<section class="band"><div class="wrap"><div class="hd"><h2>People</h2><p>Everyone on the delivery side: engineers, analysts, design, QA, delivery and leadership. Click a name for their profile.</p></div><div class="pcards">${cards}</div>
- <h3 style="margin:28px 0 8px">Client stakeholders</h3><div class="tools">${S.people.filter(p=>p.kind==='Client'&&(!sel.size||S.assignments.some(a=>a.person_id===p.id&&ids.has(a.project_id)))).map(p=>`<span class="plc">${plink(p.id)}<span class="sub">${esc(p.role)}</span></span>`).join('')||'<span class="sub">None on the selected projects.</span>'}</div></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap"><div class="hd"><h2>By team</h2></div><div class="scroll"><table class="stack"><thead><tr><th>Team</th><th class="n">People</th><th class="n">Open tasks</th><th class="n">Open points</th><th class="n">Avg allocation</th></tr></thead><tbody>${teamRows}</tbody></table></div></div></section>`}
-
 /* RACI */
 const RNEXT={'':'R',R:'A',A:'C',C:'I',I:''};
-function vRaci(vp){if(!vp.some(p=>p.id===raciPid))raciPid=vp[0]?.id;const p=proj(raciPid);if(!p)return '<section class="band"><div class="wrap"><p class="empty">Select a project.</p></div></section>';
- const ppl=[...new Set(S.assignments.filter(a=>a.project_id===p.id).map(a=>a.person_id))];const rows=S.raci.filter(r=>r.project_id===p.id);
- return `<section class="band"><div class="wrap"><div class="hd"><h2>RACI matrix</h2><p>Click a cell to cycle R, A, C, I, blank</p></div>
- <div class="tools" style="margin-bottom:14px"><select id="rp" aria-label="Project">${vp.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
- <span class="sub"><b>R</b> Responsible: does the work · <b>A</b> Accountable: the one owner who signs off · <b>C</b> Consulted · <b>I</b> Informed</span></div>
- <div class="scroll"><table class="raci"><thead><tr><th>Activity</th>${ppl.map(u=>`<th style="text-align:center"><a href="#person-${esc(u)}" style="text-decoration:none">${av(u)}<div class="sub" style="text-decoration:underline">${esc(first(u))}</div></a></th>`).join('')}<th>Check</th></tr></thead>
- <tbody>${rows.map(r=>{const c=raciCheck(r);return `<tr><td><b>${esc(r.activity)}</b></td>${ppl.map(u=>{const v=r.roles[u]||'';return `<td class="x"><button class="sm ${v?'r'+v:''}" data-rc="${esc(r.id)}" data-ru="${esc(u)}" aria-label="${esc(person(u))}: ${v||'none'}">${v||'·'}</button></td>`}).join('')}<td class="${c?'late':''}" style="white-space:nowrap">${c||'OK'}</td></tr>`}).join('')}</tbody></table></div>
- <form class="tools" id="ra" style="margin-top:12px"><input name="a" placeholder="Add an activity" required aria-label="New activity"><button>Add</button></form>
- <p class="note">Each activity should have exactly one Accountable and at least one Responsible. Gaps show up on Home as items to check.</p></div></section>`}
-
 /* RAID */
-const RT={R:'Risk',A:'Assumption',I:'Issue',D:'Dependency'};
-function vRaid(vp,ids){const all=S.raid.filter(r=>ids.has(r.project_id)),list=all.filter(r=>!raidType||r.type===raidType).sort((a,b)=>(a.status>b.status)-(a.status<b.status)||rate(b)-rate(a)||a.due.localeCompare(b.due));
- const ratingCell=r=>r.type==='R'?`<span class="pill ${score(r)>=6?'R':score(r)>=3?'A':'G'}">${score(r)} / 9</span>`:r.type==='I'?`<span class="pill ${r.severity>=3?'R':r.severity===2?'A':'G'}">${['','Low','Medium','High'][r.severity]||''}</span>`:'';
- return `<section class="band"><div class="wrap"><div class="hd"><h2>RAID log</h2><p>Risks, assumptions, issues and dependencies across ${sel.size?'the selected':'all'} projects</p></div>
- <div class="seg" style="margin-bottom:14px"><button class="sm ${raidType?'':'on'}" data-rt="">All (${all.filter(r=>r.status==='open').length} open)</button>${Object.entries(RT).map(([k,v])=>`<button class="sm ${raidType===k?'on':''}" data-rt="${k}">${v}s (${all.filter(r=>r.type===k&&r.status==='open').length})</button>`).join('')}</div>
- <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Item</th><th>Project</th><th>Owner</th><th>Rating</th><th>Response / notes</th><th>Date</th><th></th></tr></thead>
- <tbody>${list.map(r=>{const late=r.status==='open'&&diff(r.due)<0;return `<tr class="${r.status==='closed'?'done':''}"><td>${RT[r.type]}</td><td><b>${esc(r.title)}</b></td><td>${ptag(r.project_id)}</td><td>${av(r.owner_id)} <span class="sub">${esc(first(r.owner_id))}</span></td><td>${ratingCell(r)}</td><td>${r.notes?esc(r.notes):(r.type==='R'?'<span class="late">No response yet</span>':'')}</td><td class="${late?'late':''}" style="white-space:nowrap">${esc(fmt(r.due))}<div class="sub">${r.type==='R'?'review':r.type==='D'?'needed by':r.type==='A'?'validate by':'resolve by'}</div></td><td>${r.status==='open'?`<button class="sm" data-close-raid="${esc(r.id)}">Close</button>`:'Closed'}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Nothing logged.</td></tr>'}</tbody></table></div>
- <h3 style="margin-top:24px">Log an item</h3><form class="f" id="rf"><div class="r"><label>Type<select name="type">${Object.entries(RT).map(([k,v])=>`<option value="${k}" ${raidType===k?'selected':''}>${v}</option>`).join('')}</select></label><label>Project<select name="project_id">${vp.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label><label>Owner<select name="owner_id">${S.people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label></div>
- <label>Description<input name="title" required></label><div class="r"><label>Likelihood (risks)<select name="likelihood"><option value="1">Unlikely</option><option value="2" selected>Possible</option><option value="3">Likely</option></select></label><label>Impact or severity<select name="impact"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></label><label>Date<input name="due" type="date" value="${add(7)}"></label></div>
- <label>Response / notes<input name="notes"></label><div><button class="pri">Add to RAID log</button></div></form></div></section>`}
-
+const RT={R:'Risk',A:'Assumption',I:'Issue',D:'Dependency'},RTP={R:'Risks',A:'Assumptions',I:'Issues',D:'Dependencies'};
 /* Meeting notes from transcripts. Rule-based: runs in the browser with no backend or keys. */
 const SAMPLE=`Kenji Watanabe: Okay, let's start the sprint review for demand forecasting. Elena, can you walk us through what's done?
 Elena Ruiz: We finished the feature store for weather and promotions. The ERP extract is still blocked by the client's change freeze.
@@ -794,44 +813,6 @@ const lvl=t=>`<span class="lv">${t}</span>`;
 const storyBlock=s=>`<details class="story"><summary><span class="x"><b>${esc(s.title)}</b><span class="sub"> · ${esc(S.epics.find(e=>e.id===s.epic_id)?.title||'')} · ${ptsOf(s.id)} pts</span></span>${stPill(stOf(s.id))}</summary>
  ${tasksOf(s.id).map(t=>`<div class="li tk"><div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub ${t.status!=='Done'&&diff(t.due)<0?'late':''}">${esc(t.status)} · ${+t.points||0} pt · due ${esc(fmt(t.due))}</div></div>${plink(t.assignee_id,false)}</div>`).join('')||'<p class="sub">No tasks yet.</p>'}</details>`;
 
-/* Project dashboard */
-function vProject(pid){const p=proj(pid);if(!p)return'<section class="band"><div class="wrap"><p class="empty">Project not found.</p></div></section>';
- const e=evm(p),sp=sprint(p),u=S.updates.filter(x=>x.project_id===pid).sort((a,b)=>b.date.localeCompare(a.date))[0];
- const team=S.assignments.filter(a=>a.project_id===pid),cli=team.filter(a=>pers(a.person_id)?.kind==='Client'),own=team.filter(a=>pers(a.person_id)?.kind!=='Client');
- const raid=S.raid.filter(r=>r.project_id===pid&&r.status==='open').sort((a,b)=>rate(b)-rate(a));
- const ms=S.milestones.filter(m=>m.project_id===pid&&!m.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);
- const eps=S.epics.filter(x=>x.project_id===pid),s0=diff(p.start_date),s1=Math.max(diff(p.end_date),...eps.map(x=>diff(x.target)))+5,X=d=>Math.max(0,Math.min(100,(d-s0)/(s1-s0)*100));
- const road=S.initiatives.filter(i=>i.project_id===pid).map(i=>`<h3 style="margin:22px 0 4px">${lvl('Initiative')} ${esc(i.title)}</h3>`+eps.filter(x=>x.initiative_id===i.id).sort((a,b)=>a.target.localeCompare(b.target)).map(x=>{const st=epicStats(x.id),late=st.pct<100&&diff(x.target)<0;
-   return `<div class="rm"><div>${lvl('Epic')} <b>${esc(x.title)}</b><div class="sub">${st.ss.length} ${st.ss.length===1?'story':'stories'} · ${st.dn} of ${st.tot} points · ${plink(x.owner_id)} · target <span class="${late?'late':''}">${esc(fmt(x.target))}</span></div></div>
-   <div class="trk"><span class="bar" style="width:${X(diff(x.target))}%"><span style="width:${st.pct}%"></span></span><i style="left:${X(0)}%"></i></div><b class="n ${late?'late':''}">${st.pct}%</b></div>`}).join('')).join('')||'<p class="empty">No initiatives yet.</p>';
- const ss=S.stories.filter(s=>s.project_id===pid),cur=ss.filter(s=>sp?inSprint(s.id):['In progress','To do'].includes(stOf(s.id))),back=ss.filter(s=>!cur.includes(s)&&stOf(s.id)!=='Done'),done=ss.filter(s=>!cur.includes(s)&&stOf(s.id)==='Done');
- const loose=S.tasks.filter(t=>t.project_id===pid&&!t.story_id&&t.status!=='Done');
- const tot=cur.reduce((a,s)=>a+ptsOf(s.id),0),dn=cur.reduce((a,s)=>a+donePts(s.id),0);
- const tm=a=>`<div class="li">${plink(a.person_id)}<span class="x sub">${esc(pers(a.person_id)?.role)}</span>${a.alloc?`<span class="sub">${a.alloc}%</span>`:''}</div>`;
- return `<section class="band"><div class="wrap"><p class="sub" style="margin:0 0 10px"><a href="#portfolio">All projects</a></p>
- <div class="phd"><div><div class="sub">${esc(p.client)} · ${esc(p.method)} · ${esc(p.phase)} phase</div><h1 style="font-size:clamp(28px,3.6vw,40px);margin:4px 0 8px">${esc(p.name)}</h1><p style="margin:0;max-width:62ch">${esc(p.summary)}</p></div>${badge(p.rag,150)}</div>
- <div class="tools" style="margin-top:16px"><button class="pri" data-drawer="${esc(pid)}">Post status update</button><button data-jp="${esc(pid)}" data-jump="board">Board</button><button data-jp="${esc(pid)}" data-jump="raid">RAID log</button><button data-jp="${esc(pid)}" data-jump="raci">RACI</button><button data-jp="${esc(pid)}" data-jump="meetings">Ceremonies</button><button data-jp="${esc(pid)}" data-jump="access">Access</button></div>
- <div class="kv" style="margin-top:20px"><div><b>${p.progress}%</b>Complete</div><div><b class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</b>CPI (cost)</div><div><b class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</b>SPI (schedule)</div><div><b>${money(e.eac)}</b>Forecast vs ${money(e.bac)}</div><div><b>${esc(fmt(p.end_date))}</b>Ends ${esc(rel(p.end_date))}</div><div><b>${sp?'Sprint '+sp.no:esc(p.method)}</b>${sp?`Day ${sp.day} of ${sp.len}`:'No sprints'}</div></div></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap grid2"><div><div class="hd"><h2>Status</h2><p>${u?'Updated '+esc(fmt(u.date)):''}</p></div>
-  ${u?`<div class="li">${badge(u.rag,84)}<div class="x">${esc(u.note)}<div class="sub">${esc(fmt(u.date))}</div></div></div>`:'<p class="empty">No update yet.</p>'}
-  <h3 style="margin:18px 0 6px">Coming up</h3>${ms.map(m=>`<div class="li"><div class="x">${esc(m.title)}<div class="sub ${diff(m.due)<0?'late':''}">${esc(fmt(m.due))}, ${esc(rel(m.due))} · ${esc(person(m.owner_id))}</div></div></div>`).join('')||'<p class="sub">No open milestones.</p>'}
-  <h3 style="margin:18px 0 6px">Top RAID items</h3>${raid.slice(0,4).map(r=>`<div class="li"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span><div class="x">${esc(r.title)}<div class="sub">${plink(r.owner_id)} · ${r.notes?esc(r.notes):'<span class="late">No response yet</span>'}</div></div></div>`).join('')||'<p class="sub">Nothing open.</p>'}</div>
- <div><div class="hd"><h2>Team</h2><p>${own.length} on the delivery team · ${cli.length} client contacts</p></div>${own.map(tm).join('')}
-  ${cli.length?`<h3 style="margin:18px 0 6px">Client</h3>${cli.map(tm).join('')}`:''}</div></div></section>
- <section class="band"><div class="wrap"><div class="hd"><h2>Roadmap</h2><p>Initiatives and epics. Bars run from project start to each epic’s target; the dark fill is points done; the orange tick is today.</p></div>${road}</div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap grid2"><div><div class="hd"><h2>${sp?`This sprint`:'In flight'}</h2><p>${sp?`Sprint ${sp.no} ends ${esc(fmt(sp.end))}`:''}</p></div>
-  ${sp&&p.sprint_goal?`<p style="margin:0 0 8px"><b>Goal:</b> ${esc(p.sprint_goal)}</p>`:''}<div class="sub">${dn} of ${tot} points done</div><div class="meter" style="margin-bottom:12px"><i style="width:${tot?dn/tot*100:0}%"></i></div>
-  ${cur.map(storyBlock).join('')||'<p class="empty">Nothing in flight.</p>'}${loose.length?`<h3 style="margin:16px 0 6px">Tasks not linked to a story</h3>${loose.map(t=>`<div class="li tk"><div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)} · due ${esc(fmt(t.due))}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}`:''}</div>
- <div><div class="hd"><h2>Backlog</h2><p>${back.length} ${back.length===1?'story':'stories'} · ${back.reduce((a,s)=>a+ptsOf(s.id),0)} points</p></div>${back.map(storyBlock).join('')||'<p class="empty">Backlog is empty.</p>'}
-  ${done.length?`<h3 style="margin:16px 0 6px;display:flex;align-items:center;gap:10px">${badge('X',56)} Done</h3>${done.map(storyBlock).join('')}`:''}</div></div></section>`}
-
-/* Work breakdown across projects */
-function vWork(vp){return `<section class="band"><div class="wrap"><div class="hd"><h2>Work breakdown</h2><p>Project › Initiative › Epic › Story › Task. Click to open each level.</p></div>
- ${vp.map(p=>{const ins=S.initiatives.filter(i=>i.project_id===p.id),loose=S.tasks.filter(t=>t.project_id===p.id&&!t.story_id);
-  return `<details class="tree" open><summary>${lvl('Project')} <a href="#project-${esc(p.id)}"><b>${esc(p.name)}</b></a> ${badge(p.rag,72)}<span class="sub">${pl(ins.length,'initiative')} · ${pl(S.epics.filter(x=>x.project_id===p.id).length,'epic')} · ${pl(S.stories.filter(x=>x.project_id===p.id).length,'story','stories')} · ${pl(S.tasks.filter(x=>x.project_id===p.id).length,'task')}</span></summary>
-  ${ins.map(i=>`<details open><summary>${lvl('Initiative')} <b>${esc(i.title)}</b></summary>${S.epics.filter(x=>x.initiative_id===i.id).map(x=>{const st=epicStats(x.id);return `<details><summary>${lvl('Epic')} <b>${esc(x.title)}</b>${st.pct>=100?badge('X',52):''}<span class="sub">${st.pct}% · ${pl(st.ss.length,'story','stories')} · target ${esc(fmt(x.target))}</span></summary>${st.ss.map(s=>`<details><summary>${lvl('Story')} ${esc(s.title)} ${stPill(stOf(s.id))}<span class="sub">${ptsOf(s.id)} pts</span></summary>${tasksOf(s.id).map(t=>`<div class="li tk">${lvl('Task')}<div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)} · ${+t.points||0} pt · due ${esc(fmt(t.due))}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}</details>`).join('')}</details>`}).join('')}</details>`).join('')}
-  ${loose.length?`<details><summary>${lvl('Unplanned')} ${loose.length} tasks not linked to a story</summary>${loose.map(t=>`<div class="li tk"><div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}</details>`:''}</details>`}).join('')}</div></section>`}
-
 /* Profile page */
 function vPerson(id){const p=pers(id);if(!p)return'<section class="band"><div class="wrap"><p class="empty">Person not found.</p></div></section>';
  const as=S.assignments.filter(a=>a.person_id===id),tot=alloc(id),ts=S.tasks.filter(t=>t.assignee_id===id&&t.status!=='Done').sort((a,b)=>a.due.localeCompare(b.due)),rd=S.raid.filter(r=>r.owner_id===id&&r.status==='open'),ac=S.access.filter(a=>a.person_id===id);
@@ -919,11 +900,346 @@ function newProject(){const o=S.people.map(x=>`<option value="${esc(x.id)}">${es
   for(const a of ['Planning and backlog','Build','Testing and acceptance','Client status reporting','Change requests']){const dm=a.includes('Client')||a.includes('Change');await put('raci',{id:uid('c'),project_id:id,activity:a,roles:f.owner_id==='u0'?{u0:'A'}:{[f.owner_id]:dm?'R':'A',u0:dm?'A':'C'}},true)}
   render();drawer(id)}}
 
+/* ===== Shared helpers (round 3) ===== */
+const SHORTN={p1:'Claims platform',p2:'Exec KPI dashboards',p3:'AI forecasting',p4:'Data strategy',p5:'Finance close',p6:'Data governance',p7:'Customer 360'};
+const sname=p=>p?(SHORTN[p.id]||(p.name.length>22?p.name.slice(0,21)+'…':p.name)):'';
+const PREF=(()=>{try{return JSON.parse(localStorage.getItem('dcc-pref')||'{}')}catch(e){return{}}})();
+const savePref=()=>{try{localStorage.setItem('dcc-pref',JSON.stringify(PREF))}catch(e){}};
+let apAll=false,estMode=PREF.est||'pts',bpeople=new Set(),openMs='',pexp=new Set(),raciMode='project',raidOpen=new Set();
+const TEE=n=>n<=1?'XS':n<=2?'S':n<=3?'M':n<=5?'L':n<=8?'XL':'XXL';
+const est=n=>estMode==='tee'?TEE(+n||0):`${+n||0} pts`;
+const ESTKEY={pts:[['1','Trivial, a config change or a quick fix'],['2','Small and well understood'],['3','Typical story, a few days'],['5','Sizeable, some unknowns'],['8','Large, consider splitting'],['13','Too big, split before the sprint']],
+ tee:[['XS','Under half a day (1 pt)'],['S','About a day (2 pts)'],['M','Two to three days (3 pts)'],['L','About a week (5 pts)'],['XL','More than a week, split it (8 pts)']]};
+const estKey=()=>`<div class="ekey"><b>${estMode==='tee'?'T-shirt sizes':'Story points'}</b>${ESTKEY[estMode].map(([k,v])=>`<span><i>${k}</i>${v}</span>`).join('')}<em>${estMode==='tee'?'Sizes map to points so velocity still adds up.':'Points measure relative effort, not hours.'}</em></div>`;
+/* multi-select dropdown. g = group key; opts = [[value,label,colorOrNull]]; set = current Set (empty means all) */
+const msel=(g,label,opts,set)=>{const n=set.size,txt=!n?'All':n===1?esc(opts.find(o=>set.has(o[0]))?.[1]||'1 selected'):n+' selected';
+ return `<details class="msel" data-msg="${g}" ${openMs===g?'open':''}><summary><span class="sub">${label}</span> <b>${txt}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="mopts"><div class="mrow"><button type="button" class="sm" data-msall="${g}">All</button>${n?`<span class="sub">${n} of ${opts.length}</span>`:''}</div>${opts.map(([v,l,c])=>`<label class="chk"><input type="checkbox" data-msv="${g}" value="${esc(v)}" ${set.has(v)?'checked':''}>${c?`<i class="mdot" style="background:${esc(c)}"></i>`:''}${esc(l)}</label>`).join('')}</div></details>`};
+const projOpts=()=>S.projects.filter(p=>p.phase!=='Closed').map(p=>[p.id,p.name,p.color]);
+const pplOpts=()=>S.people.filter(p=>p.team_id!=='t7').map(p=>[p.id,p.name,null]);
+const msSet=g=>g==='proj'?sel:bpeople;
+
+/* ===== Burndown hero chart ===== */
+function burnSeries(p){const s=diff(p.start_date),e=diff(p.end_date),pr=Math.max(1,p.progress),k={R:1.45,A:1.2,G:1}[p.rag]||1,span=Math.max(1,-s);
+ const rem=d=>{if(d<=s)return 100;const f=Math.min(1,(d-s)/span);const w=Math.sin((d+p.id.charCodeAt(1)*7)/5)*1.4*(f<1?1:0);return Math.max(0,Math.min(100,100-pr*Math.pow(f,k)+w))};
+ const v=pr/span,fin=Math.round((100-pr)/v);return{s,e,rem,fin}}
+function burnSVG(vp){const live=vp.filter(p=>['G','A','R'].includes(p.rag));if(!live.length)return '<p class="empty">No active projects selected.</p>';
+ const W=820,H=250,L=40,R=14,T=12,B=30,ser=live.map(p=>({p,...burnSeries(p)}));
+ const x0=-56,x1=Math.min(160,Math.max(28,...ser.map(z=>Math.max(z.e,z.fin)))+6);const X=d=>L+(d-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-v/100)*(H-T-B);
+ let g='';for(const v of [0,25,50,75,100])g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
+ const step=x1-x0>120?28:14;for(let d=Math.ceil(x0/step)*step;d<=x1;d+=step)g+=`<text x="${X(d)}" y="${H-8}" text-anchor="middle">${d===0?'Today':esc(fmt(add(d)))}</text>`;
+ g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" class="today"/>`;
+ for(const z of ser){const c=z.p.color;let pts=[];for(let d=Math.max(x0,z.s);d<=0;d+=2)pts.push(`${X(d).toFixed(1)},${Y(z.rem(d)).toFixed(1)}`);
+  const r0=z.rem(0),fe=Math.min(x1,z.fin),fv=z.fin>x1?r0*(1-(x1)/(z.fin)):0,late=z.fin>z.e;
+  g+=`<g class="bl" data-p="${esc(z.p.id)}"><title>${esc(z.p.name)}: ${Math.round(100-r0)}% done. At the current pace it finishes ${esc(fmt(add(z.fin)))} vs planned ${esc(fmt(add(z.e)))}.</title>
+  <polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="${X(0)}" y1="${Y(r0)}" x2="${X(fe)}" y2="${Y(fv)}" stroke="${c}" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>
+  <circle cx="${X(0)}" cy="${Y(r0)}" r="5" fill="${c}" stroke="#0a1124" stroke-width="2"/>
+  ${z.e<=x1?`<path d="M${X(z.e)} ${Y(0)-7}l6 7-6 7-6-7z" fill="#0a1124" stroke="${c}" stroke-width="2"/>`:''}
+  ${z.fin<=x1?`<circle cx="${X(z.fin)}" cy="${Y(0)}" r="4" fill="${late?'var(--r)':c}"/>`:''}</g>`}
+ return `<svg class="burn" viewBox="0 0 ${W} ${H}" role="img" aria-label="Burndown of remaining work for each active project">${g}</svg>`}
+
+/* ===== Notifications: approvals + today's calendar ===== */
+const CALX=[['08:30',30,'1:1 with Rachel Moore','Outlook'],['12:00',45,'Lunch and learn: Snowflake cost controls','Google'],['15:30',30,'Cobalt Freight sponsor check-in','Outlook'],['17:00',30,'Hiring panel: senior data engineer','Google']];
+function todayAgenda(ids){const ds=add(0),ms=meetingsOn(ds).filter(m=>m.type!=='standup'&&(!m.project_id||ids.has(m.project_id))&&attendees(m).includes('u0')).map(m=>({t:m.time,d:m.dur,title:mtitle(m),src:'DCC',m:m.id,c:proj(m.project_id)?.color}));
+ const own=[0,6].includes(today().getDay())?[]:CALX.map(([t,d,title,src])=>({t,d,title,src}));return [...ms,...own].sort((a,b)=>a.t.localeCompare(b.t))}
+const APK={access:'Access',change:'Change request',time:'Timesheets',budget:'Budget',report:'Report sign-off',invoice:'Invoice'};
+function approvals(ids){const acc=S.access.filter(a=>ids.has(a.project_id)&&a.status==='Requested').map(a=>({id:'acc:'+a.id,kind:'access',title:`${sysName(a.system_id)} access for ${person(a.person_id)}`,detail:`${sname(proj(a.project_id))} · waiting ${Math.max(0,-diff(a.since))} days`,pid:a.project_id}));
+ const ap=S.approvals.filter(a=>a.status==='pending'&&(!a.project_id||ids.has(a.project_id))).map(a=>({id:a.id,kind:a.kind,title:a.title,detail:`${a.project_id?sname(proj(a.project_id))+' · ':''}${a.detail}`,pid:a.project_id}));
+ return [...ap,...acc]}
+function inbox(ids){const ap=approvals(ids),ag=todayAgenda(ids),now=new Date(),hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+ return `<div class="inbox"><div class="hd" style="margin-bottom:8px"><h2>Your inbox</h2><p>${esc(fmtD(add(0)))}</p></div>
+ <h3 class="ih">Needs your approval <span class="cnt">${ap.length}</span></h3>
+ <div class="apl">${(apAll?ap:ap.slice(0,4)).map(a=>`<div class="ap"><span class="apk k-${a.kind}">${APK[a.kind]}</span><div class="x"><b>${esc(a.title)}</b><div class="sub">${esc(a.detail)}</div></div><div class="apb"><button class="sm pri" data-apv="${esc(a.id)}" data-ok="1" aria-label="Approve ${esc(a.title)}" title="Approve">✓</button><button class="sm" data-apv="${esc(a.id)}" data-ok="0" aria-label="Decline ${esc(a.title)}" title="Decline">✕</button></div></div>`).join('')||'<p class="empty">You are all caught up.</p>'}${ap.length>4?`<button class="lnk" id="apMore" style="font-size:13px;align-self:flex-start">${apAll?'Show fewer':'Show all '+ap.length}</button>`:''}</div>
+ <h3 class="ih" style="margin-top:14px">Today <span class="cnt">${ag.length}</span><span class="srcs"><button class="sm src o" data-cal="Outlook" title="Connected in v2">Outlook</button><button class="sm src gg" data-cal="Google" title="Connected in v2">Google</button></span></h3>
+ <div class="agl">${ag.map(e=>`<${e.m?'button':'div'} class="ag ${e.t<hm&&e.src!=='DCC'?'past':''}" ${e.m?`data-m="${esc(e.m)}"`:''}><span class="tm">${esc(e.t)}</span><span class="bar" style="background:${e.c||(e.src==='Outlook'?'#2f80ed':'#ea4335')}"></span><span class="x"><b>${esc(e.title)}</b><span class="sub">${e.d} min · ${e.src==='DCC'?'Ceremony':e.src}</span></span></${e.m?'button':'div'}>`).join('')||'<p class="empty">Nothing on your calendar today.</p>'}</div></div>`}
+
+/* ===== Home ===== */
+function vHome(vp,ids,att){
+ const c={G:0,A:0,R:0,D:0,P:0};vp.forEach(p=>c[p.rag]++);
+ const live=vp.filter(p=>['G','A','R'].includes(p.rag));
+ const tiles=[...vp].sort((a,b)=>'RAGPD'.indexOf(a.rag)-'RAGPD'.indexOf(b.rag)).map(p=>{const z=['G','A','R'].includes(p.rag)?burnSeries(p):null,late=z&&z.fin>z.e+7;
+  return `<button class="tile" data-p="${esc(p.id)}" style="--pc:${esc(p.color)}">${badge(p.rag,66)}<span class="tn"><i></i>${esc(sname(p))}</span><span class="sub">${p.rag==='P'?'Starts '+esc(fmt(p.start_date)):p.rag==='D'?'Delivered':p.progress+'% done'}${z?` · <span class="${late?'late':''}">${late?'late ~'+(z.fin-z.e)+'d':'on pace'}</span>`:''}</span></button>`}).join('');
+ const shown=attAll?att:att.slice(0,4);
+ return `<section class="band"><div class="homeg">
+ <div class="wrap hero"><div class="hd"><div><h2>Portfolio pulse</h2><p class="sub" style="margin:2px 0 0">${c.G+c.A+c.R} active · <span style="color:var(--g)">${c.G} on track</span> · <span style="color:var(--a)">${c.A} at risk</span> · <span style="color:var(--r)">${c.R} off track</span>${c.P?` · ${c.P} planning`:''}${c.D?` · ${c.D} delivered`:''}</p></div>
+  <div class="lgd">${live.map(p=>`<span><i style="background:${esc(p.color)}"></i>${esc(sname(p))}</span>`).join('')}<span class="lk"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg>forecast</span><span class="lk"><svg width="12" height="12"><path d="M6 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>planned end</span></div></div>
+  <div class="burnw">${burnSVG(vp)}</div>
+  <div class="tiles">${tiles||'<p class="empty">No projects selected.</p>'}</div></div>
+ <div class="wrap ibx">${inbox(ids)}</div>
+ <div class="wrap nyou"><div class="hd"><h2>Needs you</h2><p>${att.filter(a=>a.sev>=2).length} need action · ${att.filter(a=>a.sev<2).length} to keep an eye on${att.length>4?` · <button class="lnk" id="attMore">${attAll?'Show fewer':'Show all '+att.length}</button>`:''}</p></div>
+ <ul class="att att2">${shown.length?shown.map(a=>`<li ${a.go?`data-go="${a.go}" data-gp="${esc(a.pid||'')}"`:`data-p="${esc(a.pid)}"`} tabindex="0"><span class="dot" style="background:${SEVC[a.sev]}"></span><div><div class="t">${esc(a.t)}</div><div class="w">${a.pid&&!a.go?esc(sname(proj(a.pid)))+' · ':''}${esc(a.w)}</div></div><span class="d ${a.late?'late':''}">${esc(fmt(a.d))}</span></li>`).join(''):'<li class="empty">Nothing needs you this week.</li>'}</ul></div></div></section>`}
+
+/* ===== Projects ===== */
+function prow(p){const nm=nextM(p.id),e=evm(p),burn=p.budget?Math.min(100,Math.round(p.spent/p.budget*100)):0,st=-diff(p.last_update),sp=sprint(p),o=pexp.has(p.id);
+ const u=S.updates.filter(x=>x.project_id===p.id).sort((a,b)=>b.date.localeCompare(a.date))[0],ms=S.milestones.filter(m=>m.project_id===p.id&&!m.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3),rd=S.raid.filter(r=>r.project_id===p.id&&r.status==='open').sort((a,b)=>rate(b)-rate(a)).slice(0,3),team=S.assignments.filter(a=>a.project_id===p.id);
+ return `<div class="pr ${o?'open':''}" style="--pc:${esc(p.color)}"><div class="prh" data-p="${esc(p.id)}" tabindex="0">
+ <button class="sm exp" data-pexp="${esc(p.id)}" aria-expanded="${o}" aria-label="${o?'Collapse':'Expand'} ${esc(p.name)}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+ <div class="pn"><b>${esc(p.name)}</b><span class="sub">${esc(p.client)}</span></div>${badge(p.rag,74)}
+ <div class="pc2"><span class="sub">Lead</span>${av(p.owner_id)} ${esc(first(p.owner_id))}</div>
+ <div class="pc2"><span class="sub">${esc(p.method)}</span>${esc(p.phase)}</div>
+ <div class="pc2 wide"><span class="sub">${p.progress}% done · ${burn}% spent</span><div class="meter"><i style="width:${p.progress}%;background:var(--grad)"></i><u style="left:${burn}%"></u></div></div>
+ <div class="pc2"><span class="sub">CPI / SPI</span>${p.rag==='P'?'<span class="sub">Not started</span>':`<span class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</span> / <span class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</span>`}</div>
+ <div class="pc2 wide"><span class="sub">Next milestone</span>${nm?`<span class="el">${esc(nm.title)}</span> <span class="sub ${diff(nm.due)<0?'late':''}">${esc(fmt(nm.due))}</span>`:'<span class="sub">None open</span>'}</div>
+ <div class="pc2 n"><span class="sub">Updated</span><span class="${st>7?'late':''}">${st<=0?'Today':st+'d ago'}</span></div></div>
+ ${o?`<div class="prx"><div><h4>Latest status</h4><p>${u?esc(u.note):'No update yet.'}</p>${sp?`<p class="sub">Sprint ${sp.no}, day ${sp.day} of ${sp.len} · ${sp.dn} of ${sp.tot} pts done</p>`:''}</div>
+ <div><h4>Milestones</h4>${ms.map(m=>`<div class="mi"><span>${esc(m.title)}</span><span class="sub ${diff(m.due)<0?'late':''}">${esc(fmt(m.due))}</span></div>`).join('')||'<p class="sub">None open</p>'}</div>
+ <div><h4>Top risks and issues</h4>${rd.map(r=>`<div class="mi"><span><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</span></div>`).join('')||'<p class="sub">Nothing open</p>'}</div>
+ <div><h4>Team</h4><div class="avs">${team.slice(0,10).map(a=>av(a.person_id)).join('')}</div><div class="tools" style="margin-top:10px"><a class="sm btnl" href="#project-${esc(p.id)}">Open dashboard</a><button class="sm" data-drawer="${esc(p.id)}">Post status</button></div></div></div>`:''}</div>`}
+function vPortfolio(vp,ids){
+ const list=[...vp].sort((a,b)=>'RAGPD'.indexOf(a.rag)-'RAGPD'.indexOf(b.rag)||a.end_date.localeCompare(b.end_date));
+ const open=S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open'&&r.type==='R');let h='<div></div><div class="lab">Low impact</div><div class="lab">Medium</div><div class="lab">High</div>';
+ for(const l of [3,2,1]){h+=`<div class="lab">${['','Unlikely','Possible','Likely'][l]}</div>`;for(const i of [1,2,3]){const n=open.filter(r=>r.likelihood===l&&r.impact===i).length,s=l*i,k=s>=6?'R':s>=3?'A':'G';h+=`<div class="c ${k} ${heatSel===l+'-'+i?'on':''}" data-h="${l}-${i}" role="button" tabindex="0" aria-label="${n} risks">${n||''}</div>`}}
+ const hs=heatSel?open.filter(r=>r.likelihood+'-'+r.impact===heatSel):open.filter(r=>score(r)>=6);
+ const allOpen=list.length&&list.every(p=>pexp.has(p.id));
+ return `<section class="band"><div class="wrap"><div class="hd"><h2>All projects</h2><div class="tools"><span class="sub">Click a row to open its dashboard</span><button class="sm" id="pexpAll">${allOpen?'Collapse all':'Expand all'}</button><button class="pri" id="btnNew">+ Add project</button></div></div>
+ <div class="prs">${list.map(prow).join('')||'<p class="empty">No projects selected.</p>'}</div>
+ <p class="note">CPI and SPI are PMBOK earned-value indexes: below 1.00 means over budget or behind schedule. The orange tick on each meter is budget spent.</p></div></section>
+ <section class="band"><div class="pfg"><div class="wrap"><div class="hd"><h2>Milestones</h2><p>Two weeks back, twelve ahead</p></div><div class="fig" id="tl"><svg id="tls" role="img" aria-label="Milestone timeline"></svg></div></div>
+ <div class="wrap"><div class="hd"><h2>Risk heatmap</h2><p>Open risks</p></div><div class="heat">${h}</div>
+ <div style="margin-top:10px">${hs.slice(0,4).map(r=>`<div class="li" data-p="${esc(r.project_id)}" style="cursor:pointer"><div class="x"><b>${esc(r.title)}</b><div class="sub">${esc(sname(proj(r.project_id)))} · ${esc(person(r.owner_id))}</div></div></div>`).join('')||'<div class="empty">No risks here.</div>'}</div></div></div>
+ <details class="wrap hw"><summary><b>How the flags work</b> <span class="sub">Every item in Needs you comes from a rule</span></summary><ul><li>Milestone or task overdue; milestone due in 7 days</li><li>Project off track, or CPI / SPI below 0.90</li><li>High risk with no response; critical issue; overdue dependency or risk review</li><li>No status update for 7+ days</li><li>Anyone booked over 100% across projects</li><li>RACI activity with no single Accountable or no Responsible</li><li>Access needed but not requested, waiting 5+ days, or still active after roll-off</li></ul></details></section>`}
+
+/* ===== Ceremonies ===== */
+const CERX={standup:['Scrum, Kanban','Daily','The developers','Today’s plan and blockers raised'],planning:['Scrum','Start of each sprint','Product owner, scrum master, developers','Sprint goal and sprint backlog'],
+ refinement:['Scrum','Mid-sprint','Product owner, developers, BA','Ready, estimated backlog items'],review:['Scrum','End of each sprint','Team and stakeholders','Feedback and an updated backlog'],
+ retro:['Scrum','After the review','Scrum team','One or two improvements to try'],replenish:['Kanban','Weekly','Team and service owner','Next items pulled into Ready'],
+ sdr:['Kanban','Every two weeks','Team, client service owner','Flow metrics and service-level actions'],sync:['Hybrid','Weekly','Delivery team','Updated schedule and issue owners'],
+ status:['All methods','Weekly','DM, project lead, client contact','Status note, RAID updates'],steer:['Governance','Monthly or on escalation','Sponsor, DM, leads','Decisions and approved changes'],
+ phase:['Predictive, hybrid','End of each phase','Sponsor, DM, leads','Go or no-go for the next phase'],portfolio:['Portfolio','Weekly','DM and leadership','Escalations and resourcing calls']};
+function vMeetings(vp,ids){const wk=weekMeetings(weekOff,ids);
+ const all=wk.flatMap(d=>d.list),hrs=all.reduce((a,m)=>a+m.dur,0)/60,stand=all.filter(m=>m.type==='standup').length;
+ return `<section class="band"><div class="wrap"><div class="hd"><h2>Week of ${esc(fmt(add(MON+weekOff*7)))}</h2><p>${all.length} meetings · ${hrs.toFixed(1)} hours</p></div>
+ <div class="tools" style="margin-bottom:12px">${msel('proj','Projects',projOpts(),sel)}<div class="seg"><button class="sm" data-wk="-1">‹ Prev</button><button class="sm ${weekOff?'':'on'}" data-wk="0">This week</button><button class="sm" data-wk="1">Next ›</button></div>
+ <label class="chk"><input type="checkbox" id="stand" ${showStand?'checked':''}> Standups (${stand})</label><button class="pri" id="addCer" style="margin-left:auto">+ Add ceremony</button></div>
+ <div class="cal">${wk.map(d=>{const l=d.list.filter(m=>showStand||m.type!=='standup'),ns=d.list.filter(m=>m.type==='standup').length;return `<div class="day ${d.ds===add(0)?'today':''}"><h3>${esc(fmtD(d.ds))}</h3>${l.map(evBtn).join('')||'<p class="sub">No key ceremonies</p>'}${!showStand&&ns?`<p class="sub">+ ${ns} standups</p>`:''}</div>`}).join('')}</div></div></section>
+ <section class="band"><div class="wrap"><div class="hd"><h2>Ceremony guide</h2><p>What each meeting is for, so every invite has a purpose</p></div>
+ <div class="cg">${Object.entries(CER).map(([k,c])=>{const x=CERX[k];return `<div class="cgc"><div class="cgh"><b>${esc(c.n)}</b><span class="pill N">${c.dur} min</span></div><div class="sub">${esc(x[0])} · ${esc(x[1])}</div><p>${esc(c.info.replace(/^[^:]+:\s*/,''))}</p><div class="cgf"><span><i>Who</i>${esc(x[2])}</span><span><i>Output</i>${esc(x[3])}</span></div></div>`}).join('')}</div></div></section>`}
+function cerModal(){const vp=act();modal(`<div class="hd"><h2>Add a ceremony</h2><button class="sm" data-close>Close</button></div><form class="f" id="cf">
+ <div class="r"><label>Project<select name="project_id">${vp.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label><label>Type<select name="type">${Object.entries(CER).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('')}</select></label></div>
+ <label>Title (optional)<input name="title" placeholder="For example: Sprint 4 review with the sponsor"></label>
+ <div class="r"><label>Date<input name="date" type="date" value="${add(1)}" required></label><label>Time<input name="time" type="time" value="10:00" required></label><label>Minutes<input name="dur" type="number" min="5" step="5" value="60"></label></div>
+ <p class="sub" id="cfi"></p><button class="pri">Add to calendar</button></form>`);
+ const f=$('#cf'),info=()=>{const t=f.type.value;$('#cfi').textContent=CER[t].info;f.dur.value=CER[t].dur};f.type.onchange=info;info();
+ f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));closeAll();put('meetings',{id:uid('s'),...d,dur:+d.dur||CER[d.type].dur,title:d.title.trim()||''});toast('Ceremony added')}}
+
+/* ===== Boards ===== */
+const capOf=u=>Math.max(3,Math.round(alloc(u)/100*13));
+function vBoard(vp,ids){
+ const cols=showBl?['Backlog',...BCOLS]:BCOLS,gb=bpeople.size?'project':groupBy;
+ const ts=S.tasks.filter(t=>ids.has(t.project_id)&&cols.includes(t.status)&&(!bpeople.size||bpeople.has(t.assignee_id))&&(!sprintOnly||t.in_sprint)&&(!bq||(t.title+' '+person(t.assignee_id)).toLowerCase().includes(bq)));
+ const open=l=>l.filter(t=>t.status!=='Done'),pts=l=>l.reduce((a,t)=>a+(+t.points||0),0),wip=l=>l.filter(t=>t.status==='In progress').length;
+ const bar=(load,cap,unit)=>{const ov=load>cap;return `<div class="wl"><div class="wlb"><i class="${ov?'r':''}" style="width:${Math.min(100,cap?load/cap*100:0)}%"></i></div><span class="sub ${ov?'late':''}" style="white-space:nowrap">${load} / ${cap} ${unit}</span></div>`};
+ let lanes;
+ if(gb==='project')lanes=vp.map(p=>{const l=ts.filter(t=>t.project_id===p.id);return {k:p.id,l,h:`<div class="lt"><span class="pdot" style="background:${esc(p.color)};color:${esc(p.color)};margin:0"></span><div style="min-width:0"><a href="#project-${esc(p.id)}">${esc(p.name)}</a><div class="sub">${esc(p.client||'')}</div></div></div><div class="sub">${l.length} tasks · ${pts(open(l))} open pts</div>${wm(p.rag)}`,cls:'hasw',st:`--sc:${SCOL[p.rag]}`}}).filter(x=>!bpeople.size||x.l.length);
+ else if(gb==='person')lanes=S.people.filter(p=>p.kind!=='Client'&&p.team_id!=='t7').map(p=>{const l=ts.filter(t=>t.assignee_id===p.id),w=wip(l),allT=S.tasks.filter(t=>t.assignee_id===p.id&&t.status!=='Done'&&t.status!=='Backlog'&&ids.has(t.project_id)),cap=capOf(p.id);return {k:p.id,l,has:l.length||S.assignments.some(a=>a.person_id===p.id&&ids.has(a.project_id)&&+a.alloc>0),h:`<div class="lt">${av(p.id,1)}<div style="min-width:0"><a href="#person-${esc(p.id)}">${esc(p.name)}</a><div class="sub">${esc(p.role)}</div></div></div>${w>3?`<span class="wipf">Over WIP limit · ${w} in progress</span>`:''}${bar(pts(allT),cap,'pts')}`}}).filter(x=>x.has);
+ else lanes=S.teams.filter(t=>t.id!=='t7').map(tm=>{const ps=S.people.filter(p=>p.team_id===tm.id),l=ts.filter(x=>pers(x.assignee_id)?.team_id===tm.id),cap=ps.reduce((a,p)=>a+capOf(p.id),0);return {k:tm.id,l,h:`<div class="lt"><span class="av lg" style="background:${TEAMC[tm.id]}">${esc(ini(tm.name))}</span><div style="min-width:0"><b>${esc(tm.name)}</b><div class="sub">${ps.length} people</div></div></div><div class="avs">${ps.slice(0,6).map(p=>av(p.id)).join('')}</div>${bar(pts(open(l)),cap,'pts')}`}}).filter(x=>x.l.length);
+ const card=t=>{const late=t.status!=='Done'&&diff(t.due)<0,p=proj(t.project_id);return `<div class="kc dg ${late?'late':''}" data-kind="task" data-t="${esc(t.id)}" tabindex="0" aria-label="${esc(t.title)}, ${esc(t.status)}"><div class="kt"><span class="pdot" style="background:${esc(p?.color)};color:${esc(p?.color)}"></span><span>${esc(t.title)}</span></div>${gb==='project'?'':`<div class="kp">${esc(sname(p))}</div>`}<div class="km"><span class="pts ${estMode}">${est(t.points)}</span>${late?`<span class="sub late" style="font-size:12px">Due ${esc(fmt(t.due))}</span>`:''}${gb==='person'?'':av(t.assignee_id)}</div></div>`};
+ const tot=c=>ts.filter(t=>t.status===c).length;
+ return `<section class="band"><div class="tools btools">${msel('proj','Projects',projOpts(),sel)}${msel('ppl','People',pplOpts(),bpeople)}
+ <div class="seg" title="${bpeople.size?'Filtered by people: cards sit in project swimlanes':''}"><span class="segl">Lanes</span>${[['project','Project'],['person','Person'],['team','Team']].map(([k,v])=>`<button class="sm ${gb===k?'on':''}" data-grp="${k}" ${bpeople.size&&k!=='project'?'disabled':''}>${v}</button>`).join('')}</div>
+ <div class="seg"><span class="segl">Estimate</span><button class="sm ${estMode==='pts'?'on':''}" data-est="pts">Points</button><button class="sm ${estMode==='tee'?'on':''}" data-est="tee">T-shirt</button></div>
+ <input type="search" id="bq" placeholder="Search tasks" value="${esc(bq)}" aria-label="Search tasks"><label class="chk"><input type="checkbox" id="spo" ${sprintOnly?'checked':''}> Sprint only</label><label class="chk"><input type="checkbox" id="sbl" ${showBl?'checked':''}> Backlog</label><button class="pri" id="addT">+ Add task</button></div>
+ ${estKey()}
+ <div class="wrap" style="padding:12px"><div class="kscroll"><div class="kbx" style="--n:${cols.length}"><div class="corner sub" style="align-self:end;padding:4px 6px">${lanes.length} ${gb==='person'?'people':gb==='team'?'teams':'projects'}${bpeople.size?' · '+bpeople.size+' people':''}</div>${cols.map(c=>`<div class="ch">${c==='Done'?`<img src="status/done.png" alt="" width="22" height="22" style="margin:-4px 0">`:`<span class="cd" style="background:${CCOL[c]}"></span>`}${c}<span class="cnt">${tot(c)}</span></div>`).join('')}
+ ${lanes.map(l=>`<div class="lh ${l.cls||''}" style="${l.st||''}">${l.h}</div>`+cols.map(c=>`<div class="cell dz" data-accept="task" data-col="${c}" data-lane="${esc(l.k)}">${l.l.filter(t=>t.status===c).map(card).join('')}</div>`).join('')).join('')}</div></div>
+ ${lanes.length?'':'<p class="empty">No tasks match.</p>'}</div>
+ <p class="note">Drag a card to change its status${gb==='person'?', or drop it in another person’s row to reassign it':''}. On a phone, press and hold a card, then drag. Click a card to edit it. Red cards are past due.</p></section>`}
+function bindBoard(){
+ $('#bq').oninput=e=>{bq=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const n=$('#bq');n.focus();n.setSelectionRange(p,p)};
+ $('#spo').onchange=e=>{sprintOnly=e.target.checked;render()};$('#sbl').onchange=e=>{showBl=e.target.checked;render()};$('#addT').onclick=()=>taskModal()}
+
+/* ===== Project dashboard: one screen on desktop ===== */
+function vProject(pid){const p=proj(pid);if(!p)return'<section class="band"><div class="wrap"><p class="empty">Project not found.</p></div></section>';
+ const e=evm(p),sp=sprint(p),u=S.updates.filter(x=>x.project_id===pid).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const team=S.assignments.filter(a=>a.project_id===pid),cli=team.filter(a=>pers(a.person_id)?.kind==='Client'),own=team.filter(a=>pers(a.person_id)?.kind!=='Client');
+ const raid=S.raid.filter(r=>r.project_id===pid&&r.status==='open').sort((a,b)=>rate(b)-rate(a));
+ const ms=S.milestones.filter(m=>m.project_id===pid&&!m.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);
+ const eps=S.epics.filter(x=>x.project_id===pid),s0=Math.min(diff(p.start_date),-7),s1=Math.max(diff(p.end_date),...eps.map(x=>diff(x.target)))+Math.max(14,(diff(p.end_date)-s0)*.16),X=d=>Math.max(0,Math.min(100,(d-s0)/(s1-s0)*100));
+ const road=S.initiatives.filter(i=>i.project_id===pid).map(i=>`<div class="gi">${lvl('Initiative')} ${esc(i.title)}</div>`+eps.filter(x=>x.initiative_id===i.id).sort((a,b)=>a.target.localeCompare(b.target)).map(x=>{const st=epicStats(x.id),late=st.pct<100&&diff(x.target)<0;
+   return `<div class="gr"><div class="gl2"><b>${esc(x.title)}</b><span class="sub">${plink(x.owner_id,false)} ${st.dn}/${st.tot} pts</span></div><div class="gt"><span class="gb ${st.pct>=100?'done':''}" style="width:${X(diff(x.target))}%"><span style="width:${st.pct}%"></span></span><i style="left:${X(0)}%"></i><em class="${late?'late':''}" style="left:${X(diff(x.target))}%">${st.pct>=100?'Done':esc(fmt(x.target))}</em></div><b class="n ${late?'late':''}">${st.pct}%</b></div>`}).join('')).join('')||'<p class="empty">No initiatives yet.</p>';
+ const ss=S.stories.filter(s=>s.project_id===pid),cur=ss.filter(s=>sp?inSprint(s.id):['In progress','To do'].includes(stOf(s.id))),back=ss.filter(s=>!cur.includes(s)&&stOf(s.id)!=='Done'),done=ss.filter(s=>!cur.includes(s)&&stOf(s.id)==='Done');
+ const loose=S.tasks.filter(t=>t.project_id===pid&&!t.story_id&&t.status!=='Done');
+ const tot=cur.reduce((a,s)=>a+ptsOf(s.id),0),dn=cur.reduce((a,s)=>a+donePts(s.id),0);
+ const tm=a=>`<div class="li">${plink(a.person_id)}<span class="x sub">${esc(pers(a.person_id)?.role)}</span>${a.alloc?`<span class="sub">${a.alloc}%</span>`:''}</div>`;
+ return `<section class="band"><div class="wrap phx hasw" style="--sc:${SCOL[p.rag]}">${wm(p.rag)}<div class="phl"><div class="sub"><a href="#portfolio">Projects</a> › ${esc(p.client)} · ${esc(p.method)} · ${esc(p.phase)} phase</div><h1>${esc(p.name)}</h1><p class="sm2">${esc(p.summary)}</p>
+ <div class="tools"><button class="pri sm" data-drawer="${esc(pid)}">Post status update</button><button class="sm" data-jp="${esc(pid)}" data-jump="board">Board</button><button class="sm" data-jp="${esc(pid)}" data-jump="raid">RAID</button><button class="sm" data-jp="${esc(pid)}" data-jump="raci">RACI</button><button class="sm" data-jp="${esc(pid)}" data-jump="meetings">Ceremonies</button><button class="sm" data-jp="${esc(pid)}" data-jump="access">Access</button></div></div>
+ <div class="kv phk"><div><b>${p.progress}%</b>Complete</div><div><b class="${e.cpi<.9?'late':''}">${e.cpi.toFixed(2)}</b>CPI</div><div><b class="${e.spi<.9?'late':''}">${e.spi.toFixed(2)}</b>SPI</div><div><b>${money(e.eac)}</b>Forecast / ${money(e.bac)}</div><div><b>${esc(fmt(p.end_date))}</b>Ends ${esc(rel(p.end_date))}</div><div><b>${sp?'Sprint '+sp.no:esc(p.method)}</b>${sp?`Day ${sp.day} of ${sp.len}`:'No sprints'}</div></div>${badge(p.rag,120)}</div></section>
+ <section class="band"><div class="pdg">
+ <div class="wrap pd-road"><div class="hd"><h2>Roadmap</h2><p>Bars run to each epic’s target; the fill is points done; the line is today</p></div><div class="gantt">${road}</div></div>
+ <div class="wrap pd-risk"><div class="hd"><h2>Risks and issues</h2><p><a href="#raid" data-jp="${esc(pid)}" data-jump="raid">${raid.length} open</a></p></div>${raid.slice(0,5).map(r=>`<div class="li"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span><div class="x">${esc(r.title)}<div class="sub">${esc(first(r.owner_id))} · ${r.notes?esc(r.notes):'<span class="late">No response yet</span>'}</div></div></div>`).join('')||'<p class="sub">Nothing open.</p>'}
+  <h3 class="h3s">Milestones</h3>${ms.map(m=>`<div class="mi"><span>${esc(m.title)}</span><span class="sub ${diff(m.due)<0?'late':''}">${esc(fmt(m.due))}</span></div>`).join('')||'<p class="sub">No open milestones.</p>'}</div>
+ <div class="wrap pd-c"><div class="hd"><h2>${sp?`This sprint`:'In flight'}</h2><p>${sp?`Ends ${esc(fmt(sp.end))}`:''} · ${dn}/${tot} pts</p></div>
+  ${sp&&p.sprint_goal?`<p class="sm2" style="margin:0 0 6px"><b>Goal:</b> ${esc(p.sprint_goal)}</p>`:''}<div class="meter" style="margin-bottom:10px"><i style="width:${tot?dn/tot*100:0}%;background:var(--grad)"></i></div>
+  ${cur.map(storyBlock).join('')||'<p class="empty">Nothing in flight.</p>'}${loose.length?`<h3 class="h3s">Tasks not linked to a story</h3>${loose.map(t=>`<div class="li tk"><div class="x" data-t="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}<div class="sub">${esc(t.status)} · due ${esc(fmt(t.due))}</div></div>${plink(t.assignee_id,false)}</div>`).join('')}`:''}</div>
+ <div class="wrap pd-c"><div class="hd"><h2>Backlog</h2><p>${back.length} ${back.length===1?'story':'stories'} · ${back.reduce((a,s)=>a+ptsOf(s.id),0)} pts</p></div>${back.map(storyBlock).join('')||'<p class="empty">Backlog is empty.</p>'}
+  ${done.length?`<h3 class="h3s" style="display:flex;align-items:center;gap:8px">${badge('X',40)} Done</h3>${done.map(storyBlock).join('')}`:''}</div>
+ <div class="wrap pd-c"><div class="hd"><h2>Team</h2><p>${own.length} delivery · ${cli.length} client</p></div>${u?`<div class="li">${badge(u.rag,56)}<div class="x sm2">${esc(u.note)}<div class="sub">${esc(fmt(u.date))}</div></div></div>`:''}${own.map(tm).join('')}${cli.length?`<h3 class="h3s">Client</h3>${cli.map(tm).join('')}`:''}</div>
+ </div></section>`}
+
+/* ===== Work: threaded, collapsible ===== */
+let wcol=null,wq='';
+const LVC={Project:'#19d3c5',Initiative:'#8b5cf6',Epic:'#ffc14d',Story:'#4da3ff',Task:'#98a6c2'};
+function wInit(){if(wcol)return;wcol=new Set(S.stories.map(s=>s.id))}
+const wtag=t=>`<span class="wl2" style="--lc:${LVC[t]||'#98a6c2'}">${t}</span>`;
+function wnode(id,level,head,kids,count){const c=wcol.has(id);
+ return `<div class="tn ${c?'wcl':''}" style="--lc:${LVC[level]||'#98a6c2'}"><div class="tnh"><button class="tg" data-wtog="${esc(id)}" aria-expanded="${!c}" aria-label="${c?'Expand':'Collapse'}">${c?'+':'−'}</button>${head}${c&&count?`<span class="hid">${count} hidden</span>`:''}</div>${c?'':`<div class="tnc"><button class="rail" data-wtog="${esc(id)}" aria-label="Collapse"></button><div class="tnk">${kids}</div></div>`}</div>`}
+function vWork(vp){wInit();const q=wq.toLowerCase(),hit=t=>!q||t.toLowerCase().includes(q);
+ const task=t=>`<div class="tk2 ${t.status==='Done'?'dn':''}" data-t="${esc(t.id)}" tabindex="0">${wtag('Task')}<span class="tt">${esc(t.title)}</span><span class="pill ${t.status==='Done'?'G':['In progress','Review'].includes(t.status)?'A':'N'}">${esc(t.status)}</span><span class="pts ${estMode}">${est(t.points)}</span>${av(t.assignee_id)}<span class="sub ${t.status!=='Done'&&diff(t.due)<0?'late':''}">${esc(fmt(t.due))}</span></div>`;
+ const story=s=>{const ts=tasksOf(s.id).filter(t=>hit(t.title)||hit(s.title));if(q&&!ts.length&&!hit(s.title))return '';const st=stOf(s.id);
+  return wnode(s.id,'Story',`${wtag('Story')}<b class="tt">${esc(s.title)}</b>${stPill(st)}<span class="sub">${ptsOf(s.id)} pts · ${pl(tasksOf(s.id).length,'task')}</span>`,ts.map(task).join('')||'<p class="sub">No tasks yet.</p>',ts.length)};
+ const epic=x=>{const st=epicStats(x.id),ss=st.ss.map(story).filter(Boolean);if(q&&!ss.length&&!hit(x.title))return '';const late=st.pct<100&&diff(x.target)<0;
+  return wnode(x.id,'Epic',`${wtag('Epic')}<b class="tt">${esc(x.title)}</b>${st.pct>=100?badge('X',34):''}<span class="mbar"><i style="width:${st.pct}%"></i></span><span class="sub">${st.pct}% · ${pl(st.ss.length,'story','stories')} · <span class="${late?'late':''}">target ${esc(fmt(x.target))}</span></span>${av(x.owner_id)}`,ss.join(''),st.ss.length)};
+ const ini=i=>{const es=S.epics.filter(x=>x.initiative_id===i.id),ee=es.map(epic).filter(Boolean);if(q&&!ee.length&&!hit(i.title))return '';const tot=es.reduce((a,x)=>a+epicStats(x.id).tot,0),dn=es.reduce((a,x)=>a+epicStats(x.id).dn,0);
+  return wnode(i.id,'Initiative',`${wtag('Initiative')}<b class="tt">${esc(i.title)}</b><span class="mbar"><i style="width:${tot?dn/tot*100:0}%"></i></span><span class="sub">${pl(es.length,'epic')} · ${dn}/${tot} pts</span>`,ee.join(''),es.length)};
+ const prj=p=>{const ins=S.initiatives.filter(i=>i.project_id===p.id),ii=ins.map(ini).filter(Boolean),loose=S.tasks.filter(t=>t.project_id===p.id&&!t.story_id&&hit(t.title));if(q&&!ii.length&&!loose.length)return '';
+  return wnode(p.id,'Project',`${wtag('Project')}<a class="tt" href="#project-${esc(p.id)}"><b>${esc(p.name)}</b></a>${badge(p.rag,40)}<span class="sub">${esc(p.client)} · ${pl(ins.length,'initiative')} · ${pl(S.epics.filter(x=>x.project_id===p.id).length,'epic')} · ${pl(S.stories.filter(x=>x.project_id===p.id).length,'story','stories')}</span>`,
+   ii.join('')+(loose.length?wnode('loose-'+p.id,'Task',`${wtag('Unplanned')}<b class="tt">${pl(loose.length,'task')} not linked to a story</b>`,loose.map(task).join(''),loose.length):''),ins.length)};
+ return `<section class="band"><div class="wrap"><div class="tools" style="margin-bottom:10px"><input type="search" id="wq" placeholder="Search work items" value="${esc(wq)}" aria-label="Search work" style="min-height:36px;font-size:14px;width:220px">
+ <div class="seg"><button class="sm" data-wall="open">Expand all</button><button class="sm" data-wall="epics">Down to epics</button><button class="sm" data-wall="stories">Down to stories</button><button class="sm" data-wall="close">Collapse all</button></div>
+ <span class="wlgd">${Object.keys(LVC).map(k=>wtag(k)).join('')}</span><span class="sub" style="margin-left:auto">Click a thread line to fold it</span></div>
+ <div class="thr">${vp.map(prj).join('')||'<p class="empty">Nothing matches.</p>'}</div></div></section>`}
+
+/* ===== People: org chart canvas ===== */
+let orgV=null;
+function orgLayout(){const W=184,H=86,GX=22,GY=46,ST=H+12;const inn=S.people.filter(p=>p.team_id!=='t7'),ids=new Set(inn.map(p=>p.id));
+ const kids=id=>inn.filter(p=>p.manager_id===id);const roots=inn.filter(p=>!p.manager_id||!ids.has(p.manager_id));const pos={},links=[];
+ function lay(p,col,y){const ch=kids(p.id),br=ch.filter(c=>kids(c.id).length),lf=ch.filter(c=>!kids(c.id).length);let c=col;const cy=y+H+GY;
+  for(const b of br){const w=lay(b,c,cy);links.push([p.id,b.id,0]);c+=w}
+  if(lf.length){lf.forEach((l,i)=>{pos[l.id]={x:c*(W+GX),y:cy+i*ST};links.push([p.id,l.id,lf.length>1||br.length?1:0])});c+=1}
+  const w=Math.max(1,c-col);pos[p.id]={x:(col+(w-1)/2)*(W+GX),y};return w}
+ let col=0;for(const r of roots)col+=lay(r,col,0);
+ const mx=Math.max(...Object.values(pos).map(v=>v.x))+W,my=Math.max(...Object.values(pos).map(v=>v.y))+H;return{pos,links,W,H,mx,my}}
+function vPeople(vp,ids){const L=orgLayout(),{pos,W,H}=L,hl=sel.size?new Set(S.assignments.filter(a=>sel.has(a.project_id)).map(a=>a.person_id)):null;
+ let svg='';for(const [a,b,stk] of L.links){const p=pos[a],c=pos[b];if(!p||!c)continue;const px=p.x+W/2,py=p.y+H,mid=py+20,cx=c.x+W/2;
+  svg+=stk?`<path d="M${px} ${py}V${mid}H${c.x-12}V${c.y+H/2}H${c.x}" class="ol"/>`:`<path d="M${px} ${py}V${mid}H${cx}V${c.y}" class="ol"/>`}
+ for(const p of S.people)for(const d of p.dotted||[]){const a=pos[p.id],b=pos[d];if(!a||!b)continue;const x1=a.x+W/2,y1=a.y+H/2,x2=b.x+W/2,y2=b.y+H/2,cxm=(x1+x2)/2,cym=Math.min(y1,y2)-60;
+  svg+=`<path d="M${x1} ${y1}Q${cxm} ${cym} ${x2} ${y2}" class="od"><title>${esc(p.name)} has a dotted line to ${esc(person(d))}</title></path>`}
+ const card=p=>{const v=pos[p.id],a=alloc(p.id),pr=[...new Set(S.assignments.filter(x=>x.person_id===p.id&&+x.alloc>0).map(x=>x.project_id))].map(proj).filter(Boolean),dim=hl&&!hl.has(p.id);
+  return `<a class="oc ${dim?'dim':''} ${a>100?'ov':''}" href="#person-${esc(p.id)}" style="left:${v.x}px;top:${v.y}px;width:${W}px;height:${H}px">${av(p.id)}<span class="on"><b>${esc(p.name)}</b><span class="sub">${esc(p.role)}</span><span class="opj">${pr.map(x=>`<i style="background:${esc(x.color)}" title="${esc(x.name)}"></i>`).join('')}<em class="${a>100?'late':''}">${a}%</em></span></span>${(p.dotted||[]).length?`<span class="odt" title="Dotted line to ${esc((p.dotted||[]).map(person).join(', '))}">┄ ${esc((p.dotted||[]).map(first).join(', '))}</span>`:''}</a>`};
+ const cli=S.people.filter(p=>p.team_id==='t7');
+ return `<section class="band"><div class="wrap orgw"><div class="hd"><div><h2>Organization</h2><p class="sub" style="margin:2px 0 0">Solid lines show who each person reports to. Dashed lines are dotted-line relationships. ${sel.size?'Highlighting people on the selected projects.':'Pick projects in the chips above to highlight their teams.'}</p></div>
+ <div class="tools"><span class="olg"><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="#7b8bb2" stroke-width="2"/></svg>Reports to</span><span class="olg"><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="#b18cff" stroke-width="2" stroke-dasharray="5 4"/></svg>Dotted line</span><div class="seg"><button class="sm" data-oz="-1" aria-label="Zoom out">−</button><button class="sm" data-oz="0">Fit</button><button class="sm" data-oz="1" aria-label="Zoom in">+</button></div></div></div>
+ <div class="org" id="org"><div class="orgi" id="orgi" style="width:${L.mx}px;height:${L.my}px"><svg class="osv" width="${L.mx}" height="${L.my}">${svg}</svg>${S.people.filter(p=>pos[p.id]).map(card).join('')}</div></div>
+ <div class="ocl"><span class="sub">Client stakeholders</span>${cli.map(p=>`<a class="plc" href="#person-${esc(p.id)}">${av(p.id)}<span><b>${esc(p.name)}</b><span class="sub">${esc(p.role)}</span></span></a>`).join('')}</div></div></section>`}
+function bindOrg(){const o=$('#org'),i=$('#orgi');if(!o)return;const cw=o.clientWidth,ch=o.clientHeight,mw=i.offsetWidth,mh=i.offsetHeight;
+ const fit=()=>{const s=Math.min(1.1,(cw-24)/mw,(ch-24)/mh);return{s,x:(cw-mw*s)/2,y:Math.max(12,(ch-mh*s)/2)}};
+ if(!orgV||orgV.cw!==cw)orgV={...fit(),cw};const ap=()=>{i.style.transform=`translate(${orgV.x}px,${orgV.y}px) scale(${orgV.s})`};ap();
+ o.onwheel=e=>{e.preventDefault();const r=o.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=Math.exp(-e.deltaY*.0015),s=Math.max(.3,Math.min(2.2,orgV.s*k));orgV.x=mx-(mx-orgV.x)*s/orgV.s;orgV.y=my-(my-orgV.y)*s/orgV.s;orgV.s=s;ap()};
+ let pd=null;o.onpointerdown=e=>{if(e.target.closest('.oc'))return;pd={x:e.clientX,y:e.clientY,ox:orgV.x,oy:orgV.y};o.setPointerCapture(e.pointerId);o.classList.add('pan')};
+ o.onpointermove=e=>{if(!pd)return;orgV.x=pd.ox+e.clientX-pd.x;orgV.y=pd.oy+e.clientY-pd.y;ap()};o.onpointerup=o.onpointercancel=()=>{pd=null;o.classList.remove('pan')};
+ document.querySelectorAll('[data-oz]').forEach(b=>b.onclick=()=>{const z=+b.dataset.oz;if(!z){Object.assign(orgV,fit())}else{const s=Math.max(.3,Math.min(2.2,orgV.s*(z>0?1.2:1/1.2))),cx=cw/2,cy=ch/2;orgV.x=cx-(cx-orgV.x)*s/orgV.s;orgV.y=cy-(cy-orgV.y)*s/orgV.s;orgV.s=s}ap()})}
+
+/* ===== RACI: per project, or by person ===== */
+function raciTable(p){const ppl=[...new Set(S.assignments.filter(a=>a.project_id===p.id).map(a=>a.person_id))];const rows=S.raci.filter(r=>r.project_id===p.id),gaps=rows.filter(raciCheck).length;
+ return `<details class="wrap rsec" ${secClosed.has('rc'+p.id)?'':'open'} data-sec="rc${esc(p.id)}" style="--pc:${esc(p.color)}"><summary><span class="pdot" style="background:${esc(p.color)};color:${esc(p.color)};margin:0"></span><b>${esc(p.name)}</b><span class="sub">${pl(rows.length,'activity','activities')} · ${ppl.length} people</span>${gaps?`<span class="pill R">${pl(gaps,'gap')}</span>`:'<span class="pill G">All clear</span>'}</summary>
+ <div class="scroll"><table class="raci"><thead><tr><th>Activity</th>${ppl.map(u=>`<th style="text-align:center"><a href="#person-${esc(u)}" style="text-decoration:none" title="${esc(person(u))}">${av(u)}<div class="sub">${esc(first(u))}</div></a></th>`).join('')}<th>Check</th></tr></thead>
+ <tbody>${rows.map(r=>{const c=raciCheck(r);return `<tr><td><b>${esc(r.activity)}</b></td>${ppl.map(u=>{const v=r.roles[u]||'';return `<td class="x"><button class="sm ${v?'r'+v:''}" data-rc="${esc(r.id)}" data-ru="${esc(u)}" aria-label="${esc(person(u))}: ${v||'none'}">${v||'·'}</button></td>`}).join('')}<td class="${c?'late':''}" style="white-space:nowrap">${c||'OK'}</td></tr>`}).join('')}</tbody></table></div>
+ <form class="tools raf" data-pid="${esc(p.id)}" style="margin-top:8px"><input name="a" placeholder="Add an activity" required aria-label="New activity for ${esc(p.name)}" style="min-height:34px;font-size:14px"><button class="sm">Add</button></form></details>`}
+function vRaci(vp){const RN={R:'Responsible',A:'Accountable',C:'Consulted',I:'Informed'};
+ const head=`<div class="tools" style="margin-bottom:10px"><div class="seg"><button class="sm ${raciMode==='project'?'on':''}" data-rmode="project">By project</button><button class="sm ${raciMode==='person'?'on':''}" data-rmode="person">By person</button></div>
+ <span class="sub"><b class="rk rR">R</b> Responsible, does the work · <b class="rk rA">A</b> Accountable, one owner who signs off · <b class="rk rC">C</b> Consulted · <b class="rk rI">I</b> Informed</span></div>`;
+ if(raciMode==='project')return `<section class="band">${head}<div class="rgrid">${vp.map(raciTable).join('')||'<p class="empty">No projects selected.</p>'}</div><p class="note">Click a cell to cycle R, A, C, I, blank. Each activity needs exactly one Accountable and at least one Responsible.</p></section>`;
+ const ids=new Set(vp.map(p=>p.id)),ppl=S.people.filter(u=>S.raci.some(r=>ids.has(r.project_id)&&r.roles[u.id]));
+ return `<section class="band">${head}<div class="rpg">${ppl.map(u=>{const mine=S.raci.filter(r=>ids.has(r.project_id)&&r.roles[u.id]),cnt=k=>mine.filter(r=>r.roles[u.id]===k).length;
+  return `<div class="wrap rpc"><div class="rph">${av(u.id,1)}<div><a href="#person-${esc(u.id)}"><b>${esc(u.name)}</b></a><div class="sub">${esc(u.role)}</div></div><div class="rcnt">${['R','A','C','I'].map(k=>cnt(k)?`<span class="rk r${k}" title="${RN[k]}">${k} ${cnt(k)}</span>`:'').join('')}</div></div>
+  ${vp.filter(p=>mine.some(r=>r.project_id===p.id)).map(p=>`<div class="rpp"><span class="ptag"><i style="background:${esc(p.color)}"></i>${esc(sname(p))}</span>${mine.filter(r=>r.project_id===p.id).sort((a,b)=>'ARCI'.indexOf(a.roles[u.id])-'ARCI'.indexOf(b.roles[u.id])).map(r=>`<div class="rpa"><span class="rk r${r.roles[u.id]}">${r.roles[u.id]}</span>${esc(r.activity)}</div>`).join('')}</div>`).join('')}</div>`}).join('')||'<p class="empty">No RACI roles on the selected projects.</p>'}</div></section>`}
+
+/* ===== RAID: separated per project ===== */
+let raidClosed=false,secClosed=new Set();
+function vRaid(vp,ids){const ratingCell=r=>r.type==='R'?`<span class="pill ${score(r)>=6?'R':score(r)>=3?'A':'G'}">${score(r)}/9</span>`:r.type==='I'?`<span class="pill ${r.severity>=3?'R':r.severity===2?'A':'G'}">${['','Low','Med','High'][r.severity]||''}</span>`:'';
+ const types=raidType?[raidType]:['R','A','I','D'];
+ const item=r=>{const late=r.status==='open'&&diff(r.due)<0;return `<div class="ri ${r.status==='closed'?'done':''}"><div class="rit"><b>${esc(r.title)}</b>${ratingCell(r)}</div><div class="sub">${av(r.owner_id)} ${esc(first(r.owner_id))} · <span class="${late?'late':''}">${esc(fmt(r.due))}</span></div>${r.notes?`<div class="sub rin">${esc(r.notes)}</div>`:(r.type==='R'&&r.status==='open'?'<div class="sub late">No response yet</div>':'')}${r.status==='open'?`<button class="sm ric" data-close-raid="${esc(r.id)}">Close</button>`:''}</div>`};
+ const sec=p=>{const all=S.raid.filter(r=>r.project_id===p.id),op=all.filter(r=>r.status==='open'),hi=op.filter(r=>rate(r)>=6).length,k='rd'+p.id,o=!secClosed.has(k);
+  return `<details class="wrap rsec" ${o?'open':''} data-sec="${k}" style="--pc:${esc(p.color)}"><summary><span class="pdot" style="background:${esc(p.color)};color:${esc(p.color)};margin:0"></span><b>${esc(p.name)}</b>${badge(p.rag,40)}<span class="sub">${op.length} open${hi?` · <span class="late">${hi} high</span>`:''}</span><span class="rtc">${['R','A','I','D'].map(t=>`<span>${RT[t][0]} ${op.filter(r=>r.type===t).length}</span>`).join('')}</span><button class="sm pri" data-raidadd="${esc(p.id)}">+ Log item</button></summary>
+  <div class="rcols" style="--n:${types.length}">${types.map(t=>{const l=all.filter(r=>r.type===t&&(raidClosed||r.status==='open')).sort((a,b)=>rate(b)-rate(a)||a.due.localeCompare(b.due));return `<div class="rcol"><h4>${RTP[t]} <span class="cnt">${l.length}</span></h4>${l.map(item).join('')||'<p class="sub">None</p>'}</div>`}).join('')}</div></details>`};
+ const all=S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open');
+ return `<section class="band"><div class="tools" style="margin-bottom:10px"><div class="seg"><button class="sm ${raidType?'':'on'}" data-rt="">All (${all.length})</button>${Object.entries(RT).map(([k,v])=>`<button class="sm ${raidType===k?'on':''}" data-rt="${k}">${RTP[k]} (${all.filter(r=>r.type===k).length})</button>`).join('')}</div><label class="chk" style="font-size:14px"><input type="checkbox" id="rclosed" ${raidClosed?'checked':''}> Show closed</label></div>
+ ${vp.map(sec).join('')||'<p class="empty">No projects selected.</p>'}</section>`}
+function raidModal(pid){const p=proj(pid);modal(`<div class="hd"><h2>Log a RAID item</h2><button class="sm" data-close>Close</button></div><p style="margin-top:0">${ptag(pid)}</p><form class="f" id="rf"><input type="hidden" name="project_id" value="${esc(pid)}"><div class="r"><label>Type<select name="type">${Object.entries(RT).map(([k,v])=>`<option value="${k}" ${raidType===k?'selected':''}>${v}</option>`).join('')}</select></label><label>Owner<select name="owner_id">${S.assignments.filter(a=>a.project_id===pid).map(a=>`<option value="${esc(a.person_id)}">${esc(person(a.person_id))}</option>`).join('')}</select></label></div>
+ <label>Description<input name="title" required></label><div class="r"><label>Likelihood (risks)<select name="likelihood"><option value="1">Unlikely</option><option value="2" selected>Possible</option><option value="3">Likely</option></select></label><label>Impact or severity<select name="impact"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></label><label>Date<input name="due" type="date" value="${add(7)}"></label></div>
+ <label>Response / notes<input name="notes"></label><button class="pri">Add to ${esc(sname(p))}</button></form>`)}
+
+/* ===== Reports: written summary + infographic ===== */
+let repTab='text',repAud='exec',repPer=7;
+const AUD={exec:['Executive','CEO and leadership'],client:['Client sponsor','Client-facing summary'],team:['Delivery team','Internal working detail']};
+function repData(vp,ids){const c={G:0,A:0,R:0,D:0,P:0};vp.forEach(p=>c[p.rag]++);const live=vp.filter(p=>['G','A','R'].includes(p.rag));
+ const bud=vp.reduce((a,p)=>a+(+p.budget||0),0),spent=vp.reduce((a,p)=>a+(+p.spent||0),0),ev=live.reduce((a,p)=>a+evm(p).ev,0),ac=live.reduce((a,p)=>a+evm(p).ac,0),cpi=ac?ev/ac:1;
+ const msDone=S.milestones.filter(m=>ids.has(m.project_id)&&m.done&&diff(m.due)>=-30),msDue30=S.milestones.filter(m=>ids.has(m.project_id)&&diff(m.due)>=-30&&diff(m.due)<=0),msNext=S.milestones.filter(m=>ids.has(m.project_id)&&!m.done&&diff(m.due)>=-7&&diff(m.due)<=repPer*2).sort((a,b)=>a.due.localeCompare(b.due));
+ const risks=S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open'&&(r.type==='R'||r.type==='I')).sort((a,b)=>rate(b)-rate(a));
+ const att=attention(ids),asks=[...approvals(ids).filter(a=>['change','budget'].includes(a.kind)),...att.filter(a=>a.sev>=3&&a.pid).slice(0,3).map(a=>({title:a.t,detail:`${sname(proj(a.pid))} · ${a.w}`}))];
+ const doneT=S.tasks.filter(t=>ids.has(t.project_id)&&t.status==='Done');
+ const inn=S.people.filter(p=>p.team_id!=='t7'&&S.assignments.some(a=>a.person_id===p.id&&ids.has(a.project_id)&&+a.alloc>0)),util=inn.length?Math.round(inn.reduce((a,p)=>a+Math.min(alloc(p.id),130),0)/inn.length):0,over=inn.filter(p=>alloc(p.id)>100);
+ const note=pid=>S.updates.filter(x=>x.project_id===pid).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const health=vp.length?Math.round((c.G*100+c.A*60+c.R*20+c.D*100+c.P*80)/vp.length):0;
+ const worst=live.filter(p=>p.rag==='R')[0]||live.filter(p=>p.rag==='A')[0];
+ const win=vp.find(p=>p.rag==='D')||[...live].sort((a,b)=>b.progress-a.progress)[0];
+ return{c,live,bud,spent,cpi,msDone,msDue30,msNext,risks,asks,doneT,inn,util,over,note,health,worst,win}}
+function repSections(vp,ids){const d=repData(vp,ids),a=repAud,per=repPer===7?'this week':repPer===14?'the last two weeks':'this month';
+ const S2=[];const P=(h,body)=>S2.push({h,body});
+ const lead=`Across ${pl(vp.length,'project')}, ${d.c.G} ${d.c.G===1?'is':'are'} on track, ${d.c.A} at risk and ${d.c.R} off track${d.c.P?`, with ${d.c.P} in planning`:''}${d.c.D?` and ${d.c.D} delivered`:''}.`;
+ const money2=`The portfolio has spent ${money(d.spent)} of ${money(d.bud)} (${d.bud?Math.round(d.spent/d.bud*100):0}%), with a combined cost performance index of ${d.cpi.toFixed(2)}${d.cpi<.95?', so cost needs attention':', which is healthy'}.`;
+ const head=d.worst?`The headline ${per} is ${d.worst.name}, which is ${RAGN[d.worst.rag].toLowerCase()}: ${(d.note(d.worst.id)?.note||'no update yet').replace(/\.$/,'')}.`:'There are no projects at risk or off track.';
+ P('Executive summary',[`${lead} ${head} ${a==='client'?'':money2}`,d.win?`Worth celebrating: ${d.win.name} ${d.win.rag==='D'?'has been delivered and is in hypercare':`is ${d.win.progress}% complete and pacing well`}.`:'']);
+ P('Portfolio at a glance',{table:[['Project','Status','Progress','CPI / SPI','Next milestone'],...vp.map(p=>{const e=evm(p),nm=nextM(p.id);return [p.name,RAGN[p.rag],p.progress+'%',p.rag==='P'?'Not started':`${e.cpi.toFixed(2)} / ${e.spi.toFixed(2)}`,nm?`${nm.title} (${fmt(nm.due)})`:'None open']})]});
+ P('Highlights',[...d.msDone.slice(0,4).map(m=>`Milestone reached on ${proj(m.project_id).name}: ${m.title}.`),`${pl(d.doneT.length,'task')} done across the portfolio.`].map(x=>'• '+x));
+ if(d.risks.length)P(a==='client'?'Risks we are managing':'Risks and issues needing attention',d.risks.slice(0,a==='exec'?4:6).map(r=>`• ${RT[r.type]}${r.type==='R'?` (${score(r)}/9)`:''}, ${proj(r.project_id).name}: ${r.title}. Owner ${person(r.owner_id)}. ${r.notes?'Response: '+r.notes+'.':'No response agreed yet.'}`));
+ if(a!=='client'&&d.asks.length)P('Decisions and approvals needed',d.asks.slice(0,5).map(x=>`• ${x.title}${x.detail?` (${x.detail})`:''}`));
+ P(`Coming up in the next ${repPer===7?'two weeks':repPer===14?'four weeks':'eight weeks'}`,d.msNext.slice(0,6).map(m=>`• ${fmt(m.due)}: ${proj(m.project_id).name}, ${m.title} (${person(m.owner_id)})${diff(m.due)<0?' — overdue':''}`).concat(d.msNext.length?[]:['• No milestones due.']));
+ P('Project by project',vp.map(p=>{const u=d.note(p.id),e=evm(p),sp=sprint(p);return `${p.name} (${p.client}) — ${RAGN[p.rag]}. ${p.progress}% complete${p.rag==='P'?'':`, CPI ${e.cpi.toFixed(2)}, SPI ${e.spi.toFixed(2)}`}. ${u?u.note:'No update yet.'}${a==='team'&&sp?` Sprint ${sp.no}, day ${sp.day} of ${sp.len}: ${sp.dn} of ${sp.tot} points done.`:''}`}));
+ if(a!=='client')P('Team and capacity',[`${d.inn.length} people are working across these projects at an average ${d.util}% allocation.`+(d.over.length?` ${d.over.map(p=>p.name+' ('+alloc(p.id)+'%)').join(', ')} ${d.over.length===1?'is':'are'} over-allocated and need rebalancing.`:' Nobody is over-allocated.')]);
+ return{d,S2}}
+function repMarkdown(vp,ids){const {S2}=repSections(vp,ids);const L=[`# Portfolio status report`,`${AUD[repAud][0]} summary · week of ${fmt(add(MON))}`,''];
+ for(const s of S2){L.push(`## ${s.h}`);if(s.body.table){const t=s.body.table;L.push('| '+t[0].join(' | ')+' |','| '+t[0].map(()=>'---').join(' | ')+' |',...t.slice(1).map(r=>'| '+r.join(' | ')+' |'))}else L.push(...s.body.filter(Boolean));L.push('')}
+ return L.join('\n')}
+function repHTML(vp,ids){const {S2}=repSections(vp,ids);
+ return `<article class="rdoc"><header><div class="rdk">Portfolio status report</div><h1>Week of ${esc(fmt(add(MON)))}</h1><div class="sub">${esc(AUD[repAud][0])} summary · ${pl(vp.length,'project')} · Prepared by the Delivery Manager</div></header>
+ ${S2.map(s=>`<section><h2>${esc(s.h)}</h2>${s.body.table?`<table><thead><tr>${s.body.table[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.body.table.slice(1).map(r=>`<tr>${r.map((c,i)=>`<td>${i===1?`<span class="rst r-${esc(c.replace(/\s/g,''))}">${esc(c)}</span>`:esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:s.body.filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('')}</article>`}
+function infoHTML(vp,ids){const d=repData(vp,ids),ring=d.health,R=46,C=2*Math.PI*R;
+ const heat=(()=>{const op=S.raid.filter(r=>ids.has(r.project_id)&&r.status==='open'&&r.type==='R');let h='';for(const l of [3,2,1])for(const i of [1,2,3]){const n=op.filter(r=>r.likelihood===l&&r.impact===i).length,s=l*i;h+=`<i class="${s>=6?'R':s>=3?'A':'G'}">${n||''}</i>`}return h})();
+ const span=Math.max(14,...d.msNext.map(m=>diff(m.due)));
+ return `<article class="info" id="info">
+ <header class="ih1"><div><div class="rdk">Portfolio pulse</div><h1>Week of ${esc(fmt(add(MON)))}</h1><p>${esc(AUD[repAud][0])} edition · ${pl(vp.length,'project')}</p></div>
+ <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="rt"/><circle cx="60" cy="60" r="${R}" class="rv" stroke-dasharray="${C*ring/100} ${C}"/></svg><b>${ring}</b></div><span class="rgl">health score</span></header>
+ <div class="ibadges">${vp.map(p=>`<div>${badge(p.rag,84)}<b>${esc(sname(p))}</b><span>${p.rag==='P'?'Planning':p.rag==='D'?'Delivered':p.progress+'%'}</span></div>`).join('')}</div>
+ <div class="inums"><div><b>${d.live.length}</b><span>active projects</span></div><div><b>${d.bud?Math.round(d.spent/d.bud*100):0}<small>%</small></b><span>of ${money(d.bud)} budget used</span></div><div><b>${d.msDone.length}<small>/${Math.max(d.msDone.length,d.msDue30.length)}</small></b><span>milestones hit in 30 days</span></div><div><b class="${d.risks.filter(r=>rate(r)>=6).length?'hot':''}">${d.risks.filter(r=>rate(r)>=6).length}</b><span>high risks open</span></div><div><b>${d.util}<small>%</small></b><span>average team allocation</span></div></div>
+ <div class="igrid"><section class="ib"><h3>Burndown</h3>${burnSVG(vp)}</section>
+ <section class="ib"><h3>The progress race</h3>${[...vp].sort((a,b)=>b.progress-a.progress).map(p=>`<div class="race"><span>${esc(sname(p))}</span><div><i style="width:${p.progress}%;background:${esc(p.color)}"></i></div><b>${p.progress}%</b></div>`).join('')}</section>
+ <section class="ib"><h3>Coming up</h3><div class="tline">${d.msNext.slice(0,6).map((m,i)=>`<div class="tm2" style="left:${(i+.5)/Math.min(6,d.msNext.length)*100}%;--c:${esc(proj(m.project_id).color)}" data-up="${i%2}"><i></i><b>${esc(fmt(m.due))}</b><span>${esc(m.title)}</span></div>`).join('')}</div></section>
+ <section class="ib"><h3>Risk radar</h3><div class="iheat">${heat}</div><p class="sub">Likelihood (rows) by impact (columns). ${d.risks.length} risks and issues open.</p></section>
+ <section class="ib win"><h3>Win of the week</h3>${d.win?`<p><b>${esc(d.win.name)}</b> ${d.win.rag==='D'?'shipped and is in hypercare. Great work, team.':`is ${d.win.progress}% complete and pacing well.`}</p>`:''}${d.msDone[0]?`<p class="sub">Also done: ${esc(d.msDone[0].title)} (${esc(sname(proj(d.msDone[0].project_id)))})</p>`:''}</section>
+ <section class="ib ask"><h3>${repAud==='client'?'What we need from you':'Ask of leadership'}</h3>${(d.asks[0]?`<p><b>${esc(d.asks[0].title)}</b></p><p class="sub">${esc(d.asks[0].detail||'')}</p>`:'<p>Nothing this week.</p>')}</section></div>
+ <footer>Generated by DCC · Delivery Command Center · sample data</footer></article>`}
+function vReports(vp,ids){
+ return `<section class="band"><div class="wrap rcfg"><div class="tools">${msel('proj','Projects',projOpts(),sel)}
+ <div class="seg"><span class="segl">Audience</span>${Object.entries(AUD).map(([k,v])=>`<button class="sm ${repAud===k?'on':''}" data-raud="${k}" title="${esc(v[1])}">${esc(v[0])}</button>`).join('')}</div>
+ <div class="seg"><span class="segl">Period</span>${[[7,'Week'],[14,'2 weeks'],[30,'Month']].map(([k,v])=>`<button class="sm ${repPer===k?'on':''}" data-rper="${k}">${v}</button>`).join('')}</div>
+ <div class="seg" style="margin-left:auto"><button class="sm ${repTab==='text'?'on':''}" data-rtab="text">Written summary</button><button class="sm ${repTab==='info'?'on':''}" data-rtab="info">Infographic</button></div></div>
+ <div class="tools" style="margin-top:8px">${repTab==='text'?`<button class="pri sm" id="repCopy">Copy as text</button><button class="sm" id="repMd">Download Markdown</button>`:''}<button class="sm ${repTab==='info'?'pri':''}" id="repPrint">Print or save as PDF</button><span class="sub">Built from live data for the selected projects. Nothing leaves this browser.</span></div></div>
+ <div id="repOut">${repTab==='text'?repHTML(vp,ids):infoHTML(vp,ids)}</div></section>`}
+function bindReports(vp,ids){const md=()=>repMarkdown(act(),new Set(act().map(p=>p.id)));
+ const c=$('#repCopy');if(c)c.onclick=()=>copy(md());
+ const m=$('#repMd');if(m)m.onclick=()=>{const b=new Blob([md()],{type:'text/markdown'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`portfolio-status-${add(0)}.md`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ $('#repPrint').onclick=()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}}
+
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
  if(T.closest('[data-close]')||T.id==='scrim')return closeAll();
  if(T.id==='attMore'){attAll=!attAll;return render()}
  if(T.id==='btnNew')return newProject();
+ if(!T.closest('.msel')&&openMs){openMs='';document.querySelectorAll('.msel[open]').forEach(d=>d.open=false)}
+ const ms=T.closest('[data-msall]');if(ms){msSet(ms.dataset.msall).clear();openMs=ms.dataset.msall;return render()}
+ const pe=T.closest('[data-pexp]');if(pe){e.stopPropagation();const id=pe.dataset.pexp;pexp.has(id)?pexp.delete(id):pexp.add(id);return render()}
+ if(T.id==='pexpAll'){const vp=act();if(vp.every(p=>pexp.has(p.id)))pexp.clear();else vp.forEach(p=>pexp.add(p.id));return render()}
+ const es=T.closest('[data-est]');if(es){estMode=PREF.est=es.dataset.est;savePref();return render()}
+ if(T.id==='addCer')return cerModal();
+ const rx=T.closest('[data-raud],[data-rper],[data-rtab]');if(rx){if(rx.dataset.raud)repAud=rx.dataset.raud;if(rx.dataset.rper)repPer=+rx.dataset.rper;if(rx.dataset.rtab)repTab=rx.dataset.rtab;return render()}
+ const wt=T.closest('[data-wtog]');if(wt){wInit();const id=wt.dataset.wtog;wcol.has(id)?wcol.delete(id):wcol.add(id);return render()}
+ const wa=T.closest('[data-wall]');if(wa){wInit();const m=wa.dataset.wall;wcol.clear();if(m!=='open'){S.stories.forEach(x=>wcol.add(x.id));S.projects.forEach(p=>wcol.add('loose-'+p.id))}if(m==='epics'||m==='close')S.epics.forEach(x=>wcol.add(x.id));if(m==='close')S.projects.forEach(p=>wcol.add(p.id));return render()}
+ const rm=T.closest('[data-rmode]');if(rm){raciMode=rm.dataset.rmode;return render()}
+ const ra=T.closest('[data-raidadd]');if(ra){e.preventDefault();return raidModal(ra.dataset.raidadd)}
+ if(T.id==='apMore'){apAll=!apAll;return render()}
+ const cl=T.closest('[data-cal]');if(cl)return toast(`${cl.dataset.cal} Calendar sync comes with the v2 backend. These events are samples.`);
+ const apv=T.closest('[data-apv]');if(apv){const id=apv.dataset.apv,ok=apv.dataset.ok==='1';if(id.startsWith('acc:')){const a=S.access.find(x=>x.id===id.slice(4));if(a)put('access',{...a,status:ok?'Granted':'Needed',since:add(0)})}else{const a=S.approvals.find(x=>x.id===id);if(a)put('approvals',{...a,status:ok?'approved':'declined'})}return toast(ok?'Approved':'Declined')}
  const ch=T.closest('[data-chip]');if(ch){const id=ch.dataset.chip;if(!id)sel.clear();else sel.has(id)?sel.delete(id):sel.add(id);return render()}
  const h=T.closest('[data-h]');if(h){heatSel=heatSel===h.dataset.h?null:h.dataset.h;return render()}
  const go=T.closest('[data-go]');if(go){if(go.dataset.gp)raciPid=go.dataset.gp;location.hash=go.dataset.go;return}
@@ -944,13 +1260,15 @@ document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]
  const ac=T.closest('[data-acc]');if(ac){const a=S.access.find(x=>x.id===ac.dataset.acc),nx=ACT2[a.status][0];if(nx==='Removed'){del('access',a.id)}else put('access',{...a,status:nx,since:add(0)});return toast(nx==='Removed'?'Access removed':'Marked '+nx.toLowerCase())}
  if(T.closest('a'))return;
  const p=T.closest('[data-p]');if(p&&!T.closest('#drawer')){closeAll();location.hash='project-'+p.dataset.p}});
-document.addEventListener('change',e=>{if(e.target.id==='stand'){showStand=e.target.checked;render()}if(e.target.id==='rp'){raciPid=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='rclosed'){raidClosed=e.target.checked;return render()}const mv=e.target.closest?.('[data-msv]');if(mv){const g=mv.dataset.msv,st=msSet(g);mv.checked?st.add(mv.value):st.delete(mv.value);openMs=g;return render()}if(e.target.id==='stand'){showStand=e.target.checked;render()}if(e.target.id==='rp'){raciPid=e.target.value;render()}});
 document.addEventListener('submit',e=>{if(e.target.id==='nf')e.preventDefault();if(e.target.id==='ra'){e.preventDefault();const a=new FormData(e.target).get('a').trim();if(a)put('raci',{id:uid('c'),project_id:raciPid,activity:a,roles:{}})}
  if(e.target.id==='af'){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));put('access',{id:uid('g'),...f,status:'Requested',since:add(0)});toast('Access request logged')}
- if(e.target.id==='rf'){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));put('raid',{id:uid('x'),...f,likelihood:+f.likelihood,impact:+f.impact,severity:+f.impact,status:'open'});toast('Logged')}});
+ if(e.target.matches('.raf')){e.preventDefault();const a=new FormData(e.target).get('a').trim();if(a)put('raci',{id:uid('c'),project_id:e.target.dataset.pid,activity:a,roles:{}})}
+ if(e.target.id==='rf'){e.preventDefault();closeAll();const f=Object.fromEntries(new FormData(e.target));put('raid',{id:uid('x'),...f,likelihood:+f.likelihood,impact:+f.impact,severity:+f.impact,status:'open'});toast('Logged')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Enter'){const p=e.target.closest?.('[data-p],[data-h],[data-go],[data-t]');if(p&&!e.target.closest('#drawer')&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))p.click()}});
-addEventListener('hashchange',()=>{route();closeAll();render();scrollTo(0,0)});
-$('#btnReport').onclick=report;$('#btnTx').onclick=()=>{notesPre=null;lastReport=null;if(location.hash==='#notes')render();else location.hash='notes'};
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.rsec')){const k=e.target.dataset.sec;e.target.open?secClosed.delete(k):secClosed.add(k)}if(e.target.matches?.('.msel')){if(e.target.open)openMs=e.target.dataset.msg;else if(openMs===e.target.dataset.msg)openMs=''}},true);
+addEventListener('hashchange',()=>{openMs='';route();closeAll();render();scrollTo(0,0)});
+$('#btnReport').onclick=()=>{if(location.hash==='#reports')render();else location.hash='reports'};$('#btnTx').onclick=()=>{notesPre=null;lastReport=null;if(location.hash==='#notes')render();else location.hash='notes'};
 $('#btnExp').onclick=()=>{const t=JSON.stringify(S,null,1);$('#imp').value=t;copy(t,$('#imp'))};
 $('#btnImp').onclick=()=>{try{const d=JSON.parse($('#imp').value);if(!TABLES.every(t=>Array.isArray(d[t])))throw new Error('needs arrays for '+TABLES.join(', '));S=d;Local.save();render();toast('Loaded your data')}catch(e){toast('Could not load: '+e.message)}};
 $('#btnReset2').onclick=()=>$('#btnReset').click();$('#btnReset').onclick=()=>{S=seed();Local.save();sel.clear();lastReport=null;render();toast('Sample data restored')};
