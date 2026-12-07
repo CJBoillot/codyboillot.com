@@ -621,6 +621,32 @@ body.dragging .tsec.empty::after{content:"Drop here";display:block;font-size:11p
 .wf-review i{background:conic-gradient(currentColor 0 75%,transparent 0)}
 .wf-backlog i{border-style:dashed}
 .wf-done i{border:0;width:auto;height:auto;border-radius:0;font-size:12px;background:none}
+/* ===== Round 4g: card view — parent/children, checklist, completion, comments, files, links ===== */
+.ivrel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+.ivpc{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ivpc>.lnk{align-self:flex-start;margin-top:2px}
+.ivkid{display:flex;align-items:center;gap:8px;width:100%;text-align:left}
+.ivkid>span:nth-of-type(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivdone{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:10px}
+.ivdone .pri{align-self:flex-start}.ivdone .pri:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.ivdone.ok{border-color:rgba(77,163,255,.45);background:rgba(77,130,255,.1)}.ivdone.ok b{color:#8fb8ff}
+.ivdone.warn{border-color:rgba(255,193,77,.45);background:rgba(255,193,77,.08)}
+.ivdone .sm{align-self:flex-start}.ivbtns{display:flex;gap:6px}
+.ivblk{font-size:12px;font-weight:700;color:#ff7a6e;background:rgba(224,72,62,.14);border:1px solid rgba(224,72,62,.4);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.ivcms{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.ivcm{display:flex;gap:10px;align-items:flex-start}.ivcm>div{flex:1;min-width:0}.ivcm p{margin:2px 0 0;font-size:13.5px;line-height:1.45;white-space:pre-wrap}
+.ivcm .ivx{margin-left:6px;padding:0 6px;font-size:11px}
+.ivcmadd{display:flex;gap:10px;align-items:flex-start}.ivcmadd textarea{flex:1}
+.ivlk{display:flex;align-items:center;gap:6px}.ivlk .ivkid{flex:1;min-width:0}
+.ivr h5{margin:8px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.ivladd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;margin-top:8px}
+.ivfile{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}.ivfile>div{flex:1;min-width:0;display:flex;flex-direction:column}.ivfile b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivfi{flex:none;width:34px;height:34px;border-radius:7px;display:grid;place-items:center;font-size:9.5px;font-weight:800;background:rgba(139,92,246,.18);color:#c9b5ff;border:1px solid rgba(139,92,246,.4)}
+.ivup{display:inline-flex;margin-top:8px;cursor:pointer}
+@media (max-width:900px){.ivrel{grid-template-columns:1fr}.ivladd{grid-template-columns:1fr}}
+.ivladd{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"s b" "i i"}.ivladd select{grid-area:s}.ivladd button{grid-area:b}.ivladd input{grid-area:i}
+.ivcm .ivx{border:0;background:none;color:var(--mut)}
+.ivrel .ivkid>span:nth-of-type(2),.ivlk .ivkid>span:nth-of-type(2){white-space:normal;overflow:visible}.ivrel{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1823,7 +1849,7 @@ function wDetail(){if(!wsel||!wget(wsel.t,wsel.id))return `<div class="wd0"><h3>
  ${par?`<div class="sub wpo">Part of <button class="lnk" data-ws="${parent[0]}|${esc(parent[1])}">${esc(par.title||par.name)}</button></div>`:p&&t!=='project'?`<div class="sub wpo">${esc(p.name)}</div>`:''}
  <div class="wring"><svg viewBox="0 0 72 72" width="84" height="84"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/><circle cx="36" cy="36" r="30" fill="none" stroke="url(#ng)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${pct}%</text></svg><div>${stat}${t==='project'?' '+badge(x.rag,40):''}<div class="sub" style="margin-top:6px">${esc(line)}</div></div></div>
  ${t!=='project'?`<div class="wrd">${x.ac&&x.ac.length?`<span class="wchip">AC ${tally(x.ac.map(a=>a.d))}/${x.ac.length}</span>`:''}<span class="wchip">Ready ${tally(x.dor)}/${STD.dor[t].length}</span><span class="wchip ${tally(x.dod)>=STD.dod[t].length?'ok':''}">Done ${tally(x.dod)}/${STD.dod[t].length}</span><button class="pri sm" data-iv="${t}|${esc(id)}">Open full view</button></div>
- ${t==='story'&&x.as?`<p class="wus">As a <b>${esc(x.as)}</b>, I want <b>${esc(x.want)}</b>, so that <b>${esc(x.so)}</b>.</p>`:''}${t==='epic'&&x.value?`<p class="wus">${esc(x.value)}</p>`:''}${t==='initiative'&&x.objective?`<p class="wus">${esc(x.objective)}</p>`:''}`:''}
+ ${t==='story'&&x.as?`<p class="wus">As a <b>${esc(x.as)}</b>, I want <b>${esc(x.want)}</b>, so that <b>${esc(x.so)}</b>.</p>`:''}${t==='epic'&&x.value?`<p class="wus">${esc(x.value)}</p>`:''}${t==='initiative'&&x.objective?`<p class="wus">${esc(x.objective)}</p>`:''}`:`<div class="wrd"><button class="pri sm" data-iv="project|${esc(id)}">Open full view</button></div>`}
  <div class="wfs">${ownF?`<label><span class="sub">${ownF[1]}</span><select data-wedit="${ownF[0]}">${o(ppl0,x[ownF[0]])}</select></label>`:''}${t==='story'?`<div><span class="sub">People</span><div class="avs">${ppl.map(u=>av(u)).join('')||'<span class="sub">None yet</span>'}</div></div>`:''}
  ${dateF?`<label><span class="sub">${dateF[1]}</span><input type="date" data-wedit="${dateF[0]}" value="${esc(x[dateF[0]]||'')}"></label>`:''}
  ${t==='task'?`<label><span class="sub">Status</span><select data-wedit="status">${o(COLS.map(c=>[c,c]),x.status)}</select></label><label><span class="sub">Points</span><input type="number" min="0" data-wedit="points" value="${+x.points||0}"></label>`:''}
@@ -2014,6 +2040,14 @@ function enrichWork(){let ch=keyWork();const n=(k,len,v)=>Array.from({length:STD
  for(const t of S.tasks){if(t.reporter_id!==undefined)continue;ch=true;const p=proj(t.project_id),s=S.stories.find(x=>x.id===t.story_id);
   Object.assign(t,{reporter_id:p?.owner_id,reviewer_id:s?.reviewer_id||p?.owner_id,priority:s?.priority||'Medium',est_h:(+t.points||1)*4,log_h:t.status==='Done'?(+t.points||1)*4:t.status==='Review'?(+t.points||1)*3:t.status==='In progress'?(+t.points||1)*2:0,desc:'',ac:[],deps:[],blocked:'',
    dor:n(['dor','task'],0,true),dod:n(['dod','task'],0,t.status==='Done')})}
+ if(!S.links){S.links=[];ch=true;for(const e of S.epics){(e.deps||[]).forEach(d=>{const m=/^Blocked by:\s*(.+)$/.exec(d),b=m&&S.epics.find(z=>z.project_id===e.project_id&&z.title===m[1].trim());if(b)S.links.push({id:uid('l'),a:'epic|'+b.id,b:'epic|'+e.id,type:'blocks'})});e.deps=[]}
+  for(const p of S.projects){const ss=S.stories.filter(s=>s.project_id===p.id);if(ss.length>2)S.links.push({id:uid('l'),a:'story|'+ss[0].id,b:'story|'+ss[2].id,type:'relates'})}}
+ const TCK=['Work done and pushed','Checked against the acceptance criteria','Peer reviewed'],PCK=['Kickoff held with the client','SOW and change process signed','Team has system access','Steering committee scheduled','Handover and support plan agreed'];
+ for(const t of ['project','initiative','epic','story','task'])for(const x of S[WT[t]]){if(x.chk!==undefined)continue;ch=true;
+  if(t==='task'){const k={Done:3,Review:2,'In progress':1}[x.status]||0;x.chk=x.ac&&x.ac.length?x.ac:TCK.map((s,i)=>({t:s,d:i<k}))}
+  else if(t==='project'){const k=x.rag==='D'?5:x.rag==='P'?1:Math.min(4,1+Math.floor((+x.progress||0)/25));x.chk=PCK.map((s,i)=>({t:s,d:i<k}))}else x.chk=[];
+  if(x.comments===undefined){x.comments=t==='story'&&stOf(x.id)==='In progress'?[{by:x.assignee_id||x.owner_id,at:add(-1,today()),text:'Picked this up. First pass should be ready for review by Thursday.'},{by:x.owner_id,at:iso(today()),text:'Thanks. Please flag anything that needs the client before stand-up.'}].filter(c=>c.by):[]}
+  if(x.files===undefined)x.files=t==='epic'&&x.release?[{name:x.title.replace(/\W+/g,'-').toLowerCase()+'-scope.pdf',size:248000,by:x.owner_id,at:x.start||iso(today())}]:[]}
  if(ch&&store===Local)Local.save()}
 const render0c=render;render=function(){if(S)enrichWork();render0c()};
 /* small indicators */
@@ -2022,52 +2056,93 @@ const pSel=(k,v,lab,cl)=>`<label class="ivf"><span class="sub">${lab}</span><sel
 const chkList=(arr,vals,attr)=>`<div class="ivck">${arr.map((x,i)=>`<label class="ivc ${vals&&vals[i]?'on':''}"><input type="checkbox" data-${attr}="${i}" ${vals&&vals[i]?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>`;
 const pbar=(a,b)=>`<span class="ivpb"><i style="width:${b?a/b*100:0}%"></i></span><span class="sub">${a}/${b}</span>`;
 let ivCur=null;
-function issueView(t,id){const x=wget(t,id);if(!x)return;ivCur={t,id};const p=proj(x.project_id);
- const crumbs=[];let cur=t==='task'?(x.story_id?['story',x.story_id]:null):t==='story'?['epic',x.epic_id]:t==='epic'?['initiative',x.initiative_id]:null;while(cur){const y=wget(cur[0],cur[1]);if(!y)break;crumbs.unshift(`<button class="lnk" data-iv="${cur[0]}|${esc(y.id)}">${esc(y.title)}</button>`);cur=cur[0]==='story'?['epic',y.epic_id]:cur[0]==='epic'?['initiative',y.initiative_id]:null}
- let stat,kids=[],kidT=null,pts='';
- if(t==='initiative'){const s=iniStats(id);stat=health(s.pct,s.late,s.started);kids=s.es;kidT='epic';pts=`${s.dn} / ${s.tot} pts done`}
- if(t==='epic'){const s=epicStats(id);stat=wStat(s.pct,s.pct<100&&diff(x.target)<0,s.ss.some(z=>stOf(z.id)!=='To do'));kids=s.ss;kidT='story';pts=`${s.dn} / ${s.tot} pts done`}
- if(t==='story'){stat=tStat(stOf(id));kids=tasksOf(id);kidT='task';pts=`${donePts(id)} / ${ptsOf(id)} pts done`}
- const ac=x.ac||[],dor=STD.dor[t],dod=STD.dod[t],team=t==='story'?[...new Set(kids.map(k=>k.assignee_id))]:[];
- const kidRow=k=>`<button class="ivkid" data-iv="${kidT}|${esc(k.id)}">${wkey(kidT,k)}<span>${esc(k.title)}</span>${kidT==='task'?tStat(k.status)+av(k.assignee_id):kidT==='story'?tStat(stOf(k.id))+`<span class="sub">${ptsOf(k.id)} pts</span>`:wStat(epicStats(k.id).pct,epicStats(k.id).pct<100&&diff(k.target)<0,epicStats(k.id).ss.some(z=>stOf(z.id)!=='To do'))}</button>`;
+/* ---- roles: who may mark what done ---- */
+const ME=()=>pers(PREF.me||'u0')||pers('u0');
+const rank=u=>{if(!u||u.team_id==='t7')return 0;const r=u.role.toLowerCase();if(/\bvp\b|vice president|director|chief|head of/.test(r))return 5;if(/delivery manager/.test(r))return 4;if(/manager/.test(r))return 3;if(/lead|architect/.test(r))return 2;return 1};
+const isSM=u=>/scrum master/i.test(u?.role||''),isPO=(u,x)=>!!u&&(/product owner/i.test(u.role)||(!!x&&x.owner_id===u.id));
+const RULE={task:['Anyone on the team',()=>true],story:['the PO, the SM, or a lead and above',(u,x)=>isPO(u,x)||isSM(u)||rank(u)>=2],epic:['the SM, the PO, or a manager and above',(u,x)=>isPO(u,x)||isSM(u)||rank(u)>=3],project:['a delivery manager and above',u=>rank(u)>=4]};
+RULE.initiative=RULE.epic;
+const canDone=(t,x)=>RULE[t][1](ME(),x);
+const tasksUnder=(t,id)=>t==='task'?[wget('task',id)].filter(Boolean):t==='story'?tasksOf(id):t==='epic'?S.stories.filter(s=>s.epic_id===id).flatMap(s=>tasksOf(s.id)):t==='initiative'?S.epics.filter(e=>e.initiative_id===id).flatMap(e=>tasksUnder('epic',e.id)):S.tasks.filter(z=>z.project_id===id);
+const isDone=(t,x)=>{if(t==='project')return x.rag==='D';if(t==='task')return x.status==='Done';const all=tasksUnder(t,x.id);return all.length?all.every(z=>z.status==='Done'):!!x.done_at};
+const parentOf=(t,x)=>t==='initiative'?['project',x.project_id]:t==='epic'?['initiative',x.initiative_id]:t==='story'?['epic',x.epic_id]:t==='task'?(x.story_id?['story',x.story_id]:['project',x.project_id]):null;
+const kidsOf=(t,id)=>t==='project'?['initiative',S.initiatives.filter(i=>i.project_id===id)]:t==='initiative'?['epic',S.epics.filter(e=>e.initiative_id===id)]:t==='epic'?['story',S.stories.filter(s=>s.epic_id===id)]:t==='story'?['task',tasksOf(id)]:[null,[]];
+const cTitle=(t,y)=>t==='project'?y.name:y.title;
+const cStat=(t,y)=>t==='project'?badge(y.rag,26):t==='initiative'?(s=>health(s.pct,s.late,s.started))(iniStats(y.id)):t==='epic'?(s=>wStat(s.pct,s.pct<100&&diff(y.target)<0,s.ss.some(z=>stOf(z.id)!=='To do')))(epicStats(y.id)):t==='story'?tStat(stOf(y.id)):tStat(y.status);
+const cLink=(t,y,extra='')=>`<button class="ivkid" data-iv="${t}|${esc(y.id)}">${t==='project'?'<span class="wtag t-project">Project</span>':wkey(t,y)}<span>${esc(cTitle(t,y))}</span>${cStat(t,y)}${t==='task'?av(y.assignee_id):''}${extra}</button>`;
+/* ---- links: relates (both ways) and blocks (a blocks b = b depends on a) ---- */
+const ref=(t,id)=>t+'|'+id;
+const linksOf=(t,id)=>{const me=ref(t,id);return (S.links||[]).flatMap(l=>{const o=l.a===me?l.b:l.b===me?l.a:null;if(!o)return[];const[ot,oid]=o.split('|'),y=wget(ot,oid);if(!y)return[];return[{l,ot,y,rel:l.type==='relates'?'rel':l.a===me?'blk':'dep'}]})};
+const LREL={dep:'Is dependent on',blk:'Is a blocker for',rel:'Relates to'};
+const allCards=()=>['initiative','epic','story','task'].flatMap(t=>S[WT[t]].map(y=>({t,y,lab:`${y.key||''} · ${y.title}`})));
+let ivConfirm=false;
+function issueView(t,id){const x=wget(t,id);if(!x)return;if(!ivCur||ivCur.t!==t||ivCur.id!==id)ivConfirm=false;ivCur={t,id};const p=t==='project'?x:proj(x.project_id),me=ME();
+ const crumbs=[];let cur=parentOf(t,x);while(cur&&cur[0]!=='project'){const y=wget(cur[0],cur[1]);if(!y)break;crumbs.unshift(`<button class="lnk" data-iv="${cur[0]}|${esc(y.id)}">${esc(y.title)}</button>`);cur=parentOf(cur[0],y)}
+ const stat=t==='project'?`${badge(x.rag,30)}<span class="sub">${RAGN[x.rag]||''}</span>`:cStat(t,x);
+ const [kidT,kids]=kidsOf(t,id),par=parentOf(t,x),py=par&&wget(par[0],par[1]);
+ const pts=t==='initiative'?(s=>`${s.dn} / ${s.tot} pts done`)(iniStats(id)):t==='epic'?(s=>`${s.dn} / ${s.tot} pts done`)(epicStats(id)):t==='story'?`${donePts(id)} / ${ptsOf(id)} pts done`:'';
+ const ac=x.ac||[],chk=x.chk||[],dor=STD.dor[t],dod=STD.dod[t],team=t==='story'?[...new Set(kids.map(k=>k.assignee_id))]:[];
  const raid=p?S.raid.filter(r=>r.project_id===p.id&&r.status==='open').sort((a,b)=>rate(b)-rate(a)).slice(0,3):[];
- modal(`<div class="iv"><div class="ivh"><div class="ivbc sub"><a href="#project-${esc(p?.id)}" data-close>${esc(p?.name||'')}</a>${crumbs.map(c=>' › '+c).join('')}</div><button class="sm" data-close>Close</button></div>
- <div class="ivt">${wtg(t)}${x.key?`<span class="wkey big t-${t}">${esc(x.key)}</span>`:''}<input class="wti" data-ie="title" value="${esc(x.title)}" aria-label="Title">${stat}</div>
+ const lks=t==='project'?[]:linksOf(t,id),blockers=lks.filter(k=>k.rel==='dep'&&!isDone(k.ot,k.y));
+ const done=isDone(t,x),open=tasksUnder(t,id).filter(z=>z.status!=='Done'),ok=canDone(t,x),nm=WN[t].toLowerCase();
+ const doneBox=done?`<div class="ivdone ok"><b>✓ ${t==='project'?'Delivered':'Done'}</b>${x.done_by?`<span class="sub">Marked by ${esc(person(x.done_by))}${x.done_at?' on '+esc(fmt(x.done_at)):''}</span>`:''}${t==='project'&&ok?'<button class="sm" data-ireopen>Reopen project</button>':t==='task'?'<button class="sm" data-ireopen>Reopen task</button>':''}</div>`
+  :ivConfirm?`<div class="ivdone warn"><b>Close ${pl(open.length,'open task')} too?</b><span class="sub">Everything under this ${nm} will be marked done.</span><div class="ivbtns"><button class="pri sm" data-idone="yes">Yes, mark done</button><button class="sm" data-idone="no">Cancel</button></div></div>`
+  :`<div class="ivdone"><button class="pri" data-idone="go" ${ok?'':'disabled'}>${t==='project'?'Mark project delivered':'Mark '+nm+' done'}</button><span class="sub">${ok?(open.length&&t!=='task'?`Also closes ${pl(open.length,'open task')}.`:'You can close this.'):`Only ${RULE[t][0]} can close a ${nm}. You are acting as ${esc(me.name)} (${esc(me.role)}).`}</span>${dod&&tally(x.dod)<dod.length?`<span class="sub">Definition of Done: ${tally(x.dod)} of ${dod.length} checked.</span>`:''}${blockers.length?`<span class="late">Still waiting on ${blockers.map(b=>esc(b.y.key||b.y.title)).join(', ')}.</span>`:''}</div>`;
+ modal(`<div class="iv"><div class="ivh"><div class="ivbc sub"><button class="lnk" data-iv="project|${esc(p?.id)}">${esc(p?.name||'')}</button>${crumbs.map(c=>' › '+c).join('')}</div><button class="sm" data-close>Close</button></div>
+ <div class="ivt">${wtg(t)}${x.key?`<span class="wkey big t-${t}">${esc(x.key)}</span>`:''}<input class="wti" data-ie="title" value="${esc(cTitle(t,x))}" aria-label="Title">${stat}${blockers.length?`<span class="ivblk">⛔ Blocked by ${blockers.map(b=>esc(b.y.key||'')).join(', ')}</span>`:''}</div>
  <div class="ivg"><div class="ivm">
+ <section class="ivs ivrel"><div class="ivpc"><h4>Parent</h4>${py?cLink(par[0],py):'<p class="sub">Top level. Projects have no parent.</p>'}</div>
+  ${t!=='task'?`<div class="ivpc"><h4>${kidT==='story'?'Stories':WN[kidT]+'s'} <span class="sub">${kids.length}${pts?' · '+pts:''}</span></h4>${kids.map(k=>cLink(kidT,k)).join('')||'<p class="sub">None yet.</p>'}<button class="lnk" data-wnew="${kidT}|${esc(id)}">+ Add ${WN[kidT].toLowerCase()}</button></div>`:''}</section>
  ${t==='story'?`<section class="ivs"><h4>User story</h4><div class="ivus"><label>As a<input data-ie="as" value="${esc(x.as||'')}" placeholder="role"></label><label>I want<input data-ie="want" value="${esc(x.want||'')}" placeholder="goal"></label><label>so that<input data-ie="so" value="${esc(x.so||'')}" placeholder="benefit"></label></div><p class="ivq">“As a <b>${esc(x.as||'…')}</b>, I want <b>${esc(x.want||'…')}</b>, so that <b>${esc(x.so||'…')}</b>.”</p></section>`:''}
  ${t==='initiative'?`<section class="ivs"><h4>Business objective</h4><textarea data-ie="objective" rows="2">${esc(x.objective||'')}</textarea></section>
   <section class="ivs"><h4>Success metrics <span class="sub">how we will know it worked</span></h4><div class="ivmt"><span class="sub">Metric</span><span class="sub">Baseline</span><span class="sub">Target</span><span></span>${(x.metrics||[]).map((m,i)=>`<input data-im="${i}|m" value="${esc(m.m)}"><input data-im="${i}|b" value="${esc(m.b)}"><input data-im="${i}|t" value="${esc(m.t)}"><button class="sm" data-imx="${i}" aria-label="Remove metric">✕</button>`).join('')}</div><button class="lnk" data-imadd>+ Add metric</button></section>`:''}
  ${t==='epic'?`<section class="ivs"><h4>Business value</h4><textarea data-ie="value" rows="2" placeholder="Why this matters, in one or two sentences">${esc(x.value||'')}</textarea></section>`:''}
  <section class="ivs"><h4>Description</h4><textarea data-ie="desc" rows="3" placeholder="${t==='task'?'What needs doing, and any notes':'Context, scope and anything out of scope'}">${esc(x.desc||'')}</textarea></section>
- ${t!=='initiative'?`<section class="ivs"><h4>${t==='task'?'Checklist':'Acceptance criteria'} <span class="sub">${tally(ac.map(a=>a.d))} of ${ac.length} met</span></h4>${t==='story'?'<p class="sub ivhint">Write each one as Given, When, Then. The product owner checks them off at the review.</p>':''}
+ ${t==='story'||t==='epic'?`<section class="ivs"><h4>Acceptance criteria <span class="sub">${tally(ac.map(a=>a.d))} of ${ac.length} met</span></h4>${t==='story'?'<p class="sub ivhint">Write each one as Given, When, Then. The product owner checks them off at the review.</p>':''}
   <div class="ivck">${ac.map((a,i)=>`<div class="ivc ${a.d?'on':''}"><input type="checkbox" data-iac="${i}" ${a.d?'checked':''} aria-label="Met"><span>${esc(a.t)}</span><button class="sm" data-iacx="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="sub">None yet.</p>'}</div>
-  <div class="ivadd"><input id="iacnew" placeholder="${t==='story'?'Given …, when …, then …':'Add an item'}"><button class="sm" data-iacadd>Add</button></div></section>`:''}
- ${kidT?`<section class="ivs"><h4>${kidT==='story'?'Stories':WN[kidT]+'s'} <span class="sub">${kids.length} · ${pts}</span></h4>${kids.map(kidRow).join('')||'<p class="sub">None yet.</p>'}<button class="lnk" data-wnew="${kidT}|${esc(id)}">+ Add ${WN[kidT].toLowerCase()}</button></section>`:''}
- <div class="ivdd"><section class="ivs"><h4>Definition of Ready ${pbar(tally(x.dor),dor.length)}</h4>${chkList(dor,x.dor,'idor')}</section>
+  <div class="ivadd"><input id="iacnew" placeholder="${t==='story'?'Given …, when …, then …':'Add a criterion'}"><button class="sm" data-iacadd>Add</button></div></section>`:''}
+ <section class="ivs"><h4>Checklist <span class="sub">${tally(chk.map(a=>a.d))} of ${chk.length} done</span></h4>
+  <div class="ivck">${chk.map((a,i)=>`<div class="ivc ${a.d?'on':''}"><input type="checkbox" data-ick="${i}" ${a.d?'checked':''} aria-label="Done"><span>${esc(a.t)}</span><button class="sm" data-ickx="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="sub">Nothing on the list yet.</p>'}</div>
+  <div class="ivadd"><input id="icknew" placeholder="Add a step to accomplish"><button class="sm" data-ickadd>Add</button></div></section>
+ ${dor?`<div class="ivdd"><section class="ivs"><h4>Definition of Ready ${pbar(tally(x.dor),dor.length)}</h4>${chkList(dor,x.dor,'idor')}</section>
  <section class="ivs"><h4>Definition of Done ${pbar(tally(x.dod),dod.length)}</h4>${chkList(dod,x.dod,'idod')}</section></div>
- <p class="sub ivhint">Ready and Done lists are the team standard for every ${WN[t].toLowerCase()}. Edit them under Standards on the Work page.</p>
+ <p class="sub ivhint">Ready and Done lists are the team standard for every ${nm}. Edit them under Standards on the Work page.</p>`:''}
+ <section class="ivs"><h4>Comments <span class="sub">${(x.comments||[]).length}</span></h4>
+  <div class="ivcms">${(x.comments||[]).map((c,i)=>`<div class="ivcm">${av(c.by)}<div><div><b>${esc(person(c.by))}</b> <span class="sub">${esc(fmt(c.at))}</span>${c.by===me.id?`<button class="sm ivx" data-icmx="${i}" aria-label="Delete comment">✕</button>`:''}</div><p>${esc(c.text)}</p></div></div>`).join('')||'<p class="sub">No comments yet.</p>'}</div>
+  <div class="ivcmadd">${av(me.id)}<textarea id="icmnew" rows="2" placeholder="Add a comment as ${esc(me.name)}"></textarea><button class="pri sm" data-icmadd>Comment</button></div></section>
  </div><aside class="ivr">
+ <section class="ivs"><h4>Completion</h4>${doneBox}
+  <label class="ivf"><span class="sub">Acting as (demo)</span><select data-ime>${S.people.map(u=>`<option value="${u.id}" ${u.id===me.id?'selected':''}>${esc(u.name)} · ${esc(u.role)}</option>`).join('')}</select></label>
+  <p class="sub ivhint">Tasks: anyone. Stories: PO, SM, lead and above. Epics and initiatives: SM, PO, manager and above. Projects: delivery manager and above.</p></section>
  <section class="ivs"><h4>Details</h4>
-  ${t==='task'?`<label class="ivf"><span class="sub">Status</span><select data-ie="status">${COLS.map(c=>`<option ${c===x.status?'selected':''}>${c}</option>`).join('')}</select></label>`:`<div class="ivf"><span class="sub">Status</span><span>${stat} <span class="sub">${t==='story'?'from its tasks':'rolled up'}</span></span></div>`}
-  <label class="ivf"><span class="sub">Priority</span><select data-ie="priority">${PRIO.map(c=>`<option ${c===x.priority?'selected':''}>${c}</option>`).join('')}</select></label>
+  ${t==='task'?`<label class="ivf"><span class="sub">Status</span><select data-ie="status">${COLS.map(c=>`<option ${c===x.status?'selected':''}>${c}</option>`).join('')}</select></label>`:`<div class="ivf"><span class="sub">Status</span><span>${stat} ${t==='project'?'':`<span class="sub">${t==='story'?'from its tasks':'rolled up'}</span>`}</span></div>`}
+  ${t!=='project'?`<label class="ivf"><span class="sub">Priority</span><select data-ie="priority">${PRIO.map(c=>`<option ${c===x.priority?'selected':''}>${c}</option>`).join('')}</select></label>`:''}
   ${t==='epic'?`<label class="ivf"><span class="sub">Release</span><input data-ie="release" value="${esc(x.release||'')}"></label>`:''}
   ${t==='story'||t==='task'?`<div class="ivf"><span class="sub">Sprint</span><span>${(t==='task'?x.in_sprint:inSprint(id))?`Sprint ${sprint(p)?.no||'—'} (current)`:'Backlog'}</span></div>`:''}
   <label class="ivf"><span class="sub">Labels</span><input data-ie="labels" value="${esc(x.labels||'')}" placeholder="comma separated"></label></section>
  <section class="ivs"><h4>People</h4>
+  ${t==='project'?pSel('owner_id',x.owner_id,'Accountable · delivery manager'):''}
   ${t==='initiative'?pSel('owner_id',x.owner_id,'Accountable · initiative owner')+pSel('sponsor_id',x.sponsor_id,'Sponsor',1):''}
   ${t==='epic'?pSel('owner_id',x.owner_id,'Accountable · epic owner')+pSel('lead_id',x.lead_id,'Responsible · delivery lead')+`<label class="ivf"><span class="sub">Team</span><select data-ie="team_id">${S.teams.filter(z=>z.id!=='t7').map(z=>`<option value="${z.id}" ${z.id===x.team_id?'selected':''}>${esc(z.name)}</option>`).join('')}</select></label>`:''}
   ${t==='story'?pSel('owner_id',x.owner_id,'Accountable · product owner')+pSel('assignee_id',x.assignee_id,'Responsible · assignee')+pSel('reviewer_id',x.reviewer_id,'Reviewer · QA')+pSel('reporter_id',x.reporter_id,'Reporter',1)+`<div class="ivf"><span class="sub">Working on it</span><div class="avs">${team.map(u=>av(u)).join('')||'<span class="sub">Nobody yet</span>'}</div></div>`:''}
   ${t==='task'?pSel('assignee_id',x.assignee_id,'Responsible · assignee')+pSel('reviewer_id',x.reviewer_id,'Reviewer')+pSel('reporter_id',x.reporter_id,'Reporter',1):''}</section>
  <section class="ivs"><h4>Dates and effort</h4>
+  ${t==='project'?`<div class="ivf2"><label class="ivf"><span class="sub">Start</span><input type="date" data-ie="start_date" value="${esc(x.start_date||'')}"></label><label class="ivf"><span class="sub">End</span><input type="date" data-ie="end_date" value="${esc(x.end_date||'')}"></label></div>`:''}
   ${t==='initiative'||t==='epic'?`<label class="ivf"><span class="sub">Start</span><input type="date" data-ie="start" value="${esc(x.start||'')}"></label>`:''}
   ${t==='epic'?`<label class="ivf"><span class="sub">Target</span><input type="date" data-ie="target" value="${esc(x.target||'')}"></label>`:t==='initiative'?`<div class="ivf"><span class="sub">Target</span><span>${esc(fmt(iniStats(id).target||p?.end_date))} <span class="sub">latest epic</span></span></div>`:''}
   ${t==='task'?`<label class="ivf"><span class="sub">Due</span><input type="date" data-ie="due" value="${esc(x.due||'')}"></label><label class="ivf"><span class="sub">Story points</span><input type="number" min="0" data-ie="points" value="${+x.points||0}"></label>
    <div class="ivf2"><label class="ivf"><span class="sub">Estimate (h)</span><input type="number" min="0" data-ie="est_h" value="${+x.est_h||0}"></label><label class="ivf"><span class="sub">Logged (h)</span><input type="number" min="0" data-ie="log_h" value="${+x.log_h||0}"></label></div>
-   <div class="ivf"><span class="sub">Time</span><span class="ivtm">${pbar(Math.min(+x.log_h||0,+x.est_h||0),+x.est_h||0)}<span class="sub">${Math.max(0,(+x.est_h||0)-(+x.log_h||0))}h left</span></span></div>
-   <label class="ivf"><span class="sub">Blocked by</span><input data-ie="blocked" value="${esc(x.blocked||'')}" placeholder="Leave empty if not blocked"></label>`:''}
+   <div class="ivf"><span class="sub">Time</span><span class="ivtm">${pbar(Math.min(+x.log_h||0,+x.est_h||0),+x.est_h||0)}<span class="sub">${Math.max(0,(+x.est_h||0)-(+x.log_h||0))}h left</span></span></div>`:''}
   ${t==='story'?`<div class="ivf"><span class="sub">Story points</span><span>${ptsOf(id)} <span class="sub">sum of its tasks</span></span></div>`:''}</section>
- <section class="ivs"><h4>Dependencies</h4>${(x.deps||[]).map((d,i)=>`<div class="ivdep"><span>${esc(d)}</span><button class="sm" data-idepx="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="sub">None.</p>'}<div class="ivadd"><input id="idepnew" placeholder="Blocked by …"><button class="sm" data-idepadd>Add</button></div>
-  ${raid.length?`<h5>Open RAID on this project</h5>${raid.map(r=>`<div class="wrk"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</div>`).join('')}`:''}</section>
+ ${t!=='project'?`<section class="ivs"><h4>Linked cards <span class="sub">${lks.length}</span></h4>
+  ${['dep','blk','rel'].map(r=>{const g=lks.filter(k=>k.rel===r);return g.length?`<h5>${LREL[r]}</h5>${g.map(k=>`<div class="ivlk">${cLink(k.ot,k.y)}<button class="sm" data-ilx="${esc(k.l.id)}" aria-label="Remove link">✕</button></div>`).join('')}`:''}).join('')||'<p class="sub">No links yet.</p>'}
+  <div class="ivladd"><select id="ilt"><option value="dep">Is dependent on</option><option value="blk">Is a blocker for</option><option value="rel">Relates to</option></select><input id="ilnew" list="ildl" placeholder="Type a key or title"><button class="sm" data-iladd>Link</button>
+  <datalist id="ildl">${allCards().filter(c=>!(c.t===t&&c.y.id===id)).map(c=>`<option value="${esc(c.lab)}">`).join('')}</datalist></div>
+  <p class="sub ivhint">Links work both ways. Saying this is dependent on a card shows this card as its blocker there.</p></section>`:''}
+ <section class="ivs"><h4>Attachments <span class="sub">${(x.files||[]).length}</span></h4>
+  ${(x.files||[]).map((f,i)=>`<div class="ivfile"><span class="ivfi">${esc((f.name.split('.').pop()||'file').slice(0,4).toUpperCase())}</span><div><b>${esc(f.name)}</b><span class="sub">${f.size>1e6?(f.size/1e6).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1e3))+' KB'} · ${esc(first(f.by))} · ${esc(fmt(f.at))}</span></div><button class="sm" data-ifx="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="sub">No files yet.</p>'}
+  <label class="sm ivup">+ Attach files<input type="file" data-ifile multiple hidden></label><p class="sub ivhint">Demo keeps the file name and size only.</p></section>
+ ${raid.length?`<section class="ivs"><h4>Open RAID on this project</h4>${raid.map(r=>`<div class="wrk"><span class="pill ${rate(r)>=6?'R':rate(r)>=3?'A':'N'}">${RT[r.type]}</span> ${esc(r.title)}</div>`).join('')}</section>`:''}
  </aside></div></div>`,'xl')}
 function ivRefresh(){if(!ivCur||!$('#modal').classList.contains('on')||!$('.iv'))return;const sc=$('#modal').scrollTop,ae=document.activeElement?.id;issueView(ivCur.t,ivCur.id);$('#modal').scrollTop=sc;if(ae)$('#'+ae)?.focus()}
 function ivPut(patch){const x=wget(ivCur.t,ivCur.id);if(!x)return;put(WT[ivCur.t],{...x,...patch});ivRefresh()}
@@ -2076,23 +2151,46 @@ function stdModal(){modal(`<div class="hd"><h2>Team standards</h2><button class=
  <div class="tools"><button class="pri">Save standards</button><button type="button" class="sm" id="stdreset">Reset to defaults</button></div></form>`,'xl');
  $('#stdf').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),n={dor:{},dod:{}};for(const l of ['story','epic','initiative','task'])for(const k of ['dor','dod'])n[k][l]=f[k+'_'+l].split('\n').map(s=>s.trim()).filter(Boolean);STD=PREF.std=n;savePref();closeAll();render();toast('Standards saved')};
  $('#stdreset').onclick=()=>{STD=STD0;delete PREF.std;savePref();closeAll();render();toast('Standards reset')}}
+async function markDone(){const{t,id}=ivCur,x=wget(t,id),me=ME(),stamp={done_by:me.id,done_at:iso(today())};if(!canDone(t,x))return;
+ for(const z of tasksUnder(t,id).filter(z=>z.status!=='Done'))await put('tasks',{...z,status:'Done',...stamp},true);
+ const y=wget(t,id);await put(WT[t],{...y,...stamp,...(t==='project'?{prev_rag:y.rag==='D'?y.prev_rag:y.rag,rag:'D',progress:100}:{})},true);
+ ivConfirm=false;render();ivRefresh();toast(`${WN[t]} ${t==='project'?'delivered':'marked done'}`)}
+function addLink(){const v=$('#ilnew').value.trim().toLowerCase(),r=$('#ilt').value;if(!v)return;const{t,id}=ivCur;
+ const c=allCards().filter(c=>!(c.t===t&&c.y.id===id)),m=c.find(c=>c.lab.toLowerCase()===v)||c.find(c=>(c.y.key||'').toLowerCase()===v)||c.find(c=>c.lab.toLowerCase().includes(v));
+ if(!m)return toast('No card matches that');const me=ref(t,id),o=ref(m.t,m.y.id);
+ if((S.links||[]).some(l=>(l.a===me&&l.b===o)||(l.a===o&&l.b===me)))return toast('Those cards are already linked');
+ const row=r==='rel'?{a:me,b:o,type:'relates'}:r==='blk'?{a:me,b:o,type:'blocks'}:{a:o,b:me,type:'blocks'};
+ put('links',{id:uid('l'),...row});ivRefresh();toast(r==='rel'?'Linked':r==='dep'?`${m.y.key} now shows this as dependent on it`:`${m.y.key} now shows it depends on this`)}
 document.addEventListener('click',e=>{const T=e.target,stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
  const iv=T.closest('[data-iv]');if(iv){stop();const[t,id]=iv.dataset.iv.split('|');return issueView(t,id)}
  if(T.closest('[data-stdopen]')){stop();return stdModal()}
  if(!ivCur||!T.closest('.iv'))return;const x=wget(ivCur.t,ivCur.id);if(!x)return;
+ const dn=T.closest('[data-idone]');if(dn){stop();const v=dn.dataset.idone,open=tasksUnder(ivCur.t,ivCur.id).filter(z=>z.status!=='Done');
+  if(v==='no'){ivConfirm=false;return ivRefresh()}if(v==='go'&&open.length&&ivCur.t!=='task'){ivConfirm=true;return ivRefresh()}return markDone()}
+ if(T.closest('[data-ireopen]')){stop();return ivPut(ivCur.t==='project'?{rag:x.prev_rag||'G',done_by:'',done_at:''}:{status:'In progress',done_by:'',done_at:''})}
  const acx=T.closest('[data-iacx]');if(acx){stop();return ivPut({ac:x.ac.filter((_,i)=>i!==+acx.dataset.iacx)})}
  if(T.closest('[data-iacadd]')){stop();const v=$('#iacnew').value.trim();if(v)ivPut({ac:[...(x.ac||[]),{t:v,d:false}]});return}
- const dx=T.closest('[data-idepx]');if(dx){stop();return ivPut({deps:x.deps.filter((_,i)=>i!==+dx.dataset.idepx)})}
- if(T.closest('[data-idepadd]')){stop();const v=$('#idepnew').value.trim();if(v)ivPut({deps:[...(x.deps||[]),v]});return}
+ const ckx=T.closest('[data-ickx]');if(ckx){stop();return ivPut({chk:x.chk.filter((_,i)=>i!==+ckx.dataset.ickx)})}
+ if(T.closest('[data-ickadd]')){stop();const v=$('#icknew').value.trim();if(v){ivPut({chk:[...(x.chk||[]),{t:v,d:false}]});$('#icknew')?.focus()}return}
+ const cmx=T.closest('[data-icmx]');if(cmx){stop();return ivPut({comments:x.comments.filter((_,i)=>i!==+cmx.dataset.icmx)})}
+ if(T.closest('[data-icmadd]')){stop();const v=$('#icmnew').value.trim();if(v)ivPut({comments:[...(x.comments||[]),{by:ME().id,at:iso(today()),text:v}]});return}
+ const fx=T.closest('[data-ifx]');if(fx){stop();return ivPut({files:x.files.filter((_,i)=>i!==+fx.dataset.ifx)})}
+ const lx=T.closest('[data-ilx]');if(lx){stop();del('links',lx.dataset.ilx);return ivRefresh()}
+ if(T.closest('[data-iladd]')){stop();return addLink()}
  const mx=T.closest('[data-imx]');if(mx){stop();return ivPut({metrics:x.metrics.filter((_,i)=>i!==+mx.dataset.imx)})}
  if(T.closest('[data-imadd]')){stop();return ivPut({metrics:[...(x.metrics||[]),{m:'New metric',b:'',t:''}]})}
 },true);
 document.addEventListener('change',e=>{const el=e.target;if(!ivCur||!el.closest?.('.iv'))return;const x=wget(ivCur.t,ivCur.id);if(!x)return;e.stopImmediatePropagation();
- if(el.matches('[data-ie]')){const k=el.dataset.ie;let v=el.value;if(['points','est_h','log_h'].includes(k))v=+v||0;if(k==='title'){v=v.trim();if(!v)return ivRefresh()}return ivPut({[k]:v})}
+ if(el.matches('[data-ime]')){PREF.me=el.value;savePref();ivConfirm=false;return ivRefresh()}
+ if(el.matches('[data-ifile]')){const fs=[...el.files].map(f=>({name:f.name,size:f.size,by:ME().id,at:iso(today())}));if(fs.length)ivPut({files:[...(x.files||[]),...fs]});return}
+ if(el.matches('#ilt,#ilnew,#iacnew,#icknew,#icmnew'))return;
+ if(el.matches('[data-ie]')){let k=el.dataset.ie;let v=el.value;if(['points','est_h','log_h'].includes(k))v=+v||0;if(k==='title'){v=v.trim();if(!v)return ivRefresh();if(ivCur.t==='project')k='name'}
+  if(k==='status'&&ivCur.t==='task')return ivPut(v==='Done'?{status:v,done_by:ME().id,done_at:iso(today())}:{status:v,done_by:'',done_at:''});return ivPut({[k]:v})}
  if(el.matches('[data-iac]')){const ac=x.ac.map((a,i)=>i===+el.dataset.iac?{...a,d:el.checked}:a);return ivPut({ac})}
+ if(el.matches('[data-ick]')){const chk=x.chk.map((a,i)=>i===+el.dataset.ick?{...a,d:el.checked}:a);return ivPut({chk})}
  for(const k of ['idor','idod'])if(el.matches(`[data-${k}]`)){const key=k.slice(1),arr=[...(x[key]||[])];arr[+el.dataset[k]]=el.checked;return ivPut({[key]:arr})}
  if(el.matches('[data-im]')){const[i,f]=el.dataset.im.split('|'),metrics=x.metrics.map((m,j)=>j===+i?{...m,[f]:el.value}:m);return ivPut({metrics})}},true);
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='iacnew'||e.target.id==='idepnew')){e.preventDefault();$(e.target.id==='iacnew'?'[data-iacadd]':'[data-idepadd]')?.click()}});
+document.addEventListener('keydown',e=>{const id=e.target.id,map={iacnew:'[data-iacadd]',icknew:'[data-ickadd]',ilnew:'[data-iladd]'};if(e.key==='Enter'&&map[id]){e.preventDefault();$(map[id])?.click()}if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&id==='icmnew'){e.preventDefault();$('[data-icmadd]')?.click()}});
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
