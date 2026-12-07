@@ -105,7 +105,7 @@
     background: var(--grad); color: #1a1206 !important;
   }
   @media (max-width: 860px) { .nav-links a:not(.nav-cta) { display: none; } }
-  /* Highlighted link to /BuildYours/ ("Build Your Profile Site") */
+  /* Highlighted link to /DCC/ ("Delivery Command Center") */
   .nav-links a.nav-hl {
     color: var(--accent-2); font-weight: 600; white-space: nowrap;
     padding: .42rem .85rem; border-radius: 999px;
