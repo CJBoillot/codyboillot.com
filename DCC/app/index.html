@@ -1077,9 +1077,6 @@ html.light img.lgl{filter:none}
 .nfly a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
 .nfly a span{display:inline!important}.nfly a i{width:9px;height:9px;border-radius:50%;flex:none}.nfly .bdg{margin-left:auto}
 .nfly .nspk{display:flex;flex-direction:column;margin-left:18px;padding-left:8px;border-left:1px solid var(--line)}
-/* sidebar hide arrow sits inside the sidebar (it was clipped by the sidebar edge) */
-@media(min-width:901px){.sidet{right:6px;top:34px;width:26px;height:26px}.logo .lgl{max-width:calc(100% - 30px)}
- .app.sc .sidet{right:3px;top:38px;width:22px;height:22px}.app.sc .sidet svg{width:12px;height:12px}.app.sc .logo .lgi{width:36px;height:36px;margin:0 0 0 2px}}
 
 /* ===== r4r: Messages ===== */
 .dsv{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-2px}
@@ -1256,6 +1253,14 @@ html.light img.lgl{filter:none}
 .homeg .apl{gap:0}
 .homeg .dmstrip{border:0;border-radius:0;background:none;border-bottom:1px solid var(--line);padding:6px 2px 10px;margin-bottom:8px}
 .homeg .dmstrip:hover{background:var(--soft)}
+
+/* ===== r4v: sidebar arrow on the edge line, visible only while the sidebar is hovered ===== */
+@media(min-width:901px){
+.app{position:relative;--sw:232px}.app.sc{--sw:72px}
+.app>.sidet{position:absolute;top:34px;left:calc(var(--sw) - 13px);right:auto;width:26px;height:26px;z-index:30;opacity:0;pointer-events:none;transition:opacity .15s,left .2s}
+.app:has(.side:hover)>.sidet,.app>.sidet:hover,.app>.sidet:focus-visible{opacity:1;pointer-events:auto}
+.app.sc>.sidet{top:40px}
+}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -3758,6 +3763,9 @@ afterR.push(()=>{if(view!=='home')return;const tl=$('.homeg .tiles');if(!tl||tl.
   const pct=p.rag==='D'||p.rag==='X'?100:p.rag==='P'?0:p.progress;
   const note=p.rag==='P'?'Starts '+esc(fmt(p.start_date)):p.rag==='D'?'Delivered '+esc(fmt(p.end_date)):p.rag==='X'?'All work done':z?`<span class="${late?'late':''}">${late?'Late ~'+(z.fin-z.e)+'d':'On pace'}</span> · ends ${esc(fmt(p.end_date))}`:'';
   return `<button class="plr" data-p="${esc(p.id)}" style="--pc:${esc(p.color)}">${badge(p.rag,26)}<span class="pln"><b>${esc(p.name)}</b><span class="sub">${esc(p.client)}</span></span><span class="pls" style="color:${SCOL[p.rag]||'var(--mut)'}">${esc(RAGN[p.rag]||'')}</span><span class="plm"><span class="meter"><i style="width:${pct}%;background:${esc(p.color)}"></i></span><b>${pct}%</b></span><span class="plnote sub">${note}</span></button>`}).join('')});
+
+/* ===== r4v: sidebar arrow sits centered on the sidebar edge line, shown on hover ===== */
+(()=>{const b=$('#sideT'),a=$('.app');if(b&&a)a.appendChild(b)})();
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
