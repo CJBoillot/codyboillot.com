@@ -1239,8 +1239,23 @@ html.light img.lgl{filter:none}
 @media(max-width:900px){.plr{grid-template-columns:24px minmax(0,1fr) auto;row-gap:3px;padding:8px 8px 8px 12px}.pln{flex-direction:column;gap:0}.plm{grid-column:2/-1}.plnote{grid-column:2/-1;text-align:left}}
 @media(min-width:901px){.plr{padding:4px 10px 4px 12px;grid-template-columns:24px minmax(0,2fr) 76px minmax(0,1fr) minmax(0,1fr)}}.plr .bdg{width:24px;height:24px}
 .pln .sub{display:none}
-@media(min-width:901px){.homeg .burnw svg{max-height:clamp(140px,calc(100vh - 718px),250px)}}
+@media(min-width:901px){.homeg .burnw svg{max-height:clamp(140px,calc(100vh - 702px),250px)}}
 @media(max-width:900px){.pln b{white-space:normal}.pls{align-self:start}}
+
+/* ===== r4u: Home sections without boxes, thin lines between them ===== */
+@media(min-width:901px){
+.homeg{gap:0;background:var(--glass);border:1px solid var(--gl);border-radius:18px;overflow:hidden}
+.homeg .wrap{background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:16px 20px}
+.homeg .ibx{border-left:1px solid var(--line)}
+.homeg .hrow2{gap:0;border-top:1px solid var(--line)}
+.homeg .hrow2 .tdw{border-left:1px solid var(--line)}
+}
+@media(min-width:901px) and (max-width:1100px){.homeg .ibx{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.homeg{gap:0}.homeg .wrap{background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:14px 2px;border-bottom:1px solid var(--line)}.homeg .hrow2{gap:0}}
+.homeg .ap{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:7px 2px}
+.homeg .apl{gap:0}
+.homeg .dmstrip{border:0;border-radius:0;background:none;border-bottom:1px solid var(--line);padding:6px 2px 10px;margin-bottom:8px}
+.homeg .dmstrip:hover{background:var(--soft)}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
