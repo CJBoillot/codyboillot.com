@@ -4266,6 +4266,16 @@ vPerson=function(id){const p=pers(id),me=ME();if(!p||(me&&me.id===id))return vPe
 afterR.push(()=>{if(view!=='board')return;const k=$('.ekey');if(!k)return;const t=$('#main .band .tools');if(t&&!t.querySelector('.keyb')){const b=document.createElement('button');b.className='keyb'+(document.body.classList.contains('showkey')?' on':'');b.type='button';b.textContent='Estimate key';b.onclick=()=>{document.body.classList.toggle('showkey');b.classList.toggle('on')};const add=t.querySelector('.pri');add?t.insertBefore(b,add):t.appendChild(b)}});
 afterR.push(()=>{document.body.dataset.view=view});
 
+/* r5f: approving or declining a request in Messages leaves a comment on the linked item or ticket */
+const dmDecideF=dmDecide;
+dmDecide=function(id,ok){const d=dmAll().find(x=>x.id===id);const was=d&&d.st;dmDecideF(id,ok);if(!d||was!=='pending'||!d.ref)return;
+ const me=dmMe(),txt=`${ok?'✅ Approved':'❌ Declined'} by ${person(me)} via Messages, at ${person(d.from)}'s request${d.text?` ("${d.text.length>80?d.text.slice(0,80)+'…':d.text}")`:''}.`;
+ const c={by:me,at:iso(today()),text:txt,sys:ok?'approved':'declined'};
+ try{if(d.ref.t==='ticket'){const k=supTk(d.ref.id);if(k)supPut(d.ref.id,{comments:[...(k.comments||[]),c]})}
+ else{const x=wget(d.ref.t,d.ref.id);if(x)put(WT[d.ref.t],withHist(x,{...x,comments:[...(x.comments||[]),c]}))}}catch(err){console.warn(err)}
+ if(store===Local)Local.save();
+ const r=dmRef(d.ref);toast(`${ok?'Approved':'Declined'}. ${first(d.from)} is notified${r?` and a comment was added to ${r.key}`:''}.`)};
+
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
  if(T.closest('[data-close]')||T.id==='scrim')return closeAll();
