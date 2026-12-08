@@ -1583,6 +1583,19 @@ a.dmref{border:0!important;border-radius:0!important;background:none!important;b
 .dmcr .pri svg{width:16px!important;height:16px!important;margin:0!important}
 .dmcr .dmattb{border:0!important;background:none!important}
 
+.dmrx{display:flex;align-items:center;gap:6px;margin-top:3px;min-height:22px;flex-wrap:wrap}
+.dmm.me .dmrx{justify-content:flex-end}
+.dmrc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:13px;line-height:1;padding:3px 4px;border-radius:6px;color:var(--mut)}
+.dmrc span{font-size:12px;font-weight:600}
+.dmrc:hover{background:rgba(255,255,255,.06)}
+.dmrc.mine span{color:var(--teal,#2dd4bf)}
+.dmrc.rx-done span{color:#22c55e}
+.dmrb{display:inline-flex;gap:2px;opacity:0;transition:opacity .12s}
+.dmm:hover .dmrb,.dmm:focus-within .dmrb{opacity:1}
+.dmrb button{all:unset;cursor:pointer;font-size:14px;padding:3px 4px;border-radius:6px;filter:grayscale(.6);opacity:.8}
+.dmrb button:hover{background:rgba(255,255,255,.07);filter:none;opacity:1}
+@media (hover:none){.dmrb{opacity:.7}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3942,7 +3955,7 @@ function dmMsg(d,me){const mine=d.from===me,r=dmRef(d.ref),o=mine?d.to:d.from;
  const lab=d.kind==='mention'?(mine?`You mentioned ${esc(first(d.to))} in a comment`:'Mentioned you in a comment'):d.kind==='approve'?(mine?`You asked ${esc(first(d.to))} to approve`:'Asks for your approval'):d.kind==='share'&&r?(mine?`You shared a ${esc(r.kind.toLowerCase())}`:`Shared a ${esc(r.kind.toLowerCase())}`):'';
  let ap='';if(d.kind==='approve'&&r){if(d.st==='pending')ap=mine?`<span class="dmst w">Waiting on ${esc(first(d.to))}</span>`:`<span class="dmab2"><button class="pri sm" data-dmok="${esc(d.id)}" data-ok="1">${dsv('check')}Approve</button><button class="sm" data-dmok="${esc(d.id)}" data-ok="0">Decline</button></span>`;
   else ap=`<span class="dmst ${d.st==='approved'?'g':'r'}">${d.st==='approved'?'Approved':'Declined'} by ${esc(d.by===me?'you':first(d.by))}${d.dec?' · '+esc(dmT(d.dec)):''}</span>`}
- return `<div class="dmm ${mine?'me':''} k-${d.kind}">${mine?'':av(d.from)}<div class="dmbw"><div class="dmb">${lab?`<span class="dmk">${d.kind==='mention'?dsv('at'):d.kind==='approve'?dsv('check'):dsv('link')}${lab}</span>`:''}${d.text?`<div class="dmx">${mnHL(esc(d.text))}</div>`:''}${r?refCard(r):d.ref?'<span class="sub">This item was deleted.</span>':''}${ap}</div><span class="dmtm">${esc(dmT(d.at))}</span></div></div>`}
+ return `<div class="dmm ${mine?'me':''} k-${d.kind}" data-dmid="${esc(d.id)}">${mine?'':av(d.from)}<div class="dmbw"><div class="dmb">${lab?`<span class="dmk">${d.kind==='mention'?dsv('at'):d.kind==='approve'?dsv('check'):dsv('link')}${lab}</span>`:''}${d.text?`<div class="dmx">${mnHL(esc(d.text))}</div>`:''}${r?refCard(r):d.ref?'<span class="sub">This item was deleted.</span>':''}${ap}</div>${typeof dmRxHTML==='function'?dmRxHTML(d):''}<span class="dmtm">${esc(dmT(d.at))}</span></div></div>`}
 function dmThread(){const me=dmMe(),o=dmWith,p=pers(o);if(!p)return `<div class="dmem"><span class="dmei">${dsv('plane')}</span><h3>Pick a conversation</h3><p class="sub">Or start one with New. Share a work item, tag someone, or ask for an approval.</p></div>`;
  const ms=dmAll().filter(d=>(d.from===me&&d.to===o)||(d.from===o&&d.to===me)).sort((a,b)=>a.at-b.at);let last='',body='';
  for(const d of ms){const dy=dmDay(d.at);if(dy!==last){body+=`<div class="dmday"><span>${esc(dy)}</span></div>`;last=dy}body+=dmMsg(d,me)}
@@ -4275,6 +4288,16 @@ dmDecide=function(id,ok){const d=dmAll().find(x=>x.id===id);const was=d&&d.st;dm
  else{const x=wget(d.ref.t,d.ref.id);if(x)put(WT[d.ref.t],withHist(x,{...x,comments:[...(x.comments||[]),c]}))}}catch(err){console.warn(err)}
  if(store===Local)Local.save();
  const r=dmRef(d.ref);toast(`${ok?'Approved':'Declined'}. ${first(d.from)} is notified${r?` and a comment was added to ${r.key}`:''}.`)};
+
+/* r5g: reactions on messages: Looking, Thumbs up, Done */
+const DMRX=[['eyes','👀','Looking'],['up','👍','Thumbs up'],['done','✅','Done']];
+function dmRxHTML(d){const me=dmMe(),rx=d.rx||{};
+ const on=DMRX.filter(([k])=>(rx[k]||[]).length).map(([k,e,l])=>{const who=rx[k],mine=who.includes(me);return `<button class="dmrc ${mine?'mine':''} rx-${k}" data-dmrx="${esc(d.id)}|${k}" title="${esc(l)}: ${esc(who.map(u=>u===me?'You':first(u)).join(', '))}">${e}<span>${who.length}</span></button>`}).join('');
+ const bar=`<span class="dmrb" role="toolbar" aria-label="React">${DMRX.map(([k,e,l])=>`<button data-dmrx="${esc(d.id)}|${k}" title="${l}" aria-label="${l}">${e}</button>`).join('')}</span>`;
+ return `<div class="dmrx">${on}${bar}</div>`}
+window.addEventListener('click',e=>{const b=e.target.closest('[data-dmrx]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const [id,k]=b.dataset.dmrx.split('|'),d=dmAll().find(x=>x.id===id);if(!d)return;const me=dmMe();d.rx=d.rx||{};const L=d.rx[k]=d.rx[k]||[];const i=L.indexOf(me);i>=0?L.splice(i,1):L.push(me);if(!L.length)delete d.rx[k];
+ if(store===Local)Local.save();const sc=$('.dmms')||$('.dmth .dmscroll');const y=sc?sc.scrollTop:0;dmRender();const sc2=$('.dmms')||$('.dmth .dmscroll');if(sc2)sc2.scrollTop=y},true);
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
