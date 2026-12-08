@@ -1714,6 +1714,12 @@ a.dmref{border:0!important;border-radius:0!important;background:none!important;b
 .ntside .ntz{margin:10px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:13px}
 .ntside .hd{margin-top:0}.ntside .li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 
+.dmsw{display:inline-flex;gap:2px;align-items:center;margin-right:6px}
+.dmsw a{font-size:12.5px;color:var(--mut);text-decoration:none;padding:4px 7px;box-shadow:inset 0 -2px 0 transparent;white-space:nowrap}
+.dmsw a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--teal,#2dd4bf)}.dmsw a:hover{color:var(--ink)}
+.dmsw2{display:none}
+@media (max-width:900px){.h3top .dmsw{order:4}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1873,7 +1879,7 @@ function seed(){
 }
 
 /* Storage: localStorage for the standalone demo; a Supabase adapter switches on only if config.js provides keys. */
-const KEY='dcc-v10';let S,store;
+const DEMO1=/[?&]demo=one\b/.test(location.search);const KEY=DEMO1?'dcc-v10-one':'dcc-v10';let S,store;
 const Local={name:'Sample data, saved in this browser only',
  async load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!saved||!saved.data||!TABLES.every(t=>Array.isArray(saved.data[t])))return seed();
@@ -2235,7 +2241,7 @@ function drawer(pid){const p=proj(pid);if(!p)return closeAll();openPid=pid;const
  <div class="db"><section><p style="margin:0">${esc(p.summary)}</p>${sp?`<p class="sub" style="margin:8px 0 0">Sprint ${sp.no}, day ${sp.day} of ${sp.len}: ${esc(p.sprint_goal)} (${sp.dn}/${sp.tot} points done)</p>`:''}
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">${team.map(a=>`<span style="display:flex;gap:6px;align-items:center;font-size:14px">${av(a.person_id)}${esc(first(a.person_id))} <span class="sub">${a.alloc}%</span></span>`).join('')}</div>
   <div class="tools" style="margin-top:12px"><a class="sm btnl" href="#project-${esc(pid)}">Open project dashboard</a><span class="sub">${rd.length} open RAID items</span></div></section>
- <section><h3>Post a status update</h3><form class="f" id="fu"><div class="ragpick" role="group" aria-label="Status">${['P','G','A','R','D'].map(g=>`<button type="button" class="sm ${p.rag===g?'sel':''}" data-rag="${g}" aria-label="${RAGN[g]}" style="display:flex;align-items:center;justify-content:center;min-height:96px;padding:4px">${badge(g,84)}</button>`).join('')}</div>
+ <section><h3>Post a status update</h3><form class="f" id="fu"><div class="ragpick" role="group" aria-label="Status">${['P','R','A','G','D'].map(g=>`<button type="button" class="sm ${p.rag===g?'sel':''}" data-rag="${g}" aria-label="${RAGN[g]}" style="display:flex;align-items:center;justify-content:center;min-height:96px;padding:4px">${badge(g,84)}</button>`).join('')}</div>
   <textarea name="note" required placeholder="What changed, what is blocked, what you need" aria-label="Update note"></textarea>
   <div class="r"><label>Progress %<input name="progress" type="number" min="0" max="100" value="${p.progress}"></label><label>Spent to date ($)<input name="spent" type="number" min="0" value="${+p.spent}"></label></div>
   <button class="pri">Post update</button></form></section>
@@ -2281,8 +2287,8 @@ function newProject(){const o=S.people.map(x=>`<option value="${esc(x.id)}">${es
 /* ===== Shared helpers (round 3) ===== */
 const SHORTN={p1:'Claims platform',p2:'Exec KPI dashboards',p3:'AI forecasting',p4:'Data strategy',p5:'Finance close',p6:'Data governance',p7:'Customer 360'};
 const sname=p=>p?(SHORTN[p.id]||(p.name.length>22?p.name.slice(0,21)+'…':p.name)):'';
-const PREF=(()=>{try{return JSON.parse(localStorage.getItem('dcc-pref')||'{}')}catch(e){return{}}})();
-const savePref=()=>{try{localStorage.setItem('dcc-pref',JSON.stringify(PREF))}catch(e){}};
+const PREF=(()=>{try{return JSON.parse(localStorage.getItem((DEMO1?'dcc-pref-one':'dcc-pref'))||'{}')}catch(e){return{}}})();
+const savePref=()=>{try{localStorage.setItem((DEMO1?'dcc-pref-one':'dcc-pref'),JSON.stringify(PREF))}catch(e){}};
 let apAll=false,estMode=PREF.est||'pts',bpeople=new Set(),openMs='',pexp=new Set(),raciMode='project',raidOpen=new Set();
 const TEE=n=>n<=1?'XS':n<=2?'S':n<=3?'M':n<=5?'L':n<=8?'XL':'XXL';
 const est=n=>estMode==='tee'?TEE(+n||0):`${+n||0} pts`;
@@ -4479,7 +4485,7 @@ spaceNav=function(tv){const cl=PREF.navc||{},n=S?(dmSeed(),dmUnread()):0,td=S?td
   <div class="ng nspb ${c?'c':''}"><button class="ngl" data-navg="spaces" aria-expanded="${!c}"><span>Project spaces</span>${CHEV}</button><div class="ngk nsps">${sp}</div></div>`};
 /* ---- Home ---- */
 function h2Proj2(vp){const L=[...vp].filter(p=>H2.showDone||!['D','X'].includes(p.rag)).sort((a,b)=>H2ORD[a.rag]-H2ORD[b.rag]||a.end_date.localeCompare(b.end_date)),hid=vp.length-L.length;
- return `<div class="h2hd"><div><h2><a class="h2l" href="#portfolio">Project portfolio</a></h2><span class="sub">${L.length} projects · Worst first</span></div><span style="flex:1"></span><button class="h2t" data-h2done>${H2.showDone?'Hide':'Show'} done and delivered${hid?` (${hid})`:''}</button></div>
+ return `<div class="h2hd"><div><h2><a class="h2l" href="#portfolio">Project portfolio</a></h2><span class="sub">${L.length===1?"1 project":L.length+" projects"}${L.length>1?" · Worst first":""}</span></div><span style="flex:1"></span><button class="h2t" data-h2done>${H2.showDone?'Hide':'Show'} done and delivered${hid?` (${hid})`:''}</button></div>
  <div class="h2th h3c"><span></span><span>Project</span><span>Health</span><span>Trend</span><span>Progress</span><span>Target</span><span>Next milestone</span><span></span></div>
  ${L.map(p=>{const ex=H2.exp===p.id,ac=S.assignments.filter(a=>a.project_id===p.id&&a.alloc).length,ms=S.milestones.filter(m=>m.project_id===p.id&&!m.done).sort((a,b)=>a.due.localeCompare(b.due))[0],bl=S.raid.filter(r=>r.project_id===p.id&&r.status==='open'&&(r.type==='I'||r.score>=8)).length,col=H2RC[p.rag];
   return `<div class="h2r h3c ${ex?'ex':''}" data-h2x="${p.id}"><span class="h2b">${badge(p.rag,28)}</span><span class="h2n"><a href="#project-${p.id}">${esc(p.name)}</a><span class="sub">${esc(p.client)}</span></span>
@@ -4529,6 +4535,19 @@ const vNotesJ=vNotes;vNotes=function(vp){let h=vNotesJ(vp);if(lastReport)return 
  let step2='';if(s2>0&&n2>s2){step2=h.slice(s2,n2e).replace('style="margin-top:18px"','style="margin-top:0"');h=h.slice(0,s2)+h.slice(n2e)}
  const empty=h.indexOf('<div class="rep"><p class="empty"');const end=h.indexOf('</div>',empty)+6;
  return h.slice(0,empty)+`<div class="ntside"><div class="hd"><h2>Bring the report back</h2></div>${step2}<p class="sub ntz">The finished report replaces this side, ready to send items to the board and RAID.</p>${inner}</div>`+h.slice(end)};
+
+/* r5k: two demos. ?demo=one keeps a single project (Claims platform, p1) with its own saved data. */
+const DEMO1P='p1';
+function demo1Prune(){if(!DEMO1||!S)return 0;let n=0;S.archSeed=1;for(const k in S){const t=S[k];if(!Array.isArray(t))continue;
+  if(k==='projects'){S[k]=t.filter(p=>p.id===DEMO1P);n+=t.length-S[k].length;continue}
+  if(t.length&&t.some(r=>r&&typeof r==='object'&&'project_id' in r)){S[k]=t.filter(r=>!r||typeof r!=='object'||!r.project_id||r.project_id===DEMO1P);n+=t.length-S[k].length}}
+ if(space!==DEMO1P){space=DEMO1P;PREF.space=DEMO1P}return n}
+const renderK=render;let pruneAgain=0;render=function(){demo1Prune();renderK();if(DEMO1&&!pruneAgain&&demo1Prune()){pruneAgain=1;renderK();pruneAgain=0;if(store===Local)Local.save()}};
+function demoHref(one){const u=new URL(location.href);if(one)u.searchParams.set('demo','one');else u.searchParams.delete('demo');u.hash='home';return u.pathname+u.search+u.hash}
+function demoSwitch(){return `<span class="dmsw" title="Switch demo"><a href="${esc(demoHref(false))}" class="${DEMO1?'':'on'}">6 projects</a><a href="${esc(demoHref(true))}" class="${DEMO1?'on':''}">1 project</a></span>`}
+afterR.push(()=>{if(view!=='home')return;const t=document.querySelector('.h3top');if(t&&!t.querySelector('.dmsw')){const q=t.querySelector('.h3q');q&&q.insertAdjacentHTML('beforebegin',demoSwitch())}
+ const d=document.querySelector('.demo');if(d&&!d.querySelector('.dmsw2')){const b=d.querySelector('button');b&&b.insertAdjacentHTML('beforebegin',`<span class="dmsw dmsw2">${demoSwitch().replace(/^<span[^>]*>|<\/span>$/g,'')}</span>`)}});
+afterR.push(()=>{if(!DEMO1)return;document.querySelectorAll('.h3m').forEach(a=>{const b=a.querySelector('b');if(b&&b.textContent.trim()==='0'&&a.getAttribute('href')!=='#needs')a.remove()});document.querySelectorAll('#tabs .narch,#moreg .march').forEach(a=>a.remove());const t=document.querySelector('[data-h2done]');t&&!/\(\d+\)/.test(t.textContent)&&t.remove()});
 
 /* Events */
 document.addEventListener('click',e=>{const T=e.target;if(T.closest('[data-more]')){const m=$('#more'),on=!m.classList.contains('on');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);return}if(T.closest('[data-more-close]')){$('#more').classList.remove('on');$('#more').setAttribute('aria-hidden','true');if(!T.closest('a'))return}if(Date.now()-dragT<400&&T.closest('.dg,.dz')){e.preventDefault();return}
