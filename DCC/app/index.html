@@ -1720,6 +1720,45 @@ a.dmref{border:0!important;border-radius:0!important;background:none!important;b
 .dmsw2{display:none}
 @media (max-width:900px){.h3top .dmsw{order:4}}
 
+
+/* Home only. Keep project details available without crowding the summary. */
+.homeReview .portfolioLine{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(82px,18%) 54px 66px 30px;gap:12px;align-items:center;padding:12px 0;font-size:14px;border-bottom:1px solid var(--line);cursor:pointer}
+.homeReview .portfolioHead{font-size:12px;color:var(--mut);cursor:default;padding:7px 0}
+.homeReview .projectLabel{display:grid;gap:3px;overflow-wrap:anywhere}
+.homeReview .projectLabel a{font-weight:600;color:inherit;text-decoration:none}
+.homeReview .projectLabel a:hover{text-decoration:underline}
+.homeReview .projectLabel small,.homeReview .h2sec .sub{font-size:12.5px;color:var(--mut)}
+.homeReview .completion{display:grid;gap:5px;font-variant-numeric:tabular-nums}
+.homeReview .completion i{height:5px;background:rgba(140,155,185,.25);border-radius:4px}
+.homeReview .completion b{display:block;height:100%;background:var(--teal,#40d5cb);border-radius:4px}
+.homeReview .expandProject{background:none;border:none;padding:5px;color:inherit;cursor:pointer;min-height:36px}
+.homeReview :focus-visible{outline:2px solid #32bfb9;outline-offset:2px}
+.homeReview .h2xp{padding:12px 8px;gap:14px;align-items:center;overflow-wrap:anywhere}
+.homeReview .h2hd{flex-wrap:wrap;gap:6px}
+.homeReview .h2sec h2{font-size:19px}
+.homeReview .h2a2,.homeReview .h2f,.homeReview .h2u{padding-block:13px}
+.homeReview .h2ax b,.homeReview .h2fx,.homeReview .h2ux b{font-size:14px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.homeReview .h2a2{padding-left:0}
+.homeReview .h2ax .sub{white-space:normal;line-height:1.45}
+.homeReview .h3m{gap:0;justify-content:center}
+.homeReview .h3m b{font-size:23px}
+.homeReview .h3m span span{font-size:13px}
+@media(max-width:1150px){
+ .homeReview .portfolioLine{gap:7px;grid-template-columns:26px minmax(0,1fr) 70px 48px 58px 25px;font-size:13px}
+}
+@media(max-width:760px){
+ .homeReview .portfolioHead{display:none}
+ .homeReview .portfolioLine[data-h2x]{grid-template-columns:28px 1fr 62px 32px;grid-template-areas:"icon name name toggle" ". progress target delta";gap:8px}
+ .homeReview .projectLabel{grid-area:name}
+ .homeReview .completion{grid-area:progress;grid-template-columns:auto 1fr;align-items:center}
+ .homeReview .expandProject{grid-area:toggle}
+ .homeReview .delta{grid-area:delta;justify-self:end;white-space:nowrap}
+ .homeReview .target{grid-area:target;justify-self:center}
+ .homeReview .h3sum{display:grid;grid-template-columns:repeat(3,1fr);row-gap:8px}
+ .homeReview .h3m{padding:4px;justify-content:start;padding-left:10px}
+ .homeReview .h3m:last-child{grid-column:span 2}
+ .homeReview .target:before{content:"Due "}.homeReview .target{white-space:nowrap}.homeReview .delta{font-size:12px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -4486,29 +4525,35 @@ spaceNav=function(tv){const cl=PREF.navc||{},n=S?(dmSeed(),dmUnread()):0,td=S?td
 /* ---- Home ---- */
 function h2Proj2(vp){const L=[...vp].filter(p=>H2.showDone||!['D','X'].includes(p.rag)).sort((a,b)=>H2ORD[a.rag]-H2ORD[b.rag]||a.end_date.localeCompare(b.end_date)),hid=vp.length-L.length;
  return `<div class="h2hd"><div><h2><a class="h2l" href="#portfolio">Project portfolio</a></h2><span class="sub">${L.length===1?"1 project":L.length+" projects"}${L.length>1?" · Worst first":""}</span></div><span style="flex:1"></span><button class="h2t" data-h2done>${H2.showDone?'Hide':'Show'} done and delivered${hid?` (${hid})`:''}</button></div>
- <div class="h2th h3c"><span></span><span>Project</span><span>Health</span><span>Trend</span><span>Progress</span><span>Target</span><span>Next milestone</span><span></span></div>
+ <div class="portfolioLine portfolioHead"><span></span><span>Project</span><span>Progress</span><span>Target</span><span>Delay</span><span></span></div>
  ${L.map(p=>{const ex=H2.exp===p.id,ac=S.assignments.filter(a=>a.project_id===p.id&&a.alloc).length,ms=S.milestones.filter(m=>m.project_id===p.id&&!m.done).sort((a,b)=>a.due.localeCompare(b.due))[0],bl=S.raid.filter(r=>r.project_id===p.id&&r.status==='open'&&(r.type==='I'||r.score>=8)).length,col=H2RC[p.rag];
-  return `<div class="h2r h3c ${ex?'ex':''}" data-h2x="${p.id}"><span class="h2b">${badge(p.rag,28)}</span><span class="h2n"><a href="#project-${p.id}">${esc(p.name)}</a><span class="sub">${esc(p.client)}</span></span>
-  <span class="h2s" style="color:${col}">${RAGN[p.rag]}</span>${h2Spark(p)}<span class="h2pc"><b class="h2pv">${p.progress}%</b><i><b style="width:${p.progress}%;background:${col}"></b></i></span><span class="h2d">${esc(fmt(p.end_date))}<span class="h2sl">${h2Late(p)}</span></span><span class="h2nm">${ms?esc(ms.title):'<span class="sub">None set</span>'}</span><span class="h2c">${h2svg('chev',ex?'dn':'')}</span></div>
-  ${ex?`<div class="h2xp"><div><span class="sub">Budget</span><b class="${p.cpi<.95?'late':''}">CPI ${(p.cpi||1).toFixed(2)}</b></div><div><span class="sub">Schedule</span><b class="${p.spi<.95?'late':''}">SPI ${(p.spi||1).toFixed(2)}</b></div><div><span class="sub">Milestone due</span><b>${ms?esc(fmt(ms.due)):'None'}</b></div><div><span class="sub">Team</span><b>${ac} people</b></div><div><span class="sub">Blockers</span><b class="${bl?'late':''}">${bl||'None'}</b></div><a class="h2go" href="#project-${p.id}">Open space →</a></div>`:''}`}).join('')}`}
+  return `<div class="portfolioLine" data-h2x="${esc(p.id)}">
+   <span>${badge(p.rag,28)}</span>
+   <span class="projectLabel"><a href="#project-${esc(p.id)}">${esc(p.name)}</a><small>${esc(p.client)} · <span style="color:${col}">${RAGN[p.rag]}</span></small></span>
+   <span class="completion">${p.progress}%<i><b style="width:${p.progress}%"></b></i></span>
+   <span class="target" aria-label="Target ${esc(fmt(p.end_date))}">${esc(fmt(p.end_date))}</span>
+   <span class="delta">${h2Late(p)||'—'}</span>
+   <button class="expandProject" aria-expanded="${ex}" aria-label="Details for ${esc(p.name)}" onclick="const row=this.parentElement;row.click();document.querySelectorAll('.portfolioLine[data-h2x]').forEach(el=>{if(el.dataset.h2x===row.dataset.h2x)el.querySelector('button').focus({preventScroll:true})})">${h2svg('chev',ex?'dn':'')}</button>
+  </div>
+  ${ex?`<div class="h2xp"><div><span class="sub">Next milestone</span><b>${ms?esc(ms.title):'None set'}</b></div><div><span class="sub">Trend</span>${h2Spark(p)}</div><div><span class="sub">Budget</span><b class="${p.cpi<.95?'late':''}">CPI ${(p.cpi||1).toFixed(2)}</b></div><div><span class="sub">Schedule</span><b class="${p.spi<.95?'late':''}">SPI ${(p.spi||1).toFixed(2)}</b></div><div><span class="sub">Milestone due</span><b>${ms?esc(fmt(ms.due)):'None'}</b></div><div><span class="sub">Team</span><b>${ac} people</b></div><div><span class="sub">Blockers</span><b class="${bl?'late':''}">${bl||'None'}</b></div><a class="h2go" href="#project-${p.id}">Open space →</a></div>`:''}`}).join('')}`}
 function h2Due(x){if(x.d){const d=diff(x.d);return d<0?`<span class="late">${-d}d overdue</span>`:d===0?'<span class="late">Due today</span>':d===1?'Due tomorrow':'Due '+esc(fmt(x.d))}return `<span class="sub">${esc(x.tag)}</span>`}
 function h2Attn2(ids){const G=needsModel(),ap=approvals(ids),money=new Set(['budget','change','invoice']);
  const A=[...G.cap.map(x=>({...x,sev:2.9,tag:'Capacity',ic:'cap',c:'a'})),...G.off.filter(x=>x.sev>=3).map(x=>({...x,sev:(x.href||'').startsWith('#project-')&&!x.d?3:2.4,tag:'Off track',ic:'off',c:'r'})),
   ...ap.map(a=>({t:a.title,w:a.detail,sev:money.has(a.kind)?2.8:2.2,tag:money.has(a.kind)?'Needs review':'Approval',ap:a,money:money.has(a.kind),ic:money.has(a.kind)?'money':'ap',c:money.has(a.kind)?'a':'v',href:'#needs'})),
   ...G.resp.map(x=>({...x,tag:'Waiting on you',ic:/^Dependency/.test(x.t)?'dep':'risk',c:'a'}))].sort((a,b)=>b.sev-a.sev);
  const top=A.slice(0,4);
- return `<div class="h2hd"><div><h2><a class="h2l" href="#needs">Requires your attention</a></h2><span class="sub">${A.length} items need your decision or action</span></div><span style="flex:1"></span><a class="h2more" href="#needs">See all ${A.length}</a></div>
+ return `<div class="h2hd"><div><h2><a class="h2l" href="#needs">Needs you</a></h2></div><span style="flex:1"></span><a class="h2more" href="#needs">View all</a></div>
  ${top.map(x=>`<a class="h2a2" href="${esc(x.href||'#needs')}">${h2svg(x.ic,'c-'+x.c)}<span class="h2ax"><b>${esc(x.t)}</b><span class="sub">${esc(x.w||'')}</span></span>
   ${x.ap&&!x.money?`<span class="h2qa"><button class="h2btn pri" data-apv="${esc(x.ap.id)}" data-ok="1">Approve</button></span>`:''}<span class="h2due">${h2Due(x)}</span>${h2svg('chev','h2cv')}</a>`).join('')}`}
 function h2Focus2(){const all=tdMine().filter(t=>!t.done),L=all.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,5);
- return `<div class="h2hd"><div><h2><a class="h2l" href="#todo">My focus</a></h2><span class="sub">${all.length} tasks · What's next for you</span></div></div>
- ${L.map(t=>{const d=t.due?diff(t.due):null,pj=t.pid&&proj(t.pid);return `<div class="h2f"><button class="tdc" data-tdtog="${esc(t.id)}" aria-label="Done"></button><span class="h2fx">${esc(t.text)}<span class="sub">${pj?esc(sname(pj)):'Personal'}</span></span><span class="h2fd ${d!==null&&d<=0?'late':''}">${d===null?'':d<0?'Overdue':d===0?'Today':d===1?'Tomorrow':esc(fmt(t.due))}</span></div>`}).join('')}
+ return `<div class="h2hd"><div><h2><a class="h2l" href="#todo">My focus</a></h2><span class="sub">${all.length} tasks</span></div></div>
+ ${L.map(t=>{const d=t.due?diff(t.due):null,pj=t.pid&&proj(t.pid);return `<div class="h2f"><button class="tdc" data-tdtog="${esc(t.id)}" aria-label="Complete ${esc(t.text)}"></button><span class="h2fx">${esc(t.text)}<span class="sub">${pj?esc(sname(pj)):''}</span></span><span class="h2fd ${d!==null&&d<=0?'late':''}">${d===null?'':d<0?-d+'d late':d===0?'Today':d===1?'Tomorrow':esc(fmt(t.due))}</span></div>`}).join('')}
  <form class="h2add" data-h2add><input placeholder="+ Add a task, press Enter" aria-label="Add a task"></form>`}
-function h2Up2(ids){const html=h2Up(ids);return html.replace('<h2><a class="h2l" href="#meetings">Upcoming</a></h2>','<div><h2><a class="h2l" href="#meetings">Upcoming</a></h2></div>')}
+function h2Up2(ids){const html=h2Up(ids);return html.replaceAll('Internal · ','').replace('<h2><a class="h2l" href="#meetings">Upcoming</a></h2>','<div><h2><a class="h2l" href="#meetings">Upcoming</a></h2></div>')}
 vHome=function(vp,ids){const c={G:0,A:0,R:0};vp.forEach(p=>{if(c[p.rag]!==undefined)c[p.rag]++});const act=vp.filter(p=>['G','A','R'].includes(p.rag)).length,apn=approvals(ids).length,n=dmUnread();
- const m=(num,l,col,href,ic)=>`<a class="h3m" href="${href}"><span class="h3mi">${ic}</span><span><b style="${col?'color:'+col:''}">${num}</b><span>${l}</span></span></a>`;
- return `<section class="band h2 h3"><div class="h3top"><div><h1>Delivery Command Center</h1><span class="sub">${esc(fmtD(add(0)))}</span></div><span style="flex:1"></span>
- <label class="h3q">${h2svg('search')}<input id="h3q" placeholder="Search projects, work, people…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+ const m=(num,l,col,href,ic)=>`<a class="h3m" href="${href}"><span><b style="${col?'color:'+col:''}">${num}</b><span>${l}</span></span></a>`;
+ return `<section class="band h2 h3 homeReview"><div class="h3top"><div><h1>Delivery Command Center</h1><span class="sub">${esc(fmtD(add(0)))}</span></div><span style="flex:1"></span>
+ <label class="h3q">${h2svg('search')}<input id="h3q" aria-label="Search projects, work, people" placeholder="Search projects, work, people…" autocomplete="off"><kbd>Ctrl K</kbd></label>
  <button class="h3add" data-h3add>${h2svg('plus')}Add</button><a class="h3bell" href="#messages" title="Messages and notifications">${h2svg('bell')}${n?'<i></i>':''}</a></div>
  <div class="h3sum h3p">${m(act,'Active projects',null,'#portfolio',h2svg('layers'))}${m(c.G,'On track','var(--g)','#portfolio',badge('G',30))}${m(c.A,'At risk','var(--a)','#portfolio',badge('A',30))}${m(c.R,'Off track','var(--r)','#portfolio',badge('R',30))}${m(apn,'Pending decisions',null,'#needs',h2svg('ap','c-v'))}</div>
  <div class="h2g"><div class="h2l1"><div class="h2sec h3p">${h2Proj2(vp)}</div><div class="h2sec h3p">${h2Attn2(ids)}</div></div>
