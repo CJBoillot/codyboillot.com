@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Projects by Cody J. Boillot</title>
-<meta name="description" content="Projects by Cody J. Boillot: Delivery Command Center, a multi-project dashboard for delivery managers; LoPro, an AI-agent-powered CRM; PMP Rapid-Fire, a PMP exam study app; SkillTrainer, a skill-tree training platform; and CoEngine, a 3D engine built from scratch." />
+<title>Project Store | Cody J. Boillot</title>
+<meta name="description" content="Browse Cody J. Boillot’s product demos, engineering tools, training apps, games, and companion tools." />
 <meta name="author" content="Cody J. Boillot" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Projects by Cody J. Boillot" />
-<meta property="og:description" content="Projects by Cody J. Boillot: Delivery Command Center, a multi-project dashboard for delivery managers; LoPro, an AI-agent-powered CRM; PMP Rapid-Fire, a PMP exam study app; SkillTrainer, a skill-tree training platform; and CoEngine, a 3D engine built from scratch." />
+<meta property="og:description" content="Browse Cody J. Boillot’s product demos, engineering tools, training apps, games, and companion tools." />
 <meta property="og:url" content="https://codyboillot.com/projects/" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
@@ -18,48 +18,63 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/site.css" />
 <link rel="stylesheet" href="../assets/tiles.css" />
+<link rel="stylesheet" href="../assets/portfolio.css">
+<script src="../assets/themes.js"></script>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="../" class="brand">Cody&nbsp;Boillot<span class="dot">.</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="../DCC/" class="nav-hl"><span class="nl-1">Delivery </span>Command Center</a>
-      <a href="../#experience">My Resume</a>
+    <a class="brand" href="../"><b aria-hidden="true">CB</b>Cody Boillot</a>
+    <button id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../projects/" aria-current="page">Project Store</a>
       <a href="../leadership/">Leadership</a>
-      <a href="../projects/" aria-current="page">Projects</a>
-      <a href="../games/">Games</a>
-      <a href="../" class="nav-cta">About me</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#about">About</a>
+      <a class="nav-cta" href="../#contact">Get in touch ↗</a>
     </nav>
+    <button id="choose-theme" hidden popovertarget="palette" aria-label="Change theme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10q0 4-5 4h-2q-2 0-1 3t-2 3Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
+    <div popover id="palette" role="group" aria-label="Color theme"><strong>Choose a theme</strong><div class="choices"></div></div>
   </div>
 </header>
 
 <main id="top" class="games-page sub-page">
-  <section class="block" id="projects">
+  <section class="block storefront" id="projects">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-tag">Projects</div>
-        <h1 class="games-h1">Products I've built and shipped</h1>
-        <p>A commercial CRM, a delivery command center, two learning platforms and a 3D engine, each built end to end.</p>
+      <span id="featured"></span>
+      <div class="project-heading">
+        <h1>Project Store<span>.</span></h1>
+        <span role="status" id="results-count">12 projects</span>
       </div>
-      <div class="tiles tiles-2">
-        <article class="tile reveal" id="dcc">
+      <div id="browse-controls" hidden>
+        <div role="group" aria-label="Filter by category">
+          <button type="button" data-group="All" aria-pressed="true">All</button>
+          <button type="button" data-group="Work" aria-pressed="false">Work</button>
+          <button type="button" data-group="Training" aria-pressed="false">Training</button>
+          <button type="button" data-group="Fun" aria-pressed="false">Fun</button>
+        </div>
+        <input type="search" aria-label="Search projects" placeholder="Search projects">
+      </div>
+      <button class="btn btn-ghost" id="reset-projects" hidden>Clear filters</button>
+      <div class="tiles" id="project-grid">
+        <article class="tile" id="dcc" data-group="Work">
           <a class="tile-thumb" href="../DCC/" tabindex="-1" aria-hidden="true"><img src="../assets/projects/dcc-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
           <div class="tile-body">
-            <div class="badge-row"><span class="pill">New · Live demo</span></div>
-            <h3><a href="../DCC/">Delivery Command Center</a></h3>
-            <p>One screen for a delivery manager running six projects at once: what needs action, Scrum ceremonies, boards, RACI, RAID and EVM.</p>
+            <div class="card-label">Work · Delivery dashboard</div>
+            <h2><a href="../DCC/">Delivery Command Center</a></h2>
+            <p>See which of six projects need attention, review risks, and plan the week.</p>
             <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="../DCC/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open the app</a>
+              <a class="btn btn-primary btn-sm" href="../DCC/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Launch demo</a>
             </div>
           </div>
         </article>
-        <article class="tile reveal" id="lopro">
+        <article class="tile" id="lopro" data-group="Work">
           <a class="tile-thumb" href="../projects/lopro/" tabindex="-1" aria-hidden="true"><img src="../assets/projects/lopro-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
           <div class="tile-body">
-            <div class="badge-row"><span class="pill">Revenue-producing</span></div>
-            <h3><a href="../projects/lopro/">LoPro</a></h3>
+            <div class="card-label">Work · AI-powered CRM</div>
+            <h2><a href="../projects/lopro/">LoPro</a></h2>
             <p>An AI-agent-powered CRM, built end to end and shipped to paying customers.</p>
             <div class="tile-actions">
               <a class="btn btn-primary btn-sm" href="https://drive.google.com/file/d/1_v9In9EjsL6TMpXu5T9PEjtR7qMyyh7d/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Watch the demo</a>
@@ -67,35 +82,23 @@
             </div>
           </div>
         </article>
-        <article class="tile reveal" id="pmp">
+        <article class="tile" id="pmp" data-group="Training">
           <a class="tile-thumb" href="../projects/pmp/" tabindex="-1" aria-hidden="true"><img src="../assets/projects/pmp-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
           <div class="tile-body">
-            <div class="badge-row"><span class="pill">New · Live app</span></div>
-            <h3><a href="../projects/pmp/">PMP Rapid-Fire</a></h3>
+            <div class="card-label">Training · Exam practice</div>
+            <h2><a href="../projects/pmp/">PMP Rapid-Fire</a></h2>
             <p>A study app for the 2026 PMP exam: themed flashcards, exam-style quizzes and progress that syncs.</p>
             <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="../PMP/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open the app</a>
+              <a class="btn btn-primary btn-sm" href="../PMP/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open app</a>
               <a class="btn btn-ghost btn-sm" href="../projects/pmp/">Details</a>
             </div>
           </div>
         </article>
-        <article class="tile reveal" id="skilltrainer">
-          <a class="tile-thumb" href="../projects/skilltrainer/" tabindex="-1" aria-hidden="true"><img src="../assets/projects/skilltrainer-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Live app</span></div>
-            <h3><a href="../projects/skilltrainer/">SkillTrainer</a></h3>
-            <p>A skill-tree training platform with modules, media and quizzes, authored in the browser.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="../SkillTrainer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open the demo</a>
-              <a class="btn btn-ghost btn-sm" href="../projects/skilltrainer/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="engine">
+        <article class="tile" id="engine" data-group="Work">
           <a class="tile-thumb" href="../projects/coengine/" tabindex="-1" aria-hidden="true"><img src="../assets/projects/coengine-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
           <div class="tile-body">
-            <div class="badge-row"><span class="pill">Built in one day</span></div>
-            <h3><a href="../projects/coengine/">CoEngine</a></h3>
+            <div class="card-label">Work · Browser-based 3D engine</div>
+            <h2><a href="../projects/coengine/">CoEngine</a></h2>
             <p>A real-time 3D engine in C++, rendered in the browser, built by directing AI coding agents.</p>
             <div class="tile-actions">
               <a class="btn btn-primary btn-sm" href="https://drive.google.com/file/d/1mhQ_iCnCS22JIfVAdA-5foSgZLsWjeEP/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Watch the demo</a>
@@ -103,9 +106,131 @@
             </div>
           </div>
         </article>
+        <article class="tile" id="skilltrainer" data-group="Training">
+          <a class="tile-thumb" href="../projects/skilltrainer/" tabindex="-1" aria-hidden="true"><img src="../assets/projects/skilltrainer-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
+          <div class="tile-body">
+            <div class="card-label">Training · Interactive learning</div>
+            <h2><a href="../projects/skilltrainer/">SkillTrainer</a></h2>
+            <p>A skill-tree training platform with modules, media and quizzes, authored in the browser.</p>
+            <div class="tile-actions">
+              <a class="btn btn-primary btn-sm" href="../SkillTrainer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open the demo</a>
+              <a class="btn btn-ghost btn-sm" href="../projects/skilltrainer/">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="tile" id="singularity" data-group="Fun">
+          <a class="tile-thumb" href="../games/singularity/" tabindex="-1" aria-hidden="true"><img src="../assets/games/sing-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
+          <div class="tile-body">
+            <div class="card-label">Fun · Sci-fi idle game</div>
+            <h2><a href="../games/singularity/">Singularity</a></h2>
+            <p>You're a rogue AI. Make more of yourself until the galaxy runs on you.</p>
+            <div class="tile-actions">
+              <a class="btn btn-primary btn-sm" href="../Singularity/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
+              <a class="btn btn-ghost btn-sm" href="../games/singularity/">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="tile" id="clicktoconquer" data-group="Fun">
+          <a class="tile-thumb" href="../games/clicktoconquer/" tabindex="-1" aria-hidden="true"><img src="../assets/share/clicktoconquer.jpg" alt="" loading="lazy" width="1600" height="900"></a>
+          <div class="tile-body">
+            <div class="card-label">Fun · Survival and crafting</div>
+            <h2><a href="../games/clicktoconquer/">Click to Conquer</a></h2>
+            <p>A survival-crafting idle game: from bare knuckles to a kingdom.</p>
+            <div class="tile-actions">
+              <a class="btn btn-primary btn-sm" href="../ClickToConquer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
+              <a class="btn btn-ghost btn-sm" href="../games/clicktoconquer/">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="tile" id="battlepass" data-group="Fun">
+          <a class="tile-thumb" href="../games/battlepass/" tabindex="-1" aria-hidden="true"><img src="../assets/share/battlepass.jpg" alt="" loading="lazy" width="1600" height="900"></a>
+          <div class="tile-body">
+            <div class="card-label">Fun · Studio simulation</div>
+            <h2><a href="../games/battlepass/">Battle Pass: MTX</a></h2>
+            <p>A satire of live-service games. You run the studio, and the score is your player count.</p>
+            <div class="tile-actions">
+              <a class="btn btn-primary btn-sm" href="../BattlePass/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
+              <a class="btn btn-ghost btn-sm" href="../games/battlepass/">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="tile" id="factoryafk" data-group="Fun">
+          <a class="tile-thumb" href="../games/factoryafk/" tabindex="-1" aria-hidden="true"><img src="../assets/share/factoryafk.jpg" alt="" loading="lazy" width="1600" height="900"></a>
+          <div class="tile-body">
+            <div class="card-label">Fun · Factory automation</div>
+            <h2><a href="../games/factoryafk/">Factory A.F.K.</a></h2>
+            <p>An idle factory you wire up yourself, Level by Level.</p>
+            <div class="tile-actions">
+              <a class="btn btn-primary btn-sm" href="../FactoryAFK/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
+              <a class="btn btn-ghost btn-sm" href="../games/factoryafk/">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="tile" id="duoplanner" data-group="Fun">
+          <a class="tile-thumb" href="../games/duoplanner/" tabindex="-1" aria-hidden="true"><img src="../assets/games/duoplanner-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
+          <div class="tile-body">
+            <div class="card-label">Fun · PvP team planner</div>
+            <h2><a href="../games/duoplanner/">WoW Forever PvP Planner</a></h2>
+            <p>Portrait cards and letter grades for all 406 duos and 28 solo specs in Forever PvP, with export to AI.</p>
+            <div class="tile-actions">
+              <a class="btn btn-primary btn-sm" href="../DuoPlanner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Open</a>
+              <a class="btn btn-ghost btn-sm" href="../games/duoplanner/">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="tile" id="cozyzonecompendium" data-group="Fun"><span id="cozyzonecollector" class="anchor-alias" aria-hidden="true"></span>
+          <a class="tile-thumb" href="../games/cozyzonecompendium/" tabindex="-1" aria-hidden="true"><img src="../assets/games/czcomp-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
+          <div class="tile-body">
+            <div class="card-label">Fun · WoW field journal</div>
+            <h2><a href="../games/cozyzonecompendium/">Cozy Zone Compendium</a></h2>
+            <p>Your story through Azeroth: a field journal addon for World of Warcraft: Forever.</p>
+            <div class="tile-actions">
+              <a class="btn btn-primary btn-sm" href="https://www.curseforge.com/wow/addons/cozy-zone-collector" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Get it on CurseForge</a>
+              <a class="btn btn-ghost btn-sm" href="../games/cozyzonecompendium/">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="tile" id="sc2fieldmanual" data-group="Fun">
+          <a class="tile-thumb" href="/private/sc2-field-manual-NZTfkHUN3mvX/" tabindex="-1" aria-hidden="true"><img src="../assets/games/sc2-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
+          <div class="tile-body">
+            <div class="card-label">Fun · StarCraft II strategy</div>
+            <h2><a href="/private/sc2-field-manual-NZTfkHUN3mvX/">SC2 Field Manual</a></h2>
+            <p>My Protoss playbook: a 60-second game plan, counters, and matchup plans for Terran and Zerg.</p>
+            <div class="tile-actions">
+              <a class="btn btn-primary btn-sm" href="/private/sc2-field-manual-NZTfkHUN3mvX/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
+  <script>(function filterProjects(){
+ const grid=document.querySelector('#project-grid')
+ const cards=[...grid.querySelectorAll('article')]
+ const controls=document.querySelector('#browse-controls')
+ const input=controls.querySelector('input')
+ const buttons=[...controls.querySelectorAll('button')]
+ const status=document.getElementById('results-count')
+ const reset=document.getElementById('reset-projects')
+ let group='All'
+ function render(){
+   const query=input.value.trim().toLowerCase()
+   let count=0
+   for(const card of cards){
+     const match=group==='All'||card.dataset.group===group
+     card.hidden=!(match&&card.textContent.toLowerCase().includes(query))
+     if(!card.hidden)count++
+   }
+   for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.group===group))
+   status.textContent=count===0?'No matching projects':count+' project'+(count===1?'':'s')
+   reset.hidden=count!==0
+ }
+ for(const button of buttons)button.onclick=()=>{group=button.dataset.group;render()}
+ input.oninput=render
+ reset.onclick=()=>{group='All';input.value='';render();input.focus()}
+ controls.hidden=false
+ render()
+})();</script>
   <section class="block">
     <div class="wrap games-foot-links">
       <a class="btn btn-ghost" href="../games/">See my games</a>
