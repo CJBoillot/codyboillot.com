@@ -23,19 +23,6 @@
 
 <style>
   :root {
-    --bg:        #0b0f17;
-    --bg-soft:   #111725;
-    --card:      #141b2b;
-    --card-2:    #182032;
-    --line:      rgba(255,255,255,0.08);
-    --line-2:    rgba(255,255,255,0.14);
-    --text:      #eef2f9;
-    --muted:     #9aa6bd;
-    --muted-2:   #6b768e;
-    --accent:    #ff8a3d;
-    --accent-2:  #ffc24b;
-    --accent-3:  #ff5e62;
-    --grad:      linear-gradient(100deg, #ffc24b 0%, #ff8a3d 45%, #ff5e62 100%);
     --shadow:    0 18px 50px -20px rgba(0,0,0,0.65);
     --radius:    18px;
     --maxw:      1080px;
@@ -60,9 +47,9 @@
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(720px 480px at 78% -8%, rgba(255,138,61,0.16), transparent 60%),
-      radial-gradient(640px 520px at 0% 22%, rgba(255,94,98,0.12), transparent 55%),
-      radial-gradient(900px 600px at 50% 120%, rgba(255,194,75,0.08), transparent 60%);
+      radial-gradient(720px 480px at 78% -8%, color-mix(in srgb,var(--accent) 16%,transparent), transparent 60%),
+      radial-gradient(640px 520px at 0% 22%, color-mix(in srgb,var(--accent-3) 12%,transparent), transparent 55%),
+      radial-gradient(900px 600px at 50% 120%, color-mix(in srgb,var(--accent-2) 8%,transparent), transparent 60%);
   }
 
   a { color: inherit; text-decoration: none; }
@@ -82,7 +69,7 @@
   header.nav {
     position: sticky; top: 0; z-index: 50;
     backdrop-filter: blur(12px);
-    background: rgba(11,15,23,0.72);
+    background: color-mix(in srgb,var(--bg) 72%,transparent);
     border-bottom: 1px solid var(--line);
   }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
@@ -98,13 +85,13 @@
     display: flex; align-items: center; gap: .75rem;
     margin-top: 1.6rem; padding: .8rem 1rem;
     border: 1px solid var(--line-2); border-radius: 14px;
-    background: linear-gradient(100deg, rgba(255,138,61,.10), rgba(255,94,98,.05));
+    background: linear-gradient(100deg, color-mix(in srgb,var(--accent) 10%,transparent), color-mix(in srgb,var(--accent-3) 5%,transparent));
     color: var(--muted); font-size: .92rem; line-height: 1.45;
     transition: transform .2s ease, border-color .2s ease, background .2s ease;
   }
   .hero-promo:hover {
     transform: translateY(-2px); border-color: var(--accent);
-    background: linear-gradient(100deg, rgba(255,138,61,.16), rgba(255,94,98,.08));
+    background: linear-gradient(100deg, color-mix(in srgb,var(--accent) 16%,transparent), color-mix(in srgb,var(--accent-3) 8%,transparent));
   }
   .hero-promo + .hero-promo { margin-top: .7rem; }
   .hero-promo .badge-new { flex: 0 0 auto; }
@@ -116,16 +103,16 @@
   @media (max-width: 620px) { .hero-promo { font-size: .86rem; padding: .7rem .8rem; } }
   .badge-new {
     font-size: .6rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
-    color: #1a1206; background: var(--grad); padding: .12rem .4rem; border-radius: 999px;
+    color: var(--ink,#1a1206); background: var(--grad); padding: .12rem .4rem; border-radius: 999px;
     animation: badge-pulse 2.6s ease-in-out infinite;
   }
   @keyframes badge-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255,138,61,0.55); }
-    50%      { box-shadow: 0 0 0 5px rgba(255,138,61,0); }
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent); }
+    50%      { box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 0%,transparent); }
   }
   .nav-cta {
     padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
-    background: var(--grad); color: #1a1206 !important;
+    background: var(--grad); color: var(--ink,#1a1206) !important;
   }
   .nav-links a { white-space: nowrap; }
   .nav-toggle { display: none; }
@@ -142,7 +129,7 @@
     .nav-links {
       display: none; position: absolute; left: 0; right: 0; top: 64px;
       flex-direction: column; align-items: stretch; gap: 0;
-      background: rgba(11,15,23,0.97); backdrop-filter: blur(12px);
+      background: color-mix(in srgb,var(--bg) 97%,transparent); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line); padding: .5rem 0 .9rem;
     }
     header.nav.open .nav-links { display: flex; }
@@ -153,14 +140,14 @@
   .nav-links a.nav-hl {
     color: var(--accent-2); font-weight: 600; white-space: nowrap;
     padding: .42rem .85rem; border-radius: 999px;
-    border: 1px solid rgba(255,194,75,.45); background: rgba(255,194,75,.08);
+    border: 1px solid color-mix(in srgb,var(--accent-2) 45%,transparent); background: color-mix(in srgb,var(--accent-2) 8%,transparent);
     transition: color .2s, background .2s, border-color .2s;
   }
-  .nav-links a.nav-hl:hover, .nav-links a.nav-hl[aria-current="page"] { color: #1a1206; background: var(--grad); border-color: transparent; }
+  .nav-links a.nav-hl:hover, .nav-links a.nav-hl[aria-current="page"] { color: var(--ink,#1a1206); background: var(--grad); border-color: transparent; }
   .nav-hl .nl-2 { display: none; }
   @media (max-width: 1000px) { .nav-hl .nl-1 { display: none; } }
   @media (max-width: 900px) {
-    .nav-links a.nav-hl { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: rgba(255,194,75,.07); padding: .85rem 1.25rem; white-space: normal; }
+    .nav-links a.nav-hl { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: color-mix(in srgb,var(--accent-2) 7%,transparent); padding: .85rem 1.25rem; white-space: normal; }
     .nav-hl .nl-1, .nav-hl .nl-2 { display: inline; }
   }
   footer.foot .other-links { margin-bottom: 1.2rem; }
@@ -176,8 +163,8 @@
     border: 1px solid transparent; cursor: pointer; transition: transform .18s ease, box-shadow .2s ease, background .2s;
     white-space: nowrap;
   }
-  .btn-primary { background: var(--grad); color: #1a1206; box-shadow: 0 10px 30px -10px rgba(255,138,61,0.6); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(255,138,61,0.7); }
+  .btn-primary { background: var(--grad); color: var(--ink,#1a1206); box-shadow: 0 10px 30px -10px color-mix(in srgb,var(--accent) 60%,transparent); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px color-mix(in srgb,var(--accent) 70%,transparent); }
   .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--line-2); color: var(--text); }
   .btn-ghost:hover { transform: translateY(-2px); background: rgba(255,255,255,0.08); }
   .btn svg { width: 18px; height: 18px; }
@@ -191,7 +178,7 @@
     display: inline-flex; align-items: center; gap: .5rem;
     font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
     color: var(--accent-2); border: 1px solid var(--line-2); border-radius: 999px;
-    padding: .4rem .85rem; margin-bottom: 1.4rem; background: rgba(255,194,75,0.06);
+    padding: .4rem .85rem; margin-bottom: 1.4rem; background: color-mix(in srgb,var(--accent-2) 6%,transparent);
   }
   .eyebrow .pulse { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: pulse 2.2s infinite; }
   @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)} 70%{box-shadow:0 0 0 10px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
@@ -249,7 +236,7 @@
   .tl-item { position: relative; padding: 0 0 2.2rem 2.4rem; }
   .tl-item::before {
     content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 4px rgba(255,138,61,0.12);
+    background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent);
   }
   .tl-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .8rem; }
   .tl-role { font-family: "Sora"; font-weight: 700; font-size: 1.12rem; }
@@ -261,7 +248,7 @@
   .tl-bullets li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
   .tl-item.featured .tl-role::after {
     content: "Veteran"; font-family: "Inter"; font-size: .68rem; font-weight: 700; letter-spacing: .04em;
-    text-transform: uppercase; color: #1a1206; background: var(--grad); padding: .15rem .5rem; border-radius: 999px; margin-left: .6rem; vertical-align: middle;
+    text-transform: uppercase; color: var(--ink,#1a1206); background: var(--grad); padding: .15rem .5rem; border-radius: 999px; margin-left: .6rem; vertical-align: middle;
   }
 
   /* ---------- Cards grid (platforms) ---------- */
@@ -274,7 +261,7 @@
   .card:hover { transform: translateY(-4px); border-color: var(--line-2); }
   .card::after { content:""; position:absolute; inset: 0 0 auto 0; height: 3px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
   .card:hover::after { transform: scaleX(1); }
-  .card .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,138,61,0.12); margin-bottom: 1rem; }
+  .card .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb,var(--accent) 12%,transparent); margin-bottom: 1rem; }
   .card .ic svg { width: 22px; height: 22px; color: var(--accent-2); }
   .card h3 { font-size: 1.1rem; font-weight: 700; }
   .card p { color: var(--muted); margin-top: .55rem; font-size: 0.96rem; }
@@ -296,7 +283,7 @@
 
   /* ---------- Contact / footer ---------- */
   .contact { margin-top: clamp(4rem, 9vw, 7rem); padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--line);
-    background: radial-gradient(700px 400px at 50% -40%, rgba(255,138,61,0.12), transparent 70%); text-align: center; }
+    background: radial-gradient(700px 400px at 50% -40%, color-mix(in srgb,var(--accent) 12%,transparent), transparent 70%); text-align: center; }
   .contact h2 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; }
   .contact p { color: var(--muted); margin: 1rem auto 2rem; max-width: 48ch; }
   .contact-cta { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; }
@@ -319,7 +306,7 @@
   .video-embed::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--grad); z-index: 2; }
   .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .feature-meta .badge-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
-  .pill { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #1a1206; background: var(--grad); padding: .32rem .72rem; border-radius: 999px; }
+  .pill { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink,#1a1206); background: var(--grad); padding: .32rem .72rem; border-radius: 999px; }
   .pill.ghost { background: rgba(255,255,255,0.05); color: var(--accent-2); border: 1px solid var(--line-2); }
   .feature-meta p { color: var(--muted); margin-top: 1.1rem; }
 
@@ -396,7 +383,7 @@
   }
   .tp-col i { position: relative; border-radius: 7px; border: 1px solid var(--line-2); background: var(--card); }
   .tp-col .tp-done { border-color: #4ade80; background: rgba(74,222,128,.16); }
-  .tp-col .tp-open { border-color: var(--accent); background: rgba(255,138,61,.14); }
+  .tp-col .tp-open { border-color: var(--accent); background: color-mix(in srgb,var(--accent) 14%,transparent); }
   .tp-col .tp-lock { background: rgba(255,255,255,.02); border-color: var(--line); }
   .tp-hint {
     position: absolute; inset: auto 0 .7rem 0; text-align: center;
@@ -434,63 +421,79 @@
   @media (max-width: 760px) { .lead-links { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <link rel="stylesheet" href="assets/tiles.css" />
+<link rel="stylesheet" href="assets/portfolio.css">
+<script src="assets/themes.js"></script>
 </head>
 <body>
 
 <!-- NAV -->
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="brand">Cody&nbsp;Boillot<span class="dot">.</span></a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <a class="brand" href="#top"><b aria-hidden="true">CB</b>Cody Boillot</a>
+    <button id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="DCC/" class="nav-hl"><span class="nl-1">Delivery </span>Command Center</a>
-      <a href="#experience">My Resume</a>
+      <a href="#top" aria-current="page">Home</a>
+      <a href="projects/">Project Store</a>
       <a href="leadership/">Leadership</a>
-      <a href="#projects">Projects</a>
-      <a href="#games">Games</a>
-      <a href="#about" class="nav-cta">About me</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Get in touch ↗</a>
     </nav>
+    <button id="choose-theme" hidden popovertarget="palette" aria-label="Change theme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10q0 4-5 4h-2q-2 0-1 3t-2 3Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
+    <div popover id="palette" role="group" aria-label="Color theme"><strong>Choose a theme</strong><div class="choices"></div></div>
   </div>
 </header>
 
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero portfolio">
     <div class="wrap hero-grid">
-      <div class="reveal">
-        <h1>Cody&nbsp;J.&nbsp;Boillot <span class="creds" style="white-space:nowrap">MBA · CSM · CAF</span></h1>
-        <p class="role">AI Enablement &amp; Training Leader <span>·</span> Program Manager <span>·</span> Product Owner <span>·</span> Agile Coach</p>
-        <p class="pitch">I move engineering organizations to AI-first delivery, train the people who make it work, <strong>and</strong> ship real products by directing AI agents.</p>
+      <svg class="hero-light" viewBox="0 0 900 560" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="beam" x1="0%" y1="95%" x2="100%" y2="5%">
+            <stop stop-color="var(--accent-3)" stop-opacity="0"/>
+            <stop offset=".21" stop-color="var(--accent-3)"/>
+            <stop offset=".42" stop-color="var(--accent)"/>
+            <stop offset=".76" stop-color="var(--accent-2)"/>
+            <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="silk" x1="0%" y1="0%" x2="22%" y2="100%">
+            <stop stop-color="var(--accent-2)" stop-opacity=".44"/>
+            <stop offset=".56" stop-color="var(--accent)" stop-opacity=".14"/>
+            <stop offset="1" stop-color="var(--accent-3)" stop-opacity="0"/>
+          </linearGradient>
+          <path id="sweep" d="M-25 507 C165 510 182 317 411 317 S701 292 942 7"/>
+          <path id="edge" d="M-14 419 C201 443 214 235 428 243 S694 331 924 157"/>
+        </defs>
+        <g fill="none" stroke="url(#beam)">
+          <use href="#sweep" class="bloom" stroke-width="68"/>
+          <use href="#edge" class="bloom" stroke-width="30"/>
+        </g>
+        <path fill="url(#silk)" d="M-25 507 C165 510 182 317 411 317 S701 292 942 7 Q734 451 471 421 T-25 507Z"/>
+        <g fill="none" stroke="url(#beam)">
+          <use href="#sweep" stroke-width="9" class="radiance"/>
+          <use href="#sweep" stroke-width="1.6"/>
+          <use href="#edge" stroke-width="1" opacity=".55"/>
+        </g>
+        <g class="glints" fill="var(--text)">
+          <circle cx="186" cy="413" r="2"/><circle cx="214" cy="356" r="1"/>
+          <circle cx="163" cy="387" r="1.3"/><circle cx="232" cy="300" r="1.5"/>
+          <circle cx="714" cy="200" r="1.8"/><circle cx="739" cy="171" r="1"/>
+          <circle cx="690" cy="161" r="1.3"/><circle cx="753" cy="258" r="1.6"/>
+        </g>
+      </svg>
+      <div class="intro">
+        <small>Product &amp; Technology Leadership</small>
+        <h1>Cody J. Boillot<span>.</span></h1>
+        <p class="pitch">I lead engineering teams, train people to use AI, and build tools that make delivery easier.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-            Get in touch
-          </a>
-          <a class="btn btn-ghost" href="resume.pdf?v=7" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-            Download résumé (PDF)
-          </a>
-          <a class="btn btn-ghost" href="downloads/Cody_Boillot_Resume.docx?v=5" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-            Word version
-          </a>
+          <a class="btn btn-primary" href="projects/">Explore my work ↓</a>
+          <a href="resume.pdf?v=7" download>Download résumé ↓</a>
         </div>
-
-        <a class="hero-promo" href="DCC/">
-          <span class="badge-new">New</span>
-          <span class="hero-promo-text">
-            <strong>Delivery Command Center (Live Demo):</strong> one screen to run six projects at once, from what needs you this week to ceremonies, RACI and RAID.
-            <span class="hero-promo-go">Open the app</span>
-          </span>
-          <svg class="hero-promo-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </a>
       </div>
-      <div class="portrait-wrap reveal">
-        <img class="portrait" src="assets/headshot.jpg?v=4" alt="Portrait of Cody J. Boillot"
+      <div class="portrait-wrap">
+        <img class="portrait" src="assets/portrait.png" alt="Portrait of Cody J. Boillot"
              onerror="this.style.display='none';document.getElementById('mono').style.display='flex';" />
         <div class="portrait-fallback" id="mono" aria-hidden="true"><span class="gradient-text">CB</span></div>
       </div>
@@ -500,13 +503,110 @@
   <!-- STATS -->
   <section class="stats">
     <div class="wrap">
-      <div class="stats-grid reveal">
-        <div class="stat"><div class="num gradient-text">15+</div><div class="lbl">Years leading</div></div>
+      <div class="stats-grid">
         <div class="stat"><div class="num gradient-text">70+</div><div class="lbl">Engineers hired and trained</div></div>
-        <div class="stat"><div class="num gradient-text">90%+</div><div class="lbl">Retention</div></div>
+        <div class="stat"><div class="num gradient-text">90%+</div><div class="lbl">Retention<br>after 2 years</div></div>
         <div class="stat"><div class="num gradient-text">$5M+</div><div class="lbl">Annual savings</div></div>
-        <div class="stat"><div class="num gradient-text">100+</div><div class="lbl">Staff trained on AI tools</div></div>
-        <div class="stat"><div class="num gradient-text">10M+</div><div class="lbl">Daily platform users</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap expertise" aria-labelledby="expertise-title">
+    <header>
+      <h2 id="expertise-title">Skills &amp; expertise</h2>
+      <a href="#skills">View all skills and tools ↓</a>
+    </header>
+    <div class="expertise-grid">
+      <div>
+        <h3>Product &amp; program management</h3>
+        <p>I turn business goals into product roadmaps, prioritize backlogs, and coordinate releases across teams.</p>
+      </div>
+      <div>
+        <h3>Engineering leadership</h3>
+        <p>I’ve managed up to 16 direct reports across five teams and coached engineers into technical and management roles.</p>
+      </div>
+      <div>
+        <h3>AI adoption &amp; training</h3>
+        <p>I trained 100+ staff on AI tools and taught engineers how to review, test, and debug AI-generated code.</p>
+      </div>
+    </div>
+  </section>
+  <section class="block catalog" id="projects">
+    <div class="wrap">
+      <span id="featured"></span>
+      <div class="project-heading">
+        <h2>Projects<span>.</span></h2>
+        <a class="btn btn-primary" href="projects/">Open Project Store →</a>
+      </div>
+      <div class="columns">
+        <div class="project-group">
+          <h3 class="category"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18v14H3z M8 7V4h8v3 M3 12q9 4 18 0 M12 13v3"/></svg>Work &amp; Tools</h3>
+          <a class="project-row" id="dcc" href="DCC/">
+            <img src="assets/projects/dcc-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span><strong>Delivery Command Center</strong><small>Track risks, deadlines, and workloads across six projects.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="lopro" href="projects/lopro/">
+            <img src="assets/projects/lopro-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span><strong>LoPro</strong><small>AI agents manage customer relationships in this CRM.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="engine" href="projects/coengine/">
+            <img src="assets/projects/coengine-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span><strong>CoEngine</strong><small>Run a real-time C++ 3D engine in your browser.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="cozyzonecompendium" href="games/cozyzonecompendium/">
+            <img src="assets/games/czcomp-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span id="cozyzonecollector"><strong>Cozy Zone Compendium</strong><small>Keep a field journal of your travels through Azeroth.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+        <div class="project-group">
+          <h3 class="category"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 9l11-5 11 5-11 5z M5 11v6q7 5 14 0v-6 M22 10v8"/></svg>Training</h3>
+          <a class="project-row" id="pmp" href="projects/pmp/">
+            <img src="assets/projects/pmp-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span><strong>PMP Rapid-Fire</strong><small>Practice for the PMP exam with flashcards and quizzes.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="skilltrainer" href="projects/skilltrainer/">
+            <img src="assets/projects/skilltrainer-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span><strong>SkillTrainer</strong><small>Build a learning path with lessons and quizzes.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="duoplanner" href="games/duoplanner/">
+            <img src="assets/games/duoplanner-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span id="strategy"><strong>WoW Forever PvP Planner</strong><small>Compare 406 PvP pairings to find a teammate.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="sc2fieldmanual" href="/private/sc2-field-manual-NZTfkHUN3mvX/">
+            <img src="assets/games/sc2-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span><strong>SC2 Field Manual</strong><small>Plan your first minute as Protoss for each matchup.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+        <div class="project-group" id="games">
+          <h3 class="category"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 6h10q4 0 5 11 0 5-6-1H8q-6 6-6 1Q3 6 7 6z M6 11h4 M8 9v4 M15 12h1 M18 10h1"/></svg>Fun</h3>
+          <a class="project-row" id="singularity" href="games/singularity/">
+            <img src="assets/games/sing-cover.webp" width="112" height="63" alt="" loading="lazy">
+            <span><strong>Singularity</strong><small>Replicate your rogue AI until it runs the galaxy.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="clicktoconquer" href="games/clicktoconquer/">
+            <img src="assets/share/clicktoconquer.jpg" width="112" height="63" alt="" loading="lazy">
+            <span><strong>Click to Conquer</strong><small>Gather resources and craft your way to a kingdom.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="battlepass" href="games/battlepass/">
+            <img src="assets/share/battlepass.jpg" width="112" height="63" alt="" loading="lazy">
+            <span><strong>Battle Pass: MTX</strong><small>Run a game studio and keep players coming back.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="project-row" id="factoryafk" href="games/factoryafk/">
+            <img src="assets/share/factoryafk.jpg" width="112" height="63" alt="" loading="lazy">
+            <span><strong>Factory A.F.K.</strong><small>Connect machines to automate a factory, level by level.</small></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -534,6 +634,9 @@
       </p>
 
     </div>
+    <div class="wrap stats"><div class="stats-grid"><div class="stat"><div class="num gradient-text">15+</div><div class="lbl">Years leading</div></div>
+<div class="stat"><div class="num gradient-text">100+</div><div class="lbl">Staff trained on AI tools</div></div>
+<div class="stat"><div class="num gradient-text">10M+</div><div class="lbl">Daily platform users</div></div></div></div>
   </section>
 
   <!-- LEADERSHIP teaser (the full section lives at /leadership/) -->
@@ -560,6 +663,7 @@
       <div class="sec-head reveal">
         <div class="sec-tag">Experience</div>
         <h2>Where I've made an impact</h2>
+        <p>MBA · CSM · CAF &nbsp; <a href="resume.pdf?v=7">PDF résumé</a> · <a href="downloads/Cody_Boillot_Resume.docx?v=5" download>Word résumé</a></p>
       </div>
       <div class="timeline">
 
@@ -569,22 +673,20 @@
             <span class="tl-co">Sinclair Digital</span>
             <span class="tl-date">2023 - Present</span>
           </div>
-          <ul class="tl-bullets">
-            <li>Led the engineering organization's transition to an AI-first software development lifecycle across 70+ engineers, redesigning how work is estimated, built, verified, and tested.</li>
-            <li>Redefined story-point estimation and capacity planning for AI-assisted delivery.</li>
-            <li>Taught engineers prompt engineering, how to verify AI output, and how to debug AI-written code through hands-on sessions and recurring talks.</li>
-            <li>Made testing the primary quality gate for code that engineers no longer write by hand.</li>
-            <li>Trained 100+ staff across the organization on AI tools; authored and presented AI best-practice and security guidance in a recurring talk format.</li>
-            <li>Built the Associate Developer Program from the ground up: a six-month competency-based curriculum delivered through the gamified Training Hub platform. Hired and trained 70+ engineers with 90%+ retention over two years.</li>
-            <li>Defined competency milestones and evaluation criteria used to assess each associate's progress consistently across cohorts.</li>
-            <li>Founded a weekly Tech Talks series to strengthen knowledge sharing across the organization.</li>
-            <li>Own hiring end to end, designing structured interviews so multiple interviewers assess candidates against the same standards.</li>
-            <li>Direct a portfolio of internal platforms used across the engineering organization, owning product vision, roadmaps, priorities, success measures, and release plans. One platform, DaaS, serves 100+ daily users.</li>
-            <li>Lead concurrent programs through the full SDLC, integrating scope, schedule, budget, risk, and dependencies into executable plans with concise executive reporting.</li>
-            <li>Act as primary contact between business stakeholders and engineering: facilitate discovery, write requirements and acceptance criteria, and translate needs into prioritized epics and user stories.</li>
-            <li>Led a vendor consolidation and procurement initiative, including security and compliance review and contract negotiation, delivering $5M+ in annual savings with zero disruption to operations.</li>
-            <li>Manage up to 16 direct reports across five teams, coaching engineers into technical and people-leadership roles.</li>
-          </ul>
+          <ul class="tl-bullets"><li>Led the engineering organization's transition to an AI-first software development lifecycle across 70+ engineers, redesigning how work is estimated, built, verified, and tested.</li>
+<li>Redefined story-point estimation and capacity planning for AI-assisted delivery.</li></ul>
+          <details><summary>Show more accomplishments</summary><ul class="tl-bullets"><li>Taught engineers prompt engineering, how to verify AI output, and how to debug AI-written code through hands-on sessions and recurring talks.</li>
+<li>Made testing the primary quality gate for code that engineers no longer write by hand.</li>
+<li>Trained 100+ staff across the organization on AI tools; authored and presented AI best-practice and security guidance in a recurring talk format.</li>
+<li>Built the Associate Developer Program from the ground up: a six-month competency-based curriculum delivered through the gamified Training Hub platform. Hired and trained 70+ engineers with 90%+ retention over two years.</li>
+<li>Defined competency milestones and evaluation criteria used to assess each associate's progress consistently across cohorts.</li>
+<li>Founded a weekly Tech Talks series to strengthen knowledge sharing across the organization.</li>
+<li>Own hiring end to end, designing structured interviews so multiple interviewers assess candidates against the same standards.</li>
+<li>Direct a portfolio of internal platforms used across the engineering organization, owning product vision, roadmaps, priorities, success measures, and release plans. One platform, DaaS, serves 100+ daily users.</li>
+<li>Lead concurrent programs through the full SDLC, integrating scope, schedule, budget, risk, and dependencies into executable plans with concise executive reporting.</li>
+<li>Act as primary contact between business stakeholders and engineering: facilitate discovery, write requirements and acceptance criteria, and translate needs into prioritized epics and user stories.</li>
+<li>Led a vendor consolidation and procurement initiative, including security and compliance review and contract negotiation, delivering $5M+ in annual savings with zero disruption to operations.</li>
+<li>Manage up to 16 direct reports across five teams, coaching engineers into technical and people-leadership roles.</li></ul></details>
         </div>
 
         <div class="tl-item reveal">
@@ -593,16 +695,14 @@
             <span class="tl-co">Indiana Dept. of Workforce Development</span>
             <span class="tl-date">2021 - 2023</span>
           </div>
-          <ul class="tl-bullets">
-            <li>Served as Product Owner for three cross-functional Agile teams delivering large-scale public-facing platforms used by thousands of customers in a compliance-driven government environment.</li>
-            <li>Improved operational reliability and release predictability by 35% through workflow redesign, clearer ownership, performance visibility, and structured accountability.</li>
-            <li>Owned product backlogs, user stories, acceptance criteria, sprint goals, and release priorities, coordinating cross-team dependencies against cost, schedule, quality, and regulatory requirements.</li>
-            <li>Supported compliance reviews covering hiring, work status, hours, and working conditions.</li>
-            <li>Trained and mentored engineers across the three teams, pairing hands-on coaching with structured skill development to raise delivery quality and team self-sufficiency.</li>
-            <li>Developed learning programs and onboarding materials that brought new engineers up to speed on platforms, compliance requirements, and team delivery standards.</li>
-            <li>Structured training into defined modules and competency checkpoints so engineers progressed through skills in a consistent, measurable sequence.</li>
-            <li>Built training directly into the delivery process, turning sprint reviews, retrospectives, and code standards into recurring teaching opportunities.</li>
-          </ul>
+          <ul class="tl-bullets"><li>Served as Product Owner for three cross-functional Agile teams delivering large-scale public-facing platforms used by thousands of customers in a compliance-driven government environment.</li>
+<li>Improved operational reliability and release predictability by 35% through workflow redesign, clearer ownership, performance visibility, and structured accountability.</li></ul>
+          <details><summary>Show more accomplishments</summary><ul class="tl-bullets"><li>Owned product backlogs, user stories, acceptance criteria, sprint goals, and release priorities, coordinating cross-team dependencies against cost, schedule, quality, and regulatory requirements.</li>
+<li>Supported compliance reviews covering hiring, work status, hours, and working conditions.</li>
+<li>Trained and mentored engineers across the three teams, pairing hands-on coaching with structured skill development to raise delivery quality and team self-sufficiency.</li>
+<li>Developed learning programs and onboarding materials that brought new engineers up to speed on platforms, compliance requirements, and team delivery standards.</li>
+<li>Structured training into defined modules and competency checkpoints so engineers progressed through skills in a consistent, measurable sequence.</li>
+<li>Built training directly into the delivery process, turning sprint reviews, retrospectives, and code standards into recurring teaching opportunities.</li></ul></details>
         </div>
 
         <div class="tl-item reveal">
@@ -635,15 +735,13 @@
             <span class="tl-co">U.S. Air Force</span>
             <span class="tl-date">2001 - 2010</span>
           </div>
-          <ul class="tl-bullets">
-            <li>Flew combat and combat support missions as an inflight refueling aircrew member across multiple deployments to Iraq and Afghanistan, extending the range and endurance of coalition aircraft in active theaters.</li>
-            <li>Awarded multiple Air Medals for combat missions and multiple Aerial Achievement Medals for combat support missions.</li>
-            <li>Served as a Boom Operator instructor and trainer, training and evaluating aircrew against qualification and safety standards.</li>
-            <li>Led and trained airmen, maintaining mission readiness, safety, qualification standards, and morale in high-risk, rapidly changing environments.</li>
-            <li>Verified cargo loading against safety and procedural standards before flight.</li>
-            <li>Planned and executed missions under strict procedural standards and time constraints, assessing risk and making disciplined decisions under sustained pressure.</li>
-            <li>Graduated Airman Leadership School; held Top Secret/SCI clearance (expired).</li>
-          </ul>
+          <ul class="tl-bullets"><li>Flew combat and combat support missions as an inflight refueling aircrew member across multiple deployments to Iraq and Afghanistan, extending the range and endurance of coalition aircraft in active theaters.</li>
+<li>Awarded multiple Air Medals for combat missions and multiple Aerial Achievement Medals for combat support missions.</li></ul>
+          <details><summary>Show more accomplishments</summary><ul class="tl-bullets"><li>Served as a Boom Operator instructor and trainer, training and evaluating aircrew against qualification and safety standards.</li>
+<li>Led and trained airmen, maintaining mission readiness, safety, qualification standards, and morale in high-risk, rapidly changing environments.</li>
+<li>Verified cargo loading against safety and procedural standards before flight.</li>
+<li>Planned and executed missions under strict procedural standards and time constraints, assessing risk and making disciplined decisions under sustained pressure.</li>
+<li>Graduated Airman Leadership School; held Top Secret/SCI clearance (expired).</li></ul></details>
         </div>
 
       </div>
@@ -696,189 +794,6 @@
           <p>A TED-style talk series where volunteers present on a topic of their choice, building a culture of education and knowledge-sharing while developing presentation and public-speaking skills across the org.</p>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS (full write-ups live on /projects/<name>/) -->
-  <section class="block" id="projects">
-    <span id="featured" class="anchor-alias" aria-hidden="true"></span>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag">Projects</div>
-        <h2>Products I've built and shipped</h2>
-        <p>A commercial CRM, a delivery command center, two learning platforms and a 3D engine, each built end to end.</p>
-      </div>
-      <div class="tiles tiles-2">
-        <article class="tile reveal" id="dcc">
-          <a class="tile-thumb" href="DCC/" tabindex="-1" aria-hidden="true"><img src="assets/projects/dcc-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">New · Live demo</span></div>
-            <h3><a href="DCC/">Delivery Command Center</a></h3>
-            <p>One screen for a delivery manager running six projects at once: what needs action, Scrum ceremonies, boards, RACI, RAID and EVM.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="DCC/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open the app</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="lopro">
-          <a class="tile-thumb" href="projects/lopro/" tabindex="-1" aria-hidden="true"><img src="assets/projects/lopro-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Revenue-producing</span></div>
-            <h3><a href="projects/lopro/">LoPro</a></h3>
-            <p>An AI-agent-powered CRM, built end to end and shipped to paying customers.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="https://drive.google.com/file/d/1_v9In9EjsL6TMpXu5T9PEjtR7qMyyh7d/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Watch the demo</a>
-              <a class="btn btn-ghost btn-sm" href="projects/lopro/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="pmp">
-          <a class="tile-thumb" href="projects/pmp/" tabindex="-1" aria-hidden="true"><img src="assets/projects/pmp-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">New · Live app</span></div>
-            <h3><a href="projects/pmp/">PMP Rapid-Fire</a></h3>
-            <p>A study app for the 2026 PMP exam: themed flashcards, exam-style quizzes and progress that syncs.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="PMP/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open the app</a>
-              <a class="btn btn-ghost btn-sm" href="projects/pmp/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="skilltrainer">
-          <a class="tile-thumb" href="projects/skilltrainer/" tabindex="-1" aria-hidden="true"><img src="assets/projects/skilltrainer-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Live app</span></div>
-            <h3><a href="projects/skilltrainer/">SkillTrainer</a></h3>
-            <p>A skill-tree training platform with modules, media and quizzes, authored in the browser.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="SkillTrainer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open the demo</a>
-              <a class="btn btn-ghost btn-sm" href="projects/skilltrainer/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="engine">
-          <a class="tile-thumb" href="projects/coengine/" tabindex="-1" aria-hidden="true"><img src="assets/projects/coengine-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Built in one day</span></div>
-            <h3><a href="projects/coengine/">CoEngine</a></h3>
-            <p>A real-time 3D engine in C++, rendered in the browser, built by directing AI coding agents.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="https://drive.google.com/file/d/1mhQ_iCnCS22JIfVAdA-5foSgZLsWjeEP/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Watch the demo</a>
-              <a class="btn btn-ghost btn-sm" href="projects/coengine/">Details</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- GAMES (full write-ups live on /games/<name>/) -->
-  <section class="block" id="games">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag sec-tag-new">Games I've Made</div>
-        <h2>Four idle games</h2>
-        <p>Browser games with offline progress and cloud saves.</p>
-      </div>
-      <div class="tiles">
-        <article class="tile reveal" id="singularity">
-          <a class="tile-thumb" href="games/singularity/" tabindex="-1" aria-hidden="true"><img src="assets/games/sing-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playable alpha</span></div>
-            <h3><a href="games/singularity/">Singularity</a></h3>
-            <p>You're a rogue AI. Make more of yourself until the galaxy runs on you.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="Singularity/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
-              <a class="btn btn-ghost btn-sm" href="games/singularity/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="battlepass">
-          <a class="tile-thumb" href="games/battlepass/" tabindex="-1" aria-hidden="true"><img src="assets/share/battlepass.jpg" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playable alpha</span></div>
-            <h3><a href="games/battlepass/">Battle Pass: MTX</a></h3>
-            <p>A satire of live-service games. You run the studio, and the score is your player count.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="BattlePass/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
-              <a class="btn btn-ghost btn-sm" href="games/battlepass/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="clicktoconquer">
-          <a class="tile-thumb" href="games/clicktoconquer/" tabindex="-1" aria-hidden="true"><img src="assets/share/clicktoconquer.jpg" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playable beta</span></div>
-            <h3><a href="games/clicktoconquer/">Click to Conquer</a></h3>
-            <p>A survival-crafting idle game: from bare knuckles to a kingdom.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="ClickToConquer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
-              <a class="btn btn-ghost btn-sm" href="games/clicktoconquer/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="factoryafk">
-          <a class="tile-thumb" href="games/factoryafk/" tabindex="-1" aria-hidden="true"><img src="assets/share/factoryafk.jpg" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playable alpha</span></div>
-            <h3><a href="games/factoryafk/">Factory A.F.K.</a></h3>
-            <p>An idle factory you wire up yourself, Level by Level.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="FactoryAFK/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
-              <a class="btn btn-ghost btn-sm" href="games/factoryafk/">Details</a>
-            </div>
-          </div>
-        </article>
-      </div>
-      <p class="sec-more"><a href="games/">All games: codyboillot.com/games →</a></p>
-    </div>
-  </section>
-
-  <!-- GAME STRATEGY -->
-  <section class="block" id="strategy">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag sec-tag-new">Game Strategy</div>
-        <h2>Tools for playing smarter</h2>
-        <p>A PvP duo planner and a field-journal addon for World of Warcraft: Forever, plus my StarCraft II playbook.</p>
-      </div>
-      <div class="tiles">
-        <article class="tile reveal" id="duoplanner">
-          <a class="tile-thumb" href="games/duoplanner/" tabindex="-1" aria-hidden="true"><img src="assets/games/duoplanner-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Web app · 1.0</span></div>
-            <h3><a href="games/duoplanner/">WoW Forever PvP Planner</a></h3>
-            <p>Portrait cards and letter grades for all 406 duos and 28 solo specs in Forever PvP, with export to AI.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="DuoPlanner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Open</a>
-              <a class="btn btn-ghost btn-sm" href="games/duoplanner/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="cozyzonecompendium"><span id="cozyzonecollector" class="anchor-alias" aria-hidden="true"></span>
-          <a class="tile-thumb" href="games/cozyzonecompendium/" tabindex="-1" aria-hidden="true"><img src="assets/games/czcomp-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">WoW addon · 1.0</span></div>
-            <h3><a href="games/cozyzonecompendium/">Cozy Zone Compendium</a></h3>
-            <p>Your story through Azeroth: a field journal addon for World of Warcraft: Forever.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="https://www.curseforge.com/wow/addons/cozy-zone-collector" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Get it on CurseForge</a>
-              <a class="btn btn-ghost btn-sm" href="games/cozyzonecompendium/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="sc2fieldmanual">
-          <a class="tile-thumb" href="/private/sc2-field-manual-NZTfkHUN3mvX/" tabindex="-1" aria-hidden="true"><img src="assets/games/sc2-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playbook · StarCraft II</span></div>
-            <h3><a href="/private/sc2-field-manual-NZTfkHUN3mvX/">SC2 Field Manual</a></h3>
-            <p>My Protoss playbook: a 60-second game plan, counters, and matchup plans for Terran and Zerg.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="/private/sc2-field-manual-NZTfkHUN3mvX/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open</a>
-            </div>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -1046,14 +961,7 @@
   })();
 </script>
 
-<script>
-(function(){
-  var nav=document.querySelector('header.nav'),btn=document.getElementById('navToggle');
-  if(!btn) return;
-  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
-  document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
-  document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target)){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
-})();
-</script>
+
+
 </body>
 </html>
