@@ -156,20 +156,25 @@
   html.vm-framed header.nav { display: none; }
   html.vm-framed .rb-bar { top: 0; }
 </style>
+<link rel="stylesheet" href="../assets/portfolio.css">
+<script src="../assets/themes.js"></script>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="../" class="brand">Cody&nbsp;Boillot<span class="dot">.</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="../DCC/" class="nav-hl"><span class="nl-1">Delivery </span>Command Center</a>
-      <a href="../#experience">My Resume</a>
-      <a href="../leadership/">Leadership</a>
+    <a class="brand" href="../"><b aria-hidden="true">CB</b>Cody Boillot</a>
+    <button id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="../">Home</a>
       <a href="../projects/">Projects</a>
-      <a href="../games/">Games</a>
-      <a href="../" class="nav-cta">About me</a>
+      <a href="../leadership/" aria-current="page">Leadership</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#about">About</a>
+      <a class="nav-cta" href="../#contact">Get in touch ↗</a>
     </nav>
+    <button id="choose-theme" hidden popovertarget="palette" aria-label="Change theme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10q0 4-5 4h-2q-2 0-1 3t-2 3Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
+    <div popover id="palette" role="group" aria-label="Color theme"><strong>Choose a theme</strong><div class="choices"></div></div>
   </div>
 </header>
 <script src="../assets/viewmode.js"></script>
