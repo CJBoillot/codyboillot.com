@@ -1,12 +1,12 @@
 // Turret Gunner — beach level web prototype.
 // Plain ES modules + three.js, no build step. Tunable data lives at the top of data.js.
 import * as THREE from 'three';
-import { WEAPONS, ENEMIES, UPGRADES, RARITY, buildWaves, MODIFIERS } from './data.js?v=4';
-import { buildModels } from './models.js?v=4';
-import { Audio } from './audio.js?v=4';
-import { Particles } from './particles.js?v=4';
-import { groundH, LANES, clamp, lerp, rand, pick } from './terrain.js?v=4';
-import { buildWorld } from './world.js?v=4';
+import { WEAPONS, ENEMIES, UPGRADES, RARITY, buildWaves, MODIFIERS } from './data.js?v=5';
+import { buildModels } from './models.js?v=5';
+import { Audio } from './audio.js?v=5';
+import { Particles } from './particles.js?v=5';
+import { groundH, LANES, clamp, lerp, rand, pick } from './terrain.js?v=5';
+import { buildWorld } from './world.js?v=5';
 
 const DEG = Math.PI / 180;
 const qs = new URLSearchParams(location.search);
@@ -14,8 +14,10 @@ const DEBUG_WAVE = parseInt(qs.get('wave') || '0', 10);
 const GOD = qs.has('god');
 
 // ------------------------------------------------------------------ world constants
-const CAM_Y = 23.3;
-const YAW_LIM = 75 * DEG, PITCH_MIN = -40 * DEG, PITCH_MAX = 60 * DEG;
+// Clear the bluff crest even at the nearest infantry slots (14–19 m).
+const CAM_Y = 34;
+const START_PITCH = -17 * DEG;
+const YAW_LIM = 75 * DEG, PITCH_MIN = -60 * DEG, PITCH_MAX = 60 * DEG;
 
 // ------------------------------------------------------------------ renderer / scene
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -95,7 +97,7 @@ const S = {
   weapon: 0, switchT: 0, switchTo: -1,
   ammo: [Infinity, 12, 60], belt: 100, reloadT: 0, cool: [0, 0, 0], mgCount: 0,
   strikeCd: 0,
-  yaw: 0, pitch: -6 * DEG, recoil: 0, recoilYaw: 0, trauma: 0, zoom: false,
+  yaw: 0, pitch: START_PITCH, recoil: 0, recoilYaw: 0, trauma: 0, zoom: false,
   firing: false, time: 0,
   schedule: [], waveT: 0, waveTotal: 1, modifier: null,
   repairCost: 25, rerollCost: 20, offers: [], picked: false,
@@ -284,8 +286,11 @@ const incoming = [];
 function launchAt(from, dmg, speed, kind) {
   const m = new THREE.Mesh(shellGeo, new THREE.MeshBasicMaterial({ color: kind === 'rocket' ? 0xffaa55 : 0xffffff, fog: false }));
   m.position.copy(from); scene.add(m);
-  const target = new THREE.Vector3(rand(-2, 2), CAM_Y - rand(1, 3), rand(-3, -1.5));
-  incoming.push({ m, from: from.clone(), target, t: 0, dur: from.distanceTo(target) / speed, dmg, kind });
+  const target = new THREE.Vector3(rand(-2, 2), 23.3 - rand(1, 3), rand(-3, -1.5));
+  // Keep original travel time, then raise the visual endpoint to the camera.
+  const dur = from.distanceTo(target) / speed;
+  target.y += CAM_Y - 23.3;
+  incoming.push({ m, from: from.clone(), target, t: 0, dur, dmg, kind });
 }
 function updateIncoming(dt) {
   for (let i = incoming.length - 1; i >= 0; i--) {
@@ -727,7 +732,7 @@ function newRun() {
   for (const e of enemies) scene.remove(e.root); enemies.length = 0;
   for (const s of shells) scene.remove(s.m); shells.length = 0;
   for (const r of incoming) scene.remove(r.m); incoming.length = 0;
-  Object.assign(S, { hp: 100, scrap: 0, kills: 0, shots: 0, hits: 0, medalsRun: 0, upgrades: [], weapon: 0, switchTo: -1, switchT: 0, yaw: 0, pitch: -6 * DEG, trauma: 0, strikeCd: 0, repairCost: 25, zoom: false });
+  Object.assign(S, { hp: 100, scrap: 0, kills: 0, shots: 0, hits: 0, medalsRun: 0, upgrades: [], weapon: 0, switchTo: -1, switchT: 0, yaw: 0, pitch: START_PITCH, trauma: 0, strikeCd: 0, repairCost: 25, zoom: false });
   document.querySelectorAll('.wbtn[data-w]').forEach(b => b.classList.toggle('sel', +b.dataset.w === 0));
   resetGunState();
   show('menu', false); show('end', false); show('hud', true);

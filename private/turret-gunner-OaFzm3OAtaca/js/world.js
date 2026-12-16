@@ -1,6 +1,6 @@
 // Environment visuals: sky, lighting, fog, terrain mesh, ocean, props, craters, atmosphere presets.
 // Owner: ChatGPT (visuals). Gameplay code only calls the functions returned by buildWorld().
-import { groundH, LANES, clamp, rand } from './terrain.js?v=4';
+import { groundH, LANES, clamp, rand } from './terrain.js?v=5';
 const DEG = Math.PI / 180;
 
 export function buildWorld(THREE, scene, M) {
