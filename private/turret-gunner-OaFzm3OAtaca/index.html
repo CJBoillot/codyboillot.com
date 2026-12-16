@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1b2a2f">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <title>Turret Gunner (prototype)</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
 </head>
 <body>
@@ -115,14 +116,20 @@
 </div>
 
 <div id="loading" class="screen"><div class="panel"><p>Loading...</p><p id="loaderr" class="small"></p></div></div>
-<div id="ver">proto v0.2</div>
+<div id="ver">proto v0.3</div>
 
 <script>
+  // Self-update: if a newer build is published, reload with a fresh URL so cached files are skipped.
+  window.TG_BUILD = 3;
+  fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (v) {
+    v = parseInt(v, 10);
+    if (v > window.TG_BUILD && location.search.indexOf('v=' + v) < 0) location.replace(location.pathname + '?v=' + v + location.hash);
+  }).catch(function () {});
   window.addEventListener('error', function (e) {
     var el = document.getElementById('loaderr');
     if (el) el.textContent = 'Error: ' + (e.message || e);
   });
 </script>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

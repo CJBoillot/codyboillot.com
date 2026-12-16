@@ -1,10 +1,10 @@
 // Turret Gunner — beach level web prototype.
 // Plain ES modules + three.js, no build step. Tunable data lives at the top of data.js.
 import * as THREE from 'three';
-import { WEAPONS, ENEMIES, UPGRADES, RARITY, buildWaves, MODIFIERS } from './data.js';
-import { buildModels } from './models.js';
-import { Audio } from './audio.js';
-import { Particles } from './particles.js';
+import { WEAPONS, ENEMIES, UPGRADES, RARITY, buildWaves, MODIFIERS } from './data.js?v=3';
+import { buildModels } from './models.js?v=3';
+import { Audio } from './audio.js?v=3';
+import { Particles } from './particles.js?v=3';
 
 const DEG = Math.PI / 180;
 const qs = new URLSearchParams(location.search);
