@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b2a2f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Turret Gunner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Turret Gunner (prototype)</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div id="vignette"></div>
+  <div id="arrows"></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hitmarker"></div>
+
+  <div id="hpbox">
+    <div class="label">HP <span id="hptext">100</span></div>
+    <div class="bar"><div id="hpfill"></div></div>
+  </div>
+  <div id="wavebox">
+    <div id="wavetext">WAVE 1</div>
+    <div id="modtext"></div>
+  </div>
+  <div id="enemybox">
+    <div class="label">ENEMIES <span id="scraptext" class="scrap">0 scrap</span></div>
+    <div class="bar"><div id="enemyfill"></div></div>
+  </div>
+  <button id="pausebtn" class="iconbtn" aria-label="Pause">II</button>
+
+  <div id="ammobox"><div id="ammoname">MACHINE GUN</div><div id="ammotext">100</div></div>
+
+  <div id="weapons">
+    <button class="wbtn sel" data-w="0"><span class="k">1</span>MG</button>
+    <button class="wbtn" data-w="1"><span class="k">2</span>CANNON</button>
+    <button class="wbtn" data-w="2"><span class="k">3</span>FLAK</button>
+    <button class="wbtn strike hidden" id="strikebtn"><span class="k">R</span>MORTAR<em id="strikecd"></em></button>
+  </div>
+
+  <button id="zoombtn" class="touchonly">ZOOM</button>
+  <div id="firebtn" class="touchonly">FIRE</div>
+  <div id="banner"></div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="panel">
+    <h1>TURRET GUNNER</h1>
+    <p class="sub">Beach level prototype</p>
+    <button id="playbtn" class="big">PLAY</button>
+    <div class="howto">
+      <p class="desk"><b>Mouse</b> aim &middot; <b>hold left click</b> fire &middot; <b>1 2 3</b> or wheel switch weapon &middot; <b>R / right click</b> strike &middot; <b>Shift</b> zoom &middot; <b>Esc</b> pause</p>
+      <p class="touch"><b>Drag</b> anywhere to aim &middot; <b>hold FIRE</b> to shoot (you can drag on FIRE too) &middot; tap weapons to switch</p>
+      <p class="tip">MG for infantry, CANNON for vehicles and boats, FLAK for aircraft. Survive 10 waves and the boss.</p>
+    </div>
+    <div class="settings">
+      <label>Aim speed <input id="sens" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
+      <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+      <label class="chk"><input id="invert" type="checkbox"> Invert Y</label>
+    </div>
+    <p id="medaltext" class="small"></p>
+    <p id="ioshint" class="small hidden">Tip: Share &rarr; Add to Home Screen to play full screen.</p>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="panel">
+    <h2>PAUSED</h2>
+    <button id="resumebtn" class="big">RESUME</button>
+    <div class="settings">
+      <label>Aim speed <input id="sens2" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
+      <label>Volume <input id="vol2" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+    </div>
+    <button id="quitbtn">QUIT RUN</button>
+  </div>
+</div>
+
+<div id="inter" class="screen hidden">
+  <div class="panel wide">
+    <h2 id="intertitle">WAVE 1 CLEARED</h2>
+    <p id="intersub" class="sub"></p>
+    <div id="cards"></div>
+    <div class="row">
+      <button id="rerollbtn">REROLL</button>
+      <button id="repairbtn">REPAIR</button>
+      <button id="nextbtn" class="big">NEXT WAVE</button>
+    </div>
+  </div>
+</div>
+
+<div id="end" class="screen hidden">
+  <div class="panel">
+    <h2 id="endtitle">EMPLACEMENT LOST</h2>
+    <div id="endstats"></div>
+    <button id="againbtn" class="big">PLAY AGAIN</button>
+  </div>
+</div>
+
+<div id="loading" class="screen"><div class="panel"><p>Loading...</p><p id="loaderr" class="small"></p></div></div>
+<div id="ver">proto v0.1</div>
+
+<script>
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('loaderr');
+    if (el) el.textContent = 'Error: ' + (e.message || e);
+  });
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
