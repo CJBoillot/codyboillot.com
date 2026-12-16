@@ -121,3 +121,13 @@ body.touch .howto .desk, body:not(.touch) .howto .touch { display: none; }
   #weapons { bottom: calc(140px + env(safe-area-inset-bottom)); }
   .wbtn { padding: 6px 8px; font-size: 12px; min-width: 50px; }
 }
+
+/* thumbstick (touch) */
+#stickzone { position: absolute; left: 0; bottom: 0; width: 36vw; height: 62vh; pointer-events: auto; touch-action: none; }
+#stick { position: absolute; left: calc(26px + env(safe-area-inset-left)); bottom: calc(22px + env(safe-area-inset-bottom)); width: 120px; height: 120px; margin: 0; border-radius: 50%; background: #0004; border: 3px solid #f4ecd866; }
+#stick.active { background: #0006; border-color: #f2d27a; }
+#stickknob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #f4ecd8aa; box-shadow: 0 2px 6px #0008; }
+body.touch #ammobox { bottom: calc(158px + env(safe-area-inset-bottom)); }
+select { font: inherit; font-size: 13px; background: #2b3d40; color: #f4ecd8; border: 1px solid #f4ecd866; border-radius: 6px; padding: 3px 6px; }
+#pausebtn { z-index: 5; }
+@media (max-height: 500px) { #stick { width: 104px; height: 104px; } #stickknob { width: 46px; height: 46px; margin: -23px 0 0 -23px; } body.touch #ammobox { bottom: calc(136px + env(safe-area-inset-bottom)); } }

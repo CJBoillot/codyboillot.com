@@ -34,7 +34,6 @@ const pick = arr => arr[(Math.random() * arr.length) | 0];
 
 // ------------------------------------------------------------------ renderer / scene
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
-if (isTouch) document.body.classList.add('touch');
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone) document.getElementById('ioshint').classList.remove('hidden');
 
 const renderer = new THREE.WebGLRenderer({ antialias: !isTouch, powerPreference: 'high-performance' });
@@ -215,7 +214,11 @@ function updateTracers(dt) {
 }
 
 // ------------------------------------------------------------------ game state
-const settings = Object.assign({ sens: 1, vol: 0.7, invert: false }, JSON.parse(localStorage.getItem('tg_settings') || '{}'));
+const settings = Object.assign({ sens: 1, stick: 1, vol: 0.7, invert: false, mode: 'auto' }, JSON.parse(localStorage.getItem('tg_settings') || '{}'));
+// control mode: auto (by device), touch (on-screen controls), desktop (mouse + keyboard)
+const touchMode = () => settings.mode === 'touch' || (settings.mode === 'auto' && isTouch);
+function applyMode() { document.body.classList.toggle('touch', touchMode()); }
+applyMode();
 let medals = parseInt(localStorage.getItem('tg_medals') || '0', 10);
 const audio = new Audio(settings.vol);
 
@@ -880,7 +883,7 @@ function applyAtmosphere(mod) {
 
 // ------------------------------------------------------------------ input
 const canvas = renderer.domElement;
-function lockPointer() { if (!isTouch && canvas.requestPointerLock && S.state === 'wave') { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} } }
+function lockPointer() { if (!touchMode() && canvas.requestPointerLock && S.state === 'wave') { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} } }
 function aimBy(dx, dy, scale) {
   const fovK = camera.fov / 60;
   S.yaw = clamp(S.yaw - dx * scale * settings.sens * fovK, -YAW_LIM, YAW_LIM);
@@ -893,7 +896,7 @@ document.addEventListener('mousemove', e => {
   else if (mouseDrag) aimBy(e.movementX, e.movementY, 0.004);
 });
 canvas.addEventListener('mousedown', e => {
-  if (isTouch || S.state !== 'wave' || S.paused) return;
+  if (touchMode() || S.state !== 'wave' || S.paused) return;
   if (document.pointerLockElement !== canvas) { lockPointer(); mouseDrag = true; }
   if (e.button === 0) S.firing = true;
   if (e.button === 2) callStrike();
@@ -910,25 +913,46 @@ document.addEventListener('keydown', e => {
   if (e.key === 'p' || e.key === 'P') togglePause();
 });
 document.addEventListener('keyup', e => { if (e.key === 'Shift') S.zoom = false; });
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && S.state === 'wave' && !S.paused && !isTouch) { S.firing = false; togglePause(true); } });
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && S.state === 'wave' && !S.paused && !touchMode()) { S.firing = false; togglePause(true); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden && S.state === 'wave' && !S.paused) togglePause(true); });
 
 // touch: drag anywhere to aim, hold FIRE to shoot (FIRE can also be dragged to aim)
 const touches = new Map();
 const fireBtn = $('firebtn');
+const stickEl = $('stick'), knobEl = $('stickknob');
+const stick = { id: null, cx: 0, cy: 0, nx: 0, ny: 0 };
+const STICK_R = 50;
+function resetStick() { stick.id = null; stick.nx = stick.ny = 0; stickEl.style.left = stickEl.style.top = ''; stickEl.style.bottom = ''; stickEl.classList.remove('active'); knobEl.style.transform = ''; }
 function onTouchStart(ev) {
   if (S.state !== 'wave' || S.paused) return;
+  let handled = false;
   for (const t of ev.changedTouches) {
     const el = document.elementFromPoint(t.clientX, t.clientY);
-    if (el && el.closest('button')) continue;
+    if (el && el.closest('button')) continue; // let buttons get their normal tap
+    handled = true;
+    if (el && el.closest('#stickzone') && stick.id === null) {
+      // floating stick: it centers where the thumb lands inside the bottom-left zone
+      stick.id = t.identifier; stick.cx = t.clientX; stick.cy = t.clientY;
+      const r = stickEl.offsetWidth / 2, zr = $('stickzone').getBoundingClientRect();
+      stickEl.style.left = (t.clientX - zr.left - r) + 'px'; stickEl.style.top = (t.clientY - zr.top - r) + 'px'; stickEl.style.bottom = 'auto';
+      stickEl.classList.add('active');
+      continue;
+    }
     const isFire = el && el.closest('#firebtn');
     touches.set(t.identifier, { x: t.clientX, y: t.clientY, fire: !!isFire });
     if (isFire) { S.firing = true; fireBtn.classList.add('on'); }
   }
-  ev.preventDefault();
+  if (handled) ev.preventDefault();
 }
 function onTouchMove(ev) {
   for (const t of ev.changedTouches) {
+    if (t.identifier === stick.id) {
+      let dx = t.clientX - stick.cx, dy = t.clientY - stick.cy;
+      const len = Math.hypot(dx, dy); if (len > STICK_R) { dx *= STICK_R / len; dy *= STICK_R / len; }
+      stick.nx = dx / STICK_R; stick.ny = dy / STICK_R;
+      knobEl.style.transform = `translate(${dx}px, ${dy}px)`;
+      continue;
+    }
     const s = touches.get(t.identifier); if (!s) continue;
     const dx = t.clientX - s.x, dy = t.clientY - s.y; s.x = t.clientX; s.y = t.clientY;
     if (S.state === 'wave' && !S.paused) aimBy(dx, dy, (camera.fov * DEG) / innerHeight * 1.15);
@@ -936,10 +960,11 @@ function onTouchMove(ev) {
   ev.preventDefault();
 }
 function onTouchEnd(ev) {
-  for (const t of ev.changedTouches) { const s = touches.get(t.identifier); if (s && s.fire) { S.firing = false; fireBtn.classList.remove('on'); } touches.delete(t.identifier); }
+  for (const t of ev.changedTouches) {
+    if (t.identifier === stick.id) { resetStick(); continue; } const s = touches.get(t.identifier); if (s && s.fire) { S.firing = false; fireBtn.classList.remove('on'); } touches.delete(t.identifier); }
   if (![...touches.values()].some(s => s.fire)) { S.firing = false; fireBtn.classList.remove('on'); }
 }
-for (const el of [canvas, fireBtn, $('hud')]) {
+for (const el of [canvas, $('hud')]) {
   el.addEventListener('touchstart', onTouchStart, { passive: false });
 }
 document.addEventListener('touchmove', onTouchMove, { passive: false });
@@ -949,28 +974,34 @@ document.querySelectorAll('.wbtn[data-w]').forEach(b => b.addEventListener('poin
 $('strikebtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); callStrike(); });
 $('zoombtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); S.zoom = !S.zoom; $('zoombtn').classList.toggle('on', S.zoom); });
 $('pausebtn').addEventListener('click', () => togglePause());
+$('pausebtn').addEventListener('touchend', e => { e.preventDefault(); togglePause(); });
 
 function togglePause(force) {
   if (S.state !== 'wave') return;
   S.paused = force === true ? true : !S.paused;
-  S.firing = false;
+  S.firing = false; fireBtn.classList.remove('on'); touches.clear(); resetStick();
+  if (S.paused && document.pointerLockElement) document.exitPointerLock();
   show('pause', S.paused);
   if (!S.paused) lockPointer();
 }
 $('resumebtn').onclick = () => { S.paused = false; show('pause', false); lockPointer(); };
+$('restartbtn').onclick = () => { S.paused = false; show('pause', false); audio.unlock(); newRun(); };
 $('quitbtn').onclick = () => { S.paused = false; show('pause', false); S.state = 'menu'; show('hud', false); show('menu', true); refreshMenu(); for (const e of enemies) scene.remove(e.root); enemies.length = 0; };
 $('playbtn').onclick = () => { audio.unlock(); goFullscreen(); newRun(); };
 $('againbtn').onclick = () => { audio.unlock(); newRun(); };
-function goFullscreen() { if (isTouch && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); }
+function goFullscreen() { if (touchMode() && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); }
 
 // settings
 function bindSetting(ids, key, parse) {
   ids.forEach(id => { const el = $(id); if (el.type === 'checkbox') el.checked = settings[key]; else el.value = settings[key];
-    el.addEventListener('input', () => { settings[key] = el.type === 'checkbox' ? el.checked : parse(el.value); ids.forEach(o => { if (o !== id) $(o).value = settings[key]; }); localStorage.setItem('tg_settings', JSON.stringify(settings)); if (key === 'vol') audio.setVolume(settings.vol); }); });
+    el.addEventListener('input', () => { settings[key] = el.type === 'checkbox' ? el.checked : parse(el.value); ids.forEach(o => { if (o !== id) { if ($(o).type === 'checkbox') $(o).checked = settings[key]; else $(o).value = settings[key]; } }); localStorage.setItem('tg_settings', JSON.stringify(settings)); if (key === 'vol') audio.setVolume(settings.vol); }); });
 }
 bindSetting(['sens', 'sens2'], 'sens', parseFloat);
 bindSetting(['vol', 'vol2'], 'vol', parseFloat);
-bindSetting(['invert'], 'invert', v => v);
+bindSetting(['invert', 'invert2'], 'invert', v => v);
+bindSetting(['stick2'], 'stick', parseFloat);
+bindSetting(['mode', 'mode2'], 'mode', v => v);
+['mode', 'mode2'].forEach(id => $(id).addEventListener('change', () => { settings.mode = $(id).value; $('mode').value = $('mode2').value = settings.mode; localStorage.setItem('tg_settings', JSON.stringify(settings)); applyMode(); }));
 function refreshMenu() { $('medaltext').textContent = medals ? `Medals earned so far: ${medals} (HQ unlocks come later)` : ''; }
 refreshMenu();
 
@@ -1060,6 +1091,16 @@ function frame(now) {
       }
       if (S.reloadT > 0) { S.reloadT -= dt; if (S.reloadT <= 0) S.belt = Math.round(stat('belt')); }
       if (S.strikeCd > 0) S.strikeCd -= dt;
+      if (stick.id !== null) {
+        // rate control: holding the stick at the edge keeps the turret turning
+        const mag = Math.hypot(stick.nx, stick.ny);
+        if (mag > 0.08) {
+          const k = Math.pow((mag - 0.08) / 0.92, 1.6) / mag;
+          const rate = 1.9 * settings.stick * (camera.fov / 60);
+          S.yaw = clamp(S.yaw - stick.nx * k * rate * dt, -YAW_LIM, YAW_LIM);
+          S.pitch = clamp(S.pitch - stick.ny * k * rate * 0.75 * dt * (settings.invert ? -1 : 1), PITCH_MIN, PITCH_MAX);
+        }
+      }
       fireWeapon(dt);
       // heartbeat
       if (S.hp < stat('maxHp') * 0.25) { S.heartbeatT -= dt; if (S.heartbeatT <= 0) { S.heartbeatT = 0.9; audio.heartbeat(); } }
