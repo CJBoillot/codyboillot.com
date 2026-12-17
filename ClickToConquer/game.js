@@ -1834,7 +1834,30 @@ function importSave(str) { // Beta 0.1.15: validate before replacing; the old sa
   const prev = localStorage.getItem(SAVE_KEY);
   try { if (prev) localStorage.setItem(SAVE_KEY + '_backup', prev); localStorage.setItem(SAVE_KEY, json); if (!load()) throw new Error('bad save'); return true; }
   catch (e) { try { if (prev) localStorage.setItem(SAVE_KEY, prev); else localStorage.removeItem(SAVE_KEY); } catch (e2) {} load(); return false; } }
-function hardReset() { localStorage.removeItem(SAVE_KEY); S = freshState(); }
+function hardReset(next = freshState()) {
+  // Replace in one write so a storage error never removes the previous save.
+  localStorage.setItem(SAVE_KEY, JSON.stringify(next));
+  S = next;
+}
+async function resetAll(expectedUid) {
+  const cloud = window.Cloud;
+  if (cloud?.authPending || cloud?.busy || cloud?.hold || (cloud?.user?.uid || null) !== expectedUid)
+    throw new Error('Wait for account sync to finish, then confirm the reset again.');
+  if (!expectedUid && cloud?.available && !cloud.ready && localStorage.getItem('ctc_cloud_link'))
+    throw new Error('Reconnect to verify your linked cloud save before resetting.');
+  const next = freshState();
+  if (expectedUid) {
+    // Reloading a fresh local save first would restore the previous cloud game.
+    if (!await cloud.push(false, JSON.stringify(next)))
+      throw new Error('Reset canceled. Resolve any cloud conflict or reconnect and try again.');
+  }
+  try { hardReset(next); }
+  catch (e) {
+    if (expectedUid) S = next; // The confirmed reset already committed remotely.
+    throw new Error(expectedUid ? 'Cloud reset completed. Local storage failed. Free space and reload.' : 'Reset failed. Check browser storage and try again.');
+  }
+  location.reload();
+}
 
 // ---------- Main loop ----------
 let accumulator = 0, lastFrame = performance.now();
@@ -1916,6 +1939,6 @@ window.Game = {
     questSkip() { S.quests.index = Math.min(CONFIG.quests.length, S.quests.index + 1); S.quests.cur = (CONFIG.quests[S.quests.index] || {}).id || null; },
     techAll() { for (const t of CONFIG.techs) S.tech[t.id] = true; },
     resetRun() { const leg = S.legacy, st = S.settings; S = freshState(); S.legacy = leg; S.settings = st; save(); },
-    resetAll() { hardReset(); save(); location.reload(); },
+    resetAll,
   },
 };
