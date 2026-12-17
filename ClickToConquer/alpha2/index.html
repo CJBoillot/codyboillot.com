@@ -6,7 +6,16 @@
 @media(max-width:355px){.tabs .thumb{display:none}#quest h3{font-size:14px}.row{gap:4px}button{font-size:12px;padding:6px}.stats small{display:block}.place small{font-size:12px}header button{font-size:13px}}
 @media(max-height:670px) and (max-width:800px){.place{min-height:54px;padding:4px 7px}.panel{gap:4px;padding:5px}.stats small{display:inline}.tabs button,button{min-height:36px}.hp .track{height:7px}.place .row button{padding:4px;min-height:32px}footer button{flex-direction:column}footer svg{height:17px}#quest h3{margin:0}.place h2{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body><main><header id="top"></header><section id="quest" class="row"></section><div class="world"><section class="panel" id="battle"></section><section class="panel" id="work"></section></div><footer id="foot"></footer></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
+
+body{background:radial-gradient(ellipse at top,#30241a,#100d0b 76%);color:#fff1d6;--line:#735632;--gold:#eaca85}section,footer,dialog,.card,#work,#quest{background:linear-gradient(125deg,#2d2117,#171310);box-shadow:inset 0 0 0 3px #110c0838;border:1px solid var(--line)}
+button,button.active{background:linear-gradient(#392c22,#201912);border-color:#675139;color:#f4dfbb}button.active{border-color:#edc16f;background:#49331c;box-shadow:inset 0 0 10px #daa34838}.primary{background:linear-gradient(#efcf8e,#ca944a);color:#251807}
+main{max-width:970px;gap:8px;padding:8px;min-height:min(100svh,910px)}header button,footer button{background:none;border:0}header{gap:8px}
+.world{display:contents}#battle{flex:1;background:#19120d;gap:9px;padding:14px}#battle .scene{inset:0}#battle .scene .art{width:90%;opacity:.54}#battle .scene:after{background:linear-gradient(#130e09aa,#110b0544 48%,#170f09ed)}#battle *{text-shadow:0 1px 4px #000}#battle .hp{width:100%;display:grid;gap:3px}.hp .track{height:13px}.duel{display:grid;grid-template-columns:1fr 24px 1fr;gap:8px;align-items:center}.duel svg{color:var(--gold)}.check{text-align:left;padding:0;background:none;border:0;font-weight:400;color:#e3d2b9;min-height:32px}
+#quest,#work{padding:12px;display:grid;gap:7px}#quest h2,h1,h2,h3,.choices button,footer button{font-family:Georgia,serif;font-variant:small-caps}#quest h2,#work .label{color:var(--gold)}#quest p,dialog p{font-size:14px;color:#e0d1bb}#quest strong{font-size:14px}.label{letter-spacing:.14em}small,.small{color:#d1bfa8}.track{background:#0e0b08;box-shadow:0 0 0 1px #604d33}.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.choices button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0;font-size:14px;min-height:65px}.choices .thumb{width:25px}.choices svg{height:25px}.head,dialog .head{background:#221910}.card{border-color:#56412b}footer{padding:0}footer button{font-size:15px}#toast{bottom:16%}
+@media(min-width:801px){main{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:auto 1fr auto auto;gap:15px;padding:20px;min-height:min(100svh,730px)}header,footer{grid-column:1/3}#battle{grid-column:2;grid-row:2/4;padding:24px}#quest{padding:22px;align-content:center;gap:18px}#quest p,#quest strong{font-size:17px}#work{grid-column:1}#quest h2{font-size:29px}#work .choices button{min-height:86px}}
+@media(max-height:760px) and (max-width:800px){main{gap:5px;padding:5px}#quest,#work,#battle{padding:8px;gap:5px}#quest p, #quest strong,small{font-size:13px}#quest h2{font-size:19px}.choices button{min-height:55px;font-size:13px}.check{min-height:29px}footer button{font-size:14px}.hp .track{margin:0}}
+@media(max-width:359px){header{gap:2px}.choices button,footer button{font-size:12px}.duel h3{font-size:15px}}
+</style></head><body><main><header id="top"></header><section id="quest"></section><div class="world"><section class="panel" id="battle"></section><section class="panel" id="work"></section></div><footer id="foot"></footer></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
 "use strict";
 const $=id=>document.getElementById(id), modal=$('modal'), key='ctc.wilds.alpha2.demo.1';
 const paths={coin:'M12 2a10 10 0 1 0 .01 0 M12 6l4 6-4 6-4-6z',bag:'M5 20V9a7 7 0 0 1 14 0v11H5M8 20v-7h8v7M10 6h4',crown:'M3 6l5 5 4-8 4 8 5-5-2 12H5z M6 21h12',gear:'M12 8a4 4 0 1 0 .01 0M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M12 5a7 7 0 1 0 .01 0',shield:'M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6z M12 6v12',tent:'M2 20L14 2M22 20L10 2M2 20h20M9 20l3-6 3 6',book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15',star:'M12 2l2 7 8 3-8 3-2 7-2-7-8-3 8-3z',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',sword:'M4 20L18 6M16 4l5-1-1 5L9 17l-2-2zM4 12l8 8'};
@@ -18,21 +27,22 @@ const names={fiber:'Fiber',wood:'Wood',stone:'Stone',hide:'Hide',fish:'Fish',mea
 const recipes={
  tunic:['Fiber tunic',{fiber:5},6,'+10 max HP',8],
  sword:['Wooden sword',{wood:6},8,'+1.2 damage',4],
- axe:['Wooden axe',{wood:5,fiber:2},8,'Auto wood • every 8s',4],
- rod:['Fishing rod',{wood:4,fiber:2},7,'Auto fishing • every 30s',5],
+ axe:['Wooden axe',{wood:5,fiber:2},8,'Gather wood faster',4],
+ rod:['Fishing rod',{wood:4,fiber:2},7,'Unlock fishing',5],
  meal:['Grilled trout',{fish:1},6,'+50% recovery • 3 min',7],
- sickle:['Sickle',{wood:4,stone:2},9,'Auto fiber • every 7s',8],
- pick:['Pickaxe',{wood:6,stone:3},9,'Auto stone • every 11s',9],
- knife:['Skinning knife',{wood:4,stone:4},8,'Auto hide • every 14s',10],
+ sickle:['Sickle',{wood:4,stone:2},9,'Gather fiber faster',8],
+ pick:['Pickaxe',{wood:6,stone:3},9,'Gather stone faster',9],
+ knife:['Skinning knife',{wood:4,stone:4},8,'Gather hide faster',10],
  blade:['Stone blade',{stone:8,wood:4},12,'+1.6 damage',6],
  coat:['Hide armor',{hide:6,fiber:5},10,'+12 max HP',10],
  potion:['Forest tonic',{fiber:6},7,'+20% damage • 2 min',14]};
 const chapters=['Alone in the Wilds','Tools of Survival','The Rat King','A Place to Call Home'];
-const init=()=>({v:1,at:Date.now(),time:0,stage:1,k:0,hp:10,enemy:5,round:0,xp:0,crowns:0,perk:'',camp:false,auto:true,gold:0,fiber:0,wood:0,stone:0,hide:0,fish:0,meal:0,potion:0,eat:false,drink:false,fed:0,strong:0,gear:{},fine:{},job:null,book:[0,0,0,0],meter:{},skill:{},pin:'',combo:0,moment:0,cd:0,rest:0,boss:false,kills:0});
+const init=()=>({v:1,task:'fight',best:1,q:0,tech:false,at:Date.now(),time:0,stage:1,k:0,hp:10,enemy:5,round:0,xp:0,crowns:0,perk:'',camp:false,auto:true,gold:0,fiber:0,wood:0,stone:0,hide:0,fish:0,meal:0,potion:0,eat:false,drink:false,fed:0,strong:0,gear:{},fine:{},job:null,book:[0,0,0,0],meter:{},skill:{},pin:'',combo:0,moment:0,cd:0,rest:0,boss:false,kills:0});
 let s=init(),memory=false;
 try{let old=JSON.parse(localStorage.getItem(key));if(old?.v===1)s=old}catch{memory=true}
 const compact=n=>n<10000?n:n<1e6?Math.floor(n/1000)+'k':(n/1e6).toFixed(1)+'m';
-let tab='Gather',node=s.foraging||'fiber',mode='',speed=1,offline=false,streak=0,toastId,tone=false,ctx,queue=[],elapsed=0,phase=0;
+s.task??='fight';s.best??=s.stage;s.q??=0;s.tech??=!!s.gear.tunic;
+let mode='',speed=1,offline=false,toastId,tone=false,ctx,elapsed=0;
 function save(){s.at=Date.now();try{localStorage.setItem(key,JSON.stringify(s))}catch{memory=true}}
 function ping(hz=550){if(!tone||offline)return;try{ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.04,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.2)}catch{}}
 function tell(t){if(offline)return;$('toast').textContent=t;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').textContent='',2200);ping()}
@@ -44,17 +54,13 @@ const rate=k=>period[k]*(s.perk==='realm'?.8:1)*Math.max(.7,1-Math.floor((s.skil
 function gain(k,n){s[k]+=n;s.skill[k]=(s.skill[k]||0)+n}
 const species=['Brook trout','Silver perch','Moon carp','Golden pike'];
 function catchFish(active=false){let r=Math.random(),i=r<(active?.08:.02)?3:r<.17?2:r<.45?1:0;s.book[i]++;gain('fish',1);if(active)tell('+1 '+species[i]+' • bonus catch')}
-function finish(){let j=s.job,r=recipes[j.id];s.job=null;let old=maxhp();if(['meal','potion'].includes(j.id))s[j.id]++;else s.gear[j.id]=true;s.hp+=maxhp()-old;
-if(j.score>=2&&s.gear[j.id])s.fine[j.id]=true;
-if(j.score>=2){let k=Object.keys(r[1])[0];s[k]++}
-tell(r[0]+' ready'+(j.score>=2?s.fine[j.id]?' • Fine! +0.1 DPS • ingredient saved':' • ingredient saved':''))}
-function next(){s.stage++;s.k=0;s.enemy=enemyMax();s.round=0;if(boss())tell(enemy()+' approaches!')}
+function finish(){let id=s.job.id,old=maxhp();s.job=null;if(['meal','potion'].includes(id))s[id]++;else s.gear[id]=true;s.hp+=maxhp()-old;tell(recipes[id][0]+' ready')}
+function next(){s.stage++;s.best=Math.max(s.best,s.stage);s.k=0;s.enemy=enemyMax();s.round=0;if(boss())tell(enemy()+' approaches!')}
 function tick(){
- s.time++;if(s.moment&&!--s.moment)s.combo=0;s.fed=Math.max(0,s.fed-1);s.strong=Math.max(0,s.strong-1);s.cd=Math.max(0,s.cd-1);
- if(s.time%18===0&&!s.gear[tools[s.foraging||'fiber']])gain(s.foraging||'fiber',1);
- if(s.job){s.job.heat=Math.max(0,s.job.heat-7);if(--s.job.left<=0)finish()}
- for(let k in tools)if(s.gear[tools[k]]){
- s.meter[k]=(s.meter[k]||0)+1;if(s.meter[k]>=rate(k)){s.meter[k]-=rate(k);if(k==='fish'){catchFish();s.reeled=false}else gain(k,1)}}
+ s.time++;
+ if(s.job){if(--s.job.left<=0)finish();return}
+ if(s.task!=='fight'){let k=s.task;s.meter[k]=(s.meter[k]||0)+1;if(s.meter[k]>=cycle(k)){s.meter[k]=0;if(k==='fish')catchFish();else gain(k,1)}return}
+ s.fed=Math.max(0,s.fed-1);s.strong=Math.max(0,s.strong-1);
  if(!s.fed&&s.meal&&s.eat){s.meal--;s.fed=180}
  if(!s.strong&&s.potion&&s.drink){s.potion--;s.strong=120}
  if(s.rest){s.rest--;s.hp=Math.min(maxhp(),s.hp+maxhp()/6);return}
@@ -62,7 +68,7 @@ function tick(){
  if(s.enemy<=0){
  let was=boss();s.k++;s.kills++;s.xp+=was?20:1;s.hp=Math.min(maxhp(),s.hp+(s.fed?6:4));s.round=0;
  if(s.stage>10)s.gold++;if(s.kills%5===0)s.hide++;
- if(was){if(s.stage===10)s.crowns++;s.gold+=25;if(s.stage===10){next();tell('Rat King defeated • +1 Crown • +25 gold')}else{s.boss=true;tell('Great Boar defeated • Found your Camp!')}}
+ if(was&&s.stage===10&&s.best>10){next()}else if(was){if(s.stage===10)s.crowns++;s.gold+=25;if(s.stage===10){next();tell('Rat King defeated • +1 Crown • +25 gold')}else{s.boss=true;tell('Great Boar defeated • Found your Camp!')}}
  else if(s.k>=need()&&s.auto&&!s.boss)next();
  s.enemy=enemyMax()
  }else{
@@ -70,26 +76,32 @@ function tick(){
  if(s.hp<=0){s.hp=0;s.rest=6;s.enemy=enemyMax();s.round=0;tell('Recovering • upgrade your gear')}
  }
 }
-function objective(){
- if(!s.auto&&!boss()&&!s.boss&&s.k>=need())return [s.stage<10?3:4,'Next stage ready','Auto-advance is off','Advance','advance'];
- if(s.camp)return [4,'Camp established','Your settlement awaits','Visit','Camp'];
- if(s.boss&&s.gold>=100)return [4,'Claim your land','Tribute • 100 gold','Found Camp','Camp'];
- for(let [id,n] of [['tunic',1],['sword',2],['axe',2]]){
- if(s.gear[id])continue;let [title,cost]=recipes[id];
- if(s.job?.id===id)return [n,title,'Crafting • '+s.job.left+'s remaining','Assist','Craft'];
- let k=Object.keys(cost).find(k=>s[k]<cost[k]);
- if(k)return [n,'Gather '+names[k].toLowerCase()+' for your '+title.toLowerCase(),s[k]+' / '+cost[k]+' '+names[k].toLowerCase(),'Gather','get:'+k,k];
- return [n,'Make a '+title.toLowerCase(),costText(cost),'Craft','make:'+id]}
- if(!s.gear.rod&&!s.job&&s.stage<9&&s.gear.axe&&s.wood>=4&&s.fiber>=2)return [3,'Fish while you fight','Optional • craft a rod for idle catches','Craft rod','make:rod'];
- if(s.stage<=10)return [3,'Defeat the Rat King','Wilds '+s.stage+'/10 • Earn your first Crown','Focus','Focus'];
- if(!s.perk)return [4,'Choose a Crown gift','Spend your first Crown','Choose','Crown'];
- if(!s.boss)for(let id of ['blade','coat']){
- if(s.gear[id])continue;
- let [title,cost]=recipes[id],k=Object.keys(cost).find(k=>s[k]<cost[k]);
- if(s.job?.id===id)return [4,title,'Ready in '+s.job.left+'s','Assist','Craft'];
- if(k)return [4,'Prepare '+title.toLowerCase(),s[k]+' / '+cost[k]+' '+names[k].toLowerCase(),'Gather','get:'+k,k];
- return [4,'Craft '+title.toLowerCase(),recipes[id][3]+' • Great Boar prep','Craft','make:'+id]}
- return [4,'Reach stage 20 and pay tribute',Math.min(100,s.gold)+'/100 gold • Stage '+s.stage+'/20','Camp','Camp']}
+const jobs={fight:'Fight',fiber:'Forage',wood:'Chop wood',stone:'Mine',fish:'Fish',hide:'Skin hides'};
+const activity=()=>s.job?'Crafting '+recipes[s.job.id][0]:({fight:'Fighting',fiber:'Gathering fiber',wood:'Chopping wood',stone:'Mining stone',fish:'Fishing',hide:'Skinning'})[s.task];
+const cycle=k=>Math.max(1,Math.ceil(rate(k)*(s.gear[tools[k]]?.32:.65)));
+function quest(){
+ const gather=(k,n,t,why)=>[t,why,jobs[k]+' → '+Math.min(n,s[k])+' / '+n+' '+names[k].toLowerCase(),s[k]>=n,'do:'+k,jobs[k],k,2];
+ const craft=(id,t,why)=>{let r=recipes[id],k=Object.keys(r[1]).find(k=>s[k]<r[1][k]);
+ return [t,why,s.job?.id===id?'Crafting • '+s.job.left+'s left':k&&!s.gear[id]?'Gather '+(r[1][k]-s[k])+' more '+names[k].toLowerCase():'Craft → '+r[0],s.gear[id],s.job?.id===id?'close':k?'do:'+k:'make:'+id,s.job?.id===id?'Working':k?jobs[k]:'Craft','gold',3]};
+ return [
+ ['Bare Knuckles','You attack automatically. Watch your health refill after each victory.','Fight → '+Math.min(3,s.kills)+' / 3 rats',s.kills>=3,'do:fight','Fight','gold',2],
+ gather('fiber',5,'A Thread of Hope','Switch to Forage to pause combat. You’ll keep gathering until you change activities.'),
+ ['Twist and Knot','Spend 3 fiber to learn how to make clothing. Research leaves your current activity running.','Kingdom → Tech → Fiber Clothing',s.tech,'Kingdom','Kingdom','fiber',5],
+ craft('tunic','Dress for Battle','Weave a tunic for 10 more HP. It equips automatically and you resume your previous activity.'),
+ gather('wood',6,'Into the Woods','Collect branches by hand. An axe will speed up woodcutting later.'),
+ craft('sword','A Better Weapon','Turn wood into a sword. Each automatic attack will deal 1.2 more damage.'),
+ craft('axe','Tools of Survival','Make an axe to chop wood faster whenever you choose that activity.'),
+ ['The Rat King','Return to battle. Auto-advance moves you through the rats until you reach their king.','Fight → Rat King • '+Math.min(10,s.best)+'/10',s.best>10,'do:fight','Fight','gold',5],
+ ['A Royal Gift','Spend your first Crown on stronger attacks or faster gathering.','Kingdom → Crown gifts',s.perk,'Crown','Gifts','gold',5],
+ craft('blade','A Sharper Edge','Mine stone to upgrade your attacks before hunting the Great Boar.'),
+ craft('coat','Thick Skin','Use hides from battle and fiber to survive tougher fights.'),
+ ['The Great Boar','Auto-fight to stage 20. If you struggle, cook fish or brew a tonic in the workshop.','Fight → Great Boar • '+s.best+'/20',s.boss,'do:fight','Fight','gold',10],
+ ['A Place to Call Home','Use gold from your victories to establish your first settlement.','Kingdom → Camp • '+Math.min(100,s.gold)+'/100 gold',s.camp,'Camp','Camp','gold',5]
+ ][s.q]}
+function questView(){
+ let q=quest();if(!q)return card('Camp established','The Wilds are yours. You can keep training or try fishing.',btn('Camp','Camp'));
+ let [title,why,path,done,a,label,reward,num]=q,active=a==='do:'+s.task&&!s.job;
+ return '<div class="row"><span class="label">Quest</span><small>'+(s.q<8?'First Steps · '+(s.q+1)+' / 8':'A New Realm · '+(s.q-7)+' / 5')+'</small></div><h2>'+title+'</h2><p>'+why+'</p><div class="row"><div class="grow"><strong class="gold">'+(done?'✓ Completed':path)+'</strong><small style="display:block">Reward · '+num+' '+names[reward].toLowerCase()+'</small></div>'+btn(done?'claim':a,done?'Claim':active?'Active':label,done?'primary':'',!done&&(active||label==='Working'))+'</div>'}
 const costText=c=>Object.entries(c).map(([k,v])=>v+' '+names[k].toLowerCase()).join(' · ');
 const enough=c=>Object.keys(c).every(k=>s[k]>=c[k]);
 const time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
@@ -104,93 +116,83 @@ function update(id,html){
  patch(o,m)}while(a.childNodes.length>k)a.lastChild.remove()}
  patch(box,el.content)}
 function render(){
- let q=objective(),p=s.pin||q[5]||(tab==='Fish'?'fish':node);
- update('top','<div class="brand gold">Click to Conquer</div>'+btn('Pack',icon('coin')+compact(s.gold),'coin',false,'Gold '+s.gold+', open pack')+btn('Pack',art(pics[p])+compact(s[p]),'',false,names[p]+' '+s[p])+btn('Pack',icon('bag'),'bare',false,'Backpack')+'<div id="crest">'+btn('Crown',icon('crown')+(s.crowns||''),'',false,'Crown gifts')+'</div>'+btn('Gear','Lv '+level())+btn('Settings',speed>1?speed+'×':icon('gear'),'',false,'Demo settings'));
- update('quest',`<div class="grow"><div class="label">${q[0]}/4 · ${chapters[q[0]-1]}</div><h3>${q[1]}</h3><small>${q[2]}</small></div>`+btn(q[4],q[3],'primary'));
- let left=Math.ceil(s.enemy/dmg()),risk=(left-1)*Math.max(0,hit()-.14)>s.hp;
- let title=s.boss?'Wilds cleared':(boss()?'Boss encounter':'The Wilds')+'  •  '+s.stage+'/20';
- let hp=(a,h,m,cl='')=>`<div class="hp ${cl}"><div class="row"><strong>${a}</strong><span>${Math.ceil(h)} / ${m}</span></div>${track(h,m,a)}</div>`;
- update('battle',scene(s.boss?2:s.stage===20?3:s.stage>10?2:s.stage===10?1:0)+`<div class="row"><div><div class="label">${title}</div><h1>${enemy()}</h1></div><span class="badge">${s.rest?'Resting '+s.rest+'s':'● Auto-fight'}</span></div>`+hp('You',s.hp,maxhp())+hp(enemy(),s.enemy,enemyMax(),'enemy')+`<div class="stats"><div><b>${dmg().toFixed(1)}</b><small>DPS</small></div><div><b>${hit().toFixed(1)}</b><small>Incoming/s</small></div><div><b>${risk?'Risky':left+'s'}</b><small>Next kill</small></div></div><div class="row status"><span>${s.boss?'Farming gold':boss()?s.stage===10?'First victory • 1 Crown':'Unlock Camp':Math.min(need(),s.k)+' / '+need()+' kills'}</span><span class="gold">${s.fed?'Meal '+time(s.fed)+' ':''}${s.strong?'Tonic '+time(s.strong):''}${!s.fed&&!s.strong?s.kills+' total kills':''}</span></div>`+track(s.boss?1:s.k,s.boss?1:need(),'Stage')+'<div class="pair">'+btn('auto','Auto-advance '+(s.auto?'✓':'off'),s.auto?'active':'')+btn('advance',s.boss?'Cleared':boss()?'Boss fight':'Advance →','',s.boss||boss()||s.k<need())+'</div>');
- let w='<nav>'+['Gather','Fish','Craft','Focus'].map(x=>btn(x,x+(x==='Craft'&&s.job?' •':''),tab===x?'active':'')).join('')+'</nav>';
- let place=(i,t,desc,extra='')=>scenePlace(i,t,desc,extra);
- let gauge='<div class="meter"><span></span><i class="needle"></i></div>';
- if(tab==='Gather'){
- let auto=s.gear[tools[node]],r=rate(node);
- w+=place(pics[node],{fiber:'Wild flax',wood:'Woodcutting',stone:'Mining',hide:'Skinning'}[node],auto?'Auto • 1 every '+r.toFixed(1)+'s':'Idle • 1 per 18s here · Tap for more',btn('Pack',s[node]+' '+names[node]))+
- '<div class="tabs">'+Object.keys(tools).slice(0,4).map(k=>btn('get:'+k,art(pics[k])+names[k],node===k?'active':'')).join('')+'</div>'+
- '<div class="row small"><span>Tap in gold for +2 extra</span><span class="good">'+(streak?streak+' streak':'Always +1')+'</span></div>'+gauge+btn('harvest',({fiber:'Pick',wood:'Chop',stone:'Mine',hide:'Skin'})[node]+' '+names[node].toLowerCase(),'action primary')
- }else if(tab==='Fish'){
- let remaining=Math.ceil(rate('fish')-(s.meter.fish||0)),bite=remaining<=6&&!s.reeled;
- w+=place(5,'Woodland Creek',s.gear.rod?'Automatic • next catch in '+remaining+'s':'Make a rod to start auto-fishing',btn('Journal','Journal'))+track(s.meter.fish||0,rate('fish'),'Cast')+
- '<div class="row"><b>'+s.fish+' fish</b><small>'+(s.gear.rod?bite?'Bite! Reel for a bonus fish.':'Your catch is guaranteed.':'4 wood · 2 fiber')+'</small></div>'+
- (s.gear.rod?btn('reel',bite?'Reel in!':s.reeled?'Bonus caught':'Waiting for a bite','primary action',!bite):btn('make:rod','Craft fishing rod','primary action'))+btn('make:meal','Cook fish • +50% recovery')
- }else if(tab==='Craft'){
- let j=s.job;if(j){let r=recipes[j.id];w+=place(r[4],r[0],j.left+'s left • finishes automatically',btn('recipes','Recipes'))+track(r[2]-j.left,r[2],'Crafting')+'<div class="row small"><span>2 gold hits • Fine gear or refund</span><b>'+Math.min(j.score,2)+' / 2</b></div>'+gauge+'<div class="pair">'+btn('strike','Strike • '+(3-j.tries)+' left','primary action',j.tries>=3||j.heat<25)+btn('heat','Heat '+j.heat+'% • Stoke','',j.heat>=75)+'</div>'}
- else{let next=Object.keys(recipes).find(k=>!s.gear[k]&&!['meal','potion'].includes(k))||'meal',r=recipes[next];
- w+=place(6,'Workshop','Automatic crafting • optional strikes')+'<div class="row"><div><h3>'+r[0]+'</h3><small>'+costText(r[1])+'</small></div>'+btn('make:'+next,'Craft · '+r[2]+'s','primary')+'</div>'+btn('recipes','All recipes and cooking')+btn('Supplies','Food and potions')}
+ let k=s.task,p=s.pin||(k==='fight'?'hide':k),j=s.job;
+ update('top',btn('Pack',icon('coin')+compact(s.gold),'coin',false,'Gold '+s.gold)+btn('Pack',art(pics[p])+compact(s[p]),'',false,names[p]+' '+s[p])+btn('Pack',icon('bag'),'bare',false,'Backpack')+'<div id="crest">'+btn('Crown',icon('crown')+(s.crowns||''),'',false,'Crown gifts')+'</div>'+btn('Gear','Lv '+level())+btn('Settings',speed>1?speed+'×':icon('gear'),'',false,'Settings'));
+ update('quest',questView());
+ let head=(i,name)=>scene(i)+'<div class="row"><h1>'+name+'</h1><span class="badge">● '+(j?'Crafting':k==='fight'&&s.rest?'Resting '+s.rest+'s':'Active')+'</span></div>';
+ let v;
+ if(j){let r=recipes[j.id];v=head(r[4],r[0])+'<h2>'+j.left+'s remaining</h2>'+track(r[2]-j.left,r[2],'Craft progress')+'<p>'+r[3]+'</p><small>Returns to '+jobs[k].toLowerCase()+' when finished.</small>'+btn('cancel','Cancel and refund ingredients')}
+ else if(k==='fight'){
+ let hp=(name,n,m,c='')=>'<div class="hp '+c+'"><h3>'+name+'</h3>'+track(n,m,name)+'<small>'+Math.ceil(n)+' / '+m+' HP</small></div>';
+ v=head(s.boss?2:s.stage===20?3:s.stage>10?2:s.stage===10?1:0,enemy()+' · '+((s.stage-1)%10+1)+'/10')+
+ '<div class="duel">'+hp('Hero Lv '+level(),s.hp,maxhp())+icon('sword')+hp(enemy(),s.enemy,enemyMax(),'enemy')+'</div>'+
+ '<div class="row"><span class="gold">'+dmg().toFixed(1)+' DPS '+(s.strong?'↑':'')+'</span><small>'+hit().toFixed(1)+' dmg/s</small></div>'+
+ '<div class="row"><strong>'+(s.boss?'Wilds cleared':Math.min(s.k,need())+' / '+need()+' kills')+'</strong><small>Best stage '+s.best+'/20</small></div>'+track(s.boss?1:Math.min(s.k,need()),s.boss?1:need(),'Stage progress')+
+ '<div class="pair">'+btn('back','‹ Retreat','',s.stage<=1||s.boss)+btn('advance','Advance ›','',s.boss||s.stage>=20||(s.k<need()&&s.stage>=s.best))+'</div>'+btn('auto',(s.auto?'☑':'☐')+' Auto-advance after '+need()+(need()===1?' kill':' kills'),'check',s.boss)
  }else{
- w+=place(15,'Battle focus',s.moment?'Timed strikes • '+s.moment+'s left':'Fight automatically or lend a hand')+'<div class="row small"><span>Gold hits deal triple damage</span><b>'+s.combo+' hits</b></div>'+gauge+btn('focus',s.moment?'Strike':s.cd?'Ready in '+s.cd+'s':'Focus • 10 seconds','primary action',!!s.cd&&!s.moment)+btn('Gear','View combat stats')}
- update('work',w);
- update('foot',[['Gear','shield'],['Camp','tent'],['Journal','book'],['recipes','sword'],['Settings','gear']].map(([k,i])=>btn(k,icon(i)+(k==='recipes'?'Recipes':k))).join(''))
+ let r=cycle(k),n=s.meter[k]||0;
+ v=head(pics[k],activity())+'<h2>'+s[k]+' '+names[k].toLowerCase()+' held</h2><div class="row"><strong>Next +1 in '+(r-n)+'s</strong><small>'+ (s.gear[tools[k]]?recipes[tools[k]][0]:'By hand')+'</small></div>'+track(n,r,'Gathering')+'<p>Collecting automatically every '+r+'s.</p>'+btn(k==='fish'?'Journal':s.gear[tools[k]]?'Pack':'recipes',k==='fish'?'Fishing journal':s.gear[tools[k]]?'View pack':'Craft a '+recipes[tools[k]][0].toLowerCase())}
+ update('battle',v);
+ update('work','<div class="label">Your hero is…</div><div class="choices">'+['fight','fiber','wood','stone'].map(x=>btn('do:'+x,(x==='fight'?icon('sword'):art(pics[x]))+jobs[x],!j&&k===x?'active':'',!!j)).join('')+btn('more','•••<br>More',j||['fish','hide'].includes(k)?'active':'')+'</div>');
+ update('foot',['Gear','Kingdom','Quests','recipes'].map(x=>btn(x,x==='recipes'?'Craft':x)).join(''))
 }
 function scenePlace(i,t,d,a){return '<div class="place">'+scene(i)+'<div class="row"><h2>'+t+'</h2>'+a+'</div><small>'+d+'</small></div>'}
 function card(t,d,a=''){return '<div class="card row"><div class="grow"><h3>'+t+'</h3><small>'+d+'</small></div>'+a+'</div>'}
 function show(k,title,body){
+ if(['Kingdom','Quests','Gear','recipes'].includes(k))body='<p class="good">● '+activity()+'</p>'+body;
  let same=modal.open&&mode===k;mode=k;update('modal','<div class="head row"><h2>'+title+'</h2>'+btn('close','×','',false,'Close')+'</div>'+body);
  if(!modal.open)modal.showModal();if(!same)modal.scrollTop=0}
 function openPage(k){
  let body='',title=k;
- if(k==='Pack'){title='Your pack';body='<p>Gold is always visible. Pin one more resource or let your objective choose.</p>'+btn('pin:','Follow objective',!s.pin?'primary wide':'wide')+'<p></p>'+Object.keys(names).map(n=>card(names[n]+' · '+s[n],tools[n]?(s.gear[tools[n]]?'Auto • '+(60/rate(n)).toFixed(1)+'/min':'Select to gather • 1 per 18s'):n==='gold'?'Tribute goal • 100':'Consumable',n==='gold'?'':btn('pin:'+n,s.pin===n?'Pinned':'Pin',s.pin===n?'active':''))).join('')+'<p></p>'+btn('Supplies','Food and potions','wide')}
- if(k==='recipes'){title='Workshop';body='<p>Crafting runs alongside combat. Hit the gold zone twice during a craft to recover one ingredient and add 0.1 DPS to gear. Stoke below 25% heat to keep striking.</p>'+Object.entries(recipes).map(([id,r])=>card(r[0],r[2]+'s • '+costText(r[1])+'<br>'+r[3],btn('make:'+id,s.gear[id]?'Owned':s.job?'Busy':enough(r[1])?'Craft':'Gather',enough(r[1])&&!s.gear[id]?'primary':'',!!s.gear[id]||!!s.job))).join('')}
+ if(k==='Quests'){body=questView()+'<p>Goals</p>'+card('Defeat the Rat King',s.best>10?'Complete':'Stage '+s.best+' of 10')+card('Found Camp',s.camp?'Complete':'Defeat the Great Boar and pay 100 gold',btn('Camp','Camp'))}
+ if(k==='Kingdom'){body='<h3>Tech</h3>'+card('Fiber Clothing',s.tech?'Researched':'3 fiber · unlock the tunic',s.tech?'✓':btn(s.fiber>=3?'research':'do:fiber',s.fiber>=3?'Research':'Forage'))+card('Crown gifts',s.crowns+' held',btn('Crown','Gifts'))+card('Settlement',s.camp?'Camp':'Unlock at stage 20',btn('Camp','Camp'))}
+ if(k==='more'){title='Choose activity';body='<p>One activity at a time. Your current progress is saved when you switch.</p>'+Object.keys(jobs).map(x=>card(jobs[x],x==='fight'?'XP and loot':x==='fish'&&!s.gear.rod?'Requires a rod':'1 every '+cycle(x)+'s',btn(x==='fish'&&!s.gear.rod?'make:rod':'do:'+x,x==='fish'&&!s.gear.rod?'Make rod':x===s.task?'Active':'Start','',!!s.job||x===s.task))).join('')+btn('recipes','Workshop','wide')}
+ if(k==='Pack'){title='Your pack';body='<p>Pin a resource beside gold or follow your hero’s activity.</p>'+btn('pin:','Follow activity',!s.pin?'primary wide':'wide')+'<p></p>'+Object.keys(names).map(n=>card(names[n]+' · '+s[n],tools[n]?(n==='fish'&&!s.gear.rod?'Needs rod':'1 per '+cycle(n)+'s when active'):n==='gold'?'Tribute goal • 100':'Consumable',n==='gold'?'':btn('pin:'+n,s.pin===n?'Pinned':'Pin',s.pin===n?'active':''))).join('')+'<p></p>'+btn('Supplies','Food and potions','wide')}
+ if(k==='recipes'){title='Workshop';body='<p>Crafting pauses your activity. Your hero resumes it automatically when the item is ready.</p>'+Object.entries(recipes).map(([id,r])=>card(r[0],r[2]+'s • '+costText(r[1])+'<br>'+r[3],btn('make:'+id,s.gear[id]?'Owned':s.job?'Busy':id==='tunic'&&!s.tech?'Tech':enough(r[1])?'Craft':'Gather',enough(r[1])&&!s.gear[id]?'primary':'',!!s.gear[id]||!!s.job))).join('')}
  if(k==='Gear'){title='Your equipment';body='<p>Level '+level()+' • '+s.xp+' XP • '+level()**2*10+' XP for next level</p>'+card('Combat',dmg().toFixed(2)+' DPS • '+maxhp()+' HP • '+s.kills+' kills')+card('Crown gift',s.perk||'No gift chosen',btn('Crown','Gifts'))+Object.keys(s.gear).map(id=>card((s.fine[id]?'Fine ':'')+recipes[id][0],recipes[id][3]+(s.fine[id]?' • +0.1 DPS':''),art(recipes[id][4]))).join('')+'<p></p>'+btn('recipes','Craft equipment','primary wide')}
  if(k==='Camp'){title=s.camp?'Your Camp':'Found your Camp';body=scenePlace(11,s.camp?'The Wilds conquered':'A place to call home',s.camp?'Alpha 2.0 • Chapter complete':'The Empire requires tribute.','')+'<p></p>'+card('Defeat the Great Boar',s.boss?'Complete':'Wilds • '+s.stage+' / 20')+card('Pay 100 gold',s.camp?'Paid':s.gold+' gold held')+'<p>'+(s.camp?'Your settlement stands. The demo ends here, but you can keep gathering, fishing and crafting.':'Earn gold from bosses and boars. Your equipment and supplies carry into this demo Camp.')+'</p>'+btn('found',s.camp?'Camp established':'Pay tribute • 100 gold','primary wide',s.camp||!s.boss||s.gold<100)}
  if(k==='Crown'){title='Crown gifts';body=scenePlace(13,'Your legacy',s.crowns+' Crowns • '+(s.perk?'Gift chosen':'Choose one gift for 1 Crown'),'')+'<p>Defeat the Rat King at stage 10 to earn your first Crown. Your choice lasts this run.</p>'+[['steel','Sharpened Steel','+20% combat damage'],['realm','Abundance','20% shorter automatic gathering cycles']].map(([id,t,d])=>card(t,d,btn('perk:'+id,s.perk===id?'Chosen':'Choose','',!!s.perk||!s.crowns))).join('')}
- if(k==='Journal'){body='<h3>Fishing • '+s.book.filter(Boolean).length+'/4 species</h3><p>Automatic casts can catch every species. Reel during a bite for a bonus catch with better odds.</p>'+species.map((n,i)=>card(n,['Common','Uncommon','Rare','Legendary'][i],'<b>'+s.book[i]+'</b>')).join('')+'<p></p>'+btn('Fish','Go fishing','wide')+'<p>Mastery • Every 40 gathered reduces cycle time by 4%, up to 30%.</p>'+Object.keys(tools).map(n=>card(names[n],(s.skill[n]||0)+' collected',Math.round(rate(n)*10)/10+'s')).join('')}
+ if(k==='Journal'){body='<h3>Fishing • '+s.book.filter(Boolean).length+'/4 species</h3><p>Choose Fishing to cast automatically. All four species can be caught at the creek.</p>'+species.map((n,i)=>card(n,['Common','Uncommon','Rare','Legendary'][i],'<b>'+s.book[i]+'</b>')).join('')+'<p></p>'+btn(s.gear.rod?'do:fish':'make:rod',s.gear.rod?'Go fishing':'Make rod','wide')+'<p>Mastery • Every 40 gathered reduces cycle time by 4%, up to 30%.</p>'+Object.keys(tools).map(n=>card(names[n],(s.skill[n]||0)+' collected',cycle(n)+'s')).join('')}
  if(k==='Supplies'){title='Food and potions';body='<p>Auto-use consumes one when its buff expires, including while away.</p>'+[['meal','fed','eat'],['potion','strong','drink']].map(([id,f,a])=>card(names[id]+' × '+s[id],recipes[id][3]+' • '+time(s[f])+' left',btn('toggle:'+a,'Auto '+(s[a]?'on':'off'),s[a]?'active':''))+'<div class="pair">'+btn('make:'+id,'Craft')+btn('use:'+id,'Use one','',!s[id]||!!s[f])+'</div><p></p>').join('')}
- if(k==='Settings'){title='Click to Conquer';body='<p class="gold">Alpha 2.0 • The Wilds demo</p><p>'+ (memory?'Storage unavailable. Progress lasts for this session.':'Separate local save • 12 hours offline at 1×. Keep one demo tab open.')+'</p><h3>Testing speed</h3><div class="pair">'+[1,5,20].map(n=>btn('speed:'+n,n+'×',speed===n?'active':'')).join('')+'</div><p>Speed affects combat, jobs and gathering. Precision inputs are optional. Changing speed never alters the live game.</p>'+btn('sound','Sound '+(tone?'on':'off'),'wide')+'<p>Simulation time • '+time(s.time)+'</p>'+btn('reset','Reset demo only','danger wide')}
+ if(k==='Settings'){title='Click to Conquer';body='<p class="gold">Alpha 2.0 • The Wilds demo</p><p>'+ (memory?'Storage unavailable. Progress lasts for this session.':'Separate local save • 12 hours offline at 1×. Keep one demo tab open.')+'</p><h3>Testing speed</h3><div class="pair">'+[1,5,20].map(n=>btn('speed:'+n,n+'×',speed===n?'active':'')).join('')+'</div><p>Speed affects combat, jobs and gathering. Your hero performs one activity at a time. Changing speed never alters the live game.</p>'+btn('sound','Sound '+(tone?'on':'off'),'wide')+'<p>Simulation time • '+time(s.time)+'</p>'+btn('reset','Reset demo only','danger wide')}
  show(k,title,body)}
 
 function start(id){
- let r=recipes[id];if(s.job){tab='Craft';tell('Finish your current craft first');return}
- if(s.gear[id])return;
- for(let [k,v] of Object.entries(r[1]))if(s[k]<v){
- if(k==='fish')tab='Fish';else{tab='Gather';s.foraging=node=k}
- tell('Need '+(v-s[k])+' more '+names[k].toLowerCase());return}
- for(let [k,v] of Object.entries(r[1]))s[k]-=v;
- s.job={id,left:r[2],score:0,tries:0,heat:75};tab='Craft';ping()
+ if(s.job||s.gear[id])return;
+ if(id==='tunic'&&!s.tech)return openPage('Kingdom');
+ let r=recipes[id];
+ for(let [k,n] of Object.entries(r[1]))if(s[k]<n){
+ if(k==='fish'&&!s.gear.rod)return start('rod');
+ s.task=k;tell('Need '+(n-s[k])+' more '+names[k].toLowerCase());return}
+ for(let [k,n] of Object.entries(r[1]))s[k]-=n;
+ s.job={id,left:r[2]};ping()
 }
 function act(a){
  let [id,k]=a.split(':');
- if(['Gear','Settings','Crown','recipes','Journal','Pack','Camp','Supplies'].includes(a))return openPage(a);
+ if(['Quests','Kingdom','more','Gear','Settings','Crown','recipes','Journal','Pack','Camp','Supplies'].includes(a))return openPage(a);
  if(id==='reset')return show('reset','Start over?','<p>Clear only this Alpha 2.0 demo save? Your live game is untouched.</p><div class="pair">'+btn('close','Cancel')+btn('wipe','Clear demo','danger')+'</div>');
- if(id==='wipe'){s=init();speed=1;tab='Gather';node='fiber';streak=elapsed=0}
+ if(id==='wipe'){s=init();speed=1;elapsed=0}
  if(id==='speed'){speed=Number(k);elapsed=0;last=Date.now();return openPage('Settings')}
  if(id==='sound'){tone=!tone;ping();return openPage('Settings')}
  if(id==='toggle'){s[k]=!s[k];save();return openPage('Supplies')}
  if(id==='use'&&s[k]){let f=k==='meal'?'fed':'strong';if(!s[f]){s[k]--;s[f]=k==='meal'?180:120}save();return openPage('Supplies')}
  if(modal.open)modal.close();mode='';
  if(id==='pin')s.pin=k;
- if(id==='get'){s.foraging=node=k;tab='Gather';streak=0}
- if(['Gather','Fish','Craft','Focus'].includes(a))tab=a;
+ if(id==='claim'){let q=quest();if(q?.[3]){s[q[6]]+=q[7];s.q++;tell('Reward claimed • +'+q[7]+' '+names[q[6]])}}
+ if(id==='research'&&s.fiber>=3&&!s.tech){s.fiber-=3;s.tech=true;tell('Fiber Clothing researched')}
+ if(id==='cancel'&&s.job){for(let [x,n] of Object.entries(recipes[s.job.id][1]))s[x]+=n;s.job=null}
+ 
+ if(id==='do'&&s.job)tell('Finish or cancel crafting first');if(id==='do'&&!s.job&&jobs[k]&&(k!=='fish'||s.gear.rod))s.task=k;
  if(id==='make')start(k);
  if(id==='auto')s.auto=!s.auto;
- if(id==='advance'&&!boss()&&!s.boss&&s.k>=need())next();
+ if(id==='back'&&s.stage>1&&!s.boss){s.auto=false;s.stage--;s.k=0;s.enemy=enemyMax()}
+ if(id==='advance'&&!s.boss&&s.stage<20&&(s.k>=need()||s.stage<s.best))next();
  if(id==='perk'&&s.crowns&&!s.perk){s.crowns--;s.perk=k;tell('Crown gift secured')}
  if(id==='found'&&s.boss&&s.gold>=100&&!s.camp){s.gold-=100;s.camp=true;save();return openPage('Camp')}
- let delta=Math.abs(phase-.5),perfect=delta<=.08,good=delta<=.22;
- if(id==='harvest'){
- streak=good?streak+1:0;let n=1+(perfect?2:good?1:0)+(streak&&streak%3===0?1:0);
- gain(node,n);tell((perfect?'Perfect! ':good?'Good! ':'')+'+'+n+' '+names[node]);if(perfect&&Math.random()<.15){s.gold+=2;tell('Treasure! +2 gold • +'+n+' '+names[node])}}
- if(id==='reel'&&s.gear.rod&&!s.reeled&&rate('fish')-s.meter.fish<=6){catchFish(true);s.reeled=true}
- if(id==='heat'&&s.job)s.job.heat=100;
- if(id==='strike'&&s.job&&s.job.heat>=25&&s.job.tries<3){let j=s.job;j.tries++;if(perfect)j.score++;j.heat=Math.max(0,j.heat-12);tell(perfect?'Perfect strike!':'Strike landed • aim for gold')}
- if(id==='focus'){
- if(!s.moment&&!s.cd){s.moment=10;s.cd=30;s.combo=0}
- else if(s.moment&&performance.now()-lastStrike>400&&!s.rest){lastStrike=performance.now();let n=dmg()*(perfect?3:good?2:1)*(1+.1*Math.min(s.combo,3));s.enemy=Math.max(.01,s.enemy-n);s.combo=good?s.combo+1:0;tell((perfect?'Critical! ':'')+'−'+n.toFixed(1)+' HP')}}
  render();save()
 }
 let last=Date.now(),lastStrike=-1000,painted=0;
-document.addEventListener('click',e=>{let b=e.target.closest('button[data-a]');if(b&&!b.disabled)act(b.closest("#quest")&&b.dataset.a==="get:"+node&&tab==="Gather"?"harvest":b.dataset.a)});
+document.addEventListener('click',e=>{let b=e.target.closest('button[data-a]');if(b&&!b.disabled)act(b.dataset.a)});
 modal.addEventListener('click',e=>{if(e.target===modal&&!modal.matches(":hover"))modal.close()});
 function resume(sec){
  let n=Math.min(43200,Math.floor(sec));if(n<=0)return;
@@ -203,9 +205,7 @@ function frame(t){
  if(dt>10000)resume(dt/1000);else elapsed+=dt*speed;
  let dirty=false;
  while(elapsed>=1000){elapsed-=1000;tick();dirty=true}
- if(dirty){render();if(modal.open&&['Pack','recipes','Gear','Camp','Journal','Supplies','Crown'].includes(mode)){let sc=modal.scrollTop;openPage(mode);modal.scrollTop=sc}if(now-painted>2500){save();painted=now}}
- let needle=document.querySelector('.needle');
- if(needle){phase=(Math.sin(t/500)+1)/2;needle.style.setProperty('--pos',(2+phase*96)+'%')}
+ if(dirty){render();if(modal.open&&['Quests','Kingdom','more','Pack','recipes','Gear','Camp','Journal','Supplies','Crown'].includes(mode)){let sc=modal.scrollTop;openPage(mode);modal.scrollTop=sc}if(now-painted>2500){save();painted=now}}
  }
  requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{resume((Date.now()-s.at)/1000);last=Date.now();render()}});
