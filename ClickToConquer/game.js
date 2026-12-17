@@ -218,7 +218,9 @@ function rowOpen(t) { return true; }
 function rowProgress(t) { return { have: 0, need: 0, low: 0 }; }
 function pathOpen(id) { const n = pathNode(id); return !!n && (!n.parents.length || n.parents.some(p => pathRank(p) >= 1)); } // a node opens once a node above it has a rank
 function pathMaxed(id) { const n = pathNode(id); return !!n && n.kind !== 'endless' && pathRank(id) >= n.max; }
-function pathCost(id, r = pathRank(id)) { const P = CONFIG.paths, n = pathNode(id); if (n.kind === 'endless') return Math.ceil(P.endlessBase * Math.pow(P.endlessGrowth, r)); return Math.ceil(P.rowCost[Math.min(n.t, P.rowCost.length - 1)] * Math.pow(P.rankGrowth || 1, r)); }
+function pathCost(id, r = pathRank(id)) { const P = CONFIG.paths, n = pathNode(id);
+  if (r === 0 && P.firstRankCost?.[id] != null) return P.firstRankCost[id];
+  if (n.kind === 'endless') return Math.ceil(P.endlessBase * Math.pow(P.endlessGrowth, r)); return Math.ceil(P.rowCost[Math.min(n.t, P.rowCost.length - 1)] * Math.pow(P.rankGrowth || 1, r)); }
 function combatLevelBonus() { return (discLevel('combat') - 1) * CONFIG.paths.levelBonus; }
 function pathNeedsStar(id) { return false; }
 function pathPointsTotal() { return Infinity; }
@@ -964,7 +966,7 @@ function deedCurrent() {
   return null;
 }
 function questProgress(q) { // {done, parts:[{label, done, have, need}]}
-  _qid = q.id; const parts = q.steps.map(s => ({ ...questCheck(s.check), label: s.label })); _qid = null;
+  _qid = q.id; const parts = q.steps.map(s => ({ ...questCheck(s.check), label: s.showFirstCost ? `${s.label} (${pathCost(s.check.path, 0)} 👑)` : s.label })); _qid = null;
   return { done: parts.every(p => p.done), have: parts.filter(p => p.done).length, need: parts.length, parts };
 }
 let _qid = null; // quest being checked — steps marked `since` count only what happened after the quest started
@@ -1025,6 +1027,9 @@ function questCheckRaw(c) {
   if (c.casts) { const n = (S.stats.casts && S.stats.casts[c.casts]) || 0; return { done: n >= c.need, have: n, need: c.need }; }
   if (c.focused) return { done: (S.stats.focused || 0) >= c.focused, have: S.stats.focused || 0, need: c.focused };
   if (c.activity) { const ok = (S.hero.activity === c.activity || (!c.ground && (S.hero.chose || {})[c.activity])) && (!c.ground || S.hero.ground === c.ground); return { done: ok, have: ok ? 1 : 0, need: 1 }; }
+  // Research charges on start. Keep the ingredient checked during the timer and after reload.
+  if (c.paidBy && (hasTech(c.paidBy) || researching()?.id === c.paidBy))
+    return { done: true, have: c.need, need: c.need };
   if (c.have) return { done: (S.res[c.have] || 0) >= c.need, have: Math.floor(S.res[c.have] || 0), need: c.need };
   if (c.toolLevel) { const t = S.hero.tools[c.toolLevel]; const lv = t ? t.level : 0; return { done: lv >= c.need, have: lv, need: c.need }; }
   if (c.counter) { const n = sinceVal('c:' + c.counter, counter(c.counter), c); return { done: n >= c.need, have: n, need: c.need }; }
