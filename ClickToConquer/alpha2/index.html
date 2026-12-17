@@ -62,7 +62,17 @@ main #foot{display:flex;padding:0 0 env(safe-area-inset-bottom);border-top:1px s
  main #battle{min-height:245px;padding-top:3px}#battle h1{font-size:32px;margin-bottom:5px}#battle h2{font-size:21px}.self em{font-size:14px}.tally{margin:7px 0;font-size:16px}
  #quest p{font-size:14px;margin-bottom:3px}main #quest{padding-block:8px}#quest h2{font-size:19px}#quest .gold{font-size:12px}#work button,#foot button,#top button{font-size:14px}main #work{padding-block:5px}#crest svg{width:24px}#top .thumb{width:22px}}
 @media(min-width:850px){main{max-width:1120px;display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto 1fr auto auto;min-height:min(100svh,820px);align-content:start}#top,#foot{grid-column:1/-1}main #battle{grid-column:1;grid-row:2/4;padding:4% 6% 6%}main #quest{grid-column:2;grid-row:2;align-self:center;margin:6%;padding:22px 5% 22px 16%}#quest p{font-size:19px;margin-block:15px}main #work{grid-column:2;grid-row:3;padding:7% 6%}#battle .scene:after{box-shadow:inset -30px 0 43px -20px #120e08}}
-</style></head><body><main><header id="top"></header><section id="battle"></section><section id="work"></section><section id="quest"></section><footer id="foot"></footer></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
+[hidden]{display:none!important}
+#arrival{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:32px 7% 38px;text-align:center;background:linear-gradient(180deg,#090d10b0,#10131522 30%,#070909f5 83%),radial-gradient(circle at 70% 23%,#c9c1a6 0 3%,transparent 10%),linear-gradient(140deg,#101f23,#243a36 47%,#080d10 78%);color:#f5e4c5}
+#arrival .mast h1{font:bold clamp(38px,9vw,62px) Georgia;color:#f5cc7b;text-shadow:0 3px 8px #000;margin:8px 0}
+#arrival .story{max-width:420px;margin:0 auto}#arrival .story h2{font:bold small-caps 31px Georgia;color:#f4d8a0}#arrival .story p{font:17px/1.45 Georgia;color:#f3e9dc}#arrival button{width:100%;min-height:54px;font:bold 20px Georgia}
+#arrival .rats{font-size:90px;letter-spacing:-10px;filter:drop-shadow(0 8px 15px #000);margin:auto 0}
+#heroLine{padding:8px 5%;background:#21160f;border-bottom:1px solid #bd904a;color:#f5dfb6;font:15px Georgia}
+#heroLine .row{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}#heroLine .track{height:23px}#heroLine .life{position:relative}#heroLine .life strong{position:absolute;inset:0;text-align:center;line-height:23px;text-shadow:0 1px 3px #000}
+#heroLine .teal i{background:#219b80}
+.gated{opacity:.55}#foot .gated{font-size:12px}
+@media(min-width:850px){#heroLine{grid-column:1;grid-row:2}#battle{grid-row:3/5!important}#arrival{align-items:center}}
+</style></head><body><div id="arrival"></div><main id="play" hidden><header id="top"></header><div id="heroLine"></div><section id="battle"></section><section id="work"></section><section id="quest"></section><footer id="foot"></footer></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
 "use strict";
 const $=id=>document.getElementById(id), modal=$('modal'), key='ctc.wilds.alpha2.demo.1';
 const paths={castle:'M2 21V7h2v3h3V7h2v6h6V7h2v3h3V7h2v14H2M10 21v-4a2 2 0 0 1 4 0v4M10 12V3h4v9M14 3l5 2-5 1',coin:'M12 2a10 10 0 1 0 .01 0 M12 6l4 6-4 6-4-6z',bag:'M5 20V9a7 7 0 0 1 14 0v11H5M8 20v-7h8v7M10 6h4',crown:'M3 6l5 5 4-8 4 8 5-5-2 12H5z M6 21h12',gear:'M12 8a4 4 0 1 0 .01 0M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M12 5a7 7 0 1 0 .01 0',shield:'M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6z M12 6v12',tent:'M2 20L14 2M22 20L10 2M2 20h20M9 20l3-6 3 6',book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15',star:'M12 2l2 7 8 3-8 3-2 7-2-7-8-3 8-3z',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',sword:'M4 20L18 6M16 4l5-1-1 5L9 17l-2-2zM4 12l8 8'};
@@ -84,11 +94,11 @@ const recipes={
  coat:['Hide armor',{hide:6,fiber:5},10,'+12 max HP',10],
  potion:['Forest tonic',{fiber:6},7,'+20% damage • 2 min',14]};
 const chapters=['Alone in the Wilds','Tools of Survival','The Rat King','A Place to Call Home'];
-const init=()=>({v:1,task:'fight',best:1,q:0,tech:false,at:Date.now(),time:0,stage:1,k:0,hp:10,enemy:5,round:0,xp:0,crowns:0,perk:'',camp:false,auto:true,gold:0,fiber:0,wood:0,stone:0,hide:0,fish:0,meal:0,potion:0,eat:false,drink:false,fed:0,strong:0,gear:{},fine:{},job:null,book:[0,0,0,0],meter:{},skill:{},pin:'',combo:0,moment:0,cd:0,rest:0,boss:false,kills:0});
+const init=()=>({v:1,started:false,task:'fight',best:1,q:0,tech:false,at:Date.now(),time:0,stage:1,k:0,hp:10,enemy:5,round:0,xp:0,crowns:0,perk:'',camp:false,auto:true,gold:0,fiber:0,wood:0,stone:0,hide:0,fish:0,meal:0,potion:0,eat:false,drink:false,fed:0,strong:0,gear:{},fine:{},job:null,book:[0,0,0,0],meter:{},skill:{},pin:'',combo:0,moment:0,cd:0,rest:0,boss:false,kills:0});
 let s=init(),memory=false;
 try{let old=JSON.parse(localStorage.getItem(key));if(old?.v===1)s=old}catch{memory=true}
 const compact=n=>n<10000?n:n<1e6?Math.floor(n/1000)+'k':(n/1e6).toFixed(1)+'m';
-s.task??='fight';s.best??=s.stage;s.q??=0;s.tech??=!!s.gear.tunic;
+s.started??=true;s.task??='fight';s.best??=s.stage;s.q??=0;s.tech??=!!s.gear.tunic;
 let mode='',speed=1,offline=false,toastId,tone=false,ctx,elapsed=0;
 function save(){s.at=Date.now();try{localStorage.setItem(key,JSON.stringify(s))}catch{memory=true}}
 function ping(hz=550){if(!tone||offline)return;try{ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.04,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.2)}catch{}}
@@ -162,9 +172,30 @@ function update(id,html){
  for(let v of m.attributes)if(o.getAttribute(v.name)!==v.value)o.setAttribute(v.name,v.value);
  patch(o,m)}while(a.childNodes.length>k)a.lastChild.remove()}
  patch(box,el.content)}
+function gate(a){
+ const g={Kingdom:[2,'Complete A Thread of Hope'],Gear:[4,'Craft your first tunic'],Quests:[1,'Claim your first quest'],Pack:[1,'Claim your first quest'],recipes:[3,'Research Fiber Clothing'],Journal:[7,'Craft a fishing rod'],Crown:[8,'Defeat the Rat King'],Camp:[12,'Defeat the Great Boar'],'do:fiber':[1,'Claim your first quest'],'do:wood':[4,'Craft your first tunic'],'do:stone':[9,'Claim A Royal Gift'],'do:hide':[10,'Craft a stone blade'],'do:fish':[7,'Craft a fishing rod']};
+ if(a==='Gear'&&s.gear.tunic||a==='Camp'&&s.camp)return '';
+ if(a.startsWith('make:')){let n={tunic:3,sword:5,axe:6,rod:7,blade:9,coat:10,pick:9,knife:10,sickle:9,meal:7,potion:7}[a.slice(5)];return n&&s.q<n?'Complete the earlier tutorial quests':''}
+ let x=g[a];return x&&s.q<x[0]?x[1]:'';
+}
+const gatedBtn=(a,t,c='',off=false,label='')=>gate(a)?btn('hint:'+a,'🔒 '+t,c+' gated',false,(label||a)+' locked'):btn(a,t,c,off,label);
+function heroStrip(){
+ let j=s.job,k=s.task,f=k==='fight',n=s.skill[k]||0,rank=1+Math.floor(n/40);
+ let name=j?'Crafting':f?'Hero':({fiber:'Foraging',wood:'Woodcutting',stone:'Mining',fish:'Fishing',hide:'Skinning'})[k];
+ let max=j?recipes[j.id][2]:f?maxhp():40,v=j?max-j.left:f?s.hp:n%40;
+ let desc=j?recipes[j.id][0]:f?dmg().toFixed(1)+' DPS':s[k]+' '+names[k]+' • '+(60/cycle(k)).toFixed(1)+'/min';
+ return '<div class="row"><b>'+name+' • Lv '+(f?level():rank)+'</b><span>'+desc+'</span></div><div class="life '+(f?'green':'teal')+'">'+track(v,max,name)+'<strong>'+(j?j.left+'s left':f?Math.ceil(s.hp)+' / '+max+' HP':(n%40)+' / 40 mastery')+'</strong></div>';
+}
+function intro(){
+ $('play').hidden=true;$('arrival').hidden=false;
+ $('arrival').innerHTML='<div class="mast"><small>THE WILDS • CHAPTER I</small><h1>CLICK TO CONQUER</h1></div><div class="rats" aria-hidden="true">🐀 🐀 🐀</div><div class="story"><h2>Awakening</h2><p>You wake in wet grass, almost naked and completely lost. In the darkness, giant rats circle you. One bares its teeth and lunges.</p><p>You have nothing but your fists.</p>'+btn('begin',s.started?'Continue your journey':'Stand and fight','primary wide')+'<small>Combat continues automatically. Your choices shape what comes next.</small></div>';
+}
+function begin(){let dt=s.started?(Date.now()-s.at)/1000:0;s.started=true;$('arrival').hidden=true;$('play').hidden=false;last=Date.now();elapsed=0;resume(dt);render();save()}
 function render(){
+ if(!s.started)return intro();
  let k=s.task,p=s.pin||(k==='fight'?'fiber':k),j=s.job;
- update('top',btn('Pack',icon('coin')+compact(s.gold),'coin',false,'Gold '+s.gold)+btn('Pack',art(pics[p])+compact(s[p]),'',false,names[p]+' '+s[p])+btn('Pack',icon('bag'),'bare',false,'Backpack')+'<div id="crest">'+btn('Crown',icon('crown')+(s.crowns||''),'',false,'Crown gifts')+'</div>'+btn('Gear','Lv '+level())+btn('Settings',speed>1?speed+'×':icon('gear'),'',false,'Settings'));
+ update('top',btn('Pack',icon('coin')+compact(s.gold),'coin',false,'Gold '+s.gold)+btn('Pack',art(pics[p])+compact(s[p]),'',false,names[p]+' '+s[p])+gatedBtn('Pack',icon('bag'),'bare',false,'Backpack')+'<div id="crest">'+gatedBtn('Crown',icon('crown')+(s.crowns||''),'',false,'Crown gifts')+'</div>'+btn('Settings','Lv '+level())+btn('Settings',speed>1?speed+'×':icon('gear'),'',false,'Settings'));
+ update('heroLine',heroStrip());
  update('quest','<div class="ribbon">'+icon('sword')+'</div><div class="paper">'+questView()+'</div>');
  let v, fight=!j&&k==='fight';
  const hp=(n,m,cl,label)=>'<div class="life '+cl+'">'+track(n,m,label)+'<strong>'+Math.ceil(n)+' / '+m+'</strong></div>';
@@ -184,8 +215,8 @@ function render(){
  }
  update('battle',v);
  update('work',btn('more',(fight?'Fighting':j?'Crafting':jobs[k])+' <span>▾</span>','select')+
- (fight?btn('auto','<i class="switch '+(s.auto?'on':'')+'"></i> Auto-advance','toggle',s.boss,'Auto-advance '+(s.auto?'on':'off')):j?btn('cancel','Cancel & refund'):btn(k==='fish'?'Journal':'recipes',k==='fish'?'Fishing journal':'Workshop')));
- update('foot',[['more','sword','Hero'],['Kingdom','castle','Kingdom'],['Gear','shield','Gear'],['Quests','book','Quests']].map(([a,i,l])=>btn(a,icon(i)+l)).join(''))
+ (fight?btn('auto','<i class="switch '+(s.auto?'on':'')+'"></i> Auto-advance','toggle',s.boss,'Auto-advance '+(s.auto?'on':'off')):j?btn('cancel','Cancel & refund'):gatedBtn(k==='fish'?'Journal':'recipes',k==='fish'?'Fishing journal':'Workshop')));
+ update('foot',[['more','sword','Hero'],['Kingdom','castle','Kingdom'],['Gear','shield','Gear'],['Quests','book','Quests']].map(([a,i,l])=>gatedBtn(a,icon(i)+l)).join(''))
 }
 function scenePlace(i,t,d,a){return '<div class="place">'+scene(i)+'<div class="row"><h2>'+t+'</h2>'+a+'</div><small>'+d+'</small></div>'}
 function card(t,d,a=''){return '<div class="card row"><div class="grow"><h3>'+t+'</h3><small>'+d+'</small></div>'+a+'</div>'}
@@ -194,6 +225,7 @@ function show(k,title,body){
  let same=modal.open&&mode===k;mode=k;update('modal','<div class="head row"><h2>'+title+'</h2>'+btn('close','×','',false,'Close')+'</div>'+body);
  if(!modal.open)modal.showModal();if(!same)modal.scrollTop=0}
 function openPage(k){
+ if(gate(k))return show('notice','Not unlocked yet','<p>'+gate(k)+'</p>'+btn('close','Got it','wide'));
  let body='',title=k;
  if(k==='stage'){title='Stage '+s.stage+' of 20';body=card(enemy(),'Best stage '+s.best+' • '+need()+' kills to advance')+card('Combat',dmg().toFixed(1)+' DPS · '+hit().toFixed(1)+' incoming/s')+'<p>Retreat pauses auto-advance.</p><div class="pair">'+btn('back','‹ Retreat','',s.stage<=1||s.boss)+btn('advance','Advance ›','',s.boss||s.stage>=20||(s.k<need()&&s.stage>=s.best))+'</div>'}
 
@@ -222,10 +254,14 @@ function start(id){
  s.job={id,left:r[2]};ping()
 }
 function act(a){
+ if(a==='begin')return begin();
+ if(!s.started)return;
+ if(a.startsWith('hint:'))a=a.slice(5);
+ if(gate(a))return show('notice','Not unlocked yet','<p>'+gate(a)+'</p>'+btn('close','Got it','wide'));
  let [id,k]=a.split(':');
  if(['stage','Quests','Kingdom','more','Gear','Settings','Crown','recipes','Journal','Pack','Camp','Supplies'].includes(a))return openPage(a);
  if(id==='reset')return show('reset','Start over?','<p>Clear only this Alpha 2.0 demo save? Your live game is untouched.</p><div class="pair">'+btn('close','Cancel')+btn('wipe','Clear demo','danger')+'</div>');
- if(id==='wipe'){s=init();speed=1;elapsed=0}
+ if(id==='wipe'){s=init();speed=1;elapsed=0;if(modal.open)modal.close();save();return intro()}
  if(id==='speed'){speed=Number(k);elapsed=0;last=Date.now();return openPage('Settings')}
  if(id==='sound'){tone=!tone;ping();return openPage('Settings')}
  if(id==='toggle'){s[k]=!s[k];save();return openPage('Supplies')}
@@ -249,12 +285,12 @@ let last=Date.now(),lastStrike=-1000,painted=0;
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-a]');if(b&&!b.disabled)act(b.dataset.a)});
 modal.addEventListener('click',e=>{if(e.target===modal&&!modal.matches(":hover"))modal.close()});
 function resume(sec){
- let n=Math.min(43200,Math.floor(sec));if(n<=0)return;
+ if(!s.started)return;let n=Math.min(43200,Math.floor(sec));if(n<=0)return;
  let before={...s};offline=true;for(let i=0;i<n;i++)tick();offline=false;save();
  if(sec>=60&&!modal.open)show('back','Welcome back','<p>'+Math.floor(n/60)+' minutes credited • '+(s.kills-before.kills)+' kills • +'+(s.gold-before.gold)+' gold</p>'+Object.keys(tools).filter(k=>s[k]>before[k]).map(k=>card(names[k],'Gathered while away','+'+(s[k]-before[k]))).join('')+'<p>Stage '+s.stage+' / 20 • Rewards already saved.</p>'+btn('close','Continue','primary wide'))
 }
 function frame(t){
- if(!document.hidden){
+ if(!document.hidden&&$('arrival').hidden){
  let now=Date.now(),dt=Math.max(0,now-last);last=now;
  if(dt>10000)resume(dt/1000);else elapsed+=dt*speed;
  let dirty=false;
@@ -265,7 +301,7 @@ function frame(t){
  }if(modal.open&&['stage','Quests','Kingdom','more','Pack','recipes','Gear','Camp','Journal','Supplies','Crown'].includes(mode)){let sc=modal.scrollTop;openPage(mode);modal.scrollTop=sc}if(now-painted>2500){save();painted=now}}
  }
  requestAnimationFrame(frame)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{resume((Date.now()-s.at)/1000);last=Date.now();render()}});
+document.addEventListener('visibilitychange',()=>{if(!$('arrival').hidden)return;if(document.hidden)save();else{resume((Date.now()-s.at)/1000);last=Date.now();render()}});
 window.addEventListener('pagehide',()=>{if(!document.hidden)save()});
-resume((Date.now()-s.at)/1000);render();save();requestAnimationFrame(frame)
+intro();requestAnimationFrame(frame)
 </script></body></html>
