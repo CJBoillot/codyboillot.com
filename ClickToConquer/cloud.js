@@ -9,7 +9,7 @@
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
 
   const C = {
-    available: false, ready: false, user: null, status: 'off', // off | idle | syncing | ok | error | offline
+    authPending: !!window.FIREBASE_CONFIG?.apiKey, available: false, ready: false, user: null, status: 'off', // off | idle | syncing | ok | error | offline
     lastSync: 0, dirty: false, busy: false, conflict: false, hold: null, // Beta 0.1.15: hold = 'resolving' | 'choose' | 'newer' — no upload until it clears
   };
   let auth = null, db = null, lastPush = 0;
@@ -41,12 +41,12 @@
       await Promise.all([loadScript(SDK + 'firebase-auth-compat.js'), loadScript(SDK + 'firebase-firestore-compat.js')]);
       firebase.initializeApp(cfg); auth = firebase.auth(); db = firebase.firestore();
       C.ready = true;
-      auth.onAuthStateChanged(u => { C.user = u; if (u) afterSignIn(u); else { C.status = 'idle'; UIhook(); } });
+      auth.onAuthStateChanged(u => { C.authPending = false; C.user = u; if (u) afterSignIn(u); else { C.status = 'idle'; UIhook(); } });
       Game.setSaveHook(() => { C.dirty = true; });
       setInterval(() => { if (C.user && C.dirty && Date.now() - lastPush >= PUSH_EVERY) push(); }, 15000);
       document.addEventListener('visibilitychange', () => { if (document.hidden && C.user && C.dirty) push(); });
       window.addEventListener('online', () => { if (C.user && C.dirty) push(); });
-    } catch (e) { C.status = 'error'; C.error = 'Could not reach the cloud.'; UIhook(); }
+    } catch (e) { C.authPending = false; C.status = 'error'; C.error = 'Could not reach the cloud.'; UIhook(); }
   }
 
   // ---------- auth ----------
@@ -61,25 +61,27 @@
 
   // ---------- pull / push ----------
   async function pull() { const snap = await docRef().get(); if (!snap.exists) return null; const d = snap.data(); return { ...d, str: await unpack(d) }; }
-  async function push(force = false) {
+  async function push(force = false, resetSnapshot = null) {
     if (!C.user || C.busy) return false;
     if (C.hold && !(force && C.hold !== 'newer')) return false; // never upload over a save the player hasn't chosen between, or over a newer version
     if (!navigator.onLine) { C.status = 'offline'; UIhook(); return false; }
     C.busy = true; C.status = 'syncing'; UIhook();
-    const str = Game.saveString(), meta = Game.saveMeta(str), body = await pack(str), L = link();
     try {
+      const user = C.user, ref = docRef();
+      const str = resetSnapshot ?? Game.saveString(), meta = Game.saveMeta(str), body = await pack(str), L = link();
       const res = await db.runTransaction(async tx => {
-        const snap = await tx.get(docRef());
+        const snap = await tx.get(ref);
+        if (C.user?.uid !== user.uid) throw new Error('Account changed during sync');
         if (snap.exists) { const d = snap.data();
           if (d.saveKey === Game.SAVE_KEY && versionNewer(d.version, CONFIG.version)) return 'newer'; // checked inside the transaction, even when forced
           if (!force && d.saveKey === Game.SAVE_KEY && d.deviceId !== deviceId && (!L || L.uid !== C.user.uid || d.lastTick > L.tick + 1000)) return 'conflict'; }
-        tx.set(docRef(), { enc: body.enc, data: body.data, lastTick: meta.lastTick, heroTime: meta.played, version: CONFIG.version, saveKey: Game.SAVE_KEY, deviceId,
+        tx.set(ref, { enc: body.enc, data: body.data, lastTick: meta.lastTick, heroTime: meta.played, version: CONFIG.version, saveKey: Game.SAVE_KEY, deviceId,
           name: C.user.displayName || '', photo: C.user.photoURL || '', updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
         return 'ok';
       });
       if (res === 'newer') { C.busy = false; C.hold = 'newer'; C.status = 'error'; C.error = 'Your cloud save is from a newer version — tap Reload game.'; UIhook(); return false; }
       if (res === 'conflict') { C.busy = false; C.hold = 'choose'; C.status = 'error'; C.error = 'Newer progress on another device.'; UIhook(); showConflict(); return false; }
-      setLink(C.user.uid, meta.lastTick, meta.played); C.lastSync = Date.now(); lastPush = Date.now(); C.dirty = false; C.status = 'ok'; C.error = '';
+      setLink(user.uid, meta.lastTick, meta.played); C.lastSync = Date.now(); lastPush = Date.now(); C.dirty = false; C.status = 'ok'; C.error = '';
     } catch (e) { C.status = navigator.onLine ? 'error' : 'offline'; C.error = (e && e.code === 'resource-exhausted') ? 'Cloud is busy today — saved on this device.' : `Could not save to the cloud — saved on this device. (${(e && (e.code || e.message)) || 'unknown'})`; try { console.warn('cloud push', e); } catch (x) {} }
     C.busy = false; UIhook(); return C.status === 'ok';
   }

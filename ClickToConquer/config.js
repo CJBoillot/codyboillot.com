@@ -7,7 +7,7 @@
 // ============================================================
 
 const CONFIG = {
-  version: 'Beta 0.5.3',
+  version: 'Beta 0.5.4',
   tickMs: 100,
   maxCatchupSeconds: 5,
   autosaveMs: 10000,
@@ -209,6 +209,7 @@ const CONFIG = {
   // Points: 1 per Combat level. ★ tokens: 1 per boss ever slain (first kill of each boss stage) + quest rewards.
   // A node opens when a connected node one tier closer to the centre is maxed (10/10). Notables and keystones cost 1 point + 1 ★ per rank.
   paths: { // Beta 0.4.6: the Crown Tree rebuilt around the Front — Hero (worth per soldier), Army (how big it gets), Realm (goods that feed it). Permanent, bought with Crowns.
+    firstRankCost: { H0: 1 },
     rowCost: [3, 12, 40, 150], rankGrowth: 1.3, endlessBase: 200, endlessGrowth: 1.15, levelBonus: 0.03, ranks: 5, // Beta 0.5: effects about a quarter of 0.4.6, more ranks, each rank ×1.3
     branches: [ { id: 'H', name: 'Hero', desc: 'worth per soldier', color: '#d9604c' }, { id: 'A', name: 'Army', desc: 'how big it gets', color: '#6fa3d9' }, { id: 'R', name: 'Realm', desc: 'goods that feed it', color: '#7fd28f' } ],
     plan: [[1],[0,2],[1],[1],[1]], // tier I · a pair · tier III · keystone (pick one of the three) · endless
@@ -543,6 +544,7 @@ const CONFIG = {
   // jobs (jobs completed by hand or thrall), sold (gold earned at market), stage, boss, founded, thrall (assigned), activity (swings).
   // Shown in Settings → What's new (newest first). Keep each line short.
   changelog: [
+    ['Beta 0.5.4', 'Woodcraft remembers your research payment. The first Sharpened Steel rank costs one Crown. A Second Blow now focuses on Power Strike, leaving later Crown purchases up to you.'],
     ['Beta 0.5.3', 'Inside a building (chain or single view), your gold now shows right above the upgrade buttons, and the Barracks card sits at the bottom of the screen so you can see what the army is waiting on while you upgrade.'],
     ['Beta 0.5.2', 'Fix: a Deed from before the War Council that asked for hero gear ("Temper the Arms") or a trophy could no longer be done, since the hero no longer fights in the Kingdom. It is replaced by a new Deed.'],
     ['Beta 0.5.1', 'The Front comes alive. Army → Front now shows the battle in dots — every dot is 1%. Blue is your army at the front, red is the stage\'s defenders: every hit knocks red dots out, front row first, soldiers who fall drop out of the blue, and hit numbers and gold pop from the clash. At a fort the red gives way to a wall of 100 yellow dots under volleys of blue shots, ringed in red. A bar of ten segments under the battle counts down the stages to the next fort.'],
@@ -642,34 +644,34 @@ const CONFIG = {
   quests: [
     // ===== First Steps: everything by hand =====
     { id: 'f01', chain: 'First Steps', name: 'Naked in the Wild', text: 'You have nothing. Plants have fiber, and fiber can be twisted into cloth. Pull some by hand — one handful per click.',
-      steps: [ { label: 'Character → Activity → By hand → tap Plants ×15', check: { counter: 'fiber', need: 15 } } ],
+      steps: [ { label: 'Hero → Activity → By hand → tap Plants ×15', check: { counter: 'fiber', need: 15 } } ],
       reward: { fiber: 5 }, focus: { tab: 'hero', sub: 'fight', el: 'hand:plants' } },
     { id: 'f01b', chain: 'First Steps', name: 'Bare Knuckles', text: 'Rats are bold here. You have no weapon, but you have fists — and fists harden with every kill. Punch a few rats.',
-      steps: [ { label: 'Character → Activity → Your hero is… → Fight', check: { activity: 'fight' } }, { label: 'Slay 20 rats with your fists', check: { counter: 'kills', need: 20, since: true } } ],
+      steps: [ { label: 'Hero → Activity → Your hero is… → Fight', check: { activity: 'fight' } }, { label: 'Slay 20 rats with your fists', check: { counter: 'kills', need: 20, since: true } } ],
       reward: { fiber: 5 }, focus: { tab: 'hero', sub: 'fight', el: 'act:fight' } },
     { id: 'f02', chain: 'First Steps', name: 'Twist and Knot', text: 'Knowing how is half of it. Research Fiber Clothing — it costs a little of the fiber you just pulled.',
       steps: [ { label: 'Kingdom → Tech → Fiber Clothing → Research', check: { tech: 'fiberclothing' } } ],
       reward: { fiber: 5 }, focus: { tab: 'kingdom', ksub: 'tech', rtab: 'kingdom', el: 'tech:fiberclothing' } },
     { id: 'f03', chain: 'First Steps', name: 'Clothed', text: 'Make a fiber tunic. Your Equipment panel shows what you wear — click the Chest slot.',
-      steps: [ { label: 'Character → Gear → tap the Chest slot → Forge (10 fiber, 5s)', check: { gear: 'chest' } } ],
+      steps: [ { label: 'Hero → Gear → tap the Chest slot → Forge (10 fiber, 5s)', check: { gear: 'chest' } } ],
       reward: { fiber: 4 }, focus: { tab: 'hero', sub: 'gear', el: 'gear:chest' } },
     { id: 'f04', chain: 'First Steps', name: 'A Sharpened Branch', text: 'Trees are open to you now. Snap branches by hand, then research the Wooden Sword.',
-      steps: [ { label: 'Character → Activity → By hand → tap Trees ×15', check: { counter: 'wood', need: 15 }, focus: { tab: 'hero', sub: 'fight', el: 'hand:trees' } }, { label: 'Kingdom → Tech → Wooden Sword → Research', check: { tech: 'woodensword' }, focus: { tab: 'kingdom', ksub: 'tech', rtab: 'kingdom', el: 'tech:woodensword' } } ],
+      steps: [ { label: 'Hero → Activity → By hand → tap Trees ×15', check: { counter: 'wood', need: 15 }, focus: { tab: 'hero', sub: 'fight', el: 'hand:trees' } }, { label: 'Kingdom → Tech → Wooden Sword → Research', check: { tech: 'woodensword' }, focus: { tab: 'kingdom', ksub: 'tech', rtab: 'kingdom', el: 'tech:woodensword' } } ],
       reward: { wood: 5 }, focus: { tab: 'kingdom', ksub: 'tech', rtab: 'kingdom', el: 'tech:woodensword', el2: 'hand:trees' } },
     { id: 'f05', chain: 'First Steps', name: 'Armed', text: 'Make the sword. Click the Weapon slot.',
-      steps: [ { label: 'Character → Gear → tap the Weapon slot → Forge (10 wood, 5s)', check: { gear: 'weapon' } } ],
+      steps: [ { label: 'Hero → Gear → tap the Weapon slot → Forge (10 wood, 5s)', check: { gear: 'weapon' } } ],
       reward: { wood: 10 }, focus: { tab: 'hero', sub: 'gear', el: 'gear:weapon' } },
-    { id: 'f06', chain: 'First Steps', name: 'Sharper Fights', text: 'Crafting a sword makes fighting much more efficient: a sharpened branch hits twice as hard as a fist, so every fight ends sooner. Set him back to Fight — he keeps at it even when the game is closed.',
-      steps: [ { label: 'Character → Activity → Your hero is… → Fight', check: { activity: 'fight' } }, { label: 'Slay 40 enemies with the sword', check: { counter: 'kills', need: 40, since: true } } ],
+    { id: 'f06', chain: 'First Steps', name: 'Sharper Fights', text: 'Your sword makes each hit stronger. Keep fighting to earn experience, even while the game is closed.',
+      steps: [ { label: 'Hero → Activity → Your hero is… → Fight', check: { activity: 'fight' } }, { label: 'Slay 40 enemies with the sword', check: { counter: 'kills', need: 40, since: true } } ],
       reward: { fiber: 10 }, focus: { tab: 'hero', sub: 'fight', el: 'act:fight' } },
     // ===== Settling In =====
     // Each quest is a checklist of steps. Step checks: activity, ground, tool, gear, tech, counter, plots, building, jobs, sold, stage, boss, founded, thrall.
     { id: 'f07', chain: 'First Steps', name: 'Keep Your Progress', text: 'Your hero keeps fighting even while the game is closed, and the game saves itself on this device. Sign in with Google to back your progress up and play on any device — or carry on as a guest.',
       steps: [ { label: 'Settings (⚙) → Sign in with Google, or Continue as guest', check: { account: 1 } } ], reward: { fiber: 10 }, focus: { el: 'id:dev-toggle', el2: 'id:cloud-box' } },
-    { id: 'q01b', chain: 'Settling In', name: 'The Rat King', text: 'Every tenth stage a boss waits — far tougher than the foes before it, and a long fight. Fill the kills bar and press Advance to push deeper; the hero never walks into a boss on his own, so you choose when he is ready. The first time you beat a boss you win a Crown 👑 — the power of your bloodline, never lost.',
+    { id: 'q01b', chain: 'Settling In', name: 'The Rat King', text: 'Every tenth stage a boss waits — far tougher than the foes before it, and a long fight. Fill the kills bar and use the stage button to push deeper; the hero never walks into a boss on his own, so you choose when he is ready. The first time you beat a boss you win a Crown 👑 — the power of your bloodline, never lost.',
       steps: [
         { label: 'Fight in The Wilds', check: { activity: 'fight', ground: 'wilds' } },
-        { label: 'Press Advance until you reach the Rat King (stage 10)', check: { stage: 10 } },
+        { label: 'Advance to stage 9, then choose Face the Rat King', check: { stage: 10 } },
         { label: 'Defeat the Rat King', check: { bossKey: 'wilds:10' } },
       ], reward: { gold: 25 }, focus: { tab: 'hero', sub: 'fight', el: 'id:advance-btn' } },
     { id: 'q01', name: 'Onward', text: 'Past the Rat King the Wilds grow meaner: boars, wolves and worse. Deeper stages drop more loot and experience — pushing is how you grow. If he starts losing, Retreat a stage and upgrade.',
@@ -677,16 +679,16 @@ const CONFIG = {
         { label: 'Slay 30 more enemies', check: { counter: 'kills', need: 30, since: true } },
         { label: 'Push on to stage 12', check: { stage: 12 } },
       ], reward: { wood: 20 }, focus: { tab: 'hero', sub: 'fight', el: 'id:advance-btn' } },
-    { id: 'q02', name: 'Woodcraft', text: 'Tools open up the wild. Woodcraft is the first thing you can research: crude tools carved from wood.',
+    { id: 'q02', name: 'Woodcraft', text: 'Gather wood from Trees and spend it on Woodcraft to unlock wooden tools.',
       steps: [
         { label: 'Slay 50 enemies', check: { counter: 'kills', need: 50, since: true } },
-        { label: 'Have 25 wood (Trees box)', check: { have: 'wood', need: 25 } },
+        { label: 'Gather 25 wood for Woodcraft', check: { have: 'wood', need: 25, paidBy: 'stonetools' } },
         { label: 'Kingdom → Tech → Research Woodcraft', check: { tech: 'stonetools' } },
       ], reward: { wood: 40, gold: 25 }, focus: { tab: 'kingdom', ksub: 'tech', rtab: 'kingdom', el: 'tech:stonetools' } },
     { id: 'q02b', name: 'Growing Stronger', text: 'Kills give Combat XP, and every Combat level makes your hero 3% stronger. Your Crown from the Rat King buys a node in the Crown Tree on the Skills tab — permanent, and never reset.',
       steps: [
         { label: 'Reach Combat level 2', check: { disc: 'combat', need: 2 } },
-        { label: 'Skills → Crown Tree → buy Sharpened Steel (1 👑)', check: { path: 'H0', need: 1 } },
+        { label: 'Skills → Crown Tree → buy Sharpened Steel', showFirstCost: true, check: { path: 'H0', need: 1 } },
       ], reward: { fiber: 15 }, focus: { tab: 'hero', sub: 'skills', rtab: 'skills', el: 'path:H0' } },
     { id: 'q03', name: 'An Axe of Your Own', text: 'You have wood enough for an axe, and the axe will cut the rest. Tools are the row under your armor on the Equipment panel — click a slot to make or upgrade it.',
       steps: [
@@ -724,7 +726,7 @@ const CONFIG = {
       ], reward: { wood: 30 }, focus: { tab: 'hero', sub: 'skills', rtab: 'skills', el: 'node:wood:swing' } },
     { id: 'q07', name: 'Stone Blade', text: 'Better gear means faster kills, just as better tools mean faster gathering. Stone is picked up by hand — open the By hand row and click Stones. Then learn Stone Weapons, upgrade the wooden sword to Lv 9, then forge the Stone tier.',
       steps: [
-        { label: 'Character → By hand → Stones: pick up 30 stone', check: { counter: 'stone', need: 30 }, focus: { tab: 'hero', sub: 'fight', el: 'hand:stones' } },
+        { label: 'Hero → By hand → Stones: pick up 30 stone', check: { counter: 'stone', need: 30 }, focus: { tab: 'hero', sub: 'fight', el: 'hand:stones' } },
         { label: 'Kingdom → Tech → Research Stone Weapons', check: { tech: 'stoneweapons' }, focus: { tab: 'kingdom', ksub: 'tech', rtab: 'kingdom', el: 'tech:stoneweapons' } },
         { label: 'Click the Weapon slot → Forge Stone', check: { gearTier: 'weapon', need: 1 }, focus: { tab: 'hero', sub: 'gear', el: 'gear:weapon' } },
       ], reward: { stone: 30 }, focus: { tab: 'hero', sub: 'gear', el: 'gear:weapon' } },
@@ -756,9 +758,8 @@ const CONFIG = {
         { label: 'Kingdom → Tech → Research Prospecting', check: { tech: 'prospecting' }, focus: { tab: 'kingdom', ksub: 'tech', rtab: 'kingdom', el: 'tech:prospecting' } },
         { label: 'Activity → Mine: dig 15 iron ore', check: { harvested: 'ore', need: 15, since: true }, focus: { tab: 'hero', sub: 'fight', el: 'act:mine' } },
       ], reward: { ore: 20 } },
-    { id: 'q13c', name: 'A Second Blow', text: 'Every boss gives a Crown, and every rank in the Crown Tree opens the nodes below it — deeper nodes cost more and hit harder. Techniques are your active moves — Power Strike is unlocked. Equip it and it fires by itself; tap it in a fight for a harder hit.',
+    { id: 'q13c', name: 'A Second Blow', text: 'You can spend future Crowns in any branch. Power Strike is your first combat technique. Equip it and it fires by itself; tap it in a fight for a harder hit.',
       steps: [
-        { label: 'Crown Tree → Sharpened Steel 3/3', check: { path: 'H0', need: 3 }, focus: { tab: 'hero', sub: 'skills', rtab: 'skills', el: 'path:H0' } },
         { label: 'Techniques → equip Power Strike', check: { skillEquipped: 'strike' }, focus: { tab: 'hero', sub: 'skills', rtab: 'skills', el: 'technique:strike' } },
         { label: 'Use Power Strike 5 times', check: { casts: 'strike', need: 5, since: true } },
       ], reward: { gold: 80 }, focus: { tab: 'hero', sub: 'skills', rtab: 'skills', el: 'technique:strike' } },
@@ -874,7 +875,7 @@ const CONFIG = {
     // Tier 0 — Camp
     { id: 'skinning',   tier: 0, name: 'Skinning',         icon: [17,8],  req: { kills: 50 },            cost: { wood: 20, fiber: 15 },         unlocks: { drop: 'hide', tool: 'knife' }, desc: 'Lets you make a Skinning Knife. With one, beasts in the Wilds drop Hide — better knife, better chance.' },
     { id: 'fiberclothing', tier: 0, name: 'Fiber Clothing', icon: [7,9], req: { fiber: 10 }, cost: { fiber: 5 }, unlocks: { gearTier: 0, slots: ['chest', 'helm', 'gloves', 'boots', 'trinket'] }, desc: 'Twist plant fiber into clothes. Something between you and the wind.' },
-    { id: 'woodensword',   tier: 0, name: 'Wooden Sword',   icon: [5,0], req: { wood: 10 },  cost: { wood: 5 },  unlocks: { gearTier: 0, slots: ['weapon'] },                  desc: 'A sharpened branch. Crafting a sword makes fighting much more efficient: it hits twice as hard as your fists.' },
+    { id: 'woodensword',   tier: 0, name: 'Wooden Sword',   icon: [5,0], req: { wood: 10 },  cost: { wood: 5 },  unlocks: { gearTier: 0, slots: ['weapon'] },                  desc: 'A sharpened branch hits harder than your fists and can be upgraded with wood.' },
     { id: 'stonetools', tier: 0, name: 'Woodcraft',        icon: [10,1],  req: { kills: 25 },            cost: { wood: 25 },                     unlocks: { toolTier: 0 },           desc: 'Carve wooden axes, picks, sickles and knives.' },
     { id: 'leatherwork',tier: 0, name: 'Leatherworking',   icon: [7,6],   req: { hide: 20 },             cost: { hide: 10, wood: 10 },           unlocks: { gearTier: 1, slots: ['chest', 'helm', 'gloves', 'boots', 'trinket'] }, desc: 'Forge Leather armor.' },
     { id: 'stoneweapons',tier: 0, name: 'Stone Weapons',    icon: [17,1],  req: { stone: 30 },            cost: { stone: 10, wood: 5 },           unlocks: { gearTier: 1, slots: ['weapon'] }, desc: 'Knap a stone edge onto a wooden haft. Weapons go Wood → Stone → Iron → Steel.' },

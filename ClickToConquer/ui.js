@@ -31,6 +31,21 @@ const UI = (() => {
   let infoFlag = null, marketMode = 'sell';
   function showInfo(label, title, html, flag, btn = 'Rule ▶') { infoFlag = flag; setText($('demo-continue'), btn); setText($('demo-label'), label); setText($('demo-title'), title); $('demo-text').innerHTML = html; $('demo-modal').classList.remove('hidden'); }
   function ask(title, text, yesLabel, cb) { setText($('confirm-title'), title); setText($('confirm-text'), text); setText($('confirm-yes'), yesLabel || 'Yes'); confirmCb = cb; $('confirm-modal').classList.remove('hidden'); }
+  function confirmReset() {
+    const uid = window.Cloud?.user?.uid || null;
+    const scope = uid ? 'on this device and in your signed-in cloud account' : 'on this device';
+    ask('Reset all progress?', `This replaces your active save ${scope}. You lose your hero, kingdom, Crowns and trophies. Export a backup first if you want to keep them.`, 'Wipe everything', async () => {
+      const buttons = [$('set-reset'), $('dev-reset')];
+      buttons.forEach(b => { b.disabled = true; });
+      setText(buttons[0], 'Resetting…');
+      try { await Game.debug.resetAll(uid); }
+      catch (e) { alert(e.message); }
+      finally {
+        buttons.forEach(b => { b.disabled = false; });
+        setText(buttons[0], 'Reset all progress');
+      }
+    });
+  }
   function closeAsk() { confirmCb = null; $('confirm-modal').classList.add('hidden'); }
   function init() {
     try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {}); } catch (e) {}
@@ -100,7 +115,7 @@ const UI = (() => {
     $('dev-export').addEventListener('click', () => { $('dev-io').value = Game.exportSave(); $('dev-io').select(); });
     $('dev-import').addEventListener('click', () => { if (Game.importSave($('dev-io').value)) { buildLists(); alert('Imported.'); } else alert('Bad save string.'); });
     $('dev-reset-run').addEventListener('click', () => ask('Reset this run', 'Reset this run? Kingdom level, Crowns, perks and workers are kept.', 'Reset run', () => { { Game.debug.resetRun(); buildLists(); } }));
-    $('dev-reset').addEventListener('click', () => ask('RESET ALL', 'RESET ALL progress? This wipes everything, including Crowns and Kingdom level.', 'Wipe everything', () => { Game.debug.resetAll(); }));
+    $('dev-reset').addEventListener('click', confirmReset);
     // Kingdom sub-tabs
     document.querySelectorAll('[data-ksub]').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('[data-ksub]').forEach(x => x.classList.toggle('active', x === b));
@@ -118,7 +133,7 @@ const UI = (() => {
       document.querySelectorAll('.csub').forEach(t => t.classList.toggle('hidden', t.id !== 'csub-' + b.dataset.csub));
     }));
     $('set-reload').addEventListener('click', async () => { Game.save(); try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (e) {} location.replace(location.pathname + '?v=' + Date.now()); });
-    $('set-reset').addEventListener('click', () => ask('Reset all progress?', 'This wipes everything — hero, kingdom, Crowns, Legacy perks, trophies. There is no undo.', 'Wipe everything', () => Game.debug.resetAll()));
+    $('set-reset').addEventListener('click', confirmReset);
     $('tech-hide-known').addEventListener('change', e => { Game.S.settings.techHideKnown = e.target.checked; render(true); });
     $('avatar-btn').addEventListener('click', () => $('dev-toggle').click());
     $('cloud-guest').addEventListener('click', () => { Game.S.settings.guest = true; Game.save(); render(true); });
@@ -1334,7 +1349,7 @@ const UI = (() => {
       const kt = Game.keyTaken();
       $('ct-tree').style.setProperty('--c', br.color);
       setHtml($('ct-tree'), tiers.map((row, t) => {
-        const endless = row[0].kind === 'endless', cost = endless ? `${P.endlessBase}+` : P.rowCost[Math.min(t, P.rowCost.length - 1)];
+        const endless = row[0].kind === 'endless', cost = endless ? `${P.endlessBase}+` : Math.min(...row.map(n => Game.pathCost(n.id, 0)));
         const cards = row.map(n => { const r = Game.pathRank(n.id), open = Game.pathOpen(n.id), lockK = n.kind === 'key' && kt && kt !== n.id, maxed = Game.pathMaxed(n.id), d = P.nodes[n.b][mine.indexOf(n)];
           const pips = n.max ? `<span class="ct-pips">${Array.from({ length: n.max }, (_, k) => `<i class="${k < r ? 'f' : ''}"></i>`).join('')}</span>` : `<span class="small dim">Rank ${r}</span>`;
           return `<button class="ct-node${!open || lockK ? ' lock' : ''}${pathSel === n.id ? ' sel' : ''}${n.kind === 'key' ? ' key' : ''}${maxed ? ' maxed' : ''}${Game.canRankPath(n.id) ? ' can' : ''}${ctGlow === n.id ? ' quest-glow' : ''}" data-node="${n.id}">${n.kind === 'key' ? '<span class="ct-kb">pick 1</span>' : ''}<span class="ct-nm">${n.name}</span><span class="ct-ef">${d[5] || ''}</span>${open && !lockK ? ctStatus(n) : ''}${pips}</button>`; }).join('');
