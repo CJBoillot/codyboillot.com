@@ -1334,7 +1334,7 @@ const UI = (() => {
       const kt = Game.keyTaken();
       $('ct-tree').style.setProperty('--c', br.color);
       setHtml($('ct-tree'), tiers.map((row, t) => {
-        const endless = row[0].kind === 'endless', cost = endless ? `${P.endlessBase}+` : P.rowCost[Math.min(t, P.rowCost.length - 1)];
+        const endless = row[0].kind === 'endless', cost = endless ? `${P.endlessBase}+` : Math.min(...row.map(n => Game.pathCost(n.id, 0)));
         const cards = row.map(n => { const r = Game.pathRank(n.id), open = Game.pathOpen(n.id), lockK = n.kind === 'key' && kt && kt !== n.id, maxed = Game.pathMaxed(n.id), d = P.nodes[n.b][mine.indexOf(n)];
           const pips = n.max ? `<span class="ct-pips">${Array.from({ length: n.max }, (_, k) => `<i class="${k < r ? 'f' : ''}"></i>`).join('')}</span>` : `<span class="small dim">Rank ${r}</span>`;
           return `<button class="ct-node${!open || lockK ? ' lock' : ''}${pathSel === n.id ? ' sel' : ''}${n.kind === 'key' ? ' key' : ''}${maxed ? ' maxed' : ''}${Game.canRankPath(n.id) ? ' can' : ''}${ctGlow === n.id ? ' quest-glow' : ''}" data-node="${n.id}">${n.kind === 'key' ? '<span class="ct-kb">pick 1</span>' : ''}<span class="ct-nm">${n.name}</span><span class="ct-ef">${d[5] || ''}</span>${open && !lockK ? ctStatus(n) : ''}${pips}</button>`; }).join('');
