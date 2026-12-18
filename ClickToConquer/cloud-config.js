@@ -1,7 +1,7 @@
 // Firebase web config for cloud saves (public by design; Firestore rules protect each player's save).
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyAOJUp77Nc1q4wOGnUfPS6fJc5scTepFcg",
-  authDomain: "click-to-conquer.firebaseapp.com",
+  authDomain: "auth.codyboillot.com",
   projectId: "click-to-conquer",
   storageBucket: "click-to-conquer.firebasestorage.app",
   messagingSenderId: "1010870501167",
