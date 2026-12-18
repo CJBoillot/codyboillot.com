@@ -52,8 +52,9 @@
         <header class="game-head">
           <img class="game-logo" src="../../ClickToConquer/assets/logo.png" alt="Click to Conquer">
           <div>
-            <div class="badge-row"><span class="pill">Playable beta</span><span class="pill ghost">Cloud saves</span><span class="pill ghost">Offline progress</span></div>
+            <div class="badge-row"><span class="pill">Playable demo</span><span class="pill ghost">Cloud saves</span><span class="pill ghost">Offline progress</span></div>
             <h1 class="game-h1">Click to Conquer</h1>
+            <p style="margin:.65rem 0;font-weight:600">This is a playable demo, not the full game.</p>
             <p class="game-sub">A survival-crafting idle game: from bare knuckles to a kingdom.</p>
           </div>
         </header>
@@ -132,6 +133,11 @@
       else if (e.key === "ArrowRight") show(i + 1);
     });
   })();
+</script>
+<script>
+document.querySelectorAll('.game-cta').forEach(link=>link.addEventListener('click',()=>{
+  try { localStorage.setItem('cody.games.last','clicktoconquer'); } catch {}
+}));
 </script>
 </body>
 </html>

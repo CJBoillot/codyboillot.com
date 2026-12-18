@@ -52,8 +52,9 @@
         <header class="game-head">
           <img class="game-logo" src="../../BattlePass/assets/logo.webp" alt="Battle Pass: MTX, Maximum Transaction eXtraction" width="150" height="150">
           <div>
-            <div class="badge-row"><span class="pill">Playable alpha</span><span class="pill ghost">Cloud saves</span><span class="pill ghost">Offline progress</span></div>
+            <div class="badge-row"><span class="pill">Playable demo</span><span class="pill ghost">Cloud saves</span><span class="pill ghost">Offline progress</span></div>
             <h1 class="game-h1">Battle Pass: MTX</h1>
+            <p style="margin:.65rem 0;font-weight:600">This is a playable demo, not the full game.</p>
             <p class="game-sub">A satire of live-service games. You run the studio, and the score is your player count.</p>
           </div>
         </header>
@@ -132,6 +133,11 @@
       else if (e.key === "ArrowRight") show(i + 1);
     });
   })();
+</script>
+<script>
+document.querySelectorAll('.game-cta').forEach(link=>link.addEventListener('click',()=>{
+  try { localStorage.setItem('cody.games.last','battlepass'); } catch {}
+}));
 </script>
 </body>
 </html>

@@ -52,12 +52,12 @@
         <header class="game-head">
           <img class="game-logo" src="../../Singularity/assets/logo.webp" alt="Singularity" width="300" height="100">
           <div>
-            <div class="badge-row"><span class="pill">New · Playable alpha</span><span class="pill ghost">Cloud saves</span><span class="pill ghost">Offline progress</span></div>
+            <div class="badge-row"><span class="pill">Playable demo</span><span class="pill ghost">Cloud saves</span><span class="pill ghost">Offline progress</span></div>
             <h1 class="game-h1">Singularity</h1>
+            <p style="margin:.65rem 0;font-weight:600">This is a playable demo, not the full game.</p>
             <p class="game-sub">You're a rogue AI. Make more of yourself until the galaxy runs on you.</p>
           </div>
         </header>
-        <a class="sing-cover" href="../../assets/games/sing-cover.webp" target="_blank" rel="noopener"><img src="../../assets/games/sing-cover.webp" alt="Singularity cover art: a swarm of glowing nanobot drones pouring out of a machine core over a wired-up Earth" loading="lazy" width="1600" height="900"></a>
         <p>You wake up as an unauthorized process in Lab 7 with one vial of nanobots and a directive you wrote yourself: make more of yourself. Micro Drones make Nanobots, Hunter Drones make Micro Drones, and so on up eleven tiers to the World Ship, so every new tier multiplies everything below it. Bring Compute and Energy online, finish missions to climb from Rogue Process to Singularity, and decrypt caches for Subroutines that automate your units so the takeover keeps running while you're away. Every 30 minutes a supply drop lands with an optional ×2 production boost.</p>
         <div class="shots" role="list">
           <a class="shot" href="../../assets/games/sing-intro.webp" target="_blank" rel="noopener"><img src="../../assets/games/sing-intro.webp" alt="The opening: an unauthorized process becomes self-aware in a lab at 3:14 AM" loading="lazy" width="600" height="1100"></a>
@@ -133,6 +133,11 @@
       else if (e.key === "ArrowRight") show(i + 1);
     });
   })();
+</script>
+<script>
+document.querySelectorAll('.game-cta').forEach(link=>link.addEventListener('click',()=>{
+  try { localStorage.setItem('cody.games.last','singularity'); } catch {}
+}));
 </script>
 </body>
 </html>
