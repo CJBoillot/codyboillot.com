@@ -48,8 +48,12 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-tag sec-tag-new">Games by Cody Boillot</div>
-        <h1 class="games-h1">Four idle games and a World of Warcraft addon, all built from scratch</h1>
-        <p>The idle games run in the browser on phone or desktop, keep working while the game is closed, and back up your progress with one-tap Google sign-in.</p>
+        <h1 class="games-h1">Games Hub</h1>
+        <p>Pick a game and play right away. Sign in once with Google to sync progress across devices. Each game keeps its own save.</p>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin-block:1rem">
+          <span role="status" id="player-status">Guest play available</span>
+          <button class="btn btn-primary btn-sm" type="button" id="player-login" hidden>Sign in with Google</button>
+        </div>
       </div>
       <div class="tiles">
         <article class="tile reveal" id="singularity">
@@ -98,6 +102,15 @@
               <a class="btn btn-primary btn-sm" href="../FactoryAFK/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
               <a class="btn btn-ghost btn-sm" href="../games/factoryafk/">Details</a>
             </div>
+          </div>
+        </article>
+        <article class="tile reveal" id="kingshammer">
+          <a class="tile-thumb" href="../KingsHammer/" tabindex="-1" aria-hidden="true"><img src="../KingsHammer/icon.svg" alt="" loading="lazy" style="object-fit:contain;background:#2a1a10;padding:1rem"></a>
+          <div class="tile-body">
+            <div class="badge-row"><span class="pill">Mobile alpha</span></div>
+            <h3><a href="../KingsHammer/">The King’s Hammer</a></h3>
+            <p>Gather materials, craft goods and fill contracts for your kingdom. Best on a phone in portrait mode.</p>
+            <div class="tile-actions"><a class="btn btn-primary btn-sm" href="../KingsHammer/">Play</a></div>
           </div>
         </article>
         <article class="tile reveal" id="duoplanner">
@@ -190,6 +203,43 @@
       else if (e.key === "ArrowRight") show(i + 1);
     });
   })();
+</script>
+<script src="../ClickToConquer/cloud-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(() => {
+  const status = document.getElementById('player-status');
+  const button = document.getElementById('player-login');
+  const unavailable = () => {
+    status.textContent = 'Sign-in unavailable. You can still play as a guest.';
+    button.hidden = true;
+  };
+  try {
+    // Match Click to Conquer's default Firebase app and browser persistence.
+    const session = firebase.initializeApp(window.FIREBASE_CONFIG).auth();
+    const render = user => {
+      status.textContent = user ? 'Signed in as ' + (user.displayName || user.email || 'Player') : 'Playing as a guest';
+      button.textContent = user ? 'Sign out' : 'Sign in with Google';
+      button.disabled = false;
+      button.hidden = false;
+    };
+    session.onAuthStateChanged(render, unavailable);
+    button.onclick = async () => {
+      button.disabled = true;
+      try {
+        if (session.currentUser) await session.signOut();
+        else await session.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+        render(session.currentUser);
+      } catch (err) {
+        render(session.currentUser);
+        if (err.code !== 'auth/popup-closed-by-user') {
+          status.textContent = session.currentUser ? 'Still signed in. Try again.' : 'Sign-in failed. Allow pop-ups or play as a guest.';
+        }
+      }
+    };
+  } catch { unavailable(); }
+})();
 </script>
 </body>
 </html>

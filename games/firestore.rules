@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// Games Hub. Each save is scoped to the authenticated player.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function packed(uid) {
+      return signedInAs(uid) && request.resource.data.data is string
+          && request.resource.data.data.size() < 900000;
+    }
+    match /users/{uid} {
+      allow read, delete: if signedInAs(uid);
+      allow create, update: if packed(uid);
+    }
+    match /factory_saves/{uid} {
+      allow read, delete: if signedInAs(uid);
+      allow create, update: if packed(uid);
+    }
+    match /battlepass_saves/{uid} {
+      allow read, delete: if signedInAs(uid);
+      allow create, update: if packed(uid);
+    }
+    match /users/{uid}/games/singularity {
+      allow read, delete: if signedInAs(uid);
+      allow create, update: if signedInAs(uid) && request.resource.data.state is string;
+    }
+    match /saves/{uid}/{path=**} {
+      allow read, write: if signedInAs(uid);
+    }
+    function validSave(uid, campaignId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['schemaVersion', 'accountId', 'campaignId', 'revision', 'baseRevision',
+                               'deviceId', 'lastResolvedAt', 'savedAt', 'state', 'updatedAt'])
+        && d.keys().hasAll(['schemaVersion', 'accountId', 'campaignId', 'revision', 'baseRevision',
+                            'deviceId', 'lastResolvedAt', 'savedAt', 'state', 'updatedAt'])
+        && d.schemaVersion is int && d.schemaVersion >= 1
+        && d.accountId == uid
+        && d.campaignId == campaignId
+        && d.revision is int && d.baseRevision is int
+        && d.deviceId is string && d.deviceId.size() <= 64
+        && d.lastResolvedAt is int
+        // The security clock may not be pushed into the future (10 minutes of skew allowed).
+        && d.lastResolvedAt <= request.time.toMillis() + 600000
+        && d.savedAt is int
+        && d.state is string && d.state.size() <= 900000
+        && d.updatedAt == request.time;
+    }
+
+    match /users/{uid}/campaigns/{campaignId} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid) && validSave(uid, campaignId)
+                    && request.resource.data.revision == 1;
+      allow update: if signedInAs(uid) && validSave(uid, campaignId)
+                    && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if signedInAs(uid);
+    }
+
+    // Completed planets: written once, then permanent.
+    match /users/{uid}/planets/{planetId} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid)
+                    && request.resource.data.keys().hasOnly(['planetId', 'completedAt', 'summary'])
+                    && request.resource.data.planetId == planetId
+                    && request.resource.data.summary is string
+                    && request.resource.data.summary.size() <= 100000;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

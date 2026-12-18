@@ -1,0 +1,10 @@
+# Games Hub cutover
+
+The destination is click-to-conquer. Its users/{uid} documents stay intact. Only the five other game projects listed in migrate_games.py are sources. Never deploy individual game rules to this project.
+
+1. Have all players close their games during the copy. Use Google Cloud Shell signed in as an administrator of the six game projects. Keep credentials in Cloud Shell. No key export is needed.
+2. In this directory run `python3 -m venv .venv && .venv/bin/pip install firebase-admin && .venv/bin/python test_migrate.py && .venv/bin/python migrate_games.py`. The default is read-only.
+3. Review counts. This tool accepts verified Google accounts only. It maps by provider ID, cross-checks email, rejects unexpected save paths, keeps King’s Hammer ops, and stops on conflicting destination documents. Run `.venv/bin/python migrate_games.py --apply` only after a successful dry run. Run the dry run again to check zero pending records. No source is deleted. Failed runs can leave partial copies.
+4. Check source data has not changed. If conflicts occur, keep the existing games live and reconcile both versions before retrying. Deploy games/firestore.rules in the destination Firebase Console after verifying the existing rules are still the audited version. Preserve the previous revision. Verify signed-out access and cross-user writes are denied.
+5. Publish the site and coordinate the King’s Hammer source update. Eternal Front is not on the live site. Integrate its config on the architecture branch before building. Keep the same origin and Firebase default app. Check each game with a returning and a fresh profile, open multiple tabs, verify each save loads, play and reload, check a second device, guest mode and sign-out. Refresh installed King’s Hammer clients and check their service worker version.
+6. Retain the five old projects for recovery until all copies and deployments have been reconciled. For rollback stop writes, preserve newer saves, revert the site release and restore the original rules. Do not discard changes created after the switch.

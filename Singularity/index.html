@@ -386,6 +386,7 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 7px);min-width:16px;height:
 </div>
 
 
+<script src="../ClickToConquer/cloud-config.js?v=hub1"></script>
 <script>
 /* ===== Singularity engine — economy numbers copied from AdVenture Communist (fandom wiki + namu.wiki) =====
    Values marked ASSUMED are not published anywhere and were chosen by us. */
@@ -670,7 +671,7 @@ const Ads={provider:'placeholder',
    Switched off while FIREBASE.apiKey is empty: the button shows "coming soon" and nothing loads.
    To switch on, paste your Firebase web app config below. Saves go to users/{uid}/games/singularity.
    Only works on a domain listed under Firebase Auth > Settings > Authorized domains (not in the Claude preview). */
-const FIREBASE={apiKey:'AIzaSyBTDL0VKqUO_6o_naA1Y4s4yZBQ-V8Awgw',authDomain:'singularity-afk.firebaseapp.com',projectId:'singularity-afk',appId:'1:614062535890:web:5cebeb259cce4b9d01690b'};
+const FIREBASE=window.FIREBASE_CONFIG || {};
 const FB_VER='10.14.1',GAME_ID='singularity',CLOUD_KEY='singularity.cloud',SYNC_EVERY=60e3;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasProgress=g=>!!g&&(g.main.rank>1||g.code>0||g.cores>0||Object.keys(g.main.lv).length>0||g.main.res[0]>=1000);
