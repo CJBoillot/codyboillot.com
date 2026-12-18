@@ -12,11 +12,11 @@
    $('#cover').src=c.querySelector('img').src;
    $('h1').textContent=c.querySelector('h3').textContent;
    $('#summary').textContent=c.dataset.description;
-   $('#launch').href=c.querySelector('a').href;
+   $('#launch').href=c.querySelector('a').dataset.play;
    const recent=read('last')===c.id;
    $('#label').textContent=recent?'Last opened':'Featured game';
    $('#launch span').textContent=recent?'Play again':'Play now';
-   $('#details').hidden=c.id==='kingshammer';
+   $('#details').setAttribute('aria-label','Game info for '+$('h1').textContent);
    $('#details').href=c.id+'/';
    dots.forEach((d,i)=>d.setAttribute('aria-pressed',i===current));
  }
@@ -47,7 +47,7 @@
      write('fav.'+c.id,favorites.has(c)?'1':'0');
      view();
    };
-   c.querySelector('a').onclick=()=>write('last',c.id);
+
    dots[i].onclick=()=>spotlight(i);
  });
  $('#launch').onclick=()=>write('last',cards[current].id);

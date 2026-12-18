@@ -84,3 +84,9 @@ footer.wrap{margin-top:42px;padding:22px 0 32px;border-top:1px solid var(--line)
 @media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:1fr}.hero{min-height:360px;align-items:flex-end;border-radius:16px}.hero>img{height:70%;object-position:65%}.hero:before{background:linear-gradient(0deg,#0d1119 31%,#0d1119ad 55%,transparent 87%)}.copy{padding:118px 18px 61px;max-width:100%}h1{font-size:clamp(29px,8.5vw,44px);margin:9px 0}#summary{font-size:14px;line-height:1.45}.actions{margin-top:16px;gap:8px}.actions a{height:42px;font-size:14px;padding:0 16px}.arrows,#dots{bottom:11px}.arrows{right:14px}.arrows button{width:34px;height:34px}.heading{margin:21px 0 12px}h2{font-size:23px}.note{font-size:11px}.note svg{width:16px}.eyebrow{font-size:10px}h3{margin:10px 10px 4px;font-size:15px}small{margin-left:10px;font-size:11px}.thumb{aspect-ratio:1.38}.heart{top:5px;right:5px}.account{max-width:48%}#player-status{font-size:11px}#player-status.guest{display:none}.thumb span{bottom:7px;left:8px}.brand{font-size:20px}.brand svg{width:29px}nav{font-size:13px}.grid{gap:10px}}
 @media(max-width:365px){.note{display:none}.brand svg{display:none}.account{max-width:52%}.actions a{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#details{backdrop-filter:none}
+#details::after{content:"";position:absolute;inset:0;cursor:pointer}
+#launch,#dots,.arrows{position:relative;z-index:2}
+#dots,.arrows{position:absolute}
+#cover[src$="/Singularity/assets/logo.webp"],#singularity .thumb img{background:#041019;padding:5%}
+#singularity .thumb img{padding:9%}
