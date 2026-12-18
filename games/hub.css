@@ -90,3 +90,14 @@ footer.wrap{margin-top:42px;padding:22px 0 32px;border-top:1px solid var(--line)
 #dots,.arrows{position:absolute}
 #cover[src$="/Singularity/assets/logo.webp"],#singularity .thumb img{background:#041019;padding:5%}
 #singularity .thumb img{padding:9%}
+
+.alpha-strip{background:#b91c2e;color:#fff;text-align:center;font:800 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.055em;text-transform:uppercase;padding:8px 6px}
+.alpha-strip span{white-space:nowrap}
+.alpha-strip span:before{content:" · "}
+.copy .alpha-strip{display:none;border-radius:6px;width:fit-content;padding:7px 12px}
+#cover[src$="kings-hammer-logo.webp"] + .copy .alpha-strip{display:block}
+#cover[src$="kings-hammer-logo.webp"] + .copy .eyebrow{display:none}
+.grid .alpha-strip{font-size:10px;letter-spacing:.04em;padding:5px 2px}
+.grid .alpha-strip span{display:block;font-weight:600;text-transform:none;font-size:12px}
+.grid .alpha-strip span:before{content:none}
+@media(max-width:800px){.copy .alpha-strip{font-size:10px;padding:6px 8px}}
