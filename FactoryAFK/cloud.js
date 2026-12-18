@@ -56,7 +56,7 @@
     catch (e) { if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment' || e.code === 'auth/cancelled-popup-request')) await auth.signInWithRedirect(p); else if (e && e.code !== 'auth/popup-closed-by-user') { C.status = 'error'; C.error = 'Sign-in failed.'; UIhook(); } }
   }
   async function signOut() { if (C.user && C.dirty && !C.hold) await push(); C.hold = null; await auth.signOut(); C.user = null; C.status = 'idle'; UIhook(); }
-  const docRef = () => db.collection('users').doc(C.user.uid);
+  const docRef = () => db.collection('factory_saves').doc(C.user.uid);
 
   // ---------- pull / push ----------
   async function pull() { const snap = await docRef().get(); if (!snap.exists) return null; const d = snap.data(); return { ...d, str: await unpack(d) }; }
