@@ -1,209 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Games by Cody J. Boillot</title>
-<meta name="description" content="Games by Cody J. Boillot: four idle games playable free in the browser (Singularity, Battle Pass: MTX, Click to Conquer and Factory A.F.K.) and Cozy Zone Compendium, a World of Warcraft: Forever addon." />
-<meta name="author" content="Cody J. Boillot" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Games by Cody J. Boillot" />
-<meta property="og:description" content="Games by Cody J. Boillot: four idle games playable free in the browser (Singularity, Battle Pass: MTX, Click to Conquer and Factory A.F.K.) and Cozy Zone Compendium, a World of Warcraft: Forever addon." />
-<meta property="og:url" content="https://codyboillot.com/games/" />
-<meta property="og:image" content="https://codyboillot.com/assets/share/games.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-<link rel="canonical" href="https://codyboillot.com/games/" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/site.css" />
-<link rel="stylesheet" href="../assets/tiles.css" />
-<link rel="stylesheet" href="../assets/portfolio.css">
-<script src="../assets/themes.js"></script>
-</head>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d11">
+<title>Cody Games | Free browser games by Cody Boillot</title>
+<meta name="description" content="Play five original idle games by Cody Boillot. Build a kingdom, automate a factory or take over the galaxy. Optional Google sign-in for cloud saves.">
+<meta property="og:title" content="Cody Games"><meta property="og:image" content="https://codyboillot.com/games/art/clicktoconquer.webp"><meta property="og:url" content="https://codyboillot.com/games/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="hub.css"><script defer src="hub.js"></script></head>
 <body>
-
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="../"><b aria-hidden="true">CB</b>Cody Boillot</a>
-    <button id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="../">Home</a>
-      <a href="../projects/" aria-current="page">Projects</a>
-      <a href="../leadership/">Leadership</a>
-      <a href="../#experience">Experience</a>
-      <a href="../#about">About</a>
-      <a class="nav-cta" href="../#contact">Get in touch ↗</a>
-    </nav>
-    <button id="choose-theme" hidden popovertarget="palette" aria-label="Change theme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10q0 4-5 4h-2q-2 0-1 3t-2 3Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
-    <div popover id="palette" role="group" aria-label="Color theme"><strong>Choose a theme</strong><div class="choices"></div></div>
-  </div>
-</header>
-
-<main id="top" class="games-page sub-page">
-  <section class="block" id="games">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-tag sec-tag-new">Games by Cody Boillot</div>
-        <h1 class="games-h1">Games Hub</h1>
-        <p>Pick a game and play right away. Sign in once with Google to sync progress across devices. Each game keeps its own save.</p>
-        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin-block:1rem">
-          <span role="status" id="player-status">Guest play available</span>
-          <button class="btn btn-primary btn-sm" type="button" id="player-login" hidden>Sign in with Google</button>
-        </div>
-      </div>
-      <div class="tiles">
-        <article class="tile reveal" id="singularity">
-          <a class="tile-thumb" href="../games/singularity/" tabindex="-1" aria-hidden="true"><img src="../assets/games/sing-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playable alpha</span></div>
-            <h3><a href="../games/singularity/">Singularity</a></h3>
-            <p>You're a rogue AI. Make more of yourself until the galaxy runs on you.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="../Singularity/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
-              <a class="btn btn-ghost btn-sm" href="../games/singularity/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="battlepass">
-          <a class="tile-thumb" href="../games/battlepass/" tabindex="-1" aria-hidden="true"><img src="../assets/share/battlepass.jpg" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playable alpha</span></div>
-            <h3><a href="../games/battlepass/">Battle Pass: MTX</a></h3>
-            <p>A satire of live-service games. You run the studio, and the score is your player count.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="../BattlePass/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
-              <a class="btn btn-ghost btn-sm" href="../games/battlepass/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="clicktoconquer">
-          <a class="tile-thumb" href="../games/clicktoconquer/" tabindex="-1" aria-hidden="true"><img src="../assets/share/clicktoconquer.jpg" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playable beta</span></div>
-            <h3><a href="../games/clicktoconquer/">Click to Conquer</a></h3>
-            <p>A survival-crafting idle game: from bare knuckles to a kingdom.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="../ClickToConquer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
-              <a class="btn btn-ghost btn-sm" href="../games/clicktoconquer/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="factoryafk">
-          <a class="tile-thumb" href="../games/factoryafk/" tabindex="-1" aria-hidden="true"><img src="../assets/share/factoryafk.jpg" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Playable alpha</span></div>
-            <h3><a href="../games/factoryafk/">Factory A.F.K.</a></h3>
-            <p>An idle factory you wire up yourself, Level by Level.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="../FactoryAFK/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Play</a>
-              <a class="btn btn-ghost btn-sm" href="../games/factoryafk/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="kingshammer">
-          <a class="tile-thumb" href="../KingsHammer/" tabindex="-1" aria-hidden="true"><img src="../KingsHammer/icon.svg" alt="" loading="lazy" style="object-fit:contain;background:#2a1a10;padding:1rem"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Mobile alpha</span></div>
-            <h3><a href="../KingsHammer/">The King’s Hammer</a></h3>
-            <p>Gather materials, craft goods and fill contracts for your kingdom. Best on a phone in portrait mode.</p>
-            <div class="tile-actions"><a class="btn btn-primary btn-sm" href="../KingsHammer/">Play</a></div>
-          </div>
-        </article>
-        <article class="tile reveal" id="duoplanner">
-          <a class="tile-thumb" href="../games/duoplanner/" tabindex="-1" aria-hidden="true"><img src="../assets/games/duoplanner-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">Web app · 1.0</span></div>
-            <h3><a href="../games/duoplanner/">WoW Forever PvP Planner</a></h3>
-            <p>Portrait cards and letter grades for all 406 duos and 28 solo specs in Forever PvP, with export to AI.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="../DuoPlanner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Open</a>
-              <a class="btn btn-ghost btn-sm" href="../games/duoplanner/">Details</a>
-            </div>
-          </div>
-        </article>
-        <article class="tile reveal" id="cozyzonecompendium"><span id="cozyzonecollector" class="anchor-alias" aria-hidden="true"></span>
-          <a class="tile-thumb" href="../games/cozyzonecompendium/" tabindex="-1" aria-hidden="true"><img src="../assets/games/czcomp-cover.webp" alt="" loading="lazy" width="1600" height="900"></a>
-          <div class="tile-body">
-            <div class="badge-row"><span class="pill">WoW addon · 1.0</span></div>
-            <h3><a href="../games/cozyzonecompendium/">Cozy Zone Compendium</a></h3>
-            <p>Your story through Azeroth: a field journal addon for World of Warcraft: Forever.</p>
-            <div class="tile-actions">
-              <a class="btn btn-primary btn-sm" href="https://www.curseforge.com/wow/addons/cozy-zone-collector" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Get it on CurseForge</a>
-              <a class="btn btn-ghost btn-sm" href="../games/cozyzonecompendium/">Details</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="block">
-    <div class="wrap games-foot-links">
-      <a class="btn btn-ghost" href="../projects/">See my projects</a>
-      <a class="btn btn-ghost" href="../">More about Cody</a>
-      <a class="btn btn-ghost" href="../#contact">Get in touch</a>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="wrap">© <span id="yr">2026</span> Cody J. Boillot · Built simple, built to ship.</div>
-  </footer>
-
-</main>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image">
-  <button class="lb-close" type="button" aria-label="Close">✕</button>
-  <button class="lb-prev" type="button" aria-label="Previous image">‹</button>
-  <img alt="">
-  <button class="lb-next" type="button" aria-label="Next image">›</button>
-  <figcaption></figcaption>
-</div>
-
-<script>
-  // Scroll reveal
-  (function () {
-    var els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-  // Footer year (Date is fine in the browser)
-  document.getElementById("yr").textContent = new Date().getFullYear();
-  // Lightbox for the addon's pictures: click to expand, arrows to browse, Esc to close
-  (function () {
-    var box = document.getElementById("lightbox");
-    if (!box) return;
-    var img = box.querySelector("img"), cap = box.querySelector("figcaption");
-    var items = Array.prototype.slice.call(document.querySelectorAll(".czc-thumb"));
-    var i = 0, last = null;
-    function show(n) {
-      i = (n + items.length) % items.length;
-      var a = items[i], t = a.querySelector("img");
-      img.src = a.getAttribute("data-full") || a.href; img.alt = t ? t.alt : "";
-      cap.textContent = t ? t.alt : "";
-    }
-    function open(n) { last = document.activeElement; show(n); box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); }
-    function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (last) last.focus(); }
-    items.forEach(function (a, n) { a.addEventListener("click", function (e) { e.preventDefault(); open(n); }); });
-    box.querySelector(".lb-close").addEventListener("click", close);
-    box.querySelector(".lb-prev").addEventListener("click", function () { show(i - 1); });
-    box.querySelector(".lb-next").addEventListener("click", function () { show(i + 1); });
-    box.addEventListener("click", function (e) { if (e.target === box) close(); });
-    document.addEventListener("keydown", function (e) {
-      if (!box.classList.contains("open")) return;
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft") show(i - 1);
-      else if (e.key === "ArrowRight") show(i + 1);
-    });
-  })();
-</script>
+<header><div class="wrap bar">
+<a class="brand" href="./" aria-label="Cody Games home"><svg viewBox="0 0 46 36" aria-hidden="true"><path fill="#ff903d" stroke="none" d="M13 4Q4 4 2 19L1 26Q1 36 10 31L16 25H30L36 31Q45 36 45 26L44 19Q42 4 33 4Z"/><path stroke="#151312" stroke-width="3.4" d="M9 15h9m-4.5-4.5v9"/><g fill="#151312" stroke="none"><circle cx="30" cy="17" r="2.4"/><circle cx="36" cy="12" r="2.4"/></g></svg>Cody<span>Games</span></a>
+<nav aria-label="Library"><a href="#games" aria-current="page">Games</a><a href="#favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6l8.5 8.2 8.5-8.2a5.4 5.4 0 0 0 0-7.6Z"/></svg> Favorites</a><a href="#tools">Tools</a></nav>
+<div class="account"><span role="status" id="player-status">Guest</span><button id="player-login" hidden>Sign in with Google</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="Game spotlight">
+<img id="cover" src="art/clicktoconquer.webp" fetchpriority="high" alt="">
+<div class="copy"><div class="eyebrow"><i></i><span id="label">Featured game</span></div>
+<h1>Click to Conquer</h1><p id="summary">Start with your bare hands. Hunt, craft gear and build a kingdom from the ground up.</p>
+<div class="actions"><a id="launch" class="primary" href="../ClickToConquer/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg><span>Play now</span></a><a id="details" href="clicktoconquer/">Game info</a></div></div>
+<div id="dots"><button aria-label="Show Click to Conquer" aria-pressed="true"></button><button aria-label="Show Singularity" aria-pressed="false"></button><button aria-label="Show Factory A.F.K." aria-pressed="false"></button><button aria-label="Show Battle Pass: MTX" aria-pressed="false"></button><button aria-label="Show The King’s Hammer" aria-pressed="false"></button></div>
+<div class="arrows"><button aria-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+<section id="library"><div class="heading"><h2>All games</h2><span id="count">5</span><span class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H6a5 5 0 1 1 .3-10A7 7 0 0 1 20 10a4 4 0 0 1-1 8h-2M9 15l3 3 5-6"/></svg> Sign in to sync saves</span></div>
+<div class="grid">
+<article id="clicktoconquer" data-description="Start with your bare hands. Hunt, craft gear and build a kingdom from the ground up."><a data-play href="../ClickToConquer/" aria-label="Play Click to Conquer"><div class="thumb"><img src="art/clicktoconquer.webp" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg></span></div><h3>Click to Conquer</h3><small>Survival RPG</small></a><button class="heart" aria-label="Favorite Click to Conquer" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6l8.5 8.2 8.5-8.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button></article>
+<article id="singularity" data-description="Take control of a runaway AI. Replicate across the network until the galaxy runs on your code."><a data-play href="../Singularity/" aria-label="Play Singularity"><div class="thumb"><img src="art/singularity.webp" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg></span></div><h3>Singularity</h3><small>AI strategy</small></a><button class="heart" aria-label="Favorite Singularity" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6l8.5 8.2 8.5-8.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button></article>
+<article id="factoryafk" data-description="Wire up a production line, feed the furnaces and keep your factory humming while you’re away."><a data-play href="../FactoryAFK/" aria-label="Play Factory A.F.K."><div class="thumb"><img src="art/factoryafk.webp" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg></span></div><h3>Factory A.F.K.</h3><small>Automation</small></a><button class="heart" aria-label="Favorite Factory A.F.K." aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6l8.5 8.2 8.5-8.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button></article>
+<article id="battlepass" data-description="Run a game studio through one outrageous relaunch after another. How far will you go for player growth?"><a data-play href="../BattlePass/" aria-label="Play Battle Pass: MTX"><div class="thumb"><img src="art/battlepass.webp" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg></span></div><h3>Battle Pass: MTX</h3><small>Studio tycoon</small></a><button class="heart" aria-label="Favorite Battle Pass: MTX" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6l8.5 8.2 8.5-8.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button></article>
+<article id="kingshammer" data-description="Gather ore, forge goods and fill royal contracts. Built for phones in portrait mode."><a data-play href="../KingsHammer/" aria-label="Play The King’s Hammer"><div class="thumb"><img src="art/kingshammer.webp" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg></span></div><h3>The King’s Hammer</h3><small>Crafting · Mobile</small></a><button class="heart" aria-label="Favorite The King’s Hammer" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6l8.5 8.2 8.5-8.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button></article>
+</div><p id="empty" hidden>Tap the heart on a game to keep it here on this device. <a href="#games">Browse games →</a></p></section>
+<section id="extras" hidden><div class="heading"><h2>WoW tools &amp; addons</h2></div><div class="tools">
+<article id="duoplanner"><img src="../assets/games/duoplanner-cover.webp" alt="" loading="lazy"><h3>WoW Forever PvP Planner</h3><p>Compare duo ratings and export team cards.</p><a href="../DuoPlanner/">Open planner ↗</a> <a href="duoplanner/">Details</a></article>
+<article id="cozyzonecompendium"><span id="cozyzonecollector"></span><img src="../assets/games/czcomp-cover.webp" alt="" loading="lazy"><h3>Cozy Zone Compendium</h3><p>Keep a field journal of your travels through Azeroth.</p><a href="https://www.curseforge.com/wow/addons/cozy-zone-collector">CurseForge ↗</a> <a href="cozyzonecompendium/">Details</a></article></div></section>
+</main><footer class="wrap">Made by Cody Boillot <a href="../">Portfolio ↗</a></footer>
 <script src="../ClickToConquer/cloud-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -213,14 +42,16 @@
   const button = document.getElementById('player-login');
   const unavailable = () => {
     status.textContent = 'Sign-in unavailable. You can still play as a guest.';
-    button.hidden = true;
+    status.classList.remove('guest'); button.hidden = true;
   };
   try {
     // Match Click to Conquer's default Firebase app and browser persistence.
     const session = firebase.initializeApp(window.FIREBASE_CONFIG).auth();
     const render = user => {
-      status.textContent = user ? 'Signed in as ' + (user.displayName || user.email || 'Player') : 'Playing as a guest';
+      status.classList.toggle('guest',!user);
+      status.textContent = user ? 'Signed in as ' + (user.displayName || user.email || 'Player') : 'Guest';
       button.textContent = user ? 'Sign out' : 'Sign in with Google';
+      document.querySelector('.note').lastChild.textContent = user ? ' Signed in' : ' Sign in to sync saves';
       button.disabled = false;
       button.hidden = false;
     };
@@ -233,7 +64,7 @@
         render(session.currentUser);
       } catch (err) {
         render(session.currentUser);
-        if (err.code !== 'auth/popup-closed-by-user') {
+        if (err.code !== 'auth/popup-closed-by-user') { status.classList.remove('guest');
           status.textContent = session.currentUser ? 'Still signed in. Try again.' : 'Sign-in failed. Allow pop-ups or play as a guest.';
         }
       }
